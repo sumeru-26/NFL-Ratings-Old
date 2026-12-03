@@ -1,0 +1,9 @@
+nflreadpy
+polars
+pandas
+pyarrow
+numpy
+scipy
+scikit-learn
+ipykernel
+jupyter
