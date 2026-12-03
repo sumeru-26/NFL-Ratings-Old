@@ -1,0 +1,4821 @@
+{
+  "position": "QB",
+  "side": "offense",
+  "season": 2025,
+  "season_type": "REG",
+  "population": "players who started at least one game (on field for the team's first offensive or defensive snap)",
+  "generated_at": "2026-12-03T23:42:06+00:00",
+  "scale": "R is a z-score within starters at this position (sim input); ovr = round(99·Φ(R)) for display, 50 = average starter",
+  "attribution": "FTN Data via nflverse (CC-BY-SA 4.0); nflverse, Next Gen Stats, Pro Football Reference",
+  "ratings_info": {
+    "short_accuracy": "0.6·Z(CPOE, air < 10) + 0.4·Z(catchable-ball rate over expected, air < 10); k=250 att",
+    "deep_accuracy": "0.6·Z(CPOE, air ≥ 20) + 0.4·Z(catchable-ball rate over expected, air ≥ 20); k=80 att",
+    "arm_strength": "0.5·Z(90th-pct air yards) + 0.3·Z(NGS max completed air distance) + 0.2·Z(CPOE 20+ to far sideline); k=150 att",
+    "processing": "0.5·(−Z(time-to-throw residual on aDOT + play-action rate)) + 0.5·Z(EPA on throws ≤ 2.5 s); k=300",
+    "decision_making": "0.5·(−Z(INT-worthy rate)) + 0.2·(−Z(INT rate)) + 0.3·Z(EPA per clean-pocket dropback); k=400",
+    "accuracy_under_pressure": "Z(CPOE pressured − CPOE clean); k=120 pressured att",
+    "pocket_presence": "0.6·(−Z(sacks ÷ pressures)) + 0.4·Z(EPA per pressured dropback); k=100 pressures",
+    "throw_on_the_run": "Z(CPOE out of pocket); k=60 att",
+    "scramble_ability": "0.6·Z(yards per scramble) + 0.4·Z(top speed); k=40 scrambles",
+    "aggressiveness": "value: share of attempts into tight windows (NGS), shrunk k=200 att",
+    "scramble_tendency": "value: scrambles ÷ dropbacks, shrunk k=300"
+  },
+  "physical_info": {
+    "top_speed_yps": "v_max from combine 40 via d(t) = v_max(t − τ(1 − e^(−t/τ))), τ = 0.65 s fixed; −1%/season after 28; position average if no 40",
+    "acceleration_yps2": "a0 = v_max / τ",
+    "agility": "0.5·(−Z(3-cone)) + 0.5·(−Z(shuttle)) within position; missing drills = position average",
+    "strength": "0.6·Z(weight) + 0.4·Z(bench reps) within position",
+    "reach": "standing reach ≈ 1.33 × height; max catch height = reach + vertical; catch radius ≈ arm (est. 0.44 × height) + 0.5 yd"
+  },
+  "n_players": 63,
+  "players": [
+    {
+      "gsis_id": "00-0033119",
+      "pfr_id": "BrisJa00",
+      "name": "Jacoby Brissett",
+      "team": "ARI",
+      "position": "QB",
+      "games_started": 12,
+      "samples": {
+        "dropbacks": 554,
+        "attempts": 487,
+        "pressures_faced": 181,
+        "scrambles": 22
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": -0.283,
+          "ovr": 38
+        },
+        "deep_accuracy": {
+          "R": -0.637,
+          "ovr": 26
+        },
+        "arm_strength": {
+          "R": -0.639,
+          "ovr": 26
+        },
+        "processing": {
+          "R": -0.244,
+          "ovr": 40
+        },
+        "decision_making": {
+          "R": 0.748,
+          "ovr": 77
+        },
+        "accuracy_under_pressure": {
+          "R": 1.422,
+          "ovr": 91
+        },
+        "pocket_presence": {
+          "R": -0.51,
+          "ovr": 30
+        },
+        "throw_on_the_run": {
+          "R": -1.271,
+          "ovr": 10
+        },
+        "scramble_ability": {
+          "R": -1.324,
+          "ovr": 9
+        },
+        "aggressiveness": {
+          "value": 0.1611
+        },
+        "scramble_tendency": {
+          "value": 0.045
+        }
+      },
+      "physical": {
+        "top_speed_yps": 8.88,
+        "acceleration_yps2": 13.67,
+        "speed_source": "combine",
+        "agility": {
+          "R": -1.605,
+          "ovr": 5
+        },
+        "strength": {
+          "R": 1.526,
+          "ovr": 93
+        },
+        "mass_kg": 106.6,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 132.1,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0035228",
+      "pfr_id": "MurrKy00",
+      "name": "Kyler Murray",
+      "team": "ARI",
+      "position": "QB",
+      "games_started": 5,
+      "samples": {
+        "dropbacks": 196,
+        "attempts": 161,
+        "pressures_faced": 52,
+        "scrambles": 16
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": 0.13,
+          "ovr": 55
+        },
+        "deep_accuracy": {
+          "R": -1.409,
+          "ovr": 8
+        },
+        "arm_strength": {
+          "R": -0.645,
+          "ovr": 26
+        },
+        "processing": {
+          "R": 0.328,
+          "ovr": 62
+        },
+        "decision_making": {
+          "R": 0.119,
+          "ovr": 54
+        },
+        "accuracy_under_pressure": {
+          "R": 0.618,
+          "ovr": 72
+        },
+        "pocket_presence": {
+          "R": -0.904,
+          "ovr": 18
+        },
+        "throw_on_the_run": {
+          "R": -0.698,
+          "ovr": 24
+        },
+        "scramble_ability": {
+          "R": 0.728,
+          "ovr": 76
+        },
+        "aggressiveness": {
+          "value": 0.1419
+        },
+        "scramble_tendency": {
+          "value": 0.0653
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.46,
+        "acceleration_yps2": 14.55,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50
+        },
+        "strength": {
+          "R": -1.338,
+          "ovr": 9
+        },
+        "mass_kg": 93.9,
+        "height_in": 70.0,
+        "standing_reach_in": 93.1,
+        "max_catch_height_in": 125.1,
+        "catch_radius_yd": 1.36
+      }
+    },
+    {
+      "gsis_id": "00-0029604",
+      "pfr_id": "CousKi00",
+      "name": "Kirk Cousins",
+      "team": "ATL",
+      "position": "QB",
+      "games_started": 8,
+      "samples": {
+        "dropbacks": 283,
+        "attempts": 268,
+        "pressures_faced": 95,
+        "scrambles": 2
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": 0.297,
+          "ovr": 61
+        },
+        "deep_accuracy": {
+          "R": -2.062,
+          "ovr": 2
+        },
+        "arm_strength": {
+          "R": -1.12,
+          "ovr": 13
+        },
+        "processing": {
+          "R": -0.583,
+          "ovr": 28
+        },
+        "decision_making": {
+          "R": 0.414,
+          "ovr": 65
+        },
+        "accuracy_under_pressure": {
+          "R": -0.21,
+          "ovr": 41
+        },
+        "pocket_presence": {
+          "R": 1.357,
+          "ovr": 90
+        },
+        "throw_on_the_run": {
+          "R": -0.262,
+          "ovr": 39
+        },
+        "scramble_ability": {
+          "R": -1.404,
+          "ovr": 8
+        },
+        "aggressiveness": {
+          "value": 0.1612
+        },
+        "scramble_tendency": {
+          "value": 0.0316
+        }
+      },
+      "physical": {
+        "top_speed_yps": 8.68,
+        "acceleration_yps2": 13.36,
+        "speed_source": "combine",
+        "agility": {
+          "R": -0.891,
+          "ovr": 18
+        },
+        "strength": {
+          "R": -1.849,
+          "ovr": 3
+        },
+        "mass_kg": 91.6,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 128.2,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0039917",
+      "pfr_id": "PeniMi00",
+      "name": "Michael Penix Jr.",
+      "team": "ATL",
+      "position": "QB",
+      "games_started": 9,
+      "samples": {
+        "dropbacks": 303,
+        "attempts": 277,
+        "pressures_faced": 73,
+        "scrambles": 13
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": -0.959,
+          "ovr": 17
+        },
+        "deep_accuracy": {
+          "R": -2.37,
+          "ovr": 1
+        },
+        "arm_strength": {
+          "R": -0.29,
+          "ovr": 38
+        },
+        "processing": {
+          "R": 0.548,
+          "ovr": 70
+        },
+        "decision_making": {
+          "R": -0.593,
+          "ovr": 27
+        },
+        "accuracy_under_pressure": {
+          "R": -1.647,
+          "ovr": 5
+        },
+        "pocket_presence": {
+          "R": 0.132,
+          "ovr": 55
+        },
+        "throw_on_the_run": {
+          "R": -0.332,
+          "ovr": 37
+        },
+        "scramble_ability": {
+          "R": -0.822,
+          "ovr": 20
+        },
+        "aggressiveness": {
+          "value": 0.1496
+        },
+        "scramble_tendency": {
+          "value": 0.0488
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.46,
+        "acceleration_yps2": 14.55,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50
+        },
+        "strength": {
+          "R": -0.724,
+          "ovr": 23
+        },
+        "mass_kg": 96.6,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 131.7,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0033662",
+      "pfr_id": "RushCo00",
+      "name": "Cooper Rush",
+      "team": "BAL",
+      "position": "QB",
+      "games_started": 2,
+      "samples": {
+        "dropbacks": 54,
+        "attempts": 52,
+        "pressures_faced": 15,
+        "scrambles": 0
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": 0.351,
+          "ovr": 63
+        },
+        "deep_accuracy": {
+          "R": -0.226,
+          "ovr": 41
+        },
+        "arm_strength": {
+          "R": -0.89,
+          "ovr": 18
+        },
+        "processing": {
+          "R": -0.824,
+          "ovr": 20
+        },
+        "decision_making": {
+          "R": -1.532,
+          "ovr": 6
+        },
+        "accuracy_under_pressure": {
+          "R": -0.061,
+          "ovr": 47
+        },
+        "pocket_presence": {
+          "R": 0.352,
+          "ovr": 63
+        },
+        "throw_on_the_run": {
+          "R": -0.263,
+          "ovr": 39
+        },
+        "scramble_ability": {
+          "R": -0.667,
+          "ovr": 25
+        },
+        "aggressiveness": {
+          "value": 0.1641
+        },
+        "scramble_tendency": {
+          "value": 0.0463
+        }
+      },
+      "physical": {
+        "top_speed_yps": 8.99,
+        "acceleration_yps2": 13.83,
+        "speed_source": "combine",
+        "agility": {
+          "R": -1.527,
+          "ovr": 6
+        },
+        "strength": {
+          "R": 0.503,
+          "ovr": 69
+        },
+        "mass_kg": 102.1,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 126.8,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0034796",
+      "pfr_id": "JackLa00",
+      "name": "Lamar Jackson",
+      "team": "BAL",
+      "position": "QB",
+      "games_started": 13,
+      "samples": {
+        "dropbacks": 369,
+        "attempts": 302,
+        "pressures_faced": 124,
+        "scrambles": 30
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": -0.592,
+          "ovr": 27
+        },
+        "deep_accuracy": {
+          "R": 0.988,
+          "ovr": 83
+        },
+        "arm_strength": {
+          "R": 1.094,
+          "ovr": 85
+        },
+        "processing": {
+          "R": -0.546,
+          "ovr": 29
+        },
+        "decision_making": {
+          "R": 0.771,
+          "ovr": 77
+        },
+        "accuracy_under_pressure": {
+          "R": 0.075,
+          "ovr": 52
+        },
+        "pocket_presence": {
+          "R": -1.408,
+          "ovr": 8
+        },
+        "throw_on_the_run": {
+          "R": 1.563,
+          "ovr": 93
+        },
+        "scramble_ability": {
+          "R": -0.224,
+          "ovr": 41
+        },
+        "aggressiveness": {
+          "value": 0.1296
+        },
+        "scramble_tendency": {
+          "value": 0.0694
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.46,
+        "acceleration_yps2": 14.55,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50
+        },
+        "strength": {
+          "R": -1.542,
+          "ovr": 6
+        },
+        "mass_kg": 93.0,
+        "height_in": 74.0,
+        "standing_reach_in": 98.4,
+        "max_catch_height_in": 130.4,
+        "catch_radius_yd": 1.4
+      }
+    },
+    {
+      "gsis_id": "00-0035993",
+      "pfr_id": "HuntTy01",
+      "name": "Tyler Huntley",
+      "team": "BAL",
+      "position": "QB",
+      "games_started": 2,
+      "samples": {
+        "dropbacks": 81,
+        "attempts": 66,
+        "pressures_faced": 27,
+        "scrambles": 7
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": 1.134,
+          "ovr": 86
+        },
+        "deep_accuracy": {
+          "R": -0.263,
+          "ovr": 39
+        },
+        "arm_strength": {
+          "R": -1.257,
+          "ovr": 10
+        },
+        "processing": {
+          "R": 0.976,
+          "ovr": 83
+        },
+        "decision_making": {
+          "R": 0.383,
+          "ovr": 64
+        },
+        "accuracy_under_pressure": {
+          "R": 0.233,
+          "ovr": 59
+        },
+        "pocket_presence": {
+          "R": -0.492,
+          "ovr": 31
+        },
+        "throw_on_the_run": {
+          "R": 0.026,
+          "ovr": 51
+        },
+        "scramble_ability": {
+          "R": 1.28,
+          "ovr": 89
+        },
+        "aggressiveness": {
+          "value": 0.1565
+        },
+        "scramble_tendency": {
+          "value": 0.0614
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.46,
+        "acceleration_yps2": 14.55,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50
+        },
+        "strength": {
+          "R": -1.542,
+          "ovr": 6
+        },
+        "mass_kg": 93.0,
+        "height_in": 73.0,
+        "standing_reach_in": 97.1,
+        "max_catch_height_in": 129.1,
+        "catch_radius_yd": 1.39
+      }
+    },
+    {
+      "gsis_id": "00-0034857",
+      "pfr_id": "AlleJo02",
+      "name": "Josh Allen",
+      "team": "BUF",
+      "position": "QB",
+      "games_started": 17,
+      "samples": {
+        "dropbacks": 557,
+        "attempts": 466,
+        "pressures_faced": 149,
+        "scrambles": 48
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": 1.191,
+          "ovr": 87
+        },
+        "deep_accuracy": {
+          "R": 0.491,
+          "ovr": 68
+        },
+        "arm_strength": {
+          "R": 0.263,
+          "ovr": 60
+        },
+        "processing": {
+          "R": -0.344,
+          "ovr": 36
+        },
+        "decision_making": {
+          "R": -0.559,
+          "ovr": 29
+        },
+        "accuracy_under_pressure": {
+          "R": 0.404,
+          "ovr": 65
+        },
+        "pocket_presence": {
+          "R": -0.675,
+          "ovr": 25
+        },
+        "throw_on_the_run": {
+          "R": 0.507,
+          "ovr": 69
+        },
+        "scramble_ability": {
+          "R": 1.662,
+          "ovr": 94
+        },
+        "aggressiveness": {
+          "value": 0.1246
+        },
+        "scramble_tendency": {
+          "value": 0.0752
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.63,
+        "acceleration_yps2": 14.82,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.364,
+          "ovr": 64
+        },
+        "strength": {
+          "R": 1.73,
+          "ovr": 95
+        },
+        "mass_kg": 107.5,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 135.9,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0027973",
+      "pfr_id": "DaltAn00",
+      "name": "Andy Dalton",
+      "team": "CAR",
+      "position": "QB",
+      "games_started": 1,
+      "samples": {
+        "dropbacks": 46,
+        "attempts": 37,
+        "pressures_faced": 17,
+        "scrambles": 1
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": 0.163,
+          "ovr": 56
+        },
+        "deep_accuracy": {
+          "R": -0.316,
+          "ovr": 37
+        },
+        "arm_strength": {
+          "R": -0.519,
+          "ovr": 30
+        },
+        "processing": {
+          "R": 0.478,
+          "ovr": 68
+        },
+        "decision_making": {
+          "R": -0.276,
+          "ovr": 39
+        },
+        "accuracy_under_pressure": {
+          "R": 0.472,
+          "ovr": 67
+        },
+        "pocket_presence": {
+          "R": -1.211,
+          "ovr": 11
+        },
+        "throw_on_the_run": {
+          "R": -0.463,
+          "ovr": 32
+        },
+        "scramble_ability": {
+          "R": -1.462,
+          "ovr": 7
+        },
+        "aggressiveness": {
+          "value": 0.1438
+        },
+        "scramble_tendency": {
+          "value": 0.0503
+        }
+      },
+      "physical": {
+        "top_speed_yps": 8.63,
+        "acceleration_yps2": 13.27,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.983,
+          "ovr": 83
+        },
+        "strength": {
+          "R": -0.008,
+          "ovr": 49
+        },
+        "mass_kg": 99.8,
+        "height_in": 74.0,
+        "standing_reach_in": 98.4,
+        "max_catch_height_in": 127.9,
+        "catch_radius_yd": 1.4
+      }
+    },
+    {
+      "gsis_id": "00-0039150",
+      "pfr_id": "YounBr01",
+      "name": "Bryce Young",
+      "team": "CAR",
+      "position": "QB",
+      "games_started": 16,
+      "samples": {
+        "dropbacks": 543,
+        "attempts": 479,
+        "pressures_faced": 166,
+        "scrambles": 33
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": 1.099,
+          "ovr": 86
+        },
+        "deep_accuracy": {
+          "R": 1.033,
+          "ovr": 84
+        },
+        "arm_strength": {
+          "R": -1.784,
+          "ovr": 4
+        },
+        "processing": {
+          "R": -1.106,
+          "ovr": 13
+        },
+        "decision_making": {
+          "R": -0.005,
+          "ovr": 49
+        },
+        "accuracy_under_pressure": {
+          "R": 1.867,
+          "ovr": 96
+        },
+        "pocket_presence": {
+          "R": 1.004,
+          "ovr": 83
+        },
+        "throw_on_the_run": {
+          "R": 1.607,
+          "ovr": 94
+        },
+        "scramble_ability": {
+          "R": -0.803,
+          "ovr": 21
+        },
+        "aggressiveness": {
+          "value": 0.1301
+        },
+        "scramble_tendency": {
+          "value": 0.0586
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.46,
+        "acceleration_yps2": 14.55,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50
+        },
+        "strength": {
+          "R": -1.644,
+          "ovr": 5
+        },
+        "mass_kg": 92.5,
+        "height_in": 70.0,
+        "standing_reach_in": 93.1,
+        "max_catch_height_in": 125.1,
+        "catch_radius_yd": 1.36
+      }
+    },
+    {
+      "gsis_id": "00-0039918",
+      "pfr_id": "WillCa03",
+      "name": "Caleb Williams",
+      "team": "CHI",
+      "position": "QB",
+      "games_started": 17,
+      "samples": {
+        "dropbacks": 643,
+        "attempts": 570,
+        "pressures_faced": 199,
+        "scrambles": 43
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": -1.063,
+          "ovr": 14
+        },
+        "deep_accuracy": {
+          "R": -0.219,
+          "ovr": 41
+        },
+        "arm_strength": {
+          "R": 0.958,
+          "ovr": 82
+        },
+        "processing": {
+          "R": -1.593,
+          "ovr": 6
+        },
+        "decision_making": {
+          "R": 0.112,
+          "ovr": 54
+        },
+        "accuracy_under_pressure": {
+          "R": 0.513,
+          "ovr": 69
+        },
+        "pocket_presence": {
+          "R": 2.062,
+          "ovr": 97
+        },
+        "throw_on_the_run": {
+          "R": -1.631,
+          "ovr": 5
+        },
+        "scramble_ability": {
+          "R": 0.916,
+          "ovr": 81
+        },
+        "aggressiveness": {
+          "value": 0.1227
+        },
+        "scramble_tendency": {
+          "value": 0.063
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.46,
+        "acceleration_yps2": 14.55,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50
+        },
+        "strength": {
+          "R": 0.605,
+          "ovr": 72
+        },
+        "mass_kg": 102.5,
+        "height_in": 73.0,
+        "standing_reach_in": 97.1,
+        "max_catch_height_in": 129.1,
+        "catch_radius_yd": 1.39
+      }
+    },
+    {
+      "gsis_id": "00-0035100",
+      "pfr_id": "BrowJa08",
+      "name": "Jake Browning",
+      "team": "CIN",
+      "position": "QB",
+      "games_started": 3,
+      "samples": {
+        "dropbacks": 138,
+        "attempts": 125,
+        "pressures_faced": 52,
+        "scrambles": 4
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": 0.061,
+          "ovr": 52
+        },
+        "deep_accuracy": {
+          "R": -0.944,
+          "ovr": 17
+        },
+        "arm_strength": {
+          "R": 0.345,
+          "ovr": 63
+        },
+        "processing": {
+          "R": -0.813,
+          "ovr": 21
+        },
+        "decision_making": {
+          "R": -2.671,
+          "ovr": 0
+        },
+        "accuracy_under_pressure": {
+          "R": 0.026,
+          "ovr": 51
+        },
+        "pocket_presence": {
+          "R": -0.233,
+          "ovr": 40
+        },
+        "throw_on_the_run": {
+          "R": -0.135,
+          "ovr": 44
+        },
+        "scramble_ability": {
+          "R": 0.234,
+          "ovr": 59
+        },
+        "aggressiveness": {
+          "value": 0.1735
+        },
+        "scramble_tendency": {
+          "value": 0.0466
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.64,
+        "acceleration_yps2": 14.84,
+        "speed_source": "combine",
+        "agility": {
+          "R": -1.173,
+          "ovr": 12
+        },
+        "strength": {
+          "R": -1.133,
+          "ovr": 13
+        },
+        "mass_kg": 94.8,
+        "height_in": 74.0,
+        "standing_reach_in": 98.4,
+        "max_catch_height_in": 127.4,
+        "catch_radius_yd": 1.4
+      }
+    },
+    {
+      "gsis_id": "00-0036442",
+      "pfr_id": "BurrJo01",
+      "name": "Joe Burrow",
+      "team": "CIN",
+      "position": "QB",
+      "games_started": 8,
+      "samples": {
+        "dropbacks": 287,
+        "attempts": 261,
+        "pressures_faced": 89,
+        "scrambles": 8
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": 0.586,
+          "ovr": 71
+        },
+        "deep_accuracy": {
+          "R": 0.541,
+          "ovr": 70
+        },
+        "arm_strength": {
+          "R": -0.149,
+          "ovr": 44
+        },
+        "processing": {
+          "R": 0.36,
+          "ovr": 63
+        },
+        "decision_making": {
+          "R": 0.713,
+          "ovr": 75
+        },
+        "accuracy_under_pressure": {
+          "R": 1.402,
+          "ovr": 91
+        },
+        "pocket_presence": {
+          "R": 0.58,
+          "ovr": 71
+        },
+        "throw_on_the_run": {
+          "R": 1.463,
+          "ovr": 92
+        },
+        "scramble_ability": {
+          "R": -1.461,
+          "ovr": 7
+        },
+        "aggressiveness": {
+          "value": 0.1552
+        },
+        "scramble_tendency": {
+          "value": 0.0416
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.46,
+        "acceleration_yps2": 14.55,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50
+        },
+        "strength": {
+          "R": -0.417,
+          "ovr": 33
+        },
+        "mass_kg": 98.0,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 133.1,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0026158",
+      "pfr_id": "FlacJo00",
+      "name": "Joe Flacco",
+      "team": "CIN",
+      "position": "QB",
+      "games_started": 10,
+      "samples": {
+        "dropbacks": 436,
+        "attempts": 414,
+        "pressures_faced": 132,
+        "scrambles": 4
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": -0.711,
+          "ovr": 24
+        },
+        "deep_accuracy": {
+          "R": -1.201,
+          "ovr": 11
+        },
+        "arm_strength": {
+          "R": -0.31,
+          "ovr": 37
+        },
+        "processing": {
+          "R": -0.391,
+          "ovr": 34
+        },
+        "decision_making": {
+          "R": -0.159,
+          "ovr": 43
+        },
+        "accuracy_under_pressure": {
+          "R": -0.662,
+          "ovr": 25
+        },
+        "pocket_presence": {
+          "R": 0.142,
+          "ovr": 55
+        },
+        "throw_on_the_run": {
+          "R": -1.006,
+          "ovr": 16
+        },
+        "scramble_ability": {
+          "R": -1.524,
+          "ovr": 6
+        },
+        "aggressiveness": {
+          "value": 0.1561
+        },
+        "scramble_tendency": {
+          "value": 0.0277
+        }
+      },
+      "physical": {
+        "top_speed_yps": 8.34,
+        "acceleration_yps2": 12.83,
+        "speed_source": "combine",
+        "agility": {
+          "R": 1.478,
+          "ovr": 92
+        },
+        "strength": {
+          "R": 2.548,
+          "ovr": 98
+        },
+        "mass_kg": 111.1,
+        "height_in": 78.0,
+        "standing_reach_in": 103.7,
+        "max_catch_height_in": 132.2,
+        "catch_radius_yd": 1.45
+      }
+    },
+    {
+      "gsis_id": "00-0040704",
+      "pfr_id": "GabrDi00",
+      "name": "Dillon Gabriel",
+      "team": "CLE",
+      "position": "QB",
+      "games_started": 6,
+      "samples": {
+        "dropbacks": 216,
+        "attempts": 185,
+        "pressures_faced": 62,
+        "scrambles": 11
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": -2.328,
+          "ovr": 1
+        },
+        "deep_accuracy": {
+          "R": -1.056,
+          "ovr": 14
+        },
+        "arm_strength": {
+          "R": -2.339,
+          "ovr": 1
+        },
+        "processing": {
+          "R": -1.102,
+          "ovr": 13
+        },
+        "decision_making": {
+          "R": -1.249,
+          "ovr": 10
+        },
+        "accuracy_under_pressure": {
+          "R": 1.966,
+          "ovr": 97
+        },
+        "pocket_presence": {
+          "R": -0.796,
+          "ovr": 21
+        },
+        "throw_on_the_run": {
+          "R": -1.7,
+          "ovr": 4
+        },
+        "scramble_ability": {
+          "R": 0.2,
+          "ovr": 57
+        },
+        "aggressiveness": {
+          "value": 0.1492
+        },
+        "scramble_tendency": {
+          "value": 0.0531
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.46,
+        "acceleration_yps2": 14.55,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50
+        },
+        "strength": {
+          "R": -1.542,
+          "ovr": 6
+        },
+        "mass_kg": 93.0,
+        "height_in": 71.0,
+        "standing_reach_in": 94.4,
+        "max_catch_height_in": 126.4,
+        "catch_radius_yd": 1.37
+      }
+    },
+    {
+      "gsis_id": "00-0040668",
+      "pfr_id": "SandSh00",
+      "name": "Shedeur Sanders",
+      "team": "CLE",
+      "position": "QB",
+      "games_started": 7,
+      "samples": {
+        "dropbacks": 254,
+        "attempts": 212,
+        "pressures_faced": 116,
+        "scrambles": 18
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": -2.553,
+          "ovr": 1
+        },
+        "deep_accuracy": {
+          "R": -0.292,
+          "ovr": 38
+        },
+        "arm_strength": {
+          "R": 0.885,
+          "ovr": 80
+        },
+        "processing": {
+          "R": -3.157,
+          "ovr": 0
+        },
+        "decision_making": {
+          "R": -2.319,
+          "ovr": 1
+        },
+        "accuracy_under_pressure": {
+          "R": -0.815,
+          "ovr": 21
+        },
+        "pocket_presence": {
+          "R": -0.258,
+          "ovr": 39
+        },
+        "throw_on_the_run": {
+          "R": -1.573,
+          "ovr": 6
+        },
+        "scramble_ability": {
+          "R": 1.044,
+          "ovr": 84
+        },
+        "aggressiveness": {
+          "value": 0.1413
+        },
+        "scramble_tendency": {
+          "value": 0.0621
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.46,
+        "acceleration_yps2": 14.55,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50
+        },
+        "strength": {
+          "R": -0.519,
+          "ovr": 30
+        },
+        "mass_kg": 97.5,
+        "height_in": 74.0,
+        "standing_reach_in": 98.4,
+        "max_catch_height_in": 130.4,
+        "catch_radius_yd": 1.4
+      }
+    },
+    {
+      "gsis_id": "00-0033077",
+      "pfr_id": "PresDa01",
+      "name": "Dak Prescott",
+      "team": "DAL",
+      "position": "QB",
+      "games_started": 17,
+      "samples": {
+        "dropbacks": 660,
+        "attempts": 600,
+        "pressures_faced": 203,
+        "scrambles": 26
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": 0.6,
+          "ovr": 72
+        },
+        "deep_accuracy": {
+          "R": 1.334,
+          "ovr": 90
+        },
+        "arm_strength": {
+          "R": 0.484,
+          "ovr": 68
+        },
+        "processing": {
+          "R": 1.239,
+          "ovr": 88
+        },
+        "decision_making": {
+          "R": 0.696,
+          "ovr": 75
+        },
+        "accuracy_under_pressure": {
+          "R": 0.666,
+          "ovr": 74
+        },
+        "pocket_presence": {
+          "R": 1.595,
+          "ovr": 94
+        },
+        "throw_on_the_run": {
+          "R": -0.733,
+          "ovr": 23
+        },
+        "scramble_ability": {
+          "R": -0.881,
+          "ovr": 19
+        },
+        "aggressiveness": {
+          "value": 0.1904
+        },
+        "scramble_tendency": {
+          "value": 0.0442
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.27,
+        "acceleration_yps2": 14.25,
+        "speed_source": "combine",
+        "agility": {
+          "R": -0.117,
+          "ovr": 45
+        },
+        "strength": {
+          "R": 1.833,
+          "ovr": 96
+        },
+        "mass_kg": 108.0,
+        "height_in": 74.0,
+        "standing_reach_in": 98.4,
+        "max_catch_height_in": 130.9,
+        "catch_radius_yd": 1.4
+      }
+    },
+    {
+      "gsis_id": "00-0039732",
+      "pfr_id": "NixxBo00",
+      "name": "Bo Nix",
+      "team": "DEN",
+      "position": "QB",
+      "games_started": 17,
+      "samples": {
+        "dropbacks": 675,
+        "attempts": 616,
+        "pressures_faced": 180,
+        "scrambles": 36
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": -1.043,
+          "ovr": 15
+        },
+        "deep_accuracy": {
+          "R": 0.379,
+          "ovr": 64
+        },
+        "arm_strength": {
+          "R": 0.613,
+          "ovr": 72
+        },
+        "processing": {
+          "R": 0.165,
+          "ovr": 56
+        },
+        "decision_making": {
+          "R": -0.178,
+          "ovr": 43
+        },
+        "accuracy_under_pressure": {
+          "R": -0.604,
+          "ovr": 27
+        },
+        "pocket_presence": {
+          "R": 1.652,
+          "ovr": 94
+        },
+        "throw_on_the_run": {
+          "R": -1.831,
+          "ovr": 3
+        },
+        "scramble_ability": {
+          "R": 0.914,
+          "ovr": 81
+        },
+        "aggressiveness": {
+          "value": 0.121
+        },
+        "scramble_tendency": {
+          "value": 0.0538
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.46,
+        "acceleration_yps2": 14.55,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50
+        },
+        "strength": {
+          "R": -0.315,
+          "ovr": 37
+        },
+        "mass_kg": 98.4,
+        "height_in": 74.0,
+        "standing_reach_in": 98.4,
+        "max_catch_height_in": 130.4,
+        "catch_radius_yd": 1.4
+      }
+    },
+    {
+      "gsis_id": "00-0033106",
+      "pfr_id": "GoffJa00",
+      "name": "Jared Goff",
+      "team": "DET",
+      "position": "QB",
+      "games_started": 17,
+      "samples": {
+        "dropbacks": 620,
+        "attempts": 576,
+        "pressures_faced": 187,
+        "scrambles": 5
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": -0.142,
+          "ovr": 44
+        },
+        "deep_accuracy": {
+          "R": 0.716,
+          "ovr": 76
+        },
+        "arm_strength": {
+          "R": -1.618,
+          "ovr": 5
+        },
+        "processing": {
+          "R": 2.284,
+          "ovr": 98
+        },
+        "decision_making": {
+          "R": 2.093,
+          "ovr": 97
+        },
+        "accuracy_under_pressure": {
+          "R": -1.169,
+          "ovr": 12
+        },
+        "pocket_presence": {
+          "R": 0.162,
+          "ovr": 56
+        },
+        "throw_on_the_run": {
+          "R": -1.342,
+          "ovr": 9
+        },
+        "scramble_ability": {
+          "R": 0.222,
+          "ovr": 58
+        },
+        "aggressiveness": {
+          "value": 0.1314
+        },
+        "scramble_tendency": {
+          "value": 0.0233
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.31,
+        "acceleration_yps2": 14.33,
+        "speed_source": "combine",
+        "agility": {
+          "R": -1.257,
+          "ovr": 10
+        },
+        "strength": {
+          "R": -0.315,
+          "ovr": 37
+        },
+        "mass_kg": 98.4,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 128.1,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0038582",
+      "pfr_id": "TuneCl00",
+      "name": "Clayton Tune",
+      "team": "GB",
+      "position": "QB",
+      "games_started": 1,
+      "samples": {
+        "dropbacks": 22,
+        "attempts": 15,
+        "pressures_faced": 8,
+        "scrambles": 2
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": -0.657,
+          "ovr": 25
+        },
+        "deep_accuracy": {
+          "R": -0.231,
+          "ovr": 40
+        },
+        "arm_strength": {
+          "R": -0.614,
+          "ovr": 27
+        },
+        "processing": {
+          "R": -0.688,
+          "ovr": 24
+        },
+        "decision_making": {
+          "R": -0.727,
+          "ovr": 23
+        },
+        "accuracy_under_pressure": {
+          "R": 0.213,
+          "ovr": 58
+        },
+        "pocket_presence": {
+          "R": -1.016,
+          "ovr": 15
+        },
+        "throw_on_the_run": {
+          "R": -0.008,
+          "ovr": 49
+        },
+        "scramble_ability": {
+          "R": 0.785,
+          "ovr": 78
+        },
+        "aggressiveness": {
+          "value": 0.1511
+        },
+        "scramble_tendency": {
+          "value": 0.0572
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.02,
+        "acceleration_yps2": 15.42,
+        "speed_source": "combine",
+        "agility": {
+          "R": 1.279,
+          "ovr": 89
+        },
+        "strength": {
+          "R": -0.008,
+          "ovr": 49
+        },
+        "mass_kg": 99.8,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 137.2,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0036264",
+      "pfr_id": "LoveJo03",
+      "name": "Jordan Love",
+      "team": "GB",
+      "position": "QB",
+      "games_started": 15,
+      "samples": {
+        "dropbacks": 485,
+        "attempts": 440,
+        "pressures_faced": 138,
+        "scrambles": 24
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": 0.924,
+          "ovr": 81
+        },
+        "deep_accuracy": {
+          "R": 0.998,
+          "ovr": 83
+        },
+        "arm_strength": {
+          "R": 1.789,
+          "ovr": 95
+        },
+        "processing": {
+          "R": 1.55,
+          "ovr": 93
+        },
+        "decision_making": {
+          "R": 1.638,
+          "ovr": 94
+        },
+        "accuracy_under_pressure": {
+          "R": -3.588,
+          "ovr": 0
+        },
+        "pocket_presence": {
+          "R": 0.654,
+          "ovr": 74
+        },
+        "throw_on_the_run": {
+          "R": 0.991,
+          "ovr": 83
+        },
+        "scramble_ability": {
+          "R": 0.46,
+          "ovr": 67
+        },
+        "aggressiveness": {
+          "value": 0.1585
+        },
+        "scramble_tendency": {
+          "value": 0.0515
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.78,
+        "acceleration_yps2": 15.04,
+        "speed_source": "combine",
+        "agility": {
+          "R": -1.727,
+          "ovr": 4
+        },
+        "strength": {
+          "R": -0.008,
+          "ovr": 49
+        },
+        "mass_kg": 99.8,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 136.6,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0038128",
+      "pfr_id": "WillMa12",
+      "name": "Malik Willis",
+      "team": "GB",
+      "position": "QB",
+      "games_started": 1,
+      "samples": {
+        "dropbacks": 48,
+        "attempts": 35,
+        "pressures_faced": 14,
+        "scrambles": 9
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": 0.426,
+          "ovr": 66
+        },
+        "deep_accuracy": {
+          "R": 1.464,
+          "ovr": 92
+        },
+        "arm_strength": {
+          "R": 0.899,
+          "ovr": 81
+        },
+        "processing": {
+          "R": 0.935,
+          "ovr": 82
+        },
+        "decision_making": {
+          "R": 0.47,
+          "ovr": 67
+        },
+        "accuracy_under_pressure": {
+          "R": 0.653,
+          "ovr": 74
+        },
+        "pocket_presence": {
+          "R": 0.404,
+          "ovr": 65
+        },
+        "throw_on_the_run": {
+          "R": 1.171,
+          "ovr": 87
+        },
+        "scramble_ability": {
+          "R": -0.073,
+          "ovr": 47
+        },
+        "aggressiveness": {
+          "value": 0.1458
+        },
+        "scramble_tendency": {
+          "value": 0.073
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.46,
+        "acceleration_yps2": 14.55,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50
+        },
+        "strength": {
+          "R": -0.519,
+          "ovr": 30
+        },
+        "mass_kg": 97.5,
+        "height_in": 73.0,
+        "standing_reach_in": 97.1,
+        "max_catch_height_in": 129.1,
+        "catch_radius_yd": 1.39
+      }
+    },
+    {
+      "gsis_id": "00-0039163",
+      "pfr_id": "StroCJ00",
+      "name": "C.J. Stroud",
+      "team": "HOU",
+      "position": "QB",
+      "games_started": 14,
+      "samples": {
+        "dropbacks": 472,
+        "attempts": 423,
+        "pressures_faced": 135,
+        "scrambles": 25
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": 0.593,
+          "ovr": 72
+        },
+        "deep_accuracy": {
+          "R": -1.029,
+          "ovr": 15
+        },
+        "arm_strength": {
+          "R": -0.908,
+          "ovr": 18
+        },
+        "processing": {
+          "R": 0.303,
+          "ovr": 61
+        },
+        "decision_making": {
+          "R": -0.135,
+          "ovr": 44
+        },
+        "accuracy_under_pressure": {
+          "R": 1.331,
+          "ovr": 90
+        },
+        "pocket_presence": {
+          "R": 0.707,
+          "ovr": 75
+        },
+        "throw_on_the_run": {
+          "R": 0.473,
+          "ovr": 67
+        },
+        "scramble_ability": {
+          "R": 0.145,
+          "ovr": 55
+        },
+        "aggressiveness": {
+          "value": 0.1341
+        },
+        "scramble_tendency": {
+          "value": 0.0536
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.46,
+        "acceleration_yps2": 14.55,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50
+        },
+        "strength": {
+          "R": -0.213,
+          "ovr": 41
+        },
+        "mass_kg": 98.9,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 131.7,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0036898",
+      "pfr_id": "MillDa02",
+      "name": "Davis Mills",
+      "team": "HOU",
+      "position": "QB",
+      "games_started": 3,
+      "samples": {
+        "dropbacks": 177,
+        "attempts": 161,
+        "pressures_faced": 45,
+        "scrambles": 7
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": -1.944,
+          "ovr": 3
+        },
+        "deep_accuracy": {
+          "R": -1.077,
+          "ovr": 14
+        },
+        "arm_strength": {
+          "R": -0.303,
+          "ovr": 38
+        },
+        "processing": {
+          "R": -0.03,
+          "ovr": 48
+        },
+        "decision_making": {
+          "R": -0.519,
+          "ovr": 30
+        },
+        "accuracy_under_pressure": {
+          "R": 0.46,
+          "ovr": 67
+        },
+        "pocket_presence": {
+          "R": 0.034,
+          "ovr": 51
+        },
+        "throw_on_the_run": {
+          "R": 0.28,
+          "ovr": 60
+        },
+        "scramble_ability": {
+          "R": 0.354,
+          "ovr": 63
+        },
+        "aggressiveness": {
+          "value": 0.174
+        },
+        "scramble_tendency": {
+          "value": 0.0491
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.59,
+        "acceleration_yps2": 14.76,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.139,
+          "ovr": 55
+        },
+        "strength": {
+          "R": 0.503,
+          "ovr": 69
+        },
+        "mass_kg": 102.1,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 133.1,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0035710",
+      "pfr_id": "JoneDa05",
+      "name": "Daniel Jones",
+      "team": "IND",
+      "position": "QB",
+      "games_started": 13,
+      "samples": {
+        "dropbacks": 431,
+        "attempts": 387,
+        "pressures_faced": 120,
+        "scrambles": 22
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": -0.316,
+          "ovr": 37
+        },
+        "deep_accuracy": {
+          "R": 0.263,
+          "ovr": 60
+        },
+        "arm_strength": {
+          "R": 0.086,
+          "ovr": 53
+        },
+        "processing": {
+          "R": 1.535,
+          "ovr": 93
+        },
+        "decision_making": {
+          "R": -0.456,
+          "ovr": 32
+        },
+        "accuracy_under_pressure": {
+          "R": 0.812,
+          "ovr": 78
+        },
+        "pocket_presence": {
+          "R": 1.059,
+          "ovr": 85
+        },
+        "throw_on_the_run": {
+          "R": 1.051,
+          "ovr": 84
+        },
+        "scramble_ability": {
+          "R": -0.428,
+          "ovr": 33
+        },
+        "aggressiveness": {
+          "value": 0.1702
+        },
+        "scramble_tendency": {
+          "value": 0.0525
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.59,
+        "acceleration_yps2": 14.75,
+        "speed_source": "combine",
+        "agility": {
+          "R": -0.144,
+          "ovr": 44
+        },
+        "strength": {
+          "R": -0.008,
+          "ovr": 49
+        },
+        "mass_kg": 99.8,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 135.9,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0022942",
+      "pfr_id": "RivePh00",
+      "name": "Philip Rivers",
+      "team": "IND",
+      "position": "QB",
+      "games_started": 3,
+      "samples": {
+        "dropbacks": 97,
+        "attempts": 92,
+        "pressures_faced": 25,
+        "scrambles": 0
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": 0.28,
+          "ovr": 60
+        },
+        "deep_accuracy": {
+          "R": -1.378,
+          "ovr": 8
+        },
+        "arm_strength": {
+          "R": -0.898,
+          "ovr": 18
+        },
+        "processing": {
+          "R": 0.275,
+          "ovr": 60
+        },
+        "decision_making": {
+          "R": -0.838,
+          "ovr": 20
+        },
+        "accuracy_under_pressure": {
+          "R": -0.952,
+          "ovr": 17
+        },
+        "pocket_presence": {
+          "R": -0.29,
+          "ovr": 38
+        },
+        "throw_on_the_run": {
+          "R": 0.273,
+          "ovr": 60
+        },
+        "scramble_ability": {
+          "R": -2.486,
+          "ovr": 1
+        },
+        "aggressiveness": {
+          "value": 0.1686
+        },
+        "scramble_tendency": {
+          "value": 0.0413
+        }
+      },
+      "physical": {
+        "top_speed_yps": 7.61,
+        "acceleration_yps2": 11.71,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50
+        },
+        "strength": {
+          "R": 0.81,
+          "ovr": 78
+        },
+        "mass_kg": 103.4,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 134.4,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0040206",
+      "pfr_id": "LeonRi02",
+      "name": "Riley Leonard",
+      "team": "IND",
+      "position": "QB",
+      "games_started": 1,
+      "samples": {
+        "dropbacks": 73,
+        "attempts": 68,
+        "pressures_faced": 19,
+        "scrambles": 3
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": -0.532,
+          "ovr": 29
+        },
+        "deep_accuracy": {
+          "R": 0.229,
+          "ovr": 58
+        },
+        "arm_strength": {
+          "R": -0.0,
+          "ovr": 49
+        },
+        "processing": {
+          "R": -0.905,
+          "ovr": 18
+        },
+        "decision_making": {
+          "R": -1.445,
+          "ovr": 7
+        },
+        "accuracy_under_pressure": {
+          "R": -0.681,
+          "ovr": 25
+        },
+        "pocket_presence": {
+          "R": -0.156,
+          "ovr": 43
+        },
+        "throw_on_the_run": {
+          "R": -0.145,
+          "ovr": 44
+        },
+        "scramble_ability": {
+          "R": 0.109,
+          "ovr": 54
+        },
+        "aggressiveness": {
+          "value": 0.1757
+        },
+        "scramble_tendency": {
+          "value": 0.052
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.46,
+        "acceleration_yps2": 14.55,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50
+        },
+        "strength": {
+          "R": -0.417,
+          "ovr": 33
+        },
+        "mass_kg": 98.0,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 133.1,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0036971",
+      "pfr_id": "LawrTr00",
+      "name": "Trevor Lawrence",
+      "team": "JAX",
+      "position": "QB",
+      "games_started": 17,
+      "samples": {
+        "dropbacks": 647,
+        "attempts": 559,
+        "pressures_faced": 181,
+        "scrambles": 43
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": -1.631,
+          "ovr": 5
+        },
+        "deep_accuracy": {
+          "R": 0.425,
+          "ovr": 66
+        },
+        "arm_strength": {
+          "R": 0.35,
+          "ovr": 63
+        },
+        "processing": {
+          "R": 0.228,
+          "ovr": 58
+        },
+        "decision_making": {
+          "R": -0.261,
+          "ovr": 39
+        },
+        "accuracy_under_pressure": {
+          "R": 0.718,
+          "ovr": 76
+        },
+        "pocket_presence": {
+          "R": -0.05,
+          "ovr": 48
+        },
+        "throw_on_the_run": {
+          "R": -0.561,
+          "ovr": 28
+        },
+        "scramble_ability": {
+          "R": -0.353,
+          "ovr": 36
+        },
+        "aggressiveness": {
+          "value": 0.1634
+        },
+        "scramble_tendency": {
+          "value": 0.0627
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.46,
+        "acceleration_yps2": 14.55,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50
+        },
+        "strength": {
+          "R": -0.008,
+          "ovr": 49
+        },
+        "mass_kg": 99.8,
+        "height_in": 78.0,
+        "standing_reach_in": 103.7,
+        "max_catch_height_in": 135.7,
+        "catch_radius_yd": 1.45
+      }
+    },
+    {
+      "gsis_id": "00-0037324",
+      "pfr_id": "OladCh00",
+      "name": "Chris Oladokun",
+      "team": "KC",
+      "position": "QB",
+      "games_started": 2,
+      "samples": {
+        "dropbacks": 67,
+        "attempts": 54,
+        "pressures_faced": 25,
+        "scrambles": 4
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": -0.383,
+          "ovr": 35
+        },
+        "deep_accuracy": {
+          "R": -1.291,
+          "ovr": 10
+        },
+        "arm_strength": {
+          "R": -0.808,
+          "ovr": 21
+        },
+        "processing": {
+          "R": -1.027,
+          "ovr": 15
+        },
+        "decision_making": {
+          "R": -0.174,
+          "ovr": 43
+        },
+        "accuracy_under_pressure": {
+          "R": 0.137,
+          "ovr": 55
+        },
+        "pocket_presence": {
+          "R": -0.904,
+          "ovr": 18
+        },
+        "throw_on_the_run": {
+          "R": 0.286,
+          "ovr": 61
+        },
+        "scramble_ability": {
+          "R": -0.595,
+          "ovr": 27
+        },
+        "aggressiveness": {
+          "value": 0.142
+        },
+        "scramble_tendency": {
+          "value": 0.0556
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.46,
+        "acceleration_yps2": 14.55,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50
+        },
+        "strength": {
+          "R": -2.565,
+          "ovr": 1
+        },
+        "mass_kg": 88.5,
+        "height_in": 73.0,
+        "standing_reach_in": 97.1,
+        "max_catch_height_in": 129.1,
+        "catch_radius_yd": 1.39
+      }
+    },
+    {
+      "gsis_id": "00-0035289",
+      "pfr_id": "MinsGa00",
+      "name": "Gardner Minshew",
+      "team": "KC",
+      "position": "QB",
+      "games_started": 1,
+      "samples": {
+        "dropbacks": 14,
+        "attempts": 13,
+        "pressures_faced": 2,
+        "scrambles": 1
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": -0.612,
+          "ovr": 27
+        },
+        "deep_accuracy": {
+          "R": -0.498,
+          "ovr": 31
+        },
+        "arm_strength": {
+          "R": -0.171,
+          "ovr": 43
+        },
+        "processing": {
+          "R": -0.172,
+          "ovr": 43
+        },
+        "decision_making": {
+          "R": -0.696,
+          "ovr": 24
+        },
+        "accuracy_under_pressure": {
+          "R": 0.297,
+          "ovr": 61
+        },
+        "pocket_presence": {
+          "R": -0.019,
+          "ovr": 49
+        },
+        "throw_on_the_run": {
+          "R": -0.0,
+          "ovr": 49
+        },
+        "scramble_ability": {
+          "R": -0.45,
+          "ovr": 32
+        },
+        "aggressiveness": {
+          "value": 0.1511
+        },
+        "scramble_tendency": {
+          "value": 0.0554
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.14,
+        "acceleration_yps2": 14.06,
+        "speed_source": "combine",
+        "agility": {
+          "R": -1.006,
+          "ovr": 16
+        },
+        "strength": {
+          "R": 0.503,
+          "ovr": 69
+        },
+        "mass_kg": 102.1,
+        "height_in": 73.0,
+        "standing_reach_in": 97.1,
+        "max_catch_height_in": 130.6,
+        "catch_radius_yd": 1.39
+      }
+    },
+    {
+      "gsis_id": "00-0033873",
+      "pfr_id": "MahoPa00",
+      "name": "Patrick Mahomes",
+      "team": "KC",
+      "position": "QB",
+      "games_started": 14,
+      "samples": {
+        "dropbacks": 595,
+        "attempts": 503,
+        "pressures_faced": 176,
+        "scrambles": 52
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": -0.625,
+          "ovr": 26
+        },
+        "deep_accuracy": {
+          "R": -0.184,
+          "ovr": 42
+        },
+        "arm_strength": {
+          "R": 1.966,
+          "ovr": 97
+        },
+        "processing": {
+          "R": -0.082,
+          "ovr": 46
+        },
+        "decision_making": {
+          "R": -0.355,
+          "ovr": 36
+        },
+        "accuracy_under_pressure": {
+          "R": 0.519,
+          "ovr": 69
+        },
+        "pocket_presence": {
+          "R": 1.278,
+          "ovr": 89
+        },
+        "throw_on_the_run": {
+          "R": 1.147,
+          "ovr": 87
+        },
+        "scramble_ability": {
+          "R": 0.581,
+          "ovr": 71
+        },
+        "aggressiveness": {
+          "value": 0.1385
+        },
+        "scramble_tendency": {
+          "value": 0.0764
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.45,
+        "acceleration_yps2": 14.54,
+        "speed_source": "combine",
+        "agility": {
+          "R": 2.31,
+          "ovr": 98
+        },
+        "strength": {
+          "R": 1.015,
+          "ovr": 84
+        },
+        "mass_kg": 104.3,
+        "height_in": 74.0,
+        "standing_reach_in": 98.4,
+        "max_catch_height_in": 128.4,
+        "catch_radius_yd": 1.4
+      }
+    },
+    {
+      "gsis_id": "00-0026498",
+      "pfr_id": "StafMa00",
+      "name": "Matthew Stafford",
+      "team": "LA",
+      "position": "QB",
+      "games_started": 17,
+      "samples": {
+        "dropbacks": 624,
+        "attempts": 594,
+        "pressures_faced": 149,
+        "scrambles": 7
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": 0.291,
+          "ovr": 61
+        },
+        "deep_accuracy": {
+          "R": 1.083,
+          "ovr": 85
+        },
+        "arm_strength": {
+          "R": 1.595,
+          "ovr": 94
+        },
+        "processing": {
+          "R": 2.555,
+          "ovr": 98
+        },
+        "decision_making": {
+          "R": 1.317,
+          "ovr": 90
+        },
+        "accuracy_under_pressure": {
+          "R": 0.314,
+          "ovr": 62
+        },
+        "pocket_presence": {
+          "R": 1.284,
+          "ovr": 89
+        },
+        "throw_on_the_run": {
+          "R": 1.806,
+          "ovr": 95
+        },
+        "scramble_ability": {
+          "R": -2.348,
+          "ovr": 1
+        },
+        "aggressiveness": {
+          "value": 0.1822
+        },
+        "scramble_tendency": {
+          "value": 0.0253
+        }
+      },
+      "physical": {
+        "top_speed_yps": 8.69,
+        "acceleration_yps2": 13.38,
+        "speed_source": "combine",
+        "agility": {
+          "R": -0.762,
+          "ovr": 22
+        },
+        "strength": {
+          "R": -0.008,
+          "ovr": 49
+        },
+        "mass_kg": 99.8,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 130.2,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0036355",
+      "pfr_id": "HerbJu00",
+      "name": "Justin Herbert",
+      "team": "LAC",
+      "position": "QB",
+      "games_started": 16,
+      "samples": {
+        "dropbacks": 616,
+        "attempts": 512,
+        "pressures_faced": 224,
+        "scrambles": 49
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": -0.53,
+          "ovr": 29
+        },
+        "deep_accuracy": {
+          "R": 0.056,
+          "ovr": 52
+        },
+        "arm_strength": {
+          "R": 0.963,
+          "ovr": 82
+        },
+        "processing": {
+          "R": -0.09,
+          "ovr": 46
+        },
+        "decision_making": {
+          "R": -0.203,
+          "ovr": 42
+        },
+        "accuracy_under_pressure": {
+          "R": -1.158,
+          "ovr": 12
+        },
+        "pocket_presence": {
+          "R": -0.391,
+          "ovr": 34
+        },
+        "throw_on_the_run": {
+          "R": 0.541,
+          "ovr": 70
+        },
+        "scramble_ability": {
+          "R": 2.155,
+          "ovr": 97
+        },
+        "aggressiveness": {
+          "value": 0.1478
+        },
+        "scramble_tendency": {
+          "value": 0.0714
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.92,
+        "acceleration_yps2": 15.27,
+        "speed_source": "combine",
+        "agility": {
+          "R": -0.704,
+          "ovr": 24
+        },
+        "strength": {
+          "R": 1.73,
+          "ovr": 95
+        },
+        "mass_kg": 107.5,
+        "height_in": 78.0,
+        "standing_reach_in": 103.7,
+        "max_catch_height_in": 139.2,
+        "catch_radius_yd": 1.45
+      }
+    },
+    {
+      "gsis_id": "00-0037012",
+      "pfr_id": "LancTr00",
+      "name": "Trey Lance",
+      "team": "LAC",
+      "position": "QB",
+      "games_started": 1,
+      "samples": {
+        "dropbacks": 66,
+        "attempts": 53,
+        "pressures_faced": 20,
+        "scrambles": 7
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": 0.294,
+          "ovr": 61
+        },
+        "deep_accuracy": {
+          "R": -1.043,
+          "ovr": 15
+        },
+        "arm_strength": {
+          "R": 0.487,
+          "ovr": 68
+        },
+        "processing": {
+          "R": -0.329,
+          "ovr": 37
+        },
+        "decision_making": {
+          "R": -1.337,
+          "ovr": 9
+        },
+        "accuracy_under_pressure": {
+          "R": -0.457,
+          "ovr": 32
+        },
+        "pocket_presence": {
+          "R": -0.783,
+          "ovr": 21
+        },
+        "throw_on_the_run": {
+          "R": -0.397,
+          "ovr": 34
+        },
+        "scramble_ability": {
+          "R": 0.899,
+          "ovr": 81
+        },
+        "aggressiveness": {
+          "value": 0.1525
+        },
+        "scramble_tendency": {
+          "value": 0.064
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.46,
+        "acceleration_yps2": 14.55,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50
+        },
+        "strength": {
+          "R": 0.605,
+          "ovr": 72
+        },
+        "mass_kg": 102.5,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 133.1,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0030565",
+      "pfr_id": "SmitGe00",
+      "name": "Geno Smith",
+      "team": "LV",
+      "position": "QB",
+      "games_started": 15,
+      "samples": {
+        "dropbacks": 522,
+        "attempts": 448,
+        "pressures_faced": 174,
+        "scrambles": 18
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": 0.816,
+          "ovr": 78
+        },
+        "deep_accuracy": {
+          "R": -0.918,
+          "ovr": 18
+        },
+        "arm_strength": {
+          "R": -1.159,
+          "ovr": 12
+        },
+        "processing": {
+          "R": -0.485,
+          "ovr": 31
+        },
+        "decision_making": {
+          "R": -0.703,
+          "ovr": 24
+        },
+        "accuracy_under_pressure": {
+          "R": -0.881,
+          "ovr": 19
+        },
+        "pocket_presence": {
+          "R": -2.806,
+          "ovr": 0
+        },
+        "throw_on_the_run": {
+          "R": 0.296,
+          "ovr": 61
+        },
+        "scramble_ability": {
+          "R": -0.923,
+          "ovr": 18
+        },
+        "aggressiveness": {
+          "value": 0.1531
+        },
+        "scramble_tendency": {
+          "value": 0.0419
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.48,
+        "acceleration_yps2": 14.58,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50
+        },
+        "strength": {
+          "R": 0.094,
+          "ovr": 53
+        },
+        "mass_kg": 100.2,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 133.2,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0038102",
+      "pfr_id": "PickKe00",
+      "name": "Kenny Pickett",
+      "team": "LV",
+      "position": "QB",
+      "games_started": 2,
+      "samples": {
+        "dropbacks": 56,
+        "attempts": 44,
+        "pressures_faced": 16,
+        "scrambles": 3
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": -1.098,
+          "ovr": 13
+        },
+        "deep_accuracy": {
+          "R": -0.085,
+          "ovr": 46
+        },
+        "arm_strength": {
+          "R": -1.169,
+          "ovr": 12
+        },
+        "processing": {
+          "R": -0.786,
+          "ovr": 21
+        },
+        "decision_making": {
+          "R": -1.359,
+          "ovr": 9
+        },
+        "accuracy_under_pressure": {
+          "R": 1.049,
+          "ovr": 84
+        },
+        "pocket_presence": {
+          "R": -0.986,
+          "ovr": 16
+        },
+        "throw_on_the_run": {
+          "R": 0.177,
+          "ovr": 56
+        },
+        "scramble_ability": {
+          "R": 0.423,
+          "ovr": 66
+        },
+        "aggressiveness": {
+          "value": 0.1476
+        },
+        "scramble_tendency": {
+          "value": 0.0545
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.8,
+        "acceleration_yps2": 15.08,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.297,
+          "ovr": 61
+        },
+        "strength": {
+          "R": -0.008,
+          "ovr": 49
+        },
+        "mass_kg": 99.8,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 133.2,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0040234",
+      "pfr_id": "EwerQu00",
+      "name": "Quinn Ewers",
+      "team": "MIA",
+      "position": "QB",
+      "games_started": 3,
+      "samples": {
+        "dropbacks": 94,
+        "attempts": 83,
+        "pressures_faced": 36,
+        "scrambles": 3
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": 0.551,
+          "ovr": 70
+        },
+        "deep_accuracy": {
+          "R": -0.951,
+          "ovr": 17
+        },
+        "arm_strength": {
+          "R": -0.537,
+          "ovr": 29
+        },
+        "processing": {
+          "R": 0.875,
+          "ovr": 80
+        },
+        "decision_making": {
+          "R": -1.563,
+          "ovr": 6
+        },
+        "accuracy_under_pressure": {
+          "R": 0.231,
+          "ovr": 59
+        },
+        "pocket_presence": {
+          "R": 0.167,
+          "ovr": 56
+        },
+        "throw_on_the_run": {
+          "R": -0.473,
+          "ovr": 32
+        },
+        "scramble_ability": {
+          "R": -0.122,
+          "ovr": 45
+        },
+        "aggressiveness": {
+          "value": 0.179
+        },
+        "scramble_tendency": {
+          "value": 0.0493
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.46,
+        "acceleration_yps2": 14.55,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50
+        },
+        "strength": {
+          "R": -1.031,
+          "ovr": 15
+        },
+        "mass_kg": 95.3,
+        "height_in": 74.0,
+        "standing_reach_in": 98.4,
+        "max_catch_height_in": 130.4,
+        "catch_radius_yd": 1.4
+      }
+    },
+    {
+      "gsis_id": "00-0036212",
+      "pfr_id": "TagoTu00",
+      "name": "Tua Tagovailoa",
+      "team": "MIA",
+      "position": "QB",
+      "games_started": 14,
+      "samples": {
+        "dropbacks": 426,
+        "attempts": 385,
+        "pressures_faced": 119,
+        "scrambles": 11
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": 0.732,
+          "ovr": 76
+        },
+        "deep_accuracy": {
+          "R": -1.201,
+          "ovr": 11
+        },
+        "arm_strength": {
+          "R": -0.692,
+          "ovr": 24
+        },
+        "processing": {
+          "R": 1.058,
+          "ovr": 85
+        },
+        "decision_making": {
+          "R": -2.223,
+          "ovr": 1
+        },
+        "accuracy_under_pressure": {
+          "R": -0.489,
+          "ovr": 31
+        },
+        "pocket_presence": {
+          "R": -0.829,
+          "ovr": 20
+        },
+        "throw_on_the_run": {
+          "R": 0.079,
+          "ovr": 53
+        },
+        "scramble_ability": {
+          "R": -1.554,
+          "ovr": 6
+        },
+        "aggressiveness": {
+          "value": 0.1356
+        },
+        "scramble_tendency": {
+          "value": 0.0378
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.46,
+        "acceleration_yps2": 14.55,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50
+        },
+        "strength": {
+          "R": -0.213,
+          "ovr": 41
+        },
+        "mass_kg": 98.9,
+        "height_in": 73.0,
+        "standing_reach_in": 97.1,
+        "max_catch_height_in": 129.1,
+        "catch_radius_yd": 1.39
+      }
+    },
+    {
+      "gsis_id": "00-0032950",
+      "pfr_id": "WentCa00",
+      "name": "Carson Wentz",
+      "team": "MIN",
+      "position": "QB",
+      "games_started": 5,
+      "samples": {
+        "dropbacks": 197,
+        "attempts": 169,
+        "pressures_faced": 70,
+        "scrambles": 9
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": -0.023,
+          "ovr": 49
+        },
+        "deep_accuracy": {
+          "R": -0.828,
+          "ovr": 20
+        },
+        "arm_strength": {
+          "R": -0.63,
+          "ovr": 26
+        },
+        "processing": {
+          "R": 0.268,
+          "ovr": 60
+        },
+        "decision_making": {
+          "R": -1.354,
+          "ovr": 9
+        },
+        "accuracy_under_pressure": {
+          "R": 0.166,
+          "ovr": 56
+        },
+        "pocket_presence": {
+          "R": -0.876,
+          "ovr": 19
+        },
+        "throw_on_the_run": {
+          "R": -0.311,
+          "ovr": 37
+        },
+        "scramble_ability": {
+          "R": -0.748,
+          "ovr": 22
+        },
+        "aggressiveness": {
+          "value": 0.1496
+        },
+        "scramble_tendency": {
+          "value": 0.0511
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.25,
+        "acceleration_yps2": 14.24,
+        "speed_source": "combine",
+        "agility": {
+          "R": 1.994,
+          "ovr": 97
+        },
+        "strength": {
+          "R": 1.73,
+          "ovr": 95
+        },
+        "mass_kg": 107.5,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 132.9,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0039923",
+      "pfr_id": "McCaJJ00",
+      "name": "J.J. McCarthy",
+      "team": "MIN",
+      "position": "QB",
+      "games_started": 10,
+      "samples": {
+        "dropbacks": 291,
+        "attempts": 246,
+        "pressures_faced": 99,
+        "scrambles": 17
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": -2.348,
+          "ovr": 1
+        },
+        "deep_accuracy": {
+          "R": -1.026,
+          "ovr": 15
+        },
+        "arm_strength": {
+          "R": 1.099,
+          "ovr": 86
+        },
+        "processing": {
+          "R": -0.937,
+          "ovr": 17
+        },
+        "decision_making": {
+          "R": -2.012,
+          "ovr": 2
+        },
+        "accuracy_under_pressure": {
+          "R": 1.62,
+          "ovr": 94
+        },
+        "pocket_presence": {
+          "R": -0.964,
+          "ovr": 17
+        },
+        "throw_on_the_run": {
+          "R": -0.231,
+          "ovr": 40
+        },
+        "scramble_ability": {
+          "R": 0.941,
+          "ovr": 82
+        },
+        "aggressiveness": {
+          "value": 0.1637
+        },
+        "scramble_tendency": {
+          "value": 0.0565
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.46,
+        "acceleration_yps2": 14.55,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 1.71,
+          "ovr": 95
+        },
+        "strength": {
+          "R": -1.849,
+          "ovr": 3
+        },
+        "mass_kg": 91.6,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 131.7,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0040494",
+      "pfr_id": "BrosMa00",
+      "name": "Max Brosmer",
+      "team": "MIN",
+      "position": "QB",
+      "games_started": 2,
+      "samples": {
+        "dropbacks": 87,
+        "attempts": 71,
+        "pressures_faced": 32,
+        "scrambles": 2
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": 0.358,
+          "ovr": 63
+        },
+        "deep_accuracy": {
+          "R": -0.44,
+          "ovr": 33
+        },
+        "arm_strength": {
+          "R": -1.171,
+          "ovr": 12
+        },
+        "processing": {
+          "R": -0.772,
+          "ovr": 22
+        },
+        "decision_making": {
+          "R": -1.217,
+          "ovr": 11
+        },
+        "accuracy_under_pressure": {
+          "R": 0.906,
+          "ovr": 81
+        },
+        "pocket_presence": {
+          "R": -2.319,
+          "ovr": 1
+        },
+        "throw_on_the_run": {
+          "R": -0.891,
+          "ovr": 18
+        },
+        "scramble_ability": {
+          "R": -0.005,
+          "ovr": 49
+        },
+        "aggressiveness": {
+          "value": 0.1472
+        },
+        "scramble_tendency": {
+          "value": 0.0476
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.46,
+        "acceleration_yps2": 14.55,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50
+        },
+        "strength": {
+          "R": 0.503,
+          "ovr": 69
+        },
+        "mass_kg": 102.1,
+        "height_in": 74.0,
+        "standing_reach_in": 98.4,
+        "max_catch_height_in": 130.4,
+        "catch_radius_yd": 1.4
+      }
+    },
+    {
+      "gsis_id": "00-0039851",
+      "pfr_id": "MayeDr00",
+      "name": "Drake Maye",
+      "team": "NE",
+      "position": "QB",
+      "games_started": 17,
+      "samples": {
+        "dropbacks": 603,
+        "attempts": 493,
+        "pressures_faced": 189,
+        "scrambles": 62
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": 2.748,
+          "ovr": 99
+        },
+        "deep_accuracy": {
+          "R": 1.917,
+          "ovr": 96
+        },
+        "arm_strength": {
+          "R": 0.92,
+          "ovr": 81
+        },
+        "processing": {
+          "R": 0.953,
+          "ovr": 82
+        },
+        "decision_making": {
+          "R": 1.164,
+          "ovr": 87
+        },
+        "accuracy_under_pressure": {
+          "R": 0.088,
+          "ovr": 53
+        },
+        "pocket_presence": {
+          "R": 0.283,
+          "ovr": 61
+        },
+        "throw_on_the_run": {
+          "R": 0.52,
+          "ovr": 69
+        },
+        "scramble_ability": {
+          "R": -0.756,
+          "ovr": 22
+        },
+        "aggressiveness": {
+          "value": 0.1708
+        },
+        "scramble_tendency": {
+          "value": 0.0868
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.46,
+        "acceleration_yps2": 14.55,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50
+        },
+        "strength": {
+          "R": 0.503,
+          "ovr": 69
+        },
+        "mass_kg": 102.1,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 133.1,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0039376",
+      "pfr_id": "RattSp00",
+      "name": "Spencer Rattler",
+      "team": "NO",
+      "position": "QB",
+      "games_started": 8,
+      "samples": {
+        "dropbacks": 291,
+        "attempts": 254,
+        "pressures_faced": 95,
+        "scrambles": 16
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": 1.375,
+          "ovr": 91
+        },
+        "deep_accuracy": {
+          "R": -0.854,
+          "ovr": 19
+        },
+        "arm_strength": {
+          "R": -0.421,
+          "ovr": 33
+        },
+        "processing": {
+          "R": 0.137,
+          "ovr": 55
+        },
+        "decision_making": {
+          "R": -1.424,
+          "ovr": 8
+        },
+        "accuracy_under_pressure": {
+          "R": 1.146,
+          "ovr": 87
+        },
+        "pocket_presence": {
+          "R": 0.49,
+          "ovr": 68
+        },
+        "throw_on_the_run": {
+          "R": 0.443,
+          "ovr": 66
+        },
+        "scramble_ability": {
+          "R": -0.473,
+          "ovr": 31
+        },
+        "aggressiveness": {
+          "value": 0.1606
+        },
+        "scramble_tendency": {
+          "value": 0.0548
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.3,
+        "acceleration_yps2": 14.31,
+        "speed_source": "combine",
+        "agility": {
+          "R": -0.857,
+          "ovr": 19
+        },
+        "strength": {
+          "R": -0.213,
+          "ovr": 41
+        },
+        "mass_kg": 98.9,
+        "height_in": 72.0,
+        "standing_reach_in": 95.8,
+        "max_catch_height_in": 127.8,
+        "catch_radius_yd": 1.38
+      }
+    },
+    {
+      "gsis_id": "00-0033357",
+      "pfr_id": "HillTa00",
+      "name": "Taysom Hill",
+      "team": "NO",
+      "position": "QB",
+      "games_started": 5,
+      "samples": {
+        "dropbacks": 6,
+        "attempts": 6,
+        "pressures_faced": 1,
+        "scrambles": 0
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": -0.643,
+          "ovr": 26
+        },
+        "deep_accuracy": {
+          "R": 0.088,
+          "ovr": 53
+        },
+        "arm_strength": {
+          "R": 0.038,
+          "ovr": 51
+        },
+        "processing": {
+          "R": -0.038,
+          "ovr": 48
+        },
+        "decision_making": {
+          "R": -0.552,
+          "ovr": 29
+        },
+        "accuracy_under_pressure": {
+          "R": 0.091,
+          "ovr": 53
+        },
+        "pocket_presence": {
+          "R": -0.049,
+          "ovr": 48
+        },
+        "throw_on_the_run": {
+          "R": -0.525,
+          "ovr": 30
+        },
+        "scramble_ability": {
+          "R": -0.052,
+          "ovr": 47
+        },
+        "aggressiveness": {
+          "value": 0.1511
+        },
+        "scramble_tendency": {
+          "value": 0.0536
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.46,
+        "acceleration_yps2": 14.55,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50
+        },
+        "strength": {
+          "R": 0.094,
+          "ovr": 53
+        },
+        "mass_kg": 100.2,
+        "height_in": 74.0,
+        "standing_reach_in": 98.4,
+        "max_catch_height_in": 130.4,
+        "catch_radius_yd": 1.4
+      }
+    },
+    {
+      "gsis_id": "00-0040743",
+      "pfr_id": "ShouTy00",
+      "name": "Tyler Shough",
+      "team": "NO",
+      "position": "QB",
+      "games_started": 9,
+      "samples": {
+        "dropbacks": 379,
+        "attempts": 325,
+        "pressures_faced": 101,
+        "scrambles": 20
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": 0.548,
+          "ovr": 70
+        },
+        "deep_accuracy": {
+          "R": -2.019,
+          "ovr": 2
+        },
+        "arm_strength": {
+          "R": -0.628,
+          "ovr": 26
+        },
+        "processing": {
+          "R": 0.447,
+          "ovr": 67
+        },
+        "decision_making": {
+          "R": -0.038,
+          "ovr": 48
+        },
+        "accuracy_under_pressure": {
+          "R": -0.615,
+          "ovr": 27
+        },
+        "pocket_presence": {
+          "R": -1.458,
+          "ovr": 7
+        },
+        "throw_on_the_run": {
+          "R": 1.184,
+          "ovr": 87
+        },
+        "scramble_ability": {
+          "R": -0.106,
+          "ovr": 45
+        },
+        "aggressiveness": {
+          "value": 0.1357
+        },
+        "scramble_tendency": {
+          "value": 0.0536
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.05,
+        "acceleration_yps2": 15.46,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50
+        },
+        "strength": {
+          "R": 0.503,
+          "ovr": 69
+        },
+        "mass_kg": 102.1,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 134.4,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0031503",
+      "pfr_id": "WinsJa00",
+      "name": "Jameis Winston",
+      "team": "NYG",
+      "position": "QB",
+      "games_started": 2,
+      "samples": {
+        "dropbacks": 70,
+        "attempts": 66,
+        "pressures_faced": 23,
+        "scrambles": 1
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": -0.808,
+          "ovr": 21
+        },
+        "deep_accuracy": {
+          "R": 1.076,
+          "ovr": 85
+        },
+        "arm_strength": {
+          "R": 0.148,
+          "ovr": 55
+        },
+        "processing": {
+          "R": -0.719,
+          "ovr": 23
+        },
+        "decision_making": {
+          "R": -1.168,
+          "ovr": 12
+        },
+        "accuracy_under_pressure": {
+          "R": 1.888,
+          "ovr": 96
+        },
+        "pocket_presence": {
+          "R": 0.779,
+          "ovr": 77
+        },
+        "throw_on_the_run": {
+          "R": 0.461,
+          "ovr": 67
+        },
+        "scramble_ability": {
+          "R": -0.591,
+          "ovr": 27
+        },
+        "aggressiveness": {
+          "value": 0.1518
+        },
+        "scramble_tendency": {
+          "value": 0.047
+        }
+      },
+      "physical": {
+        "top_speed_yps": 8.92,
+        "acceleration_yps2": 13.72,
+        "speed_source": "combine",
+        "agility": {
+          "R": -0.574,
+          "ovr": 28
+        },
+        "strength": {
+          "R": 1.117,
+          "ovr": 86
+        },
+        "mass_kg": 104.8,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 129.6,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0040691",
+      "pfr_id": "DartJa00",
+      "name": "Jaxson Dart",
+      "team": "NYG",
+      "position": "QB",
+      "games_started": 12,
+      "samples": {
+        "dropbacks": 415,
+        "attempts": 340,
+        "pressures_faced": 124,
+        "scrambles": 38
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": -0.048,
+          "ovr": 48
+        },
+        "deep_accuracy": {
+          "R": -0.729,
+          "ovr": 23
+        },
+        "arm_strength": {
+          "R": -0.227,
+          "ovr": 41
+        },
+        "processing": {
+          "R": -0.653,
+          "ovr": 25
+        },
+        "decision_making": {
+          "R": 0.169,
+          "ovr": 56
+        },
+        "accuracy_under_pressure": {
+          "R": -1.011,
+          "ovr": 15
+        },
+        "pocket_presence": {
+          "R": -0.969,
+          "ovr": 16
+        },
+        "throw_on_the_run": {
+          "R": -0.538,
+          "ovr": 29
+        },
+        "scramble_ability": {
+          "R": 0.074,
+          "ovr": 52
+        },
+        "aggressiveness": {
+          "value": 0.1411
+        },
+        "scramble_tendency": {
+          "value": 0.0761
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.46,
+        "acceleration_yps2": 14.55,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50
+        },
+        "strength": {
+          "R": 0.503,
+          "ovr": 69
+        },
+        "mass_kg": 102.1,
+        "height_in": 74.0,
+        "standing_reach_in": 98.4,
+        "max_catch_height_in": 130.4,
+        "catch_radius_yd": 1.4
+      }
+    },
+    {
+      "gsis_id": "00-0029263",
+      "pfr_id": "WilsRu00",
+      "name": "Russell Wilson",
+      "team": "NYG",
+      "position": "QB",
+      "games_started": 2,
+      "samples": {
+        "dropbacks": 141,
+        "attempts": 119,
+        "pressures_faced": 48,
+        "scrambles": 12
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": -0.388,
+          "ovr": 35
+        },
+        "deep_accuracy": {
+          "R": 0.272,
+          "ovr": 60
+        },
+        "arm_strength": {
+          "R": 1.492,
+          "ovr": 92
+        },
+        "processing": {
+          "R": 0.613,
+          "ovr": 72
+        },
+        "decision_making": {
+          "R": -0.251,
+          "ovr": 40
+        },
+        "accuracy_under_pressure": {
+          "R": -0.326,
+          "ovr": 37
+        },
+        "pocket_presence": {
+          "R": -0.332,
+          "ovr": 37
+        },
+        "throw_on_the_run": {
+          "R": -0.811,
+          "ovr": 21
+        },
+        "scramble_ability": {
+          "R": -0.086,
+          "ovr": 46
+        },
+        "aggressiveness": {
+          "value": 0.1491
+        },
+        "scramble_tendency": {
+          "value": 0.0644
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.41,
+        "acceleration_yps2": 14.47,
+        "speed_source": "combine",
+        "agility": {
+          "R": 1.847,
+          "ovr": 96
+        },
+        "strength": {
+          "R": -0.519,
+          "ovr": 30
+        },
+        "mass_kg": 97.5,
+        "height_in": 71.0,
+        "standing_reach_in": 94.4,
+        "max_catch_height_in": 128.4,
+        "catch_radius_yd": 1.37
+      }
+    },
+    {
+      "gsis_id": "00-0040398",
+      "pfr_id": "CookBr03",
+      "name": "Brady Cook",
+      "team": "NYJ",
+      "position": "QB",
+      "games_started": 4,
+      "samples": {
+        "dropbacks": 180,
+        "attempts": 154,
+        "pressures_faced": 45,
+        "scrambles": 7
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": -1.756,
+          "ovr": 4
+        },
+        "deep_accuracy": {
+          "R": -0.746,
+          "ovr": 23
+        },
+        "arm_strength": {
+          "R": -1.831,
+          "ovr": 3
+        },
+        "processing": {
+          "R": -0.974,
+          "ovr": 16
+        },
+        "decision_making": {
+          "R": -2.599,
+          "ovr": 0
+        },
+        "accuracy_under_pressure": {
+          "R": 0.36,
+          "ovr": 63
+        },
+        "pocket_presence": {
+          "R": -2.729,
+          "ovr": 0
+        },
+        "throw_on_the_run": {
+          "R": -0.934,
+          "ovr": 17
+        },
+        "scramble_ability": {
+          "R": 0.498,
+          "ovr": 68
+        },
+        "aggressiveness": {
+          "value": 0.1479
+        },
+        "scramble_tendency": {
+          "value": 0.0488
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.15,
+        "acceleration_yps2": 15.62,
+        "speed_source": "combine",
+        "agility": {
+          "R": 1.203,
+          "ovr": 88
+        },
+        "strength": {
+          "R": -0.519,
+          "ovr": 30
+        },
+        "mass_kg": 97.5,
+        "height_in": 74.0,
+        "standing_reach_in": 98.4,
+        "max_catch_height_in": 135.4,
+        "catch_radius_yd": 1.4
+      }
+    },
+    {
+      "gsis_id": "00-0036945",
+      "pfr_id": "FielJu00",
+      "name": "Justin Fields",
+      "team": "NYJ",
+      "position": "QB",
+      "games_started": 9,
+      "samples": {
+        "dropbacks": 262,
+        "attempts": 206,
+        "pressures_faced": 93,
+        "scrambles": 28
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": -0.666,
+          "ovr": 25
+        },
+        "deep_accuracy": {
+          "R": -0.82,
+          "ovr": 20
+        },
+        "arm_strength": {
+          "R": -1.381,
+          "ovr": 8
+        },
+        "processing": {
+          "R": -0.516,
+          "ovr": 30
+        },
+        "decision_making": {
+          "R": 1.299,
+          "ovr": 89
+        },
+        "accuracy_under_pressure": {
+          "R": 0.22,
+          "ovr": 58
+        },
+        "pocket_presence": {
+          "R": -0.992,
+          "ovr": 16
+        },
+        "throw_on_the_run": {
+          "R": -1.381,
+          "ovr": 8
+        },
+        "scramble_ability": {
+          "R": 2.283,
+          "ovr": 98
+        },
+        "aggressiveness": {
+          "value": 0.1573
+        },
+        "scramble_tendency": {
+          "value": 0.079
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.52,
+        "acceleration_yps2": 16.19,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50
+        },
+        "strength": {
+          "R": 0.299,
+          "ovr": 61
+        },
+        "mass_kg": 101.2,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 131.7,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0028118",
+      "pfr_id": "TaylTy00",
+      "name": "Tyrod Taylor",
+      "team": "NYJ",
+      "position": "QB",
+      "games_started": 4,
+      "samples": {
+        "dropbacks": 169,
+        "attempts": 133,
+        "pressures_faced": 61,
+        "scrambles": 22
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": -0.032,
+          "ovr": 48
+        },
+        "deep_accuracy": {
+          "R": -1.6,
+          "ovr": 5
+        },
+        "arm_strength": {
+          "R": 0.47,
+          "ovr": 67
+        },
+        "processing": {
+          "R": -1.092,
+          "ovr": 14
+        },
+        "decision_making": {
+          "R": -0.958,
+          "ovr": 17
+        },
+        "accuracy_under_pressure": {
+          "R": 1.769,
+          "ovr": 95
+        },
+        "pocket_presence": {
+          "R": 0.028,
+          "ovr": 51
+        },
+        "throw_on_the_run": {
+          "R": 1.034,
+          "ovr": 84
+        },
+        "scramble_ability": {
+          "R": -0.607,
+          "ovr": 27
+        },
+        "aggressiveness": {
+          "value": 0.1574
+        },
+        "scramble_tendency": {
+          "value": 0.0819
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.62,
+        "acceleration_yps2": 14.81,
+        "speed_source": "combine",
+        "agility": {
+          "R": 2.702,
+          "ovr": 99
+        },
+        "strength": {
+          "R": -0.519,
+          "ovr": 30
+        },
+        "mass_kg": 97.5,
+        "height_in": 73.0,
+        "standing_reach_in": 97.1,
+        "max_catch_height_in": 134.6,
+        "catch_radius_yd": 1.39
+      }
+    },
+    {
+      "gsis_id": "00-0036389",
+      "pfr_id": "HurtJa00",
+      "name": "Jalen Hurts",
+      "team": "PHI",
+      "position": "QB",
+      "games_started": 16,
+      "samples": {
+        "dropbacks": 530,
+        "attempts": 454,
+        "pressures_faced": 157,
+        "scrambles": 40
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": 1.918,
+          "ovr": 96
+        },
+        "deep_accuracy": {
+          "R": 0.09,
+          "ovr": 53
+        },
+        "arm_strength": {
+          "R": 1.33,
+          "ovr": 90
+        },
+        "processing": {
+          "R": -0.5,
+          "ovr": 31
+        },
+        "decision_making": {
+          "R": 1.014,
+          "ovr": 84
+        },
+        "accuracy_under_pressure": {
+          "R": -1.747,
+          "ovr": 4
+        },
+        "pocket_presence": {
+          "R": -0.028,
+          "ovr": 48
+        },
+        "throw_on_the_run": {
+          "R": -0.513,
+          "ovr": 30
+        },
+        "scramble_ability": {
+          "R": 0.011,
+          "ovr": 50
+        },
+        "aggressiveness": {
+          "value": 0.1701
+        },
+        "scramble_tendency": {
+          "value": 0.068
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.15,
+        "acceleration_yps2": 15.62,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50
+        },
+        "strength": {
+          "R": 0.299,
+          "ovr": 61
+        },
+        "mass_kg": 101.2,
+        "height_in": 73.0,
+        "standing_reach_in": 97.1,
+        "max_catch_height_in": 132.1,
+        "catch_radius_yd": 1.39
+      }
+    },
+    {
+      "gsis_id": "00-0038400",
+      "pfr_id": "McKeTa01",
+      "name": "Tanner McKee",
+      "team": "PHI",
+      "position": "QB",
+      "games_started": 1,
+      "samples": {
+        "dropbacks": 49,
+        "attempts": 43,
+        "pressures_faced": 14,
+        "scrambles": 3
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": 0.009,
+          "ovr": 50
+        },
+        "deep_accuracy": {
+          "R": -0.23,
+          "ovr": 41
+        },
+        "arm_strength": {
+          "R": -0.843,
+          "ovr": 20
+        },
+        "processing": {
+          "R": -0.117,
+          "ovr": 45
+        },
+        "decision_making": {
+          "R": -0.194,
+          "ovr": 42
+        },
+        "accuracy_under_pressure": {
+          "R": -0.155,
+          "ovr": 43
+        },
+        "pocket_presence": {
+          "R": -0.218,
+          "ovr": 41
+        },
+        "throw_on_the_run": {
+          "R": -0.357,
+          "ovr": 36
+        },
+        "scramble_ability": {
+          "R": -0.538,
+          "ovr": 29
+        },
+        "aggressiveness": {
+          "value": 0.1467
+        },
+        "scramble_tendency": {
+          "value": 0.0556
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.46,
+        "acceleration_yps2": 14.55,
+        "speed_source": "position_average",
+        "agility": {
+          "R": -1.134,
+          "ovr": 13
+        },
+        "strength": {
+          "R": 1.015,
+          "ovr": 84
+        },
+        "mass_kg": 104.3,
+        "height_in": 78.0,
+        "standing_reach_in": 103.7,
+        "max_catch_height_in": 136.7,
+        "catch_radius_yd": 1.45
+      }
+    },
+    {
+      "gsis_id": "00-0023459",
+      "pfr_id": "RodgAa00",
+      "name": "Aaron Rodgers",
+      "team": "PIT",
+      "position": "QB",
+      "games_started": 16,
+      "samples": {
+        "dropbacks": 540,
+        "attempts": 498,
+        "pressures_faced": 113,
+        "scrambles": 12
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": 0.421,
+          "ovr": 66
+        },
+        "deep_accuracy": {
+          "R": -1.107,
+          "ovr": 13
+        },
+        "arm_strength": {
+          "R": -0.744,
+          "ovr": 23
+        },
+        "processing": {
+          "R": 1.016,
+          "ovr": 84
+        },
+        "decision_making": {
+          "R": 0.68,
+          "ovr": 74
+        },
+        "accuracy_under_pressure": {
+          "R": -0.776,
+          "ovr": 22
+        },
+        "pocket_presence": {
+          "R": -1.197,
+          "ovr": 11
+        },
+        "throw_on_the_run": {
+          "R": -1.415,
+          "ovr": 8
+        },
+        "scramble_ability": {
+          "R": -2.16,
+          "ovr": 2
+        },
+        "aggressiveness": {
+          "value": 0.1464
+        },
+        "scramble_tendency": {
+          "value": 0.0338
+        }
+      },
+      "physical": {
+        "top_speed_yps": 8.5,
+        "acceleration_yps2": 13.07,
+        "speed_source": "combine",
+        "agility": {
+          "R": -1.456,
+          "ovr": 7
+        },
+        "strength": {
+          "R": 0.503,
+          "ovr": 69
+        },
+        "mass_kg": 102.1,
+        "height_in": 74.0,
+        "standing_reach_in": 98.4,
+        "max_catch_height_in": 132.9,
+        "catch_radius_yd": 1.4
+      }
+    },
+    {
+      "gsis_id": "00-0034771",
+      "pfr_id": "RudoMa00",
+      "name": "Mason Rudolph",
+      "team": "PIT",
+      "position": "QB",
+      "games_started": 1,
+      "samples": {
+        "dropbacks": 56,
+        "attempts": 52,
+        "pressures_faced": 10,
+        "scrambles": 1
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": 1.053,
+          "ovr": 85
+        },
+        "deep_accuracy": {
+          "R": -1.301,
+          "ovr": 10
+        },
+        "arm_strength": {
+          "R": -1.216,
+          "ovr": 11
+        },
+        "processing": {
+          "R": -0.167,
+          "ovr": 43
+        },
+        "decision_making": {
+          "R": -0.878,
+          "ovr": 19
+        },
+        "accuracy_under_pressure": {
+          "R": 0.545,
+          "ovr": 70
+        },
+        "pocket_presence": {
+          "R": -0.091,
+          "ovr": 46
+        },
+        "throw_on_the_run": {
+          "R": -0.167,
+          "ovr": 43
+        },
+        "scramble_ability": {
+          "R": -0.597,
+          "ovr": 27
+        },
+        "aggressiveness": {
+          "value": 0.1426
+        },
+        "scramble_tendency": {
+          "value": 0.0489
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.21,
+        "acceleration_yps2": 14.17,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50
+        },
+        "strength": {
+          "R": 1.526,
+          "ovr": 93
+        },
+        "mass_kg": 106.6,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 128.4,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0034869",
+      "pfr_id": "DarnSa00",
+      "name": "Sam Darnold",
+      "team": "SEA",
+      "position": "QB",
+      "games_started": 17,
+      "samples": {
+        "dropbacks": 517,
+        "attempts": 475,
+        "pressures_faced": 145,
+        "scrambles": 14
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": -0.28,
+          "ovr": 39
+        },
+        "deep_accuracy": {
+          "R": 2.079,
+          "ovr": 97
+        },
+        "arm_strength": {
+          "R": 0.264,
+          "ovr": 60
+        },
+        "processing": {
+          "R": -0.833,
+          "ovr": 20
+        },
+        "decision_making": {
+          "R": -0.659,
+          "ovr": 25
+        },
+        "accuracy_under_pressure": {
+          "R": -0.058,
+          "ovr": 47
+        },
+        "pocket_presence": {
+          "R": 0.271,
+          "ovr": 60
+        },
+        "throw_on_the_run": {
+          "R": 2.654,
+          "ovr": 99
+        },
+        "scramble_ability": {
+          "R": -0.588,
+          "ovr": 28
+        },
+        "aggressiveness": {
+          "value": 0.1342
+        },
+        "scramble_tendency": {
+          "value": 0.0372
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.5,
+        "acceleration_yps2": 14.62,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.094,
+          "ovr": 53
+        },
+        "strength": {
+          "R": 0.503,
+          "ovr": 69
+        },
+        "mass_kg": 102.1,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 126.2,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0037834",
+      "pfr_id": "PurdBr00",
+      "name": "Brock Purdy",
+      "team": "SF",
+      "position": "QB",
+      "games_started": 9,
+      "samples": {
+        "dropbacks": 316,
+        "attempts": 287,
+        "pressures_faced": 90,
+        "scrambles": 18
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": 1.313,
+          "ovr": 90
+        },
+        "deep_accuracy": {
+          "R": 1.356,
+          "ovr": 90
+        },
+        "arm_strength": {
+          "R": -0.175,
+          "ovr": 43
+        },
+        "processing": {
+          "R": -0.621,
+          "ovr": 26
+        },
+        "decision_making": {
+          "R": -0.516,
+          "ovr": 30
+        },
+        "accuracy_under_pressure": {
+          "R": 0.362,
+          "ovr": 64
+        },
+        "pocket_presence": {
+          "R": 0.993,
+          "ovr": 83
+        },
+        "throw_on_the_run": {
+          "R": 1.313,
+          "ovr": 90
+        },
+        "scramble_ability": {
+          "R": -0.077,
+          "ovr": 46
+        },
+        "aggressiveness": {
+          "value": 0.1554
+        },
+        "scramble_tendency": {
+          "value": 0.0559
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.55,
+        "acceleration_yps2": 14.69,
+        "speed_source": "combine",
+        "agility": {
+          "R": -1.321,
+          "ovr": 9
+        },
+        "strength": {
+          "R": -0.008,
+          "ovr": 49
+        },
+        "mass_kg": 99.8,
+        "height_in": 73.0,
+        "standing_reach_in": 97.1,
+        "max_catch_height_in": 124.1,
+        "catch_radius_yd": 1.39
+      }
+    },
+    {
+      "gsis_id": "00-0036972",
+      "pfr_id": "JoneMa05",
+      "name": "Mac Jones",
+      "team": "SF",
+      "position": "QB",
+      "games_started": 8,
+      "samples": {
+        "dropbacks": 313,
+        "attempts": 288,
+        "pressures_faced": 69,
+        "scrambles": 8
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": 0.65,
+          "ovr": 73
+        },
+        "deep_accuracy": {
+          "R": -1.351,
+          "ovr": 9
+        },
+        "arm_strength": {
+          "R": -2.324,
+          "ovr": 1
+        },
+        "processing": {
+          "R": 0.874,
+          "ovr": 80
+        },
+        "decision_making": {
+          "R": -0.301,
+          "ovr": 38
+        },
+        "accuracy_under_pressure": {
+          "R": -0.895,
+          "ovr": 18
+        },
+        "pocket_presence": {
+          "R": -0.624,
+          "ovr": 26
+        },
+        "throw_on_the_run": {
+          "R": 2.161,
+          "ovr": 97
+        },
+        "scramble_ability": {
+          "R": 0.224,
+          "ovr": 58
+        },
+        "aggressiveness": {
+          "value": 0.162
+        },
+        "scramble_tendency": {
+          "value": 0.0398
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.83,
+        "acceleration_yps2": 15.12,
+        "speed_source": "combine",
+        "agility": {
+          "R": -0.208,
+          "ovr": 41
+        },
+        "strength": {
+          "R": -0.008,
+          "ovr": 49
+        },
+        "mass_kg": 99.8,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 131.8,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0034855",
+      "pfr_id": "MayfBa00",
+      "name": "Baker Mayfield",
+      "team": "TB",
+      "position": "QB",
+      "games_started": 17,
+      "samples": {
+        "dropbacks": 627,
+        "attempts": 548,
+        "pressures_faced": 178,
+        "scrambles": 42
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": 0.069,
+          "ovr": 52
+        },
+        "deep_accuracy": {
+          "R": -1.375,
+          "ovr": 8
+        },
+        "arm_strength": {
+          "R": 0.87,
+          "ovr": 80
+        },
+        "processing": {
+          "R": -0.345,
+          "ovr": 36
+        },
+        "decision_making": {
+          "R": -0.019,
+          "ovr": 49
+        },
+        "accuracy_under_pressure": {
+          "R": -0.663,
+          "ovr": 25
+        },
+        "pocket_presence": {
+          "R": 0.57,
+          "ovr": 71
+        },
+        "throw_on_the_run": {
+          "R": -1.418,
+          "ovr": 8
+        },
+        "scramble_ability": {
+          "R": 1.166,
+          "ovr": 87
+        },
+        "aggressiveness": {
+          "value": 0.1605
+        },
+        "scramble_tendency": {
+          "value": 0.063
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.32,
+        "acceleration_yps2": 14.34,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.61,
+          "ovr": 72
+        },
+        "strength": {
+          "R": -0.519,
+          "ovr": 30
+        },
+        "mass_kg": 97.5,
+        "height_in": 73.0,
+        "standing_reach_in": 97.1,
+        "max_catch_height_in": 126.1,
+        "catch_radius_yd": 1.39
+      }
+    },
+    {
+      "gsis_id": "00-0040676",
+      "pfr_id": "WardCa00",
+      "name": "Cam Ward",
+      "team": "TEN",
+      "position": "QB",
+      "games_started": 17,
+      "samples": {
+        "dropbacks": 617,
+        "attempts": 537,
+        "pressures_faced": 196,
+        "scrambles": 23
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": -0.691,
+          "ovr": 24
+        },
+        "deep_accuracy": {
+          "R": -0.122,
+          "ovr": 45
+        },
+        "arm_strength": {
+          "R": -1.058,
+          "ovr": 14
+        },
+        "processing": {
+          "R": -2.973,
+          "ovr": 0
+        },
+        "decision_making": {
+          "R": -0.214,
+          "ovr": 41
+        },
+        "accuracy_under_pressure": {
+          "R": 0.655,
+          "ovr": 74
+        },
+        "pocket_presence": {
+          "R": -1.952,
+          "ovr": 3
+        },
+        "throw_on_the_run": {
+          "R": 0.113,
+          "ovr": 54
+        },
+        "scramble_ability": {
+          "R": -0.732,
+          "ovr": 23
+        },
+        "aggressiveness": {
+          "value": 0.1333
+        },
+        "scramble_tendency": {
+          "value": 0.043
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.46,
+        "acceleration_yps2": 14.55,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50
+        },
+        "strength": {
+          "R": -0.11,
+          "ovr": 45
+        },
+        "mass_kg": 99.3,
+        "height_in": 74.0,
+        "standing_reach_in": 98.4,
+        "max_catch_height_in": 130.4,
+        "catch_radius_yd": 1.4
+      }
+    },
+    {
+      "gsis_id": "00-0039910",
+      "pfr_id": "DaniJa02",
+      "name": "Jayden Daniels",
+      "team": "WAS",
+      "position": "QB",
+      "games_started": 7,
+      "samples": {
+        "dropbacks": 246,
+        "attempts": 187,
+        "pressures_faced": 90,
+        "scrambles": 38
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": -0.716,
+          "ovr": 23
+        },
+        "deep_accuracy": {
+          "R": 1.327,
+          "ovr": 90
+        },
+        "arm_strength": {
+          "R": -0.158,
+          "ovr": 43
+        },
+        "processing": {
+          "R": -1.01,
+          "ovr": 15
+        },
+        "decision_making": {
+          "R": 0.422,
+          "ovr": 66
+        },
+        "accuracy_under_pressure": {
+          "R": 1.812,
+          "ovr": 96
+        },
+        "pocket_presence": {
+          "R": 0.581,
+          "ovr": 71
+        },
+        "throw_on_the_run": {
+          "R": 1.215,
+          "ovr": 88
+        },
+        "scramble_ability": {
+          "R": -1.048,
+          "ovr": 15
+        },
+        "aggressiveness": {
+          "value": 0.1397
+        },
+        "scramble_tendency": {
+          "value": 0.0996
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.46,
+        "acceleration_yps2": 14.55,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50
+        },
+        "strength": {
+          "R": -1.031,
+          "ovr": 15
+        },
+        "mass_kg": 95.3,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 133.1,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0026300",
+      "pfr_id": "JohnJo05",
+      "name": "Josh Johnson",
+      "team": "WAS",
+      "position": "QB",
+      "games_started": 2,
+      "samples": {
+        "dropbacks": 62,
+        "attempts": 52,
+        "pressures_faced": 18,
+        "scrambles": 8
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": -0.684,
+          "ovr": 24
+        },
+        "deep_accuracy": {
+          "R": -0.602,
+          "ovr": 27
+        },
+        "arm_strength": {
+          "R": -1.496,
+          "ovr": 7
+        },
+        "processing": {
+          "R": -0.16,
+          "ovr": 43
+        },
+        "decision_making": {
+          "R": -1.043,
+          "ovr": 15
+        },
+        "accuracy_under_pressure": {
+          "R": -0.31,
+          "ovr": 37
+        },
+        "pocket_presence": {
+          "R": 0.262,
+          "ovr": 60
+        },
+        "throw_on_the_run": {
+          "R": 0.089,
+          "ovr": 53
+        },
+        "scramble_ability": {
+          "R": -0.717,
+          "ovr": 23
+        },
+        "aggressiveness": {
+          "value": 0.1519
+        },
+        "scramble_tendency": {
+          "value": 0.0674
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.14,
+        "acceleration_yps2": 14.07,
+        "speed_source": "combine",
+        "agility": {
+          "R": -2.723,
+          "ovr": 0
+        },
+        "strength": {
+          "R": -0.11,
+          "ovr": 45
+        },
+        "mass_kg": 99.3,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 133.2,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0032268",
+      "pfr_id": "MariMa01",
+      "name": "Marcus Mariota",
+      "team": "WAS",
+      "position": "QB",
+      "games_started": 8,
+      "samples": {
+        "dropbacks": 263,
+        "attempts": 228,
+        "pressures_faced": 72,
+        "scrambles": 18
+      },
+      "ratings": {
+        "short_accuracy": {
+          "R": 0.26,
+          "ovr": 60
+        },
+        "deep_accuracy": {
+          "R": -0.543,
+          "ovr": 29
+        },
+        "arm_strength": {
+          "R": 0.703,
+          "ovr": 75
+        },
+        "processing": {
+          "R": 0.014,
+          "ovr": 50
+        },
+        "decision_making": {
+          "R": -0.398,
+          "ovr": 34
+        },
+        "accuracy_under_pressure": {
+          "R": -0.304,
+          "ovr": 38
+        },
+        "pocket_presence": {
+          "R": -0.43,
+          "ovr": 33
+        },
+        "throw_on_the_run": {
+          "R": -0.411,
+          "ovr": 34
+        },
+        "scramble_ability": {
+          "R": 1.536,
+          "ovr": 93
+        },
+        "aggressiveness": {
+          "value": 0.171
+        },
+        "scramble_tendency": {
+          "value": 0.0611
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.94,
+        "acceleration_yps2": 15.29,
+        "speed_source": "combine",
+        "agility": {
+          "R": 2.181,
+          "ovr": 98
+        },
+        "strength": {
+          "R": 0.196,
+          "ovr": 57
+        },
+        "mass_kg": 100.7,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 137.1,
+        "catch_radius_yd": 1.43
+      }
+    }
+  ]
+}
