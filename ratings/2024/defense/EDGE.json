@@ -1,0 +1,7982 @@
+{
+  "position": "EDGE",
+  "side": "defense",
+  "season": 2024,
+  "season_type": "REG",
+  "population": "players who started at least one game (on field for the team's first offensive or defensive snap)",
+  "generated_at": "2026-12-04T03:02:41+00:00",
+  "scale": "R is a z-score within starters at this position (sim input); ovr = round(99·Φ(R)) for display, 50 = average starter",
+  "reliability": "n / (n + k) with the n and k from the shrinkage step: share of the rating from the player's own data (0 = position average, near 1 = fully data-driven). Blended ratings average their components' reliabilities with the blend weights; ridge components use plays on field and the ridge penalty as k; physical inputs are 1 if measured, 0 if position average; fallbacks with no skill data are 0.",
+  "attribution": "FTN Data via nflverse (CC-BY-SA 4.0); nflverse, Next Gen Stats, Pro Football Reference",
+  "ratings_info": {
+    "pass_rush": "0.5·Z(pressures per pass-rush snap) + 0.3·Z(d_k from pressure ridge) + 0.2·Z(QB hits + sacks per pass-rush snap); k=250",
+    "run_defense": "0.5·Z(run stops per run snap) + 0.5·Z(run-defense coefficient from RYOE ridge); k=200",
+    "block_shedding": "Z(tackles on runs gaining ≤ 2 yd per run snap); k=200",
+    "finishing": "Z(sacks ÷ pressures); k=60 pressures",
+    "tackling": "−Z(missed tackle %); k=40 attempts",
+    "play_recognition": "needs Big Data Bowl tracking: position average (R = 0)",
+    "speed_rush": "0.5·pass rush + 0.3·Z(acceleration, standing in for the 10-yd split); time-to-pressure term dropped (needs tracking), weights rescaled"
+  },
+  "physical_info": {
+    "top_speed_yps": "v_max from combine 40 via d(t) = v_max(t − τ(1 − e^(−t/τ))), τ = 0.65 s fixed; −1%/season after 28; position average if no 40",
+    "acceleration_yps2": "a0 = v_max / τ",
+    "agility": "0.5·(−Z(3-cone)) + 0.5·(−Z(shuttle)) within position; missing drills = position average",
+    "strength": "0.6·Z(weight) + 0.4·Z(bench reps) within position",
+    "reach": "standing reach ≈ 1.33 × height; max catch height = reach + vertical; catch radius ≈ arm (est. 0.44 × height) + 0.5 yd"
+  },
+  "n_players": 112,
+  "players": [
+    {
+      "gsis_id": "00-0036995",
+      "pfr_id": "BrowBa01",
+      "name": "Baron Browning",
+      "team": "ARI",
+      "position": "OLB",
+      "games_started": 3,
+      "samples": {
+        "def_db_snaps": 237,
+        "def_run_snaps": 116,
+        "def_pressures": 8,
+        "def_sacks": 2
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -1.173,
+          "ovr": 12,
+          "reliability": 0.441
+        },
+        "run_defense": {
+          "R": -0.15,
+          "ovr": 44,
+          "reliability": 0.202
+        },
+        "block_shedding": {
+          "R": 0.066,
+          "ovr": 52,
+          "reliability": 0.367
+        },
+        "finishing": {
+          "R": -0.171,
+          "ovr": 43,
+          "reliability": 0.118
+        },
+        "tackling": {
+          "R": -2.029,
+          "ovr": 2,
+          "reliability": 0.394
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.462,
+          "ovr": 32,
+          "reliability": 0.651
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.18,
+        "acceleration_yps2": 15.66,
+        "speed_source": "combine",
+        "agility": {
+          "R": 1.731,
+          "ovr": 95,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -1.12,
+          "ovr": 13,
+          "reliability": 1.0
+        },
+        "mass_kg": 108.9,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 139.8,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0034473",
+      "pfr_id": null,
+      "name": "Dennis Gardeck",
+      "team": "ARI",
+      "position": "OLB",
+      "games_started": 3,
+      "samples": {
+        "def_db_snaps": 122,
+        "def_run_snaps": 78,
+        "def_pressures": 5,
+        "def_sacks": 3
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -0.69,
+          "ovr": 24,
+          "reliability": 0.292
+        },
+        "run_defense": {
+          "R": -0.756,
+          "ovr": 22,
+          "reliability": 0.153
+        },
+        "block_shedding": {
+          "R": -0.395,
+          "ovr": 34,
+          "reliability": 0.281
+        },
+        "finishing": {
+          "R": 1.146,
+          "ovr": 87,
+          "reliability": 0.077
+        },
+        "tackling": {
+          "R": 0.802,
+          "ovr": 78,
+          "reliability": 0.365
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.562,
+          "ovr": 28,
+          "reliability": 0.182
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.77,
+        "acceleration_yps2": 15.03,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -1.408,
+          "ovr": 8,
+          "reliability": 0.6
+        },
+        "mass_kg": 105.2,
+        "height_in": 72.0,
+        "standing_reach_in": 95.8,
+        "max_catch_height_in": 130.1,
+        "catch_radius_yd": 1.38
+      }
+    },
+    {
+      "gsis_id": "00-0037330",
+      "pfr_id": "LukeJe00",
+      "name": "Jesse Luketa",
+      "team": "ARI",
+      "position": "OLB",
+      "games_started": 2,
+      "samples": {
+        "def_db_snaps": 103,
+        "def_run_snaps": 73,
+        "def_pressures": 5,
+        "def_sacks": 3
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 0.114,
+          "ovr": 54,
+          "reliability": 0.258
+        },
+        "run_defense": {
+          "R": 1.478,
+          "ovr": 92,
+          "reliability": 0.146
+        },
+        "block_shedding": {
+          "R": 2.305,
+          "ovr": 98,
+          "reliability": 0.267
+        },
+        "finishing": {
+          "R": 1.146,
+          "ovr": 87,
+          "reliability": 0.077
+        },
+        "tackling": {
+          "R": -0.906,
+          "ovr": 18,
+          "reliability": 0.298
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.325,
+          "ovr": 37,
+          "reliability": 0.536
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.43,
+        "acceleration_yps2": 14.51,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.964,
+          "ovr": 17,
+          "reliability": 0.6
+        },
+        "mass_kg": 109.8,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 137.2,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0036933",
+      "pfr_id": "CollZa00",
+      "name": "Zaven Collins",
+      "team": "ARI",
+      "position": "OLB",
+      "games_started": 17,
+      "samples": {
+        "def_db_snaps": 363,
+        "def_run_snaps": 207,
+        "def_pressures": 12,
+        "def_sacks": 5
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -1.262,
+          "ovr": 10,
+          "reliability": 0.545
+        },
+        "run_defense": {
+          "R": 0.937,
+          "ovr": 82,
+          "reliability": 0.287
+        },
+        "block_shedding": {
+          "R": 2.221,
+          "ovr": 98,
+          "reliability": 0.509
+        },
+        "finishing": {
+          "R": 0.976,
+          "ovr": 83,
+          "reliability": 0.167
+        },
+        "tackling": {
+          "R": 0.623,
+          "ovr": 73,
+          "reliability": 0.579
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.809,
+          "ovr": 21,
+          "reliability": 0.716
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.95,
+        "acceleration_yps2": 15.31,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.037,
+          "ovr": 51,
+          "reliability": 0.5
+        },
+        "strength": {
+          "R": -0.803,
+          "ovr": 21,
+          "reliability": 1.0
+        },
+        "mass_kg": 117.9,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 136.1,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0038116",
+      "pfr_id": "EbikAr00",
+      "name": "Arnold Ebiketie",
+      "team": "ATL",
+      "position": "OLB",
+      "games_started": 2,
+      "samples": {
+        "def_db_snaps": 372,
+        "def_run_snaps": 145,
+        "def_pressures": 24,
+        "def_sacks": 6
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 0.092,
+          "ovr": 53,
+          "reliability": 0.551
+        },
+        "run_defense": {
+          "R": -0.164,
+          "ovr": 43,
+          "reliability": 0.233
+        },
+        "block_shedding": {
+          "R": -0.178,
+          "ovr": 43,
+          "reliability": 0.42
+        },
+        "finishing": {
+          "R": -0.561,
+          "ovr": 28,
+          "reliability": 0.286
+        },
+        "tackling": {
+          "R": 0.401,
+          "ovr": 65,
+          "reliability": 0.487
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 0.067,
+          "ovr": 52,
+          "reliability": 0.345
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.77,
+        "acceleration_yps2": 15.03,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.695,
+          "ovr": 24,
+          "reliability": 1.0
+        },
+        "mass_kg": 116.1,
+        "height_in": 74.0,
+        "standing_reach_in": 98.4,
+        "max_catch_height_in": 136.4,
+        "catch_radius_yd": 1.4
+      }
+    },
+    {
+      "gsis_id": "00-0036351",
+      "pfr_id": "SmitJa08",
+      "name": "James Smith-Williams",
+      "team": "ATL",
+      "position": "DE",
+      "games_started": 5,
+      "samples": {
+        "def_db_snaps": 150,
+        "def_run_snaps": 142,
+        "def_pressures": 2,
+        "def_sacks": 1
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -1.21,
+          "ovr": 11,
+          "reliability": 0.335
+        },
+        "run_defense": {
+          "R": -0.121,
+          "ovr": 45,
+          "reliability": 0.23
+        },
+        "block_shedding": {
+          "R": 0.651,
+          "ovr": 73,
+          "reliability": 0.415
+        },
+        "finishing": {
+          "R": 0.394,
+          "ovr": 65,
+          "reliability": 0.032
+        },
+        "tackling": {
+          "R": 1.385,
+          "ovr": 91,
+          "reliability": 0.355
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.554,
+          "ovr": 29,
+          "reliability": 0.585
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.13,
+        "acceleration_yps2": 15.58,
+        "speed_source": "combine",
+        "agility": {
+          "R": -1.063,
+          "ovr": 14,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.703,
+          "ovr": 75,
+          "reliability": 1.0
+        },
+        "mass_kg": 120.2,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 133.1,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0032415",
+      "pfr_id": "JudoMa00",
+      "name": "Matthew Judon",
+      "team": "ATL",
+      "position": "OLB",
+      "games_started": 15,
+      "samples": {
+        "def_db_snaps": 392,
+        "def_run_snaps": 229,
+        "def_pressures": 12,
+        "def_sacks": 5
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -1.419,
+          "ovr": 8,
+          "reliability": 0.564
+        },
+        "run_defense": {
+          "R": 0.063,
+          "ovr": 52,
+          "reliability": 0.302
+        },
+        "block_shedding": {
+          "R": -1.297,
+          "ovr": 10,
+          "reliability": 0.534
+        },
+        "finishing": {
+          "R": 1.292,
+          "ovr": 89,
+          "reliability": 0.167
+        },
+        "tackling": {
+          "R": -0.692,
+          "ovr": 24,
+          "reliability": 0.529
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -1.591,
+          "ovr": 6,
+          "reliability": 0.728
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.41,
+        "acceleration_yps2": 14.47,
+        "speed_source": "combine",
+        "agility": {
+          "R": -1.894,
+          "ovr": 3,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.811,
+          "ovr": 78,
+          "reliability": 1.0
+        },
+        "mass_kg": 118.4,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 134.8,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0031360",
+      "pfr_id": "VanNKy00",
+      "name": "Kyle Van Noy",
+      "team": "BAL",
+      "position": "OLB",
+      "games_started": 13,
+      "samples": {
+        "def_db_snaps": 436,
+        "def_run_snaps": 156,
+        "def_pressures": 25,
+        "def_sacks": 12
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 0.441,
+          "ovr": 66,
+          "reliability": 0.589
+        },
+        "run_defense": {
+          "R": -0.247,
+          "ovr": 40,
+          "reliability": 0.244
+        },
+        "block_shedding": {
+          "R": -1.102,
+          "ovr": 13,
+          "reliability": 0.438
+        },
+        "finishing": {
+          "R": 2.757,
+          "ovr": 99,
+          "reliability": 0.294
+        },
+        "tackling": {
+          "R": 0.532,
+          "ovr": 70,
+          "reliability": 0.506
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.204,
+          "ovr": 42,
+          "reliability": 0.743
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.32,
+        "acceleration_yps2": 14.33,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.725,
+          "ovr": 76,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.962,
+          "ovr": 17,
+          "reliability": 1.0
+        },
+        "mass_kg": 113.4,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 132.2,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0036940",
+      "pfr_id": "OwehJa00",
+      "name": "Odafe Oweh",
+      "team": "BAL",
+      "position": "OLB",
+      "games_started": 10,
+      "samples": {
+        "def_db_snaps": 446,
+        "def_run_snaps": 153,
+        "def_pressures": 28,
+        "def_sacks": 10
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 0.828,
+          "ovr": 79,
+          "reliability": 0.595
+        },
+        "run_defense": {
+          "R": 1.0,
+          "ovr": 83,
+          "reliability": 0.241
+        },
+        "block_shedding": {
+          "R": 0.195,
+          "ovr": 57,
+          "reliability": 0.433
+        },
+        "finishing": {
+          "R": 0.911,
+          "ovr": 81,
+          "reliability": 0.318
+        },
+        "tackling": {
+          "R": 0.532,
+          "ovr": 70,
+          "reliability": 0.506
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 1.876,
+          "ovr": 96,
+          "reliability": 0.747
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.78,
+        "acceleration_yps2": 16.58,
+        "speed_source": "combine",
+        "agility": {
+          "R": 1.692,
+          "ovr": 95,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.873,
+          "ovr": 19,
+          "reliability": 1.0
+        },
+        "mass_kg": 114.3,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 141.9,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0038505",
+      "pfr_id": null,
+      "name": "Tavius Robinson",
+      "team": "BAL",
+      "position": "OLB",
+      "games_started": 7,
+      "samples": {
+        "def_db_snaps": 257,
+        "def_run_snaps": 201,
+        "def_pressures": 13,
+        "def_sacks": 3
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -0.042,
+          "ovr": 48,
+          "reliability": 0.461
+        },
+        "run_defense": {
+          "R": -0.015,
+          "ovr": 49,
+          "reliability": 0.282
+        },
+        "block_shedding": {
+          "R": -0.755,
+          "ovr": 22,
+          "reliability": 0.501
+        },
+        "finishing": {
+          "R": -0.156,
+          "ovr": 43,
+          "reliability": 0.178
+        },
+        "tackling": {
+          "R": 1.16,
+          "ovr": 87,
+          "reliability": 0.298
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.041,
+          "ovr": 48,
+          "reliability": 0.288
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.77,
+        "acceleration_yps2": 15.03,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.057,
+          "ovr": 52,
+          "reliability": 0.6
+        },
+        "mass_kg": 120.2,
+        "height_in": 78.0,
+        "standing_reach_in": 103.7,
+        "max_catch_height_in": 138.1,
+        "catch_radius_yd": 1.45
+      }
+    },
+    {
+      "gsis_id": "00-0037756",
+      "pfr_id": "JoneTr00",
+      "name": "Travis Jones",
+      "team": "BAL",
+      "position": "DT",
+      "games_started": 15,
+      "samples": {
+        "def_db_snaps": 369,
+        "def_run_snaps": 194,
+        "def_pressures": 8,
+        "def_sacks": 1
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -1.547,
+          "ovr": 6,
+          "reliability": 0.549
+        },
+        "run_defense": {
+          "R": 2.562,
+          "ovr": 98,
+          "reliability": 0.277
+        },
+        "block_shedding": {
+          "R": 2.263,
+          "ovr": 98,
+          "reliability": 0.492
+        },
+        "finishing": {
+          "R": -0.838,
+          "ovr": 20,
+          "reliability": 0.118
+        },
+        "tackling": {
+          "R": 1.385,
+          "ovr": 91,
+          "reliability": 0.355
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -1.741,
+          "ovr": 4,
+          "reliability": 0.718
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.37,
+        "acceleration_yps2": 14.41,
+        "speed_source": "combine",
+        "agility": {
+          "R": -1.283,
+          "ovr": 10,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 3.21,
+          "ovr": 99,
+          "reliability": 0.6
+        },
+        "mass_kg": 152.4,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 129.6,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0036192",
+      "pfr_id": "EpenAJ00",
+      "name": "A.J. Epenesa",
+      "team": "BUF",
+      "position": "DE",
+      "games_started": 13,
+      "samples": {
+        "def_db_snaps": 348,
+        "def_run_snaps": 237,
+        "def_pressures": 16,
+        "def_sacks": 6
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -0.506,
+          "ovr": 30,
+          "reliability": 0.535
+        },
+        "run_defense": {
+          "R": -0.024,
+          "ovr": 49,
+          "reliability": 0.308
+        },
+        "block_shedding": {
+          "R": 1.461,
+          "ovr": 92,
+          "reliability": 0.542
+        },
+        "finishing": {
+          "R": 0.808,
+          "ovr": 78,
+          "reliability": 0.211
+        },
+        "tackling": {
+          "R": 0.65,
+          "ovr": 73,
+          "reliability": 0.444
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -1.213,
+          "ovr": 11,
+          "reliability": 0.709
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.11,
+        "acceleration_yps2": 14.02,
+        "speed_source": "combine",
+        "agility": {
+          "R": -0.765,
+          "ovr": 22,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.2,
+          "ovr": 42,
+          "reliability": 1.0
+        },
+        "mass_kg": 127.0,
+        "height_in": 78.0,
+        "standing_reach_in": 103.7,
+        "max_catch_height_in": 136.2,
+        "catch_radius_yd": 1.45
+      }
+    },
+    {
+      "gsis_id": "00-0036403",
+      "pfr_id": "ToohCa00",
+      "name": "Casey Toohill",
+      "team": "BUF",
+      "position": "DE",
+      "games_started": 1,
+      "samples": {
+        "def_db_snaps": 109,
+        "def_run_snaps": 124,
+        "def_pressures": 3,
+        "def_sacks": 1
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -0.805,
+          "ovr": 21,
+          "reliability": 0.269
+        },
+        "run_defense": {
+          "R": -1.571,
+          "ovr": 6,
+          "reliability": 0.211
+        },
+        "block_shedding": {
+          "R": -0.902,
+          "ovr": 18,
+          "reliability": 0.383
+        },
+        "finishing": {
+          "R": 0.172,
+          "ovr": 56,
+          "reliability": 0.048
+        },
+        "tackling": {
+          "R": -0.097,
+          "ovr": 46,
+          "reliability": 0.184
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.293,
+          "ovr": 38,
+          "reliability": 0.543
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.07,
+        "acceleration_yps2": 15.49,
+        "speed_source": "combine",
+        "agility": {
+          "R": 1.043,
+          "ovr": 84,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -1.666,
+          "ovr": 5,
+          "reliability": 1.0
+        },
+        "mass_kg": 112.0,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 141.4,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0033907",
+      "pfr_id": "SmooDa00",
+      "name": "Dawuane Smoot",
+      "team": "BUF",
+      "position": "DE",
+      "games_started": 4,
+      "samples": {
+        "def_db_snaps": 205,
+        "def_run_snaps": 102,
+        "def_pressures": 8,
+        "def_sacks": 1
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -0.598,
+          "ovr": 27,
+          "reliability": 0.407
+        },
+        "run_defense": {
+          "R": -0.291,
+          "ovr": 38,
+          "reliability": 0.185
+        },
+        "block_shedding": {
+          "R": 0.049,
+          "ovr": 51,
+          "reliability": 0.338
+        },
+        "finishing": {
+          "R": -0.504,
+          "ovr": 30,
+          "reliability": 0.118
+        },
+        "tackling": {
+          "R": -1.273,
+          "ovr": 10,
+          "reliability": 0.245
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.742,
+          "ovr": 23,
+          "reliability": 0.629
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.56,
+        "acceleration_yps2": 14.71,
+        "speed_source": "combine",
+        "agility": {
+          "R": -0.032,
+          "ovr": 48,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.013,
+          "ovr": 50,
+          "reliability": 0.6
+        },
+        "mass_kg": 119.8,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 129.2,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0036914",
+      "pfr_id": "RousGr00",
+      "name": "Greg Rousseau",
+      "team": "BUF",
+      "position": "DE",
+      "games_started": 16,
+      "samples": {
+        "def_db_snaps": 458,
+        "def_run_snaps": 246,
+        "def_pressures": 36,
+        "def_sacks": 8
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 1.974,
+          "ovr": 97,
+          "reliability": 0.601
+        },
+        "run_defense": {
+          "R": 2.156,
+          "ovr": 97,
+          "reliability": 0.314
+        },
+        "block_shedding": {
+          "R": 1.312,
+          "ovr": 90,
+          "reliability": 0.552
+        },
+        "finishing": {
+          "R": -1.242,
+          "ovr": 11,
+          "reliability": 0.375
+        },
+        "tackling": {
+          "R": 0.129,
+          "ovr": 55,
+          "reliability": 0.57
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 1.765,
+          "ovr": 95,
+          "reliability": 0.751
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.92,
+        "acceleration_yps2": 15.27,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.828,
+          "ovr": 20,
+          "reliability": 1.0
+        },
+        "mass_kg": 114.8,
+        "height_in": 78.0,
+        "standing_reach_in": 103.7,
+        "max_catch_height_in": 133.7,
+        "catch_radius_yd": 1.45
+      }
+    },
+    {
+      "gsis_id": "00-0032889",
+      "pfr_id": "RobiAS00",
+      "name": "A'Shawn Robinson",
+      "team": "CAR",
+      "position": "DE",
+      "games_started": 16,
+      "samples": {
+        "def_db_snaps": 342,
+        "def_run_snaps": 380,
+        "def_pressures": 9,
+        "def_sacks": 5
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -1.981,
+          "ovr": 2,
+          "reliability": 0.531
+        },
+        "run_defense": {
+          "R": -0.932,
+          "ovr": 17,
+          "reliability": 0.384
+        },
+        "block_shedding": {
+          "R": -0.047,
+          "ovr": 48,
+          "reliability": 0.655
+        },
+        "finishing": {
+          "R": 1.938,
+          "ovr": 96,
+          "reliability": 0.13
+        },
+        "tackling": {
+          "R": 0.324,
+          "ovr": 62,
+          "reliability": 0.592
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -2.94,
+          "ovr": 0,
+          "reliability": 0.707
+        }
+      },
+      "physical": {
+        "top_speed_yps": 8.66,
+        "acceleration_yps2": 13.33,
+        "speed_source": "combine",
+        "agility": {
+          "R": -3.229,
+          "ovr": 0,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 2.733,
+          "ovr": 99,
+          "reliability": 1.0
+        },
+        "mass_kg": 149.7,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 125.8,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0038535",
+      "pfr_id": null,
+      "name": "DJ Johnson",
+      "team": "CAR",
+      "position": "OLB",
+      "games_started": 2,
+      "samples": {
+        "def_db_snaps": 137,
+        "def_run_snaps": 227,
+        "def_pressures": 1,
+        "def_sacks": 0
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -2.087,
+          "ovr": 2,
+          "reliability": 0.316
+        },
+        "run_defense": {
+          "R": -0.763,
+          "ovr": 22,
+          "reliability": 0.301
+        },
+        "block_shedding": {
+          "R": -0.444,
+          "ovr": 33,
+          "reliability": 0.532
+        },
+        "finishing": {
+          "R": 0.251,
+          "ovr": 59,
+          "reliability": 0.016
+        },
+        "tackling": {
+          "R": -0.321,
+          "ovr": 37,
+          "reliability": 0.459
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -1.686,
+          "ovr": 5,
+          "reliability": 0.197
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.77,
+        "acceleration_yps2": 15.03,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.279,
+          "ovr": 60,
+          "reliability": 0.6
+        },
+        "mass_kg": 122.5,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 135.4,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0036335",
+      "pfr_id": "WonnDJ00",
+      "name": "DJ Wonnum",
+      "team": "CAR",
+      "position": "OLB",
+      "games_started": 8,
+      "samples": {
+        "def_db_snaps": 248,
+        "def_run_snaps": 179,
+        "def_pressures": 12,
+        "def_sacks": 4
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -0.3,
+          "ovr": 38,
+          "reliability": 0.452
+        },
+        "run_defense": {
+          "R": -2.605,
+          "ovr": 0,
+          "reliability": 0.264
+        },
+        "block_shedding": {
+          "R": -1.393,
+          "ovr": 8,
+          "reliability": 0.472
+        },
+        "finishing": {
+          "R": 0.346,
+          "ovr": 63,
+          "reliability": 0.167
+        },
+        "tackling": {
+          "R": -0.383,
+          "ovr": 35,
+          "reliability": 0.512
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.211,
+          "ovr": 41,
+          "reliability": 0.658
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.8,
+        "acceleration_yps2": 15.08,
+        "speed_source": "combine",
+        "agility": {
+          "R": -0.441,
+          "ovr": 33,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.66,
+          "ovr": 25,
+          "reliability": 1.0
+        },
+        "mass_kg": 117.9,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 136.9,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0031795",
+      "pfr_id": "WillDe04",
+      "name": "DeShawn Williams",
+      "team": "CAR",
+      "position": "DE",
+      "games_started": 1,
+      "samples": {
+        "def_db_snaps": 217,
+        "def_run_snaps": 102,
+        "def_pressures": 6,
+        "def_sacks": 0
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -1.463,
+          "ovr": 7,
+          "reliability": 0.42
+        },
+        "run_defense": {
+          "R": -1.015,
+          "ovr": 15,
+          "reliability": 0.185
+        },
+        "block_shedding": {
+          "R": -0.539,
+          "ovr": 29,
+          "reliability": 0.338
+        },
+        "finishing": {
+          "R": -0.796,
+          "ovr": 21,
+          "reliability": 0.091
+        },
+        "tackling": {
+          "R": -0.708,
+          "ovr": 24,
+          "reliability": 0.216
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -1.184,
+          "ovr": 12,
+          "reliability": 0.263
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.77,
+        "acceleration_yps2": 15.03,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 1.256,
+          "ovr": 89,
+          "reliability": 0.6
+        },
+        "mass_kg": 132.5,
+        "height_in": 73.0,
+        "standing_reach_in": 97.1,
+        "max_catch_height_in": 131.4,
+        "catch_radius_yd": 1.39
+      }
+    },
+    {
+      "gsis_id": "00-0036220",
+      "pfr_id": "BrowDe05",
+      "name": "Derrick Brown",
+      "team": "CAR",
+      "position": "DE",
+      "games_started": 1,
+      "samples": {
+        "def_db_snaps": 23,
+        "def_run_snaps": 33,
+        "def_pressures": 0,
+        "def_sacks": 0
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -0.387,
+          "ovr": 35,
+          "reliability": 0.073
+        },
+        "run_defense": {
+          "R": -0.643,
+          "ovr": 26,
+          "reliability": 0.076
+        },
+        "block_shedding": {
+          "R": -0.476,
+          "ovr": 31,
+          "reliability": 0.142
+        },
+        "finishing": {
+          "R": 0.103,
+          "ovr": 54,
+          "reliability": 0.0
+        },
+        "tackling": {
+          "R": -0.026,
+          "ovr": 48,
+          "reliability": 0.0
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -1.41,
+          "ovr": 8,
+          "reliability": 0.421
+        }
+      },
+      "physical": {
+        "top_speed_yps": 8.87,
+        "acceleration_yps2": 13.64,
+        "speed_source": "combine",
+        "agility": {
+          "R": -4.546,
+          "ovr": 0,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 3.056,
+          "ovr": 99,
+          "reliability": 1.0
+        },
+        "mass_kg": 144.2,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 129.4,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0031364",
+      "pfr_id": "ClowJa00",
+      "name": "Jadeveon Clowney",
+      "team": "CAR",
+      "position": "OLB",
+      "games_started": 14,
+      "samples": {
+        "def_db_snaps": 366,
+        "def_run_snaps": 244,
+        "def_pressures": 22,
+        "def_sacks": 5
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 0.024,
+          "ovr": 50,
+          "reliability": 0.547
+        },
+        "run_defense": {
+          "R": -0.246,
+          "ovr": 40,
+          "reliability": 0.312
+        },
+        "block_shedding": {
+          "R": -0.653,
+          "ovr": 25,
+          "reliability": 0.55
+        },
+        "finishing": {
+          "R": -0.521,
+          "ovr": 30,
+          "reliability": 0.268
+        },
+        "tackling": {
+          "R": -0.692,
+          "ovr": 24,
+          "reliability": 0.529
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 0.218,
+          "ovr": 58,
+          "reliability": 0.717
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.94,
+        "acceleration_yps2": 15.3,
+        "speed_source": "combine",
+        "agility": {
+          "R": -0.447,
+          "ovr": 32,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.74,
+          "ovr": 23,
+          "reliability": 1.0
+        },
+        "mass_kg": 115.7,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 139.9,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0037203",
+      "pfr_id": null,
+      "name": "LaBryan Ray",
+      "team": "CAR",
+      "position": "DE",
+      "games_started": 9,
+      "samples": {
+        "def_db_snaps": 256,
+        "def_run_snaps": 327,
+        "def_pressures": 3,
+        "def_sacks": 1
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -2.62,
+          "ovr": 0,
+          "reliability": 0.46
+        },
+        "run_defense": {
+          "R": -1.683,
+          "ovr": 5,
+          "reliability": 0.359
+        },
+        "block_shedding": {
+          "R": -1.984,
+          "ovr": 2,
+          "reliability": 0.62
+        },
+        "finishing": {
+          "R": 0.172,
+          "ovr": 56,
+          "reliability": 0.048
+        },
+        "tackling": {
+          "R": -0.999,
+          "ovr": 16,
+          "reliability": 0.167
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -2.115,
+          "ovr": 2,
+          "reliability": 0.288
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.77,
+        "acceleration_yps2": 15.03,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 1.256,
+          "ovr": 89,
+          "reliability": 0.6
+        },
+        "mass_kg": 132.5,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 135.4,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0033782",
+      "pfr_id": "WalkDe03",
+      "name": "DeMarcus Walker",
+      "team": "CHI",
+      "position": "DE",
+      "games_started": 17,
+      "samples": {
+        "def_db_snaps": 410,
+        "def_run_snaps": 296,
+        "def_pressures": 23,
+        "def_sacks": 3
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 0.789,
+          "ovr": 78,
+          "reliability": 0.575
+        },
+        "run_defense": {
+          "R": 0.626,
+          "ovr": 73,
+          "reliability": 0.343
+        },
+        "block_shedding": {
+          "R": 0.586,
+          "ovr": 71,
+          "reliability": 0.597
+        },
+        "finishing": {
+          "R": -1.772,
+          "ovr": 4,
+          "reliability": 0.277
+        },
+        "tackling": {
+          "R": 1.088,
+          "ovr": 85,
+          "reliability": 0.518
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 0.628,
+          "ovr": 73,
+          "reliability": 0.359
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.77,
+        "acceleration_yps2": 15.03,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.058,
+          "ovr": 47,
+          "reliability": 1.0
+        },
+        "mass_kg": 127.0,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 135.4,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0037082",
+      "pfr_id": "RobiDo00",
+      "name": "Dominique Robinson",
+      "team": "CHI",
+      "position": "DE",
+      "games_started": 1,
+      "samples": {
+        "def_db_snaps": 35,
+        "def_run_snaps": 45,
+        "def_pressures": 2,
+        "def_sacks": 0
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -0.083,
+          "ovr": 46,
+          "reliability": 0.107
+        },
+        "run_defense": {
+          "R": -0.337,
+          "ovr": 36,
+          "reliability": 0.099
+        },
+        "block_shedding": {
+          "R": -0.017,
+          "ovr": 49,
+          "reliability": 0.184
+        },
+        "finishing": {
+          "R": -0.338,
+          "ovr": 36,
+          "reliability": 0.032
+        },
+        "tackling": {
+          "R": 0.071,
+          "ovr": 52,
+          "reliability": 0.024
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.007,
+          "ovr": 49,
+          "reliability": 0.442
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.83,
+        "acceleration_yps2": 15.12,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.124,
+          "ovr": 45,
+          "reliability": 1.0
+        },
+        "mass_kg": 116.1,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 143.4,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0035647",
+      "pfr_id": "SweaMo00",
+      "name": "Montez Sweat",
+      "team": "CHI",
+      "position": "DE",
+      "games_started": 16,
+      "samples": {
+        "def_db_snaps": 354,
+        "def_run_snaps": 237,
+        "def_pressures": 21,
+        "def_sacks": 5
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 0.159,
+          "ovr": 56,
+          "reliability": 0.539
+        },
+        "run_defense": {
+          "R": 0.602,
+          "ovr": 72,
+          "reliability": 0.308
+        },
+        "block_shedding": {
+          "R": 0.243,
+          "ovr": 59,
+          "reliability": 0.542
+        },
+        "finishing": {
+          "R": -0.36,
+          "ovr": 36,
+          "reliability": 0.259
+        },
+        "tackling": {
+          "R": 0.105,
+          "ovr": 54,
+          "reliability": 0.444
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 1.165,
+          "ovr": 87,
+          "reliability": 0.712
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.64,
+        "acceleration_yps2": 16.36,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.888,
+          "ovr": 80,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.429,
+          "ovr": 33,
+          "reliability": 1.0
+        },
+        "mass_kg": 118.8,
+        "height_in": 78.0,
+        "standing_reach_in": 103.7,
+        "max_catch_height_in": 139.7,
+        "catch_radius_yd": 1.45
+      }
+    },
+    {
+      "gsis_id": "00-0038574",
+      "pfr_id": "McGuIs00",
+      "name": "Isaiah McGuire",
+      "team": "CLE",
+      "position": "DE",
+      "games_started": 3,
+      "samples": {
+        "def_db_snaps": 227,
+        "def_run_snaps": 215,
+        "def_pressures": 12,
+        "def_sacks": 2
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 0.038,
+          "ovr": 51,
+          "reliability": 0.431
+        },
+        "run_defense": {
+          "R": 0.439,
+          "ovr": 66,
+          "reliability": 0.292
+        },
+        "block_shedding": {
+          "R": 1.423,
+          "ovr": 91,
+          "reliability": 0.518
+        },
+        "finishing": {
+          "R": -0.6,
+          "ovr": 27,
+          "reliability": 0.167
+        },
+        "tackling": {
+          "R": 1.503,
+          "ovr": 92,
+          "reliability": 0.385
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.025,
+          "ovr": 49,
+          "reliability": 0.644
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.73,
+        "acceleration_yps2": 14.97,
+        "speed_source": "combine",
+        "agility": {
+          "R": -0.478,
+          "ovr": 31,
+          "reliability": 0.5
+        },
+        "strength": {
+          "R": 0.102,
+          "ovr": 54,
+          "reliability": 0.6
+        },
+        "mass_kg": 120.7,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 137.6,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0033868",
+      "pfr_id": "GarrMy00",
+      "name": "Myles Garrett",
+      "team": "CLE",
+      "position": "DE",
+      "games_started": 17,
+      "samples": {
+        "def_db_snaps": 471,
+        "def_run_snaps": 309,
+        "def_pressures": 44,
+        "def_sacks": 14
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 3.365,
+          "ovr": 99,
+          "reliability": 0.608
+        },
+        "run_defense": {
+          "R": -0.52,
+          "ovr": 30,
+          "reliability": 0.35
+        },
+        "block_shedding": {
+          "R": 0.246,
+          "ovr": 59,
+          "reliability": 0.607
+        },
+        "finishing": {
+          "R": 0.429,
+          "ovr": 66,
+          "reliability": 0.423
+        },
+        "tackling": {
+          "R": 0.874,
+          "ovr": 80,
+          "reliability": 0.556
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 2.923,
+          "ovr": 99,
+          "reliability": 0.755
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.96,
+        "acceleration_yps2": 15.32,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 1.727,
+          "ovr": 95,
+          "reliability": 1.0
+        },
+        "mass_kg": 123.4,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 142.1,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0034807",
+      "pfr_id": "OkorOg00",
+      "name": "Ogbo Okoronkwo",
+      "team": "CLE",
+      "position": "DE",
+      "games_started": 5,
+      "samples": {
+        "def_db_snaps": 271,
+        "def_run_snaps": 160,
+        "def_pressures": 9,
+        "def_sacks": 3
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -0.391,
+          "ovr": 34,
+          "reliability": 0.474
+        },
+        "run_defense": {
+          "R": -1.24,
+          "ovr": 11,
+          "reliability": 0.248
+        },
+        "block_shedding": {
+          "R": -0.416,
+          "ovr": 34,
+          "reliability": 0.444
+        },
+        "finishing": {
+          "R": 0.293,
+          "ovr": 61,
+          "reliability": 0.13
+        },
+        "tackling": {
+          "R": -0.839,
+          "ovr": 20,
+          "reliability": 0.394
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.559,
+          "ovr": 29,
+          "reliability": 0.671
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.58,
+        "acceleration_yps2": 14.73,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.028,
+          "ovr": 51,
+          "reliability": 1.0
+        },
+        "mass_kg": 114.8,
+        "height_in": 74.0,
+        "standing_reach_in": 98.4,
+        "max_catch_height_in": 136.4,
+        "catch_radius_yd": 1.4
+      }
+    },
+    {
+      "gsis_id": "00-0036952",
+      "pfr_id": "CoopJo02",
+      "name": "Jonathon Cooper",
+      "team": "DEN",
+      "position": "OLB",
+      "games_started": 17,
+      "samples": {
+        "def_db_snaps": 503,
+        "def_run_snaps": 268,
+        "def_pressures": 30,
+        "def_sacks": 10
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 0.429,
+          "ovr": 66,
+          "reliability": 0.623
+        },
+        "run_defense": {
+          "R": 1.444,
+          "ovr": 92,
+          "reliability": 0.327
+        },
+        "block_shedding": {
+          "R": -0.543,
+          "ovr": 29,
+          "reliability": 0.573
+        },
+        "finishing": {
+          "R": 0.841,
+          "ovr": 79,
+          "reliability": 0.333
+        },
+        "tackling": {
+          "R": 1.926,
+          "ovr": 96,
+          "reliability": 0.592
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 0.493,
+          "ovr": 68,
+          "reliability": 0.764
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.9,
+        "acceleration_yps2": 15.23,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.823,
+          "ovr": 79,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.348,
+          "ovr": 63,
+          "reliability": 1.0
+        },
+        "mass_kg": 116.6,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 134.1,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0037249",
+      "pfr_id": "BoniNi00",
+      "name": "Nik Bonitto",
+      "team": "DEN",
+      "position": "OLB",
+      "games_started": 15,
+      "samples": {
+        "def_db_snaps": 444,
+        "def_run_snaps": 228,
+        "def_pressures": 36,
+        "def_sacks": 13
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 1.912,
+          "ovr": 96,
+          "reliability": 0.594
+        },
+        "run_defense": {
+          "R": 0.775,
+          "ovr": 77,
+          "reliability": 0.302
+        },
+        "block_shedding": {
+          "R": -0.664,
+          "ovr": 25,
+          "reliability": 0.533
+        },
+        "finishing": {
+          "R": 1.359,
+          "ovr": 90,
+          "reliability": 0.375
+        },
+        "tackling": {
+          "R": -0.248,
+          "ovr": 40,
+          "reliability": 0.574
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 2.147,
+          "ovr": 97,
+          "reliability": 0.746
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.28,
+        "acceleration_yps2": 15.82,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.979,
+          "ovr": 83,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -1.141,
+          "ovr": 13,
+          "reliability": 0.6
+        },
+        "mass_kg": 108.0,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 135.2,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0037236",
+      "pfr_id": "HutcAi00",
+      "name": "Aidan Hutchinson",
+      "team": "DET",
+      "position": "DE",
+      "games_started": 5,
+      "samples": {
+        "def_db_snaps": 185,
+        "def_run_snaps": 73,
+        "def_pressures": 28,
+        "def_sacks": 7
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 3.015,
+          "ovr": 99,
+          "reliability": 0.383
+        },
+        "run_defense": {
+          "R": 0.281,
+          "ovr": 60,
+          "reliability": 0.146
+        },
+        "block_shedding": {
+          "R": -0.295,
+          "ovr": 38,
+          "reliability": 0.267
+        },
+        "finishing": {
+          "R": -0.379,
+          "ovr": 35,
+          "reliability": 0.318
+        },
+        "tackling": {
+          "R": 0.056,
+          "ovr": 52,
+          "reliability": 0.344
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 2.427,
+          "ovr": 98,
+          "reliability": 0.614
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.78,
+        "acceleration_yps2": 15.04,
+        "speed_source": "combine",
+        "agility": {
+          "R": 2.224,
+          "ovr": 98,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.057,
+          "ovr": 52,
+          "reliability": 0.6
+        },
+        "mass_kg": 120.2,
+        "height_in": 79.0,
+        "standing_reach_in": 105.1,
+        "max_catch_height_in": 141.1,
+        "catch_radius_yd": 1.47
+      }
+    },
+    {
+      "gsis_id": "00-0039450",
+      "pfr_id": null,
+      "name": "Isaac Ukwu",
+      "team": "DET",
+      "position": "DE",
+      "games_started": 1,
+      "samples": {
+        "def_db_snaps": 44,
+        "def_run_snaps": 22,
+        "def_pressures": 2,
+        "def_sacks": 0
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -0.065,
+          "ovr": 47,
+          "reliability": 0.131
+        },
+        "run_defense": {
+          "R": -0.483,
+          "ovr": 31,
+          "reliability": 0.053
+        },
+        "block_shedding": {
+          "R": -0.207,
+          "ovr": 41,
+          "reliability": 0.099
+        },
+        "finishing": {
+          "R": -0.338,
+          "ovr": 36,
+          "reliability": 0.032
+        },
+        "tackling": {
+          "R": 0.164,
+          "ovr": 56,
+          "reliability": 0.048
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.059,
+          "ovr": 47,
+          "reliability": 0.082
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.77,
+        "acceleration_yps2": 15.03,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.165,
+          "ovr": 43,
+          "reliability": 0.6
+        },
+        "mass_kg": 117.9,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 134.1,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0034344",
+      "pfr_id": "DaveMa00",
+      "name": "Marcus Davenport",
+      "team": "DET",
+      "position": "OLB",
+      "games_started": 1,
+      "samples": {
+        "def_db_snaps": 58,
+        "def_run_snaps": 24,
+        "def_pressures": 6,
+        "def_sacks": 0
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 0.704,
+          "ovr": 75,
+          "reliability": 0.165
+        },
+        "run_defense": {
+          "R": -0.319,
+          "ovr": 37,
+          "reliability": 0.058
+        },
+        "block_shedding": {
+          "R": -0.258,
+          "ovr": 39,
+          "reliability": 0.107
+        },
+        "finishing": {
+          "R": -0.796,
+          "ovr": 21,
+          "reliability": 0.091
+        },
+        "tackling": {
+          "R": 0.071,
+          "ovr": 52,
+          "reliability": 0.024
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 1.049,
+          "ovr": 84,
+          "reliability": 0.478
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.18,
+        "acceleration_yps2": 15.66,
+        "speed_source": "combine",
+        "agility": {
+          "R": -0.175,
+          "ovr": 43,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.153,
+          "ovr": 43,
+          "reliability": 1.0
+        },
+        "mass_kg": 120.2,
+        "height_in": 78.0,
+        "standing_reach_in": 103.7,
+        "max_catch_height_in": 137.2,
+        "catch_radius_yd": 1.45
+      }
+    },
+    {
+      "gsis_id": "00-0038660",
+      "pfr_id": "NowaTr00",
+      "name": "Trevor Nowaske",
+      "team": "DET",
+      "position": "ILB",
+      "games_started": 2,
+      "samples": {
+        "def_db_snaps": 213,
+        "def_run_snaps": 96,
+        "def_pressures": 8,
+        "def_sacks": 2
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -0.928,
+          "ovr": 17,
+          "reliability": 0.416
+        },
+        "run_defense": {
+          "R": -0.195,
+          "ovr": 42,
+          "reliability": 0.178
+        },
+        "block_shedding": {
+          "R": -0.43,
+          "ovr": 33,
+          "reliability": 0.324
+        },
+        "finishing": {
+          "R": -0.171,
+          "ovr": 43,
+          "reliability": 0.118
+        },
+        "tackling": {
+          "R": 0.699,
+          "ovr": 75,
+          "reliability": 0.344
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.753,
+          "ovr": 22,
+          "reliability": 0.26
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.77,
+        "acceleration_yps2": 15.03,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -1.275,
+          "ovr": 10,
+          "reliability": 0.6
+        },
+        "mass_kg": 106.6,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 134.1,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0031576",
+      "pfr_id": "SmitZa00",
+      "name": "Za'Darius Smith",
+      "team": "DET",
+      "position": "DE",
+      "games_started": 16,
+      "samples": {
+        "def_db_snaps": 413,
+        "def_run_snaps": 169,
+        "def_pressures": 25,
+        "def_sacks": 9
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 0.628,
+          "ovr": 73,
+          "reliability": 0.577
+        },
+        "run_defense": {
+          "R": 0.258,
+          "ovr": 60,
+          "reliability": 0.256
+        },
+        "block_shedding": {
+          "R": -0.309,
+          "ovr": 37,
+          "reliability": 0.458
+        },
+        "finishing": {
+          "R": 0.888,
+          "ovr": 80,
+          "reliability": 0.294
+        },
+        "tackling": {
+          "R": -0.38,
+          "ovr": 35,
+          "reliability": 0.452
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.207,
+          "ovr": 41,
+          "reliability": 0.735
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.19,
+        "acceleration_yps2": 14.13,
+        "speed_source": "combine",
+        "agility": {
+          "R": -1.88,
+          "ovr": 3,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.301,
+          "ovr": 61,
+          "reliability": 1.0
+        },
+        "mass_kg": 123.4,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 130.1,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0037083",
+      "pfr_id": "EnagKi00",
+      "name": "Kingsley Enagbare",
+      "team": "GB",
+      "position": "DE",
+      "games_started": 7,
+      "samples": {
+        "def_db_snaps": 309,
+        "def_run_snaps": 177,
+        "def_pressures": 13,
+        "def_sacks": 4
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -0.18,
+          "ovr": 42,
+          "reliability": 0.506
+        },
+        "run_defense": {
+          "R": 0.033,
+          "ovr": 51,
+          "reliability": 0.263
+        },
+        "block_shedding": {
+          "R": 0.749,
+          "ovr": 77,
+          "reliability": 0.469
+        },
+        "finishing": {
+          "R": 0.466,
+          "ovr": 67,
+          "reliability": 0.178
+        },
+        "tackling": {
+          "R": -0.725,
+          "ovr": 23,
+          "reliability": 0.474
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.507,
+          "ovr": 30,
+          "reliability": 0.691
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.48,
+        "acceleration_yps2": 14.58,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.279,
+          "ovr": 60,
+          "reliability": 0.6
+        },
+        "mass_kg": 122.5,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 137.6,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0034967",
+      "pfr_id": "GaryRa00",
+      "name": "Rashan Gary",
+      "team": "GB",
+      "position": "DE",
+      "games_started": 17,
+      "samples": {
+        "def_db_snaps": 396,
+        "def_run_snaps": 207,
+        "def_pressures": 25,
+        "def_sacks": 7
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 0.518,
+          "ovr": 69,
+          "reliability": 0.566
+        },
+        "run_defense": {
+          "R": 2.392,
+          "ovr": 98,
+          "reliability": 0.287
+        },
+        "block_shedding": {
+          "R": 2.003,
+          "ovr": 97,
+          "reliability": 0.509
+        },
+        "finishing": {
+          "R": 0.087,
+          "ovr": 53,
+          "reliability": 0.294
+        },
+        "tackling": {
+          "R": 1.44,
+          "ovr": 92,
+          "reliability": 0.494
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 0.899,
+          "ovr": 81,
+          "reliability": 0.729
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.18,
+        "acceleration_yps2": 15.66,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.213,
+          "ovr": 58,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.951,
+          "ovr": 82,
+          "reliability": 1.0
+        },
+        "mass_kg": 125.6,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 140.4,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0031565",
+      "pfr_id": "HuntDa01",
+      "name": "Danielle Hunter",
+      "team": "HOU",
+      "position": "DE",
+      "games_started": 17,
+      "samples": {
+        "def_db_snaps": 481,
+        "def_run_snaps": 253,
+        "def_pressures": 34,
+        "def_sacks": 12
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 1.26,
+          "ovr": 89,
+          "reliability": 0.613
+        },
+        "run_defense": {
+          "R": 0.347,
+          "ovr": 63,
+          "reliability": 0.318
+        },
+        "block_shedding": {
+          "R": 0.222,
+          "ovr": 58,
+          "reliability": 0.558
+        },
+        "finishing": {
+          "R": 0.952,
+          "ovr": 82,
+          "reliability": 0.362
+        },
+        "tackling": {
+          "R": 0.438,
+          "ovr": 66,
+          "reliability": 0.556
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 1.3,
+          "ovr": 89,
+          "reliability": 0.758
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.01,
+        "acceleration_yps2": 15.41,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.302,
+          "ovr": 38,
+          "reliability": 1.0
+        },
+        "mass_kg": 114.3,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 136.8,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0031254",
+      "pfr_id": null,
+      "name": "Denico Autry",
+      "team": "HOU",
+      "position": "DE",
+      "games_started": 2,
+      "samples": {
+        "def_db_snaps": 212,
+        "def_run_snaps": 86,
+        "def_pressures": 9,
+        "def_sacks": 3
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -0.38,
+          "ovr": 35,
+          "reliability": 0.415
+        },
+        "run_defense": {
+          "R": -0.373,
+          "ovr": 35,
+          "reliability": 0.164
+        },
+        "block_shedding": {
+          "R": -0.859,
+          "ovr": 19,
+          "reliability": 0.301
+        },
+        "finishing": {
+          "R": 0.293,
+          "ovr": 61,
+          "reliability": 0.13
+        },
+        "tackling": {
+          "R": -0.708,
+          "ovr": 24,
+          "reliability": 0.216
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.313,
+          "ovr": 37,
+          "reliability": 0.259
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.77,
+        "acceleration_yps2": 15.03,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.945,
+          "ovr": 82,
+          "reliability": 0.6
+        },
+        "mass_kg": 129.3,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 136.8,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0033876",
+      "pfr_id": "BarnDe01",
+      "name": "Derek Barnett",
+      "team": "HOU",
+      "position": "DE",
+      "games_started": 1,
+      "samples": {
+        "def_db_snaps": 207,
+        "def_run_snaps": 163,
+        "def_pressures": 12,
+        "def_sacks": 5
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 0.369,
+          "ovr": 64,
+          "reliability": 0.409
+        },
+        "run_defense": {
+          "R": 0.977,
+          "ovr": 83,
+          "reliability": 0.25
+        },
+        "block_shedding": {
+          "R": -0.461,
+          "ovr": 32,
+          "reliability": 0.449
+        },
+        "finishing": {
+          "R": 0.976,
+          "ovr": 83,
+          "reliability": 0.167
+        },
+        "tackling": {
+          "R": 0.645,
+          "ovr": 73,
+          "reliability": 0.333
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.114,
+          "ovr": 45,
+          "reliability": 0.631
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.44,
+        "acceleration_yps2": 14.52,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.312,
+          "ovr": 62,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.209,
+          "ovr": 41,
+          "reliability": 0.6
+        },
+        "mass_kg": 117.5,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 130.8,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0039108",
+      "pfr_id": "AndeWi01",
+      "name": "Will Anderson Jr.",
+      "team": "HOU",
+      "position": "DE",
+      "games_started": 14,
+      "samples": {
+        "def_db_snaps": 356,
+        "def_run_snaps": 181,
+        "def_pressures": 29,
+        "def_sacks": 11
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 1.278,
+          "ovr": 89,
+          "reliability": 0.541
+        },
+        "run_defense": {
+          "R": -0.151,
+          "ovr": 44,
+          "reliability": 0.266
+        },
+        "block_shedding": {
+          "R": 0.679,
+          "ovr": 74,
+          "reliability": 0.475
+        },
+        "finishing": {
+          "R": 1.258,
+          "ovr": 89,
+          "reliability": 0.326
+        },
+        "tackling": {
+          "R": -0.051,
+          "ovr": 47,
+          "reliability": 0.494
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 1.448,
+          "ovr": 92,
+          "reliability": 0.713
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.13,
+        "acceleration_yps2": 15.58,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.919,
+          "ovr": 18,
+          "reliability": 0.6
+        },
+        "mass_kg": 110.2,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 135.4,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0036480",
+      "pfr_id": "OdeyDa00",
+      "name": "Dayo Odeyingbo",
+      "team": "IND",
+      "position": "DE",
+      "games_started": 14,
+      "samples": {
+        "def_db_snaps": 421,
+        "def_run_snaps": 293,
+        "def_pressures": 19,
+        "def_sacks": 3
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -0.403,
+          "ovr": 34,
+          "reliability": 0.581
+        },
+        "run_defense": {
+          "R": -1.052,
+          "ovr": 15,
+          "reliability": 0.342
+        },
+        "block_shedding": {
+          "R": -0.454,
+          "ovr": 32,
+          "reliability": 0.594
+        },
+        "finishing": {
+          "R": -1.462,
+          "ovr": 7,
+          "reliability": 0.241
+        },
+        "tackling": {
+          "R": -2.076,
+          "ovr": 2,
+          "reliability": 0.444
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.331,
+          "ovr": 37,
+          "reliability": 0.363
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.77,
+        "acceleration_yps2": 15.03,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.723,
+          "ovr": 76,
+          "reliability": 0.6
+        },
+        "mass_kg": 127.0,
+        "height_in": 78.0,
+        "standing_reach_in": 103.7,
+        "max_catch_height_in": 138.1,
+        "catch_radius_yd": 1.45
+      }
+    },
+    {
+      "gsis_id": "00-0036479",
+      "pfr_id": "PayeKw00",
+      "name": "Kwity Paye",
+      "team": "IND",
+      "position": "DE",
+      "games_started": 15,
+      "samples": {
+        "def_db_snaps": 376,
+        "def_run_snaps": 257,
+        "def_pressures": 22,
+        "def_sacks": 8
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -0.026,
+          "ovr": 48,
+          "reliability": 0.554
+        },
+        "run_defense": {
+          "R": -1.055,
+          "ovr": 14,
+          "reliability": 0.321
+        },
+        "block_shedding": {
+          "R": -0.608,
+          "ovr": 27,
+          "reliability": 0.562
+        },
+        "finishing": {
+          "R": 0.863,
+          "ovr": 80,
+          "reliability": 0.268
+        },
+        "tackling": {
+          "R": 0.401,
+          "ovr": 65,
+          "reliability": 0.487
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 0.652,
+          "ovr": 74,
+          "reliability": 0.721
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.33,
+        "acceleration_yps2": 15.9,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 1.845,
+          "ovr": 96,
+          "reliability": 1.0
+        },
+        "mass_kg": 120.2,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 135.1,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0039340",
+      "pfr_id": "LatuLa00",
+      "name": "Laiatu Latu",
+      "team": "IND",
+      "position": "DE",
+      "games_started": 1,
+      "samples": {
+        "def_db_snaps": 367,
+        "def_run_snaps": 227,
+        "def_pressures": 23,
+        "def_sacks": 4
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -0.249,
+          "ovr": 40,
+          "reliability": 0.548
+        },
+        "run_defense": {
+          "R": -1.181,
+          "ovr": 12,
+          "reliability": 0.301
+        },
+        "block_shedding": {
+          "R": -1.275,
+          "ovr": 10,
+          "reliability": 0.532
+        },
+        "finishing": {
+          "R": -1.498,
+          "ovr": 7,
+          "reliability": 0.277
+        },
+        "tackling": {
+          "R": -0.725,
+          "ovr": 23,
+          "reliability": 0.474
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 0.097,
+          "ovr": 53,
+          "reliability": 0.718
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.02,
+        "acceleration_yps2": 15.42,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.057,
+          "ovr": 52,
+          "reliability": 0.6
+        },
+        "mass_kg": 120.2,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 134.4,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0034359",
+      "pfr_id": "LewiTy00",
+      "name": "Tyquan Lewis",
+      "team": "IND",
+      "position": "DE",
+      "games_started": 4,
+      "samples": {
+        "def_db_snaps": 181,
+        "def_run_snaps": 152,
+        "def_pressures": 9,
+        "def_sacks": 1
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -1.12,
+          "ovr": 13,
+          "reliability": 0.378
+        },
+        "run_defense": {
+          "R": 1.399,
+          "ovr": 91,
+          "reliability": 0.24
+        },
+        "block_shedding": {
+          "R": 0.717,
+          "ovr": 76,
+          "reliability": 0.432
+        },
+        "finishing": {
+          "R": -0.694,
+          "ovr": 24,
+          "reliability": 0.13
+        },
+        "tackling": {
+          "R": -1.602,
+          "ovr": 5,
+          "reliability": 0.375
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.908,
+          "ovr": 18,
+          "reliability": 0.236
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.77,
+        "acceleration_yps2": 15.03,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.59,
+          "ovr": 72,
+          "reliability": 0.6
+        },
+        "mass_kg": 125.6,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 135.2,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0035642",
+      "pfr_id": "AlleJo03",
+      "name": "Josh Hines-Allen",
+      "team": "JAX",
+      "position": "DE",
+      "games_started": 16,
+      "samples": {
+        "def_db_snaps": 467,
+        "def_run_snaps": 292,
+        "def_pressures": 29,
+        "def_sacks": 8
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 0.475,
+          "ovr": 68,
+          "reliability": 0.606
+        },
+        "run_defense": {
+          "R": 0.43,
+          "ovr": 66,
+          "reliability": 0.341
+        },
+        "block_shedding": {
+          "R": -0.624,
+          "ovr": 26,
+          "reliability": 0.593
+        },
+        "finishing": {
+          "R": -0.272,
+          "ovr": 39,
+          "reliability": 0.326
+        },
+        "tackling": {
+          "R": 0.358,
+          "ovr": 63,
+          "reliability": 0.545
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 0.71,
+          "ovr": 75,
+          "reliability": 0.754
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.05,
+        "acceleration_yps2": 15.46,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.771,
+          "ovr": 77,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.57,
+          "ovr": 71,
+          "reliability": 1.0
+        },
+        "mass_kg": 118.8,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 136.8,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0039889",
+      "pfr_id": "SmitMa07",
+      "name": "Maason Smith",
+      "team": "JAX",
+      "position": "DT",
+      "games_started": 5,
+      "samples": {
+        "def_db_snaps": 227,
+        "def_run_snaps": 133,
+        "def_pressures": 6,
+        "def_sacks": 3
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -1.432,
+          "ovr": 8,
+          "reliability": 0.431
+        },
+        "run_defense": {
+          "R": -1.374,
+          "ovr": 8,
+          "reliability": 0.221
+        },
+        "block_shedding": {
+          "R": -1.304,
+          "ovr": 10,
+          "reliability": 0.399
+        },
+        "finishing": {
+          "R": 0.923,
+          "ovr": 81,
+          "reliability": 0.091
+        },
+        "tackling": {
+          "R": 0.892,
+          "ovr": 81,
+          "reliability": 0.231
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -1.881,
+          "ovr": 3,
+          "reliability": 0.644
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.17,
+        "acceleration_yps2": 14.11,
+        "speed_source": "combine",
+        "agility": {
+          "R": -2.535,
+          "ovr": 1,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 2.277,
+          "ovr": 98,
+          "reliability": 0.6
+        },
+        "mass_kg": 142.9,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 133.4,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0037235",
+      "pfr_id": "WalkTr03",
+      "name": "Travon Walker",
+      "team": "JAX",
+      "position": "DE",
+      "games_started": 17,
+      "samples": {
+        "def_db_snaps": 526,
+        "def_run_snaps": 315,
+        "def_pressures": 29,
+        "def_sacks": 10
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -0.47,
+          "ovr": 32,
+          "reliability": 0.633
+        },
+        "run_defense": {
+          "R": 1.168,
+          "ovr": 87,
+          "reliability": 0.353
+        },
+        "block_shedding": {
+          "R": 0.002,
+          "ovr": 50,
+          "reliability": 0.612
+        },
+        "finishing": {
+          "R": 1.003,
+          "ovr": 83,
+          "reliability": 0.326
+        },
+        "tackling": {
+          "R": -1.406,
+          "ovr": 8,
+          "reliability": 0.612
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 0.327,
+          "ovr": 62,
+          "reliability": 0.771
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.36,
+        "acceleration_yps2": 15.94,
+        "speed_source": "combine",
+        "agility": {
+          "R": 1.038,
+          "ovr": 84,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.501,
+          "ovr": 69,
+          "reliability": 0.6
+        },
+        "mass_kg": 124.7,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 137.9,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0038580",
+      "pfr_id": "AbduYa00",
+      "name": "Yasir Abdullah",
+      "team": "JAX",
+      "position": "OLB",
+      "games_started": 3,
+      "samples": {
+        "def_db_snaps": 107,
+        "def_run_snaps": 55,
+        "def_pressures": 1,
+        "def_sacks": 0
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -1.185,
+          "ovr": 12,
+          "reliability": 0.266
+        },
+        "run_defense": {
+          "R": -0.343,
+          "ovr": 36,
+          "reliability": 0.117
+        },
+        "block_shedding": {
+          "R": 0.1,
+          "ovr": 53,
+          "reliability": 0.216
+        },
+        "finishing": {
+          "R": -0.121,
+          "ovr": 45,
+          "reliability": 0.016
+        },
+        "tackling": {
+          "R": 0.566,
+          "ovr": 71,
+          "reliability": 0.149
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.118,
+          "ovr": 45,
+          "reliability": 0.541
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.47,
+        "acceleration_yps2": 16.11,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.964,
+          "ovr": 17,
+          "reliability": 0.6
+        },
+        "mass_kg": 109.8,
+        "height_in": 73.0,
+        "standing_reach_in": 97.1,
+        "max_catch_height_in": 133.6,
+        "catch_radius_yd": 1.39
+      }
+    },
+    {
+      "gsis_id": "00-0035279",
+      "pfr_id": "OmenCh00",
+      "name": "Charles Omenihu",
+      "team": "KC",
+      "position": "DE",
+      "games_started": 1,
+      "samples": {
+        "def_db_snaps": 151,
+        "def_run_snaps": 64,
+        "def_pressures": 1,
+        "def_sacks": 1
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -1.556,
+          "ovr": 6,
+          "reliability": 0.337
+        },
+        "run_defense": {
+          "R": -1.341,
+          "ovr": 9,
+          "reliability": 0.132
+        },
+        "block_shedding": {
+          "R": -0.776,
+          "ovr": 22,
+          "reliability": 0.242
+        },
+        "finishing": {
+          "R": 0.623,
+          "ovr": 73,
+          "reliability": 0.016
+        },
+        "tackling": {
+          "R": -0.661,
+          "ovr": 25,
+          "reliability": 0.07
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -1.748,
+          "ovr": 4,
+          "reliability": 0.585
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.37,
+        "acceleration_yps2": 14.41,
+        "speed_source": "combine",
+        "agility": {
+          "R": -0.675,
+          "ovr": 25,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.723,
+          "ovr": 76,
+          "reliability": 0.6
+        },
+        "mass_kg": 127.0,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 138.9,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0039006",
+      "pfr_id": "AnudFe00",
+      "name": "Felix Anudike-Uzomah",
+      "team": "KC",
+      "position": "DE",
+      "games_started": 3,
+      "samples": {
+        "def_db_snaps": 182,
+        "def_run_snaps": 134,
+        "def_pressures": 9,
+        "def_sacks": 2
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -0.083,
+          "ovr": 46,
+          "reliability": 0.379
+        },
+        "run_defense": {
+          "R": 1.291,
+          "ovr": 89,
+          "reliability": 0.222
+        },
+        "block_shedding": {
+          "R": 0.807,
+          "ovr": 78,
+          "reliability": 0.401
+        },
+        "finishing": {
+          "R": -0.036,
+          "ovr": 48,
+          "reliability": 0.13
+        },
+        "tackling": {
+          "R": 0.118,
+          "ovr": 54,
+          "reliability": 0.355
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.073,
+          "ovr": 47,
+          "reliability": 0.237
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.77,
+        "acceleration_yps2": 15.03,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.387,
+          "ovr": 35,
+          "reliability": 0.6
+        },
+        "mass_kg": 115.7,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 135.4,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0037192",
+      "pfr_id": "KarlGe00",
+      "name": "George Karlaftis",
+      "team": "KC",
+      "position": "DE",
+      "games_started": 11,
+      "samples": {
+        "def_db_snaps": 541,
+        "def_run_snaps": 247,
+        "def_pressures": 34,
+        "def_sacks": 7
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 0.883,
+          "ovr": 80,
+          "reliability": 0.639
+        },
+        "run_defense": {
+          "R": -0.446,
+          "ovr": 32,
+          "reliability": 0.314
+        },
+        "block_shedding": {
+          "R": -1.284,
+          "ovr": 10,
+          "reliability": 0.553
+        },
+        "finishing": {
+          "R": -1.221,
+          "ovr": 11,
+          "reliability": 0.362
+        },
+        "tackling": {
+          "R": 1.341,
+          "ovr": 90,
+          "reliability": 0.474
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 0.704,
+          "ovr": 75,
+          "reliability": 0.4
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.77,
+        "acceleration_yps2": 15.03,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.037,
+          "ovr": 51,
+          "reliability": 0.5
+        },
+        "strength": {
+          "R": 0.148,
+          "ovr": 55,
+          "reliability": 1.0
+        },
+        "mass_kg": 124.7,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 139.1,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0036378",
+      "pfr_id": "DannMi00",
+      "name": "Michael Danna",
+      "team": "KC",
+      "position": "DE",
+      "games_started": 12,
+      "samples": {
+        "def_db_snaps": 305,
+        "def_run_snaps": 167,
+        "def_pressures": 11,
+        "def_sacks": 3
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -0.76,
+          "ovr": 22,
+          "reliability": 0.503
+        },
+        "run_defense": {
+          "R": 0.517,
+          "ovr": 69,
+          "reliability": 0.254
+        },
+        "block_shedding": {
+          "R": 1.172,
+          "ovr": 87,
+          "reliability": 0.455
+        },
+        "finishing": {
+          "R": 0.222,
+          "ovr": 58,
+          "reliability": 0.155
+        },
+        "tackling": {
+          "R": 1.741,
+          "ovr": 95,
+          "reliability": 0.444
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.618,
+          "ovr": 27,
+          "reliability": 0.314
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.77,
+        "acceleration_yps2": 15.03,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.387,
+          "ovr": 35,
+          "reliability": 0.6
+        },
+        "mass_kg": 115.7,
+        "height_in": 74.0,
+        "standing_reach_in": 98.4,
+        "max_catch_height_in": 132.8,
+        "catch_radius_yd": 1.4
+      }
+    },
+    {
+      "gsis_id": "00-0039836",
+      "pfr_id": "JackBr02",
+      "name": "Brennan Jackson",
+      "team": "LA",
+      "position": "OLB",
+      "games_started": 1,
+      "samples": {
+        "def_db_snaps": 23,
+        "def_run_snaps": 21,
+        "def_pressures": 1,
+        "def_sacks": 0
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -0.212,
+          "ovr": 41,
+          "reliability": 0.073
+        },
+        "run_defense": {
+          "R": -0.388,
+          "ovr": 35,
+          "reliability": 0.051
+        },
+        "block_shedding": {
+          "R": -0.181,
+          "ovr": 42,
+          "reliability": 0.095
+        },
+        "finishing": {
+          "R": -0.121,
+          "ovr": 45,
+          "reliability": 0.016
+        },
+        "tackling": {
+          "R": -0.771,
+          "ovr": 22,
+          "reliability": 0.048
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.023,
+          "ovr": 49,
+          "reliability": 0.421
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.9,
+        "acceleration_yps2": 15.23,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.34,
+          "ovr": 36,
+          "reliability": 1.0
+        },
+        "mass_kg": 119.8,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 134.6,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0039137",
+      "pfr_id": "YounBy01",
+      "name": "Byron Young",
+      "team": "LA",
+      "position": "OLB",
+      "games_started": 16,
+      "samples": {
+        "def_db_snaps": 478,
+        "def_run_snaps": 314,
+        "def_pressures": 22,
+        "def_sacks": 7
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -0.467,
+          "ovr": 32,
+          "reliability": 0.611
+        },
+        "run_defense": {
+          "R": -0.245,
+          "ovr": 40,
+          "reliability": 0.353
+        },
+        "block_shedding": {
+          "R": -0.504,
+          "ovr": 30,
+          "reliability": 0.611
+        },
+        "finishing": {
+          "R": 0.586,
+          "ovr": 71,
+          "reliability": 0.268
+        },
+        "tackling": {
+          "R": -0.312,
+          "ovr": 37,
+          "reliability": 0.64
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 0.594,
+          "ovr": 72,
+          "reliability": 0.757
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.58,
+        "acceleration_yps2": 16.28,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.041,
+          "ovr": 51,
+          "reliability": 0.5
+        },
+        "strength": {
+          "R": -1.041,
+          "ovr": 15,
+          "reliability": 1.0
+        },
+        "mass_kg": 111.1,
+        "height_in": 74.0,
+        "standing_reach_in": 98.4,
+        "max_catch_height_in": 136.4,
+        "catch_radius_yd": 1.4
+      }
+    },
+    {
+      "gsis_id": "00-0039852",
+      "pfr_id": "VersJa00",
+      "name": "Jared Verse",
+      "team": "LA",
+      "position": "OLB",
+      "games_started": 16,
+      "samples": {
+        "def_db_snaps": 480,
+        "def_run_snaps": 305,
+        "def_pressures": 29,
+        "def_sacks": 4
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 0.76,
+          "ovr": 77,
+          "reliability": 0.612
+        },
+        "run_defense": {
+          "R": 1.354,
+          "ovr": 90,
+          "reliability": 0.348
+        },
+        "block_shedding": {
+          "R": 1.7,
+          "ovr": 95,
+          "reliability": 0.604
+        },
+        "finishing": {
+          "R": -2.057,
+          "ovr": 2,
+          "reliability": 0.326
+        },
+        "tackling": {
+          "R": -2.665,
+          "ovr": 0,
+          "reliability": 0.664
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 1.093,
+          "ovr": 85,
+          "reliability": 0.758
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.18,
+        "acceleration_yps2": 15.66,
+        "speed_source": "combine",
+        "agility": {
+          "R": -0.597,
+          "ovr": 27,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.909,
+          "ovr": 81,
+          "reliability": 1.0
+        },
+        "mass_kg": 117.9,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 136.1,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0035933",
+      "pfr_id": null,
+      "name": "Michael Hoecht",
+      "team": "LA",
+      "position": "OLB",
+      "games_started": 5,
+      "samples": {
+        "def_db_snaps": 347,
+        "def_run_snaps": 257,
+        "def_pressures": 12,
+        "def_sacks": 3
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -1.155,
+          "ovr": 12,
+          "reliability": 0.534
+        },
+        "run_defense": {
+          "R": 0.833,
+          "ovr": 79,
+          "reliability": 0.321
+        },
+        "block_shedding": {
+          "R": -0.608,
+          "ovr": 27,
+          "reliability": 0.562
+        },
+        "finishing": {
+          "R": -0.285,
+          "ovr": 38,
+          "reliability": 0.167
+        },
+        "tackling": {
+          "R": 0.514,
+          "ovr": 69,
+          "reliability": 0.565
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.936,
+          "ovr": 17,
+          "reliability": 0.334
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.77,
+        "acceleration_yps2": 15.03,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 2.055,
+          "ovr": 97,
+          "reliability": 0.6
+        },
+        "mass_kg": 140.6,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 135.4,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0033156",
+      "pfr_id": "BosaJo00",
+      "name": "Joey Bosa",
+      "team": "LAC",
+      "position": "DE",
+      "games_started": 9,
+      "samples": {
+        "def_db_snaps": 301,
+        "def_run_snaps": 133,
+        "def_pressures": 19,
+        "def_sacks": 5
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 0.636,
+          "ovr": 73,
+          "reliability": 0.5
+        },
+        "run_defense": {
+          "R": -0.809,
+          "ovr": 21,
+          "reliability": 0.221
+        },
+        "block_shedding": {
+          "R": -0.504,
+          "ovr": 30,
+          "reliability": 0.399
+        },
+        "finishing": {
+          "R": -0.313,
+          "ovr": 37,
+          "reliability": 0.241
+        },
+        "tackling": {
+          "R": -0.444,
+          "ovr": 33,
+          "reliability": 0.365
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 0.046,
+          "ovr": 51,
+          "reliability": 0.687
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.39,
+        "acceleration_yps2": 14.45,
+        "speed_source": "combine",
+        "agility": {
+          "R": 1.537,
+          "ovr": 93,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.798,
+          "ovr": 78,
+          "reliability": 1.0
+        },
+        "mass_kg": 127.0,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 134.4,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0031040",
+      "pfr_id": "MackKh00",
+      "name": "Khalil Mack",
+      "team": "LAC",
+      "position": "DE",
+      "games_started": 16,
+      "samples": {
+        "def_db_snaps": 375,
+        "def_run_snaps": 204,
+        "def_pressures": 22,
+        "def_sacks": 6
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 0.365,
+          "ovr": 64,
+          "reliability": 0.553
+        },
+        "run_defense": {
+          "R": 0.123,
+          "ovr": 54,
+          "reliability": 0.284
+        },
+        "block_shedding": {
+          "R": 0.744,
+          "ovr": 76,
+          "reliability": 0.505
+        },
+        "finishing": {
+          "R": -0.244,
+          "ovr": 40,
+          "reliability": 0.268
+        },
+        "tackling": {
+          "R": -0.725,
+          "ovr": 23,
+          "reliability": 0.474
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.106,
+          "ovr": 45,
+          "reliability": 0.721
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.45,
+        "acceleration_yps2": 14.53,
+        "speed_source": "combine",
+        "agility": {
+          "R": 1.179,
+          "ovr": 87,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.167,
+          "ovr": 56,
+          "reliability": 1.0
+        },
+        "mass_kg": 122.0,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 139.8,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0039111",
+      "pfr_id": "TuipTu00",
+      "name": "Tuli Tuipulotu",
+      "team": "LAC",
+      "position": "DE",
+      "games_started": 9,
+      "samples": {
+        "def_db_snaps": 438,
+        "def_run_snaps": 249,
+        "def_pressures": 20,
+        "def_sacks": 8
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -0.168,
+          "ovr": 43,
+          "reliability": 0.591
+        },
+        "run_defense": {
+          "R": -0.236,
+          "ovr": 40,
+          "reliability": 0.316
+        },
+        "block_shedding": {
+          "R": -0.514,
+          "ovr": 30,
+          "reliability": 0.555
+        },
+        "finishing": {
+          "R": 1.508,
+          "ovr": 92,
+          "reliability": 0.25
+        },
+        "tackling": {
+          "R": -0.28,
+          "ovr": 39,
+          "reliability": 0.524
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.142,
+          "ovr": 44,
+          "reliability": 0.369
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.77,
+        "acceleration_yps2": 15.03,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 1.167,
+          "ovr": 87,
+          "reliability": 0.6
+        },
+        "mass_kg": 131.5,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 134.1,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0036878",
+      "pfr_id": "RobiJa04",
+      "name": "Janarius Robinson",
+      "team": "LV",
+      "position": "DE",
+      "games_started": 1,
+      "samples": {
+        "def_db_snaps": 70,
+        "def_run_snaps": 36,
+        "def_pressures": 2,
+        "def_sacks": 0
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -0.64,
+          "ovr": 26,
+          "reliability": 0.192
+        },
+        "run_defense": {
+          "R": -0.564,
+          "ovr": 28,
+          "reliability": 0.082
+        },
+        "block_shedding": {
+          "R": -0.545,
+          "ovr": 29,
+          "reliability": 0.153
+        },
+        "finishing": {
+          "R": 0.028,
+          "ovr": 51,
+          "reliability": 0.032
+        },
+        "tackling": {
+          "R": -0.661,
+          "ovr": 25,
+          "reliability": 0.07
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.522,
+          "ovr": 30,
+          "reliability": 0.12
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.77,
+        "acceleration_yps2": 15.03,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.165,
+          "ovr": 43,
+          "reliability": 0.6
+        },
+        "mass_kg": 117.9,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 136.8,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0036286",
+      "pfr_id": "ChaiKL00",
+      "name": "K'Lavon Chaisson",
+      "team": "LV",
+      "position": "OLB",
+      "games_started": 4,
+      "samples": {
+        "def_db_snaps": 328,
+        "def_run_snaps": 151,
+        "def_pressures": 9,
+        "def_sacks": 5
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -1.384,
+          "ovr": 8,
+          "reliability": 0.521
+        },
+        "run_defense": {
+          "R": -1.068,
+          "ovr": 14,
+          "reliability": 0.239
+        },
+        "block_shedding": {
+          "R": -0.023,
+          "ovr": 49,
+          "reliability": 0.43
+        },
+        "finishing": {
+          "R": 1.609,
+          "ovr": 94,
+          "reliability": 0.13
+        },
+        "tackling": {
+          "R": -2.375,
+          "ovr": 1,
+          "reliability": 0.506
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -1.121,
+          "ovr": 13,
+          "reliability": 0.325
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.77,
+        "acceleration_yps2": 15.03,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.609,
+          "ovr": 27,
+          "reliability": 0.6
+        },
+        "mass_kg": 113.4,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 134.1,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0034973",
+      "pfr_id": "CrosMa00",
+      "name": "Maxx Crosby",
+      "team": "LV",
+      "position": "DE",
+      "games_started": 12,
+      "samples": {
+        "def_db_snaps": 443,
+        "def_run_snaps": 276,
+        "def_pressures": 28,
+        "def_sacks": 7
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 0.385,
+          "ovr": 64,
+          "reliability": 0.593
+        },
+        "run_defense": {
+          "R": 0.029,
+          "ovr": 51,
+          "reliability": 0.332
+        },
+        "block_shedding": {
+          "R": 1.417,
+          "ovr": 91,
+          "reliability": 0.58
+        },
+        "finishing": {
+          "R": -0.379,
+          "ovr": 35,
+          "reliability": 0.318
+        },
+        "tackling": {
+          "R": 0.615,
+          "ovr": 72,
+          "reliability": 0.518
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 0.547,
+          "ovr": 70,
+          "reliability": 0.746
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.97,
+        "acceleration_yps2": 15.34,
+        "speed_source": "combine",
+        "agility": {
+          "R": 1.899,
+          "ovr": 96,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.387,
+          "ovr": 35,
+          "reliability": 0.6
+        },
+        "mass_kg": 115.7,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 138.4,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0038541",
+      "pfr_id": "WilsTy01",
+      "name": "Tyree Wilson",
+      "team": "LV",
+      "position": "DE",
+      "games_started": 4,
+      "samples": {
+        "def_db_snaps": 332,
+        "def_run_snaps": 153,
+        "def_pressures": 17,
+        "def_sacks": 4
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 0.219,
+          "ovr": 58,
+          "reliability": 0.524
+        },
+        "run_defense": {
+          "R": 0.74,
+          "ovr": 76,
+          "reliability": 0.241
+        },
+        "block_shedding": {
+          "R": 0.949,
+          "ovr": 82,
+          "reliability": 0.433
+        },
+        "finishing": {
+          "R": -0.263,
+          "ovr": 39,
+          "reliability": 0.221
+        },
+        "tackling": {
+          "R": -1.53,
+          "ovr": 6,
+          "reliability": 0.444
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 0.169,
+          "ovr": 56,
+          "reliability": 0.327
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.77,
+        "acceleration_yps2": 15.03,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.434,
+          "ovr": 66,
+          "reliability": 1.0
+        },
+        "mass_kg": 124.7,
+        "height_in": 78.0,
+        "standing_reach_in": 103.7,
+        "max_catch_height_in": 138.1,
+        "catch_radius_yd": 1.45
+      }
+    },
+    {
+      "gsis_id": "00-0039911",
+      "pfr_id": "RobiCh00",
+      "name": "Chop Robinson",
+      "team": "MIA",
+      "position": "OLB",
+      "games_started": 1,
+      "samples": {
+        "def_db_snaps": 370,
+        "def_run_snaps": 160,
+        "def_pressures": 20,
+        "def_sacks": 6
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 0.498,
+          "ovr": 68,
+          "reliability": 0.55
+        },
+        "run_defense": {
+          "R": -1.645,
+          "ovr": 5,
+          "reliability": 0.248
+        },
+        "block_shedding": {
+          "R": -0.909,
+          "ovr": 18,
+          "reliability": 0.444
+        },
+        "finishing": {
+          "R": 0.089,
+          "ovr": 53,
+          "reliability": 0.25
+        },
+        "tackling": {
+          "R": -0.182,
+          "ovr": 42,
+          "reliability": 0.403
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 0.394,
+          "ovr": 65,
+          "reliability": 0.344
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.77,
+        "acceleration_yps2": 15.03,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.431,
+          "ovr": 33,
+          "reliability": 0.6
+        },
+        "mass_kg": 115.2,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 134.1,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0033073",
+      "pfr_id": "OgbaEm00",
+      "name": "Emmanuel Ogbah",
+      "team": "MIA",
+      "position": "DE",
+      "games_started": 16,
+      "samples": {
+        "def_db_snaps": 441,
+        "def_run_snaps": 250,
+        "def_pressures": 19,
+        "def_sacks": 5
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -0.175,
+          "ovr": 43,
+          "reliability": 0.592
+        },
+        "run_defense": {
+          "R": 0.331,
+          "ovr": 62,
+          "reliability": 0.316
+        },
+        "block_shedding": {
+          "R": 1.248,
+          "ovr": 89,
+          "reliability": 0.556
+        },
+        "finishing": {
+          "R": -0.313,
+          "ovr": 37,
+          "reliability": 0.241
+        },
+        "tackling": {
+          "R": 0.654,
+          "ovr": 74,
+          "reliability": 0.524
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.155,
+          "ovr": 43,
+          "reliability": 0.745
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.77,
+        "acceleration_yps2": 15.02,
+        "speed_source": "combine",
+        "agility": {
+          "R": -0.739,
+          "ovr": 23,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.006,
+          "ovr": 50,
+          "reliability": 1.0
+        },
+        "mass_kg": 124.7,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 136.6,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0035000",
+      "pfr_id": "BellQu00",
+      "name": "Quinton Bell",
+      "team": "MIA",
+      "position": "OLB",
+      "games_started": 3,
+      "samples": {
+        "def_db_snaps": 122,
+        "def_run_snaps": 121,
+        "def_pressures": 2,
+        "def_sacks": 1
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -1.208,
+          "ovr": 11,
+          "reliability": 0.292
+        },
+        "run_defense": {
+          "R": 0.975,
+          "ovr": 83,
+          "reliability": 0.208
+        },
+        "block_shedding": {
+          "R": 1.079,
+          "ovr": 85,
+          "reliability": 0.377
+        },
+        "finishing": {
+          "R": 0.394,
+          "ovr": 65,
+          "reliability": 0.032
+        },
+        "tackling": {
+          "R": -0.292,
+          "ovr": 38,
+          "reliability": 0.286
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.979,
+          "ovr": 16,
+          "reliability": 0.182
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.77,
+        "acceleration_yps2": 15.03,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.475,
+          "ovr": 31,
+          "reliability": 0.6
+        },
+        "mass_kg": 114.8,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 135.4,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0033283",
+      "pfr_id": "BowsTy00",
+      "name": "Tyus Bowser",
+      "team": "MIA",
+      "position": "OLB",
+      "games_started": 5,
+      "samples": {
+        "def_db_snaps": 154,
+        "def_run_snaps": 104,
+        "def_pressures": 3,
+        "def_sacks": 0
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -1.234,
+          "ovr": 11,
+          "reliability": 0.341
+        },
+        "run_defense": {
+          "R": -1.168,
+          "ovr": 12,
+          "reliability": 0.188
+        },
+        "block_shedding": {
+          "R": -1.449,
+          "ovr": 7,
+          "reliability": 0.342
+        },
+        "finishing": {
+          "R": -0.548,
+          "ovr": 29,
+          "reliability": 0.048
+        },
+        "tackling": {
+          "R": 0.137,
+          "ovr": 55,
+          "reliability": 0.231
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.881,
+          "ovr": 19,
+          "reliability": 0.588
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.87,
+        "acceleration_yps2": 15.19,
+        "speed_source": "combine",
+        "agility": {
+          "R": 1.183,
+          "ovr": 87,
+          "reliability": 0.5
+        },
+        "strength": {
+          "R": -1.406,
+          "ovr": 8,
+          "reliability": 1.0
+        },
+        "mass_kg": 108.9,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 137.2,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0035272",
+      "pfr_id": "VanGAn00",
+      "name": "Andrew Van Ginkel",
+      "team": "MIN",
+      "position": "OLB",
+      "games_started": 17,
+      "samples": {
+        "def_db_snaps": 587,
+        "def_run_snaps": 283,
+        "def_pressures": 27,
+        "def_sacks": 11
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -0.314,
+          "ovr": 37,
+          "reliability": 0.658
+        },
+        "run_defense": {
+          "R": 0.179,
+          "ovr": 57,
+          "reliability": 0.336
+        },
+        "block_shedding": {
+          "R": -0.342,
+          "ovr": 36,
+          "reliability": 0.586
+        },
+        "finishing": {
+          "R": 1.86,
+          "ovr": 96,
+          "reliability": 0.31
+        },
+        "tackling": {
+          "R": 1.084,
+          "ovr": 85,
+          "reliability": 0.677
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.259,
+          "ovr": 39,
+          "reliability": 0.411
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.77,
+        "acceleration_yps2": 15.03,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 1.854,
+          "ovr": 96,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -1.888,
+          "ovr": 3,
+          "reliability": 1.0
+        },
+        "mass_kg": 109.8,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 139.1,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0033046",
+      "pfr_id": "WardJi02",
+      "name": "Jihad Ward",
+      "team": "MIN",
+      "position": "OLB",
+      "games_started": 2,
+      "samples": {
+        "def_db_snaps": 383,
+        "def_run_snaps": 61,
+        "def_pressures": 18,
+        "def_sacks": 1
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 0.275,
+          "ovr": 60,
+          "reliability": 0.558
+        },
+        "run_defense": {
+          "R": -0.511,
+          "ovr": 30,
+          "reliability": 0.127
+        },
+        "block_shedding": {
+          "R": -0.377,
+          "ovr": 35,
+          "reliability": 0.234
+        },
+        "finishing": {
+          "R": -2.471,
+          "ovr": 1,
+          "reliability": 0.231
+        },
+        "tackling": {
+          "R": -0.456,
+          "ovr": 32,
+          "reliability": 0.111
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -1.007,
+          "ovr": 16,
+          "reliability": 0.724
+        }
+      },
+      "physical": {
+        "top_speed_yps": 8.76,
+        "acceleration_yps2": 13.48,
+        "speed_source": "combine",
+        "agility": {
+          "R": -1.64,
+          "ovr": 5,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.538,
+          "ovr": 70,
+          "reliability": 1.0
+        },
+        "mass_kg": 130.2,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 127.4,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0036224",
+      "pfr_id": "GreeJo04",
+      "name": "Jonathan Greenard",
+      "team": "MIN",
+      "position": "OLB",
+      "games_started": 17,
+      "samples": {
+        "def_db_snaps": 591,
+        "def_run_snaps": 281,
+        "def_pressures": 42,
+        "def_sacks": 12
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 1.163,
+          "ovr": 87,
+          "reliability": 0.659
+        },
+        "run_defense": {
+          "R": 0.365,
+          "ovr": 64,
+          "reliability": 0.335
+        },
+        "block_shedding": {
+          "R": 0.604,
+          "ovr": 72,
+          "reliability": 0.584
+        },
+        "finishing": {
+          "R": -0.187,
+          "ovr": 42,
+          "reliability": 0.412
+        },
+        "tackling": {
+          "R": -0.794,
+          "ovr": 21,
+          "reliability": 0.63
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 0.573,
+          "ovr": 71,
+          "reliability": 0.787
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.48,
+        "acceleration_yps2": 14.58,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.324,
+          "ovr": 62,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.419,
+          "ovr": 33,
+          "reliability": 1.0
+        },
+        "mass_kg": 117.5,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 130.2,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0037007",
+      "pfr_id": "JonePa00",
+      "name": "Patrick Jones II",
+      "team": "MIN",
+      "position": "OLB",
+      "games_started": 1,
+      "samples": {
+        "def_db_snaps": 329,
+        "def_run_snaps": 109,
+        "def_pressures": 17,
+        "def_sacks": 7
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 0.197,
+          "ovr": 57,
+          "reliability": 0.521
+        },
+        "run_defense": {
+          "R": 3.117,
+          "ovr": 99,
+          "reliability": 0.194
+        },
+        "block_shedding": {
+          "R": 2.498,
+          "ovr": 98,
+          "reliability": 0.353
+        },
+        "finishing": {
+          "R": 1.211,
+          "ovr": 88,
+          "reliability": 0.221
+        },
+        "tackling": {
+          "R": -0.44,
+          "ovr": 33,
+          "reliability": 0.444
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.149,
+          "ovr": 44,
+          "reliability": 0.701
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.52,
+        "acceleration_yps2": 14.65,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.375,
+          "ovr": 35,
+          "reliability": 1.0
+        },
+        "mass_kg": 117.9,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 132.6,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0036193",
+      "pfr_id": "JennAn00",
+      "name": "Anfernee Jennings",
+      "team": "NE",
+      "position": "OLB",
+      "games_started": 16,
+      "samples": {
+        "def_db_snaps": 401,
+        "def_run_snaps": 393,
+        "def_pressures": 14,
+        "def_sacks": 2
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -1.398,
+          "ovr": 8,
+          "reliability": 0.569
+        },
+        "run_defense": {
+          "R": 0.758,
+          "ovr": 77,
+          "reliability": 0.389
+        },
+        "block_shedding": {
+          "R": 1.919,
+          "ovr": 96,
+          "reliability": 0.663
+        },
+        "finishing": {
+          "R": -0.95,
+          "ovr": 17,
+          "reliability": 0.189
+        },
+        "tackling": {
+          "R": 1.076,
+          "ovr": 85,
+          "reliability": 0.636
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -1.132,
+          "ovr": 13,
+          "reliability": 0.356
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.77,
+        "acceleration_yps2": 15.03,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.209,
+          "ovr": 41,
+          "reliability": 0.6
+        },
+        "mass_kg": 117.5,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 134.1,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0033947",
+      "pfr_id": "WiseDe00",
+      "name": "Deatrich Wise",
+      "team": "NE",
+      "position": "DE",
+      "games_started": 5,
+      "samples": {
+        "def_db_snaps": 251,
+        "def_run_snaps": 140,
+        "def_pressures": 12,
+        "def_sacks": 5
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -0.18,
+          "ovr": 42,
+          "reliability": 0.455
+        },
+        "run_defense": {
+          "R": 0.473,
+          "ovr": 68,
+          "reliability": 0.228
+        },
+        "block_shedding": {
+          "R": -0.094,
+          "ovr": 46,
+          "reliability": 0.412
+        },
+        "finishing": {
+          "R": 0.976,
+          "ovr": 83,
+          "reliability": 0.167
+        },
+        "tackling": {
+          "R": 1.16,
+          "ovr": 87,
+          "reliability": 0.298
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.879,
+          "ovr": 19,
+          "reliability": 0.66
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.17,
+        "acceleration_yps2": 14.11,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.291,
+          "ovr": 61,
+          "reliability": 1.0
+        },
+        "mass_kg": 124.7,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 135.4,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0039148",
+      "pfr_id": null,
+      "name": "Keion White",
+      "team": "NE",
+      "position": "DE",
+      "games_started": 13,
+      "samples": {
+        "def_db_snaps": 457,
+        "def_run_snaps": 328,
+        "def_pressures": 28,
+        "def_sacks": 5
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 0.164,
+          "ovr": 56,
+          "reliability": 0.601
+        },
+        "run_defense": {
+          "R": -0.823,
+          "ovr": 20,
+          "reliability": 0.36
+        },
+        "block_shedding": {
+          "R": -0.143,
+          "ovr": 44,
+          "reliability": 0.621
+        },
+        "finishing": {
+          "R": -1.669,
+          "ovr": 5,
+          "reliability": 0.318
+        },
+        "tackling": {
+          "R": 0.396,
+          "ovr": 65,
+          "reliability": 0.6
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 0.125,
+          "ovr": 54,
+          "reliability": 0.375
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.77,
+        "acceleration_yps2": 15.03,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 1.921,
+          "ovr": 96,
+          "reliability": 1.0
+        },
+        "mass_kg": 129.7,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 136.4,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0027962",
+      "pfr_id": "JordCa00",
+      "name": "Cameron Jordan",
+      "team": "NO",
+      "position": "DE",
+      "games_started": 17,
+      "samples": {
+        "def_db_snaps": 338,
+        "def_run_snaps": 208,
+        "def_pressures": 12,
+        "def_sacks": 4
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -1.547,
+          "ovr": 6,
+          "reliability": 0.528
+        },
+        "run_defense": {
+          "R": -1.259,
+          "ovr": 10,
+          "reliability": 0.287
+        },
+        "block_shedding": {
+          "R": 0.027,
+          "ovr": 51,
+          "reliability": 0.51
+        },
+        "finishing": {
+          "R": 0.346,
+          "ovr": 63,
+          "reliability": 0.167
+        },
+        "tackling": {
+          "R": 1.299,
+          "ovr": 89,
+          "reliability": 0.333
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -2.088,
+          "ovr": 2,
+          "reliability": 0.705
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.08,
+        "acceleration_yps2": 13.97,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.344,
+          "ovr": 63,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 1.252,
+          "ovr": 89,
+          "reliability": 1.0
+        },
+        "mass_kg": 130.2,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 132.1,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0035402",
+      "pfr_id": "GranCa01",
+      "name": "Carl Granderson",
+      "team": "NO",
+      "position": "DE",
+      "games_started": 17,
+      "samples": {
+        "def_db_snaps": 518,
+        "def_run_snaps": 268,
+        "def_pressures": 32,
+        "def_sacks": 5
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -0.11,
+          "ovr": 45,
+          "reliability": 0.63
+        },
+        "run_defense": {
+          "R": 0.682,
+          "ovr": 74,
+          "reliability": 0.327
+        },
+        "block_shedding": {
+          "R": 1.921,
+          "ovr": 96,
+          "reliability": 0.573
+        },
+        "finishing": {
+          "R": -1.939,
+          "ovr": 3,
+          "reliability": 0.348
+        },
+        "tackling": {
+          "R": -1.073,
+          "ovr": 14,
+          "reliability": 0.608
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.23,
+          "ovr": 41,
+          "reliability": 0.769
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.66,
+        "acceleration_yps2": 14.86,
+        "speed_source": "combine",
+        "agility": {
+          "R": -0.798,
+          "ovr": 21,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.12,
+          "ovr": 45,
+          "reliability": 0.6
+        },
+        "mass_kg": 118.4,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 137.4,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0036552",
+      "pfr_id": "OjulAz00",
+      "name": "Azeez Ojulari",
+      "team": "NYG",
+      "position": "DE",
+      "games_started": 5,
+      "samples": {
+        "def_db_snaps": 195,
+        "def_run_snaps": 178,
+        "def_pressures": 10,
+        "def_sacks": 6
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 0.214,
+          "ovr": 58,
+          "reliability": 0.395
+        },
+        "run_defense": {
+          "R": -0.023,
+          "ovr": 49,
+          "reliability": 0.263
+        },
+        "block_shedding": {
+          "R": 0.027,
+          "ovr": 51,
+          "reliability": 0.471
+        },
+        "finishing": {
+          "R": 2.041,
+          "ovr": 97,
+          "reliability": 0.143
+        },
+        "tackling": {
+          "R": -2.43,
+          "ovr": 1,
+          "reliability": 0.412
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 0.5,
+          "ovr": 68,
+          "reliability": 0.622
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.05,
+        "acceleration_yps2": 15.46,
+        "speed_source": "combine",
+        "agility": {
+          "R": -0.039,
+          "ovr": 48,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.248,
+          "ovr": 40,
+          "reliability": 1.0
+        },
+        "mass_kg": 113.4,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 129.8,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0037611",
+      "pfr_id": "ThibKa00",
+      "name": "Kayvon Thibodeaux",
+      "team": "NYG",
+      "position": "OLB",
+      "games_started": 12,
+      "samples": {
+        "def_db_snaps": 340,
+        "def_run_snaps": 215,
+        "def_pressures": 18,
+        "def_sacks": 5
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -0.078,
+          "ovr": 46,
+          "reliability": 0.529
+        },
+        "run_defense": {
+          "R": -0.756,
+          "ovr": 22,
+          "reliability": 0.292
+        },
+        "block_shedding": {
+          "R": -0.928,
+          "ovr": 17,
+          "reliability": 0.518
+        },
+        "finishing": {
+          "R": 0.148,
+          "ovr": 55,
+          "reliability": 0.231
+        },
+        "tackling": {
+          "R": -0.005,
+          "ovr": 49,
+          "reliability": 0.429
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 0.419,
+          "ovr": 66,
+          "reliability": 0.706
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.18,
+        "acceleration_yps2": 15.66,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.105,
+          "ovr": 45,
+          "reliability": 1.0
+        },
+        "mass_kg": 113.4,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 136.8,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0033875",
+      "pfr_id": "ReddHa00",
+      "name": "Haason Reddick",
+      "team": "NYJ",
+      "position": "OLB",
+      "games_started": 2,
+      "samples": {
+        "def_db_snaps": 243,
+        "def_run_snaps": 125,
+        "def_pressures": 7,
+        "def_sacks": 1
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -0.905,
+          "ovr": 18,
+          "reliability": 0.447
+        },
+        "run_defense": {
+          "R": -0.665,
+          "ovr": 25,
+          "reliability": 0.212
+        },
+        "block_shedding": {
+          "R": -0.372,
+          "ovr": 35,
+          "reliability": 0.385
+        },
+        "finishing": {
+          "R": -0.648,
+          "ovr": 26,
+          "reliability": 0.104
+        },
+        "tackling": {
+          "R": -0.369,
+          "ovr": 35,
+          "reliability": 0.273
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.299,
+          "ovr": 38,
+          "reliability": 0.655
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.13,
+        "acceleration_yps2": 15.59,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.499,
+          "ovr": 68,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -1.2,
+          "ovr": 11,
+          "reliability": 1.0
+        },
+        "mass_kg": 106.6,
+        "height_in": 73.0,
+        "standing_reach_in": 97.1,
+        "max_catch_height_in": 133.6,
+        "catch_radius_yd": 1.39
+      }
+    },
+    {
+      "gsis_id": "00-0037663",
+      "pfr_id": "JohnJe07",
+      "name": "Jermaine Johnson II",
+      "team": "NYJ",
+      "position": "OLB",
+      "games_started": 2,
+      "samples": {
+        "def_db_snaps": 42,
+        "def_run_snaps": 34,
+        "def_pressures": 1,
+        "def_sacks": 0
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -0.518,
+          "ovr": 30,
+          "reliability": 0.125
+        },
+        "run_defense": {
+          "R": -0.033,
+          "ovr": 48,
+          "reliability": 0.078
+        },
+        "block_shedding": {
+          "R": -0.12,
+          "ovr": 45,
+          "reliability": 0.145
+        },
+        "finishing": {
+          "R": -0.121,
+          "ovr": 45,
+          "reliability": 0.016
+        },
+        "tackling": {
+          "R": -0.456,
+          "ovr": 32,
+          "reliability": 0.111
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 0.065,
+          "ovr": 52,
+          "reliability": 0.453
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.18,
+        "acceleration_yps2": 15.66,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.165,
+          "ovr": 43,
+          "reliability": 0.6
+        },
+        "mass_kg": 117.9,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 134.4,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0038107",
+      "pfr_id": "ClemMi03",
+      "name": "Micheal Clemons",
+      "team": "NYJ",
+      "position": "DE",
+      "games_started": 17,
+      "samples": {
+        "def_db_snaps": 309,
+        "def_run_snaps": 271,
+        "def_pressures": 14,
+        "def_sacks": 4
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -0.584,
+          "ovr": 28,
+          "reliability": 0.506
+        },
+        "run_defense": {
+          "R": -0.32,
+          "ovr": 37,
+          "reliability": 0.329
+        },
+        "block_shedding": {
+          "R": -1.142,
+          "ovr": 13,
+          "reliability": 0.575
+        },
+        "finishing": {
+          "R": 0.277,
+          "ovr": 60,
+          "reliability": 0.189
+        },
+        "tackling": {
+          "R": -0.44,
+          "ovr": 33,
+          "reliability": 0.444
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.477,
+          "ovr": 31,
+          "reliability": 0.316
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.77,
+        "acceleration_yps2": 15.03,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.354,
+          "ovr": 63,
+          "reliability": 1.0
+        },
+        "mass_kg": 122.5,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 136.8,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0039142",
+      "pfr_id": "McDoWi00",
+      "name": "Will McDonald IV",
+      "team": "NYJ",
+      "position": "OLB",
+      "games_started": 15,
+      "samples": {
+        "def_db_snaps": 437,
+        "def_run_snaps": 264,
+        "def_pressures": 38,
+        "def_sacks": 10
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 1.936,
+          "ovr": 96,
+          "reliability": 0.59
+        },
+        "run_defense": {
+          "R": -0.148,
+          "ovr": 44,
+          "reliability": 0.325
+        },
+        "block_shedding": {
+          "R": -2.409,
+          "ovr": 1,
+          "reliability": 0.569
+        },
+        "finishing": {
+          "R": -0.335,
+          "ovr": 36,
+          "reliability": 0.388
+        },
+        "tackling": {
+          "R": -1.055,
+          "ovr": 14,
+          "reliability": 0.437
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 1.551,
+          "ovr": 93,
+          "reliability": 0.369
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.77,
+        "acceleration_yps2": 15.03,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -1.23,
+          "ovr": 11,
+          "reliability": 0.6
+        },
+        "mass_kg": 107.0,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 135.4,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0027865",
+      "pfr_id": "GrahBr99",
+      "name": "Brandon Graham",
+      "team": "PHI",
+      "position": "DE",
+      "games_started": 1,
+      "samples": {
+        "def_db_snaps": 173,
+        "def_run_snaps": 122,
+        "def_pressures": 12,
+        "def_sacks": 3
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 0.615,
+          "ovr": 72,
+          "reliability": 0.367
+        },
+        "run_defense": {
+          "R": 1.207,
+          "ovr": 88,
+          "reliability": 0.209
+        },
+        "block_shedding": {
+          "R": 0.231,
+          "ovr": 59,
+          "reliability": 0.379
+        },
+        "finishing": {
+          "R": 0.031,
+          "ovr": 51,
+          "reliability": 0.167
+        },
+        "tackling": {
+          "R": -2.176,
+          "ovr": 1,
+          "reliability": 0.31
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.417,
+          "ovr": 33,
+          "reliability": 0.604
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.02,
+        "acceleration_yps2": 13.88,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 1.131,
+          "ovr": 86,
+          "reliability": 1.0
+        },
+        "mass_kg": 120.2,
+        "height_in": 74.0,
+        "standing_reach_in": 98.4,
+        "max_catch_height_in": 132.8,
+        "catch_radius_yd": 1.4
+      }
+    },
+    {
+      "gsis_id": "00-0036151",
+      "pfr_id": null,
+      "name": "Bryce Huff",
+      "team": "PHI",
+      "position": "DE",
+      "games_started": 6,
+      "samples": {
+        "def_db_snaps": 178,
+        "def_run_snaps": 93,
+        "def_pressures": 8,
+        "def_sacks": 2
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -0.254,
+          "ovr": 40,
+          "reliability": 0.374
+        },
+        "run_defense": {
+          "R": -0.404,
+          "ovr": 34,
+          "reliability": 0.174
+        },
+        "block_shedding": {
+          "R": -0.677,
+          "ovr": 25,
+          "reliability": 0.317
+        },
+        "finishing": {
+          "R": 0.163,
+          "ovr": 56,
+          "reliability": 0.118
+        },
+        "tackling": {
+          "R": -1.083,
+          "ovr": 14,
+          "reliability": 0.273
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.211,
+          "ovr": 41,
+          "reliability": 0.234
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.77,
+        "acceleration_yps2": 15.03,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.387,
+          "ovr": 35,
+          "reliability": 0.6
+        },
+        "mass_kg": 115.7,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 134.1,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0033880",
+      "pfr_id": "HarrCh03",
+      "name": "Charles Harris",
+      "team": "PHI",
+      "position": "DE",
+      "games_started": 6,
+      "samples": {
+        "def_db_snaps": 254,
+        "def_run_snaps": 195,
+        "def_pressures": 8,
+        "def_sacks": 3
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -1.484,
+          "ovr": 7,
+          "reliability": 0.458
+        },
+        "run_defense": {
+          "R": -0.653,
+          "ovr": 25,
+          "reliability": 0.277
+        },
+        "block_shedding": {
+          "R": -1.126,
+          "ovr": 13,
+          "reliability": 0.494
+        },
+        "finishing": {
+          "R": 0.497,
+          "ovr": 68,
+          "reliability": 0.118
+        },
+        "tackling": {
+          "R": -1.434,
+          "ovr": 8,
+          "reliability": 0.394
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -1.592,
+          "ovr": 6,
+          "reliability": 0.661
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.45,
+        "acceleration_yps2": 14.54,
+        "speed_source": "combine",
+        "agility": {
+          "R": -0.921,
+          "ovr": 18,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.962,
+          "ovr": 17,
+          "reliability": 1.0
+        },
+        "mass_kg": 113.4,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 131.8,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0039740",
+      "pfr_id": "HuntJa02",
+      "name": "Jalyx Hunt",
+      "team": "PHI",
+      "position": "OLB",
+      "games_started": 1,
+      "samples": {
+        "def_db_snaps": 133,
+        "def_run_snaps": 99,
+        "def_pressures": 5,
+        "def_sacks": 1
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -0.71,
+          "ovr": 24,
+          "reliability": 0.309
+        },
+        "run_defense": {
+          "R": 0.184,
+          "ovr": 57,
+          "reliability": 0.182
+        },
+        "block_shedding": {
+          "R": -0.188,
+          "ovr": 42,
+          "reliability": 0.331
+        },
+        "finishing": {
+          "R": 0.099,
+          "ovr": 53,
+          "reliability": 0.077
+        },
+        "tackling": {
+          "R": 0.278,
+          "ovr": 60,
+          "reliability": 0.259
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.578,
+          "ovr": 28,
+          "reliability": 0.193
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.77,
+        "acceleration_yps2": 15.03,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.697,
+          "ovr": 24,
+          "reliability": 0.6
+        },
+        "mass_kg": 112.5,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 134.1,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0034381",
+      "pfr_id": "SweaJo00",
+      "name": "Josh Sweat",
+      "team": "PHI",
+      "position": "OLB",
+      "games_started": 15,
+      "samples": {
+        "def_db_snaps": 417,
+        "def_run_snaps": 175,
+        "def_pressures": 16,
+        "def_sacks": 8
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -0.396,
+          "ovr": 34,
+          "reliability": 0.579
+        },
+        "run_defense": {
+          "R": -0.396,
+          "ovr": 34,
+          "reliability": 0.261
+        },
+        "block_shedding": {
+          "R": -0.398,
+          "ovr": 34,
+          "reliability": 0.467
+        },
+        "finishing": {
+          "R": 2.003,
+          "ovr": 97,
+          "reliability": 0.211
+        },
+        "tackling": {
+          "R": 1.076,
+          "ovr": 85,
+          "reliability": 0.42
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 0.322,
+          "ovr": 62,
+          "reliability": 0.737
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.31,
+        "acceleration_yps2": 15.86,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.4,
+          "ovr": 65,
+          "reliability": 0.5
+        },
+        "strength": {
+          "R": -0.475,
+          "ovr": 31,
+          "reliability": 0.6
+        },
+        "mass_kg": 114.8,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 141.9,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0039013",
+      "pfr_id": "SmitNo02",
+      "name": "Nolan Smith",
+      "team": "PHI",
+      "position": "OLB",
+      "games_started": 10,
+      "samples": {
+        "def_db_snaps": 306,
+        "def_run_snaps": 216,
+        "def_pressures": 15,
+        "def_sacks": 6
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -0.154,
+          "ovr": 43,
+          "reliability": 0.504
+        },
+        "run_defense": {
+          "R": -0.524,
+          "ovr": 30,
+          "reliability": 0.293
+        },
+        "block_shedding": {
+          "R": -1.153,
+          "ovr": 12,
+          "reliability": 0.519
+        },
+        "finishing": {
+          "R": 1.303,
+          "ovr": 89,
+          "reliability": 0.2
+        },
+        "tackling": {
+          "R": 1.374,
+          "ovr": 91,
+          "reliability": 0.481
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 0.982,
+          "ovr": 83,
+          "reliability": 0.69
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.69,
+        "acceleration_yps2": 16.45,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -1.275,
+          "ovr": 10,
+          "reliability": 0.6
+        },
+        "mass_kg": 106.6,
+        "height_in": 74.0,
+        "standing_reach_in": 98.4,
+        "max_catch_height_in": 139.9,
+        "catch_radius_yd": 1.4
+      }
+    },
+    {
+      "gsis_id": "00-0036333",
+      "pfr_id": "HighAl02",
+      "name": "Alex Highsmith",
+      "team": "PIT",
+      "position": "OLB",
+      "games_started": 11,
+      "samples": {
+        "def_db_snaps": 307,
+        "def_run_snaps": 188,
+        "def_pressures": 18,
+        "def_sacks": 6
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 0.956,
+          "ovr": 82,
+          "reliability": 0.505
+        },
+        "run_defense": {
+          "R": 1.137,
+          "ovr": 86,
+          "reliability": 0.272
+        },
+        "block_shedding": {
+          "R": 1.475,
+          "ovr": 92,
+          "reliability": 0.485
+        },
+        "finishing": {
+          "R": 0.439,
+          "ovr": 66,
+          "reliability": 0.231
+        },
+        "tackling": {
+          "R": 1.986,
+          "ovr": 97,
+          "reliability": 0.506
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 0.887,
+          "ovr": 80,
+          "reliability": 0.69
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.88,
+        "acceleration_yps2": 15.19,
+        "speed_source": "combine",
+        "agility": {
+          "R": -0.033,
+          "ovr": 48,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.964,
+          "ovr": 17,
+          "reliability": 0.6
+        },
+        "mass_kg": 109.8,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 134.1,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0037179",
+      "pfr_id": null,
+      "name": "Jeremiah Moon",
+      "team": "PIT",
+      "position": "OLB",
+      "games_started": 1,
+      "samples": {
+        "def_db_snaps": 66,
+        "def_run_snaps": 40,
+        "def_pressures": 0,
+        "def_sacks": 0
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -1.075,
+          "ovr": 14,
+          "reliability": 0.183
+        },
+        "run_defense": {
+          "R": -0.93,
+          "ovr": 17,
+          "reliability": 0.09
+        },
+        "block_shedding": {
+          "R": -1.003,
+          "ovr": 16,
+          "reliability": 0.167
+        },
+        "finishing": {
+          "R": 0.103,
+          "ovr": 54,
+          "reliability": 0.0
+        },
+        "tackling": {
+          "R": 0.252,
+          "ovr": 59,
+          "reliability": 0.07
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.921,
+          "ovr": 18,
+          "reliability": 0.49
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.73,
+        "acceleration_yps2": 14.97,
+        "speed_source": "combine",
+        "agility": {
+          "R": -0.524,
+          "ovr": 30,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.831,
+          "ovr": 20,
+          "reliability": 0.6
+        },
+        "mass_kg": 111.1,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 142.9,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0038577",
+      "pfr_id": null,
+      "name": "Nick Herbig",
+      "team": "PIT",
+      "position": "OLB",
+      "games_started": 5,
+      "samples": {
+        "def_db_snaps": 242,
+        "def_run_snaps": 146,
+        "def_pressures": 16,
+        "def_sacks": 5
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 0.424,
+          "ovr": 66,
+          "reliability": 0.446
+        },
+        "run_defense": {
+          "R": -0.591,
+          "ovr": 27,
+          "reliability": 0.234
+        },
+        "block_shedding": {
+          "R": -0.707,
+          "ovr": 24,
+          "reliability": 0.422
+        },
+        "finishing": {
+          "R": 0.509,
+          "ovr": 69,
+          "reliability": 0.211
+        },
+        "tackling": {
+          "R": 0.699,
+          "ovr": 75,
+          "reliability": 0.344
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 0.608,
+          "ovr": 72,
+          "reliability": 0.654
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.0,
+        "acceleration_yps2": 15.38,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -1.412,
+          "ovr": 8,
+          "reliability": 1.0
+        },
+        "mass_kg": 103.0,
+        "height_in": 74.0,
+        "standing_reach_in": 98.4,
+        "max_catch_height_in": 132.8,
+        "catch_radius_yd": 1.4
+      }
+    },
+    {
+      "gsis_id": "00-0031935",
+      "pfr_id": "SmitPr00",
+      "name": "Preston Smith",
+      "team": "PIT",
+      "position": "DE",
+      "games_started": 9,
+      "samples": {
+        "def_db_snaps": 267,
+        "def_run_snaps": 172,
+        "def_pressures": 13,
+        "def_sacks": 4
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -0.679,
+          "ovr": 25,
+          "reliability": 0.47
+        },
+        "run_defense": {
+          "R": 0.148,
+          "ovr": 55,
+          "reliability": 0.258
+        },
+        "block_shedding": {
+          "R": -0.593,
+          "ovr": 27,
+          "reliability": 0.462
+        },
+        "finishing": {
+          "R": 0.466,
+          "ovr": 67,
+          "reliability": 0.178
+        },
+        "tackling": {
+          "R": 0.556,
+          "ovr": 70,
+          "reliability": 0.429
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.992,
+          "ovr": 16,
+          "reliability": 0.669
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.41,
+        "acceleration_yps2": 14.47,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.752,
+          "ovr": 77,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.132,
+          "ovr": 55,
+          "reliability": 1.0
+        },
+        "mass_kg": 120.2,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 136.4,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0033886",
+      "pfr_id": "WattT.00",
+      "name": "T.J. Watt",
+      "team": "PIT",
+      "position": "OLB",
+      "games_started": 17,
+      "samples": {
+        "def_db_snaps": 567,
+        "def_run_snaps": 326,
+        "def_pressures": 31,
+        "def_sacks": 11
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 0.614,
+          "ovr": 72,
+          "reliability": 0.65
+        },
+        "run_defense": {
+          "R": 0.43,
+          "ovr": 66,
+          "reliability": 0.359
+        },
+        "block_shedding": {
+          "R": 0.554,
+          "ovr": 70,
+          "reliability": 0.62
+        },
+        "finishing": {
+          "R": 1.182,
+          "ovr": 87,
+          "reliability": 0.341
+        },
+        "tackling": {
+          "R": 1.096,
+          "ovr": 85,
+          "reliability": 0.588
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 0.416,
+          "ovr": 65,
+          "reliability": 0.781
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.71,
+        "acceleration_yps2": 14.94,
+        "speed_source": "combine",
+        "agility": {
+          "R": 2.159,
+          "ovr": 97,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.873,
+          "ovr": 19,
+          "reliability": 1.0
+        },
+        "mass_kg": 114.3,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 138.1,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0038133",
+      "pfr_id": "MafeBo00",
+      "name": "Boye Mafe",
+      "team": "SEA",
+      "position": "OLB",
+      "games_started": 11,
+      "samples": {
+        "def_db_snaps": 377,
+        "def_run_snaps": 191,
+        "def_pressures": 19,
+        "def_sacks": 6
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -0.149,
+          "ovr": 44,
+          "reliability": 0.555
+        },
+        "run_defense": {
+          "R": -0.691,
+          "ovr": 24,
+          "reliability": 0.274
+        },
+        "block_shedding": {
+          "R": -0.623,
+          "ovr": 26,
+          "reliability": 0.488
+        },
+        "finishing": {
+          "R": 0.262,
+          "ovr": 60,
+          "reliability": 0.241
+        },
+        "tackling": {
+          "R": -0.155,
+          "ovr": 43,
+          "reliability": 0.481
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 0.521,
+          "ovr": 69,
+          "reliability": 0.722
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.31,
+        "acceleration_yps2": 15.86,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.057,
+          "ovr": 52,
+          "reliability": 0.6
+        },
+        "mass_kg": 120.2,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 139.1,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0039047",
+      "pfr_id": null,
+      "name": "Derick Hall",
+      "team": "SEA",
+      "position": "OLB",
+      "games_started": 14,
+      "samples": {
+        "def_db_snaps": 385,
+        "def_run_snaps": 249,
+        "def_pressures": 29,
+        "def_sacks": 8
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 1.408,
+          "ovr": 91,
+          "reliability": 0.56
+        },
+        "run_defense": {
+          "R": -1.41,
+          "ovr": 8,
+          "reliability": 0.316
+        },
+        "block_shedding": {
+          "R": -1.502,
+          "ovr": 7,
+          "reliability": 0.555
+        },
+        "finishing": {
+          "R": -0.272,
+          "ovr": 39,
+          "reliability": 0.326
+        },
+        "tackling": {
+          "R": 0.782,
+          "ovr": 78,
+          "reliability": 0.467
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 1.709,
+          "ovr": 95,
+          "reliability": 0.725
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.25,
+        "acceleration_yps2": 15.78,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.342,
+          "ovr": 36,
+          "reliability": 0.6
+        },
+        "mass_kg": 116.1,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 133.2,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0035678",
+      "pfr_id": "JoneDr00",
+      "name": "Dre'Mont Jones",
+      "team": "SEA",
+      "position": "DE",
+      "games_started": 7,
+      "samples": {
+        "def_db_snaps": 362,
+        "def_run_snaps": 215,
+        "def_pressures": 20,
+        "def_sacks": 4
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -0.014,
+          "ovr": 49,
+          "reliability": 0.545
+        },
+        "run_defense": {
+          "R": -1.364,
+          "ovr": 9,
+          "reliability": 0.292
+        },
+        "block_shedding": {
+          "R": -0.928,
+          "ovr": 17,
+          "reliability": 0.518
+        },
+        "finishing": {
+          "R": -1.046,
+          "ovr": 15,
+          "reliability": 0.25
+        },
+        "tackling": {
+          "R": 0.295,
+          "ovr": 61,
+          "reliability": 0.385
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -1.014,
+          "ovr": 15,
+          "reliability": 0.715
+        }
+      },
+      "physical": {
+        "top_speed_yps": 8.95,
+        "acceleration_yps2": 13.77,
+        "speed_source": "combine",
+        "agility": {
+          "R": -2.043,
+          "ovr": 2,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.768,
+          "ovr": 77,
+          "reliability": 0.6
+        },
+        "mass_kg": 127.5,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 131.2,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0032387",
+      "pfr_id": "ReedJa02",
+      "name": "Jarran Reed",
+      "team": "SEA",
+      "position": "NT",
+      "games_started": 8,
+      "samples": {
+        "def_db_snaps": 392,
+        "def_run_snaps": 241,
+        "def_pressures": 19,
+        "def_sacks": 4
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 0.003,
+          "ovr": 50,
+          "reliability": 0.564
+        },
+        "run_defense": {
+          "R": 1.37,
+          "ovr": 91,
+          "reliability": 0.31
+        },
+        "block_shedding": {
+          "R": 0.992,
+          "ovr": 83,
+          "reliability": 0.546
+        },
+        "finishing": {
+          "R": -0.6,
+          "ovr": 27,
+          "reliability": 0.241
+        },
+        "tackling": {
+          "R": 1.644,
+          "ovr": 94,
+          "reliability": 0.535
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -1.606,
+          "ovr": 5,
+          "reliability": 0.728
+        }
+      },
+      "physical": {
+        "top_speed_yps": 8.45,
+        "acceleration_yps2": 12.99,
+        "speed_source": "combine",
+        "agility": {
+          "R": -3.196,
+          "ovr": 0,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 1.878,
+          "ovr": 96,
+          "reliability": 0.6
+        },
+        "mass_kg": 138.8,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 130.8,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0032667",
+      "pfr_id": null,
+      "name": "Roy Robertson-Harris",
+      "team": "SEA",
+      "position": "DT",
+      "games_started": 2,
+      "samples": {
+        "def_db_snaps": 214,
+        "def_run_snaps": 156,
+        "def_pressures": 7,
+        "def_sacks": 2
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -0.589,
+          "ovr": 28,
+          "reliability": 0.417
+        },
+        "run_defense": {
+          "R": -0.471,
+          "ovr": 32,
+          "reliability": 0.244
+        },
+        "block_shedding": {
+          "R": -0.105,
+          "ovr": 45,
+          "reliability": 0.438
+        },
+        "finishing": {
+          "R": 0.029,
+          "ovr": 51,
+          "reliability": 0.104
+        },
+        "tackling": {
+          "R": -2.128,
+          "ovr": 2,
+          "reliability": 0.231
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.481,
+          "ovr": 31,
+          "reliability": 0.261
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.77,
+        "acceleration_yps2": 15.03,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 1.345,
+          "ovr": 90,
+          "reliability": 0.6
+        },
+        "mass_kg": 133.4,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 136.8,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0034350",
+      "pfr_id": "NwosUc00",
+      "name": "Uchenna Nwosu",
+      "team": "SEA",
+      "position": "OLB",
+      "games_started": 2,
+      "samples": {
+        "def_db_snaps": 123,
+        "def_run_snaps": 60,
+        "def_pressures": 6,
+        "def_sacks": 1
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 0.055,
+          "ovr": 52,
+          "reliability": 0.293
+        },
+        "run_defense": {
+          "R": 0.969,
+          "ovr": 83,
+          "reliability": 0.125
+        },
+        "block_shedding": {
+          "R": 1.009,
+          "ovr": 84,
+          "reliability": 0.231
+        },
+        "finishing": {
+          "R": -0.452,
+          "ovr": 32,
+          "reliability": 0.091
+        },
+        "tackling": {
+          "R": 0.345,
+          "ovr": 63,
+          "reliability": 0.273
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 0.311,
+          "ovr": 62,
+          "reliability": 0.558
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.0,
+        "acceleration_yps2": 15.38,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -1.06,
+          "ovr": 14,
+          "reliability": 1.0
+        },
+        "mass_kg": 113.9,
+        "height_in": 74.0,
+        "standing_reach_in": 98.4,
+        "max_catch_height_in": 130.4,
+        "catch_radius_yd": 1.4
+      }
+    },
+    {
+      "gsis_id": "00-0033072",
+      "pfr_id": "FloyLe00",
+      "name": "Leonard Floyd",
+      "team": "SF",
+      "position": "DE",
+      "games_started": 17,
+      "samples": {
+        "def_db_snaps": 366,
+        "def_run_snaps": 216,
+        "def_pressures": 21,
+        "def_sacks": 8
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 0.189,
+          "ovr": 57,
+          "reliability": 0.547
+        },
+        "run_defense": {
+          "R": -1.038,
+          "ovr": 15,
+          "reliability": 0.293
+        },
+        "block_shedding": {
+          "R": -0.727,
+          "ovr": 23,
+          "reliability": 0.519
+        },
+        "finishing": {
+          "R": 1.322,
+          "ovr": 90,
+          "reliability": 0.259
+        },
+        "tackling": {
+          "R": -0.804,
+          "ovr": 21,
+          "reliability": 0.518
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 0.085,
+          "ovr": 53,
+          "reliability": 0.717
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.72,
+        "acceleration_yps2": 14.96,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -1.053,
+          "ovr": 14,
+          "reliability": 0.6
+        },
+        "mass_kg": 108.9,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 139.2,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0035717",
+      "pfr_id": "BosaNi00",
+      "name": "Nick Bosa",
+      "team": "SF",
+      "position": "DE",
+      "games_started": 14,
+      "samples": {
+        "def_db_snaps": 408,
+        "def_run_snaps": 261,
+        "def_pressures": 37,
+        "def_sacks": 9
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 2.366,
+          "ovr": 98,
+          "reliability": 0.574
+        },
+        "run_defense": {
+          "R": -0.357,
+          "ovr": 36,
+          "reliability": 0.323
+        },
+        "block_shedding": {
+          "R": -0.654,
+          "ovr": 25,
+          "reliability": 0.566
+        },
+        "finishing": {
+          "R": -0.901,
+          "ovr": 18,
+          "reliability": 0.381
+        },
+        "tackling": {
+          "R": -1.332,
+          "ovr": 9,
+          "reliability": 0.588
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 1.762,
+          "ovr": 95,
+          "reliability": 0.734
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.66,
+        "acceleration_yps2": 14.86,
+        "speed_source": "combine",
+        "agility": {
+          "R": 1.309,
+          "ovr": 90,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.89,
+          "ovr": 81,
+          "reliability": 1.0
+        },
+        "mass_kg": 120.7,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 134.6,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0037602",
+      "pfr_id": "OkuaSa00",
+      "name": "Sam Okuayinonu",
+      "team": "SF",
+      "position": "DE",
+      "games_started": 3,
+      "samples": {
+        "def_db_snaps": 238,
+        "def_run_snaps": 191,
+        "def_pressures": 9,
+        "def_sacks": 3
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -0.818,
+          "ovr": 20,
+          "reliability": 0.442
+        },
+        "run_defense": {
+          "R": 0.819,
+          "ovr": 79,
+          "reliability": 0.274
+        },
+        "block_shedding": {
+          "R": -0.17,
+          "ovr": 43,
+          "reliability": 0.488
+        },
+        "finishing": {
+          "R": 0.293,
+          "ovr": 61,
+          "reliability": 0.13
+        },
+        "tackling": {
+          "R": 0.051,
+          "ovr": 52,
+          "reliability": 0.437
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.665,
+          "ovr": 25,
+          "reliability": 0.277
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.77,
+        "acceleration_yps2": 15.03,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.945,
+          "ovr": 82,
+          "reliability": 0.6
+        },
+        "mass_kg": 129.3,
+        "height_in": 73.0,
+        "standing_reach_in": 97.1,
+        "max_catch_height_in": 131.4,
+        "catch_radius_yd": 1.39
+      }
+    },
+    {
+      "gsis_id": "00-0035254",
+      "pfr_id": "NelsAn01",
+      "name": "Anthony Nelson",
+      "team": "TB",
+      "position": "OLB",
+      "games_started": 6,
+      "samples": {
+        "def_db_snaps": 363,
+        "def_run_snaps": 174,
+        "def_pressures": 20,
+        "def_sacks": 4
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 0.999,
+          "ovr": 83,
+          "reliability": 0.545
+        },
+        "run_defense": {
+          "R": 0.01,
+          "ovr": 50,
+          "reliability": 0.26
+        },
+        "block_shedding": {
+          "R": -0.858,
+          "ovr": 19,
+          "reliability": 0.465
+        },
+        "finishing": {
+          "R": -1.046,
+          "ovr": 15,
+          "reliability": 0.25
+        },
+        "tackling": {
+          "R": 0.355,
+          "ovr": 63,
+          "reliability": 0.481
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 0.579,
+          "ovr": 71,
+          "reliability": 0.716
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.59,
+        "acceleration_yps2": 14.76,
+        "speed_source": "combine",
+        "agility": {
+          "R": 1.29,
+          "ovr": 89,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.413,
+          "ovr": 34,
+          "reliability": 1.0
+        },
+        "mass_kg": 123.4,
+        "height_in": 79.0,
+        "standing_reach_in": 105.1,
+        "max_catch_height_in": 140.6,
+        "catch_radius_yd": 1.47
+      }
+    },
+    {
+      "gsis_id": "00-0036967",
+      "pfr_id": "TryoJo00",
+      "name": "Joe Tryon-Shoyinka",
+      "team": "TB",
+      "position": "OLB",
+      "games_started": 11,
+      "samples": {
+        "def_db_snaps": 347,
+        "def_run_snaps": 166,
+        "def_pressures": 11,
+        "def_sacks": 2
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -1.153,
+          "ovr": 12,
+          "reliability": 0.534
+        },
+        "run_defense": {
+          "R": -0.1,
+          "ovr": 46,
+          "reliability": 0.253
+        },
+        "block_shedding": {
+          "R": -0.99,
+          "ovr": 16,
+          "reliability": 0.454
+        },
+        "finishing": {
+          "R": -0.737,
+          "ovr": 23,
+          "reliability": 0.155
+        },
+        "tackling": {
+          "R": -0.182,
+          "ovr": 42,
+          "reliability": 0.403
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.78,
+          "ovr": 22,
+          "reliability": 0.709
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.9,
+        "acceleration_yps2": 15.23,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.104,
+          "ovr": 54,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.286,
+          "ovr": 38,
+          "reliability": 1.0
+        },
+        "mass_kg": 118.8,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 137.4,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0039068",
+      "pfr_id": "DiabYa00",
+      "name": "Yaya Diaby",
+      "team": "TB",
+      "position": "OLB",
+      "games_started": 17,
+      "samples": {
+        "def_db_snaps": 513,
+        "def_run_snaps": 237,
+        "def_pressures": 32,
+        "def_sacks": 4
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 0.93,
+          "ovr": 82,
+          "reliability": 0.627
+        },
+        "run_defense": {
+          "R": 3.041,
+          "ovr": 99,
+          "reliability": 0.308
+        },
+        "block_shedding": {
+          "R": 2.882,
+          "ovr": 99,
+          "reliability": 0.542
+        },
+        "finishing": {
+          "R": -2.433,
+          "ovr": 1,
+          "reliability": 0.348
+        },
+        "tackling": {
+          "R": 0.908,
+          "ovr": 81,
+          "reliability": 0.56
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 1.453,
+          "ovr": 92,
+          "reliability": 0.767
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.36,
+        "acceleration_yps2": 15.94,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.279,
+          "ovr": 60,
+          "reliability": 0.6
+        },
+        "mass_kg": 122.5,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 136.8,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0034825",
+      "pfr_id": "KeyxAr00",
+      "name": "Arden Key",
+      "team": "TEN",
+      "position": "OLB",
+      "games_started": 15,
+      "samples": {
+        "def_db_snaps": 401,
+        "def_run_snaps": 294,
+        "def_pressures": 17,
+        "def_sacks": 6
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -0.405,
+          "ovr": 34,
+          "reliability": 0.569
+        },
+        "run_defense": {
+          "R": 0.521,
+          "ovr": 69,
+          "reliability": 0.342
+        },
+        "block_shedding": {
+          "R": -0.106,
+          "ovr": 45,
+          "reliability": 0.595
+        },
+        "finishing": {
+          "R": 0.916,
+          "ovr": 81,
+          "reliability": 0.221
+        },
+        "tackling": {
+          "R": -1.109,
+          "ovr": 13,
+          "reliability": 0.487
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.333,
+          "ovr": 37,
+          "reliability": 0.356
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.77,
+        "acceleration_yps2": 15.03,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.654,
+          "ovr": 74,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -1.053,
+          "ovr": 14,
+          "reliability": 0.6
+        },
+        "mass_kg": 108.9,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 133.4,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0034828",
+      "pfr_id": "LandHa00",
+      "name": "Harold Landry III",
+      "team": "TEN",
+      "position": "OLB",
+      "games_started": 17,
+      "samples": {
+        "def_db_snaps": 480,
+        "def_run_snaps": 356,
+        "def_pressures": 18,
+        "def_sacks": 9
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -0.558,
+          "ovr": 29,
+          "reliability": 0.612
+        },
+        "run_defense": {
+          "R": 0.938,
+          "ovr": 82,
+          "reliability": 0.373
+        },
+        "block_shedding": {
+          "R": 0.525,
+          "ovr": 69,
+          "reliability": 0.64
+        },
+        "finishing": {
+          "R": 2.185,
+          "ovr": 98,
+          "reliability": 0.231
+        },
+        "tackling": {
+          "R": 0.076,
+          "ovr": 53,
+          "reliability": 0.643
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.181,
+          "ovr": 42,
+          "reliability": 0.758
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.0,
+        "acceleration_yps2": 15.38,
+        "speed_source": "combine",
+        "agility": {
+          "R": 1.653,
+          "ovr": 94,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.534,
+          "ovr": 29,
+          "reliability": 1.0
+        },
+        "mass_kg": 113.4,
+        "height_in": 74.0,
+        "standing_reach_in": 98.4,
+        "max_catch_height_in": 134.4,
+        "catch_radius_yd": 1.4
+      }
+    },
+    {
+      "gsis_id": "00-0035692",
+      "pfr_id": "FerrCl00",
+      "name": "Clelin Ferrell",
+      "team": "WAS",
+      "position": "DE",
+      "games_started": 10,
+      "samples": {
+        "def_db_snaps": 180,
+        "def_run_snaps": 171,
+        "def_pressures": 12,
+        "def_sacks": 3
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 0.734,
+          "ovr": 76,
+          "reliability": 0.376
+        },
+        "run_defense": {
+          "R": -0.849,
+          "ovr": 20,
+          "reliability": 0.257
+        },
+        "block_shedding": {
+          "R": -0.578,
+          "ovr": 28,
+          "reliability": 0.461
+        },
+        "finishing": {
+          "R": 0.031,
+          "ovr": 51,
+          "reliability": 0.167
+        },
+        "tackling": {
+          "R": 0.752,
+          "ovr": 77,
+          "reliability": 0.355
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 0.584,
+          "ovr": 71,
+          "reliability": 0.235
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.77,
+        "acceleration_yps2": 15.03,
+        "speed_source": "position_average",
+        "agility": {
+          "R": -0.285,
+          "ovr": 38,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.275,
+          "ovr": 60,
+          "reliability": 1.0
+        },
+        "mass_kg": 120.2,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 135.4,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0032052",
+      "pfr_id": "FowlDa00",
+      "name": "Dante Fowler Jr.",
+      "team": "WAS",
+      "position": "OLB",
+      "games_started": 7,
+      "samples": {
+        "def_db_snaps": 335,
+        "def_run_snaps": 196,
+        "def_pressures": 20,
+        "def_sacks": 10
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 0.179,
+          "ovr": 57,
+          "reliability": 0.526
+        },
+        "run_defense": {
+          "R": -0.537,
+          "ovr": 29,
+          "reliability": 0.278
+        },
+        "block_shedding": {
+          "R": -0.242,
+          "ovr": 40,
+          "reliability": 0.495
+        },
+        "finishing": {
+          "R": 2.643,
+          "ovr": 99,
+          "reliability": 0.25
+        },
+        "tackling": {
+          "R": -0.437,
+          "ovr": 33,
+          "reliability": 0.506
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": 0.309,
+          "ovr": 62,
+          "reliability": 0.704
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.91,
+        "acceleration_yps2": 15.25,
+        "speed_source": "combine",
+        "agility": {
+          "R": -0.286,
+          "ovr": 38,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -1.025,
+          "ovr": 15,
+          "reliability": 1.0
+        },
+        "mass_kg": 115.7,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 132.2,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0034373",
+      "pfr_id": "ArmsDo00",
+      "name": "Dorance Armstrong",
+      "team": "WAS",
+      "position": "DE",
+      "games_started": 15,
+      "samples": {
+        "def_db_snaps": 366,
+        "def_run_snaps": 231,
+        "def_pressures": 24,
+        "def_sacks": 5
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": 0.398,
+          "ovr": 65,
+          "reliability": 0.547
+        },
+        "run_defense": {
+          "R": -1.367,
+          "ovr": 8,
+          "reliability": 0.304
+        },
+        "block_shedding": {
+          "R": -0.495,
+          "ovr": 31,
+          "reliability": 0.536
+        },
+        "finishing": {
+          "R": -1.102,
+          "ovr": 13,
+          "reliability": 0.286
+        },
+        "tackling": {
+          "R": -1.045,
+          "ovr": 15,
+          "reliability": 0.494
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.042,
+          "ovr": 48,
+          "reliability": 0.717
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.48,
+        "acceleration_yps2": 14.58,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.849,
+          "ovr": 79,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.882,
+          "ovr": 19,
+          "reliability": 1.0
+        },
+        "mass_kg": 115.7,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 131.1,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0039412",
+      "pfr_id": "JeanJa00",
+      "name": "Javontae Jean-Baptiste",
+      "team": "WAS",
+      "position": "DE",
+      "games_started": 1,
+      "samples": {
+        "def_db_snaps": 98,
+        "def_run_snaps": 89,
+        "def_pressures": 4,
+        "def_sacks": 1
+      },
+      "ratings": {
+        "pass_rush": {
+          "R": -0.77,
+          "ovr": 22,
+          "reliability": 0.249
+        },
+        "run_defense": {
+          "R": -0.847,
+          "ovr": 20,
+          "reliability": 0.168
+        },
+        "block_shedding": {
+          "R": -0.298,
+          "ovr": 38,
+          "reliability": 0.308
+        },
+        "finishing": {
+          "R": -0.042,
+          "ovr": 48,
+          "reliability": 0.062
+        },
+        "tackling": {
+          "R": 0.416,
+          "ovr": 65,
+          "reliability": 0.111
+        },
+        "play_recognition": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "speed_rush": {
+          "R": -0.383,
+          "ovr": 35,
+          "reliability": 0.531
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.97,
+        "acceleration_yps2": 15.34,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.387,
+          "ovr": 35,
+          "reliability": 0.6
+        },
+        "mass_kg": 115.7,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 135.6,
+        "catch_radius_yd": 1.43
+      }
+    }
+  ]
+}

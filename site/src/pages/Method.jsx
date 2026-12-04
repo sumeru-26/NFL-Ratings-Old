@@ -76,10 +76,16 @@ function RatingFormula({ r }) {
 
 export default function Method() {
   const idx = useIndex();
-  const totalPlayers = idx.positions.reduce((a, p) => a + p.n_players, 0);
+  // Starters per season, as a range across the seasons on the site
+  const perSeason = Object.values(idx.counts).map((c) => Object.values(c).reduce((a, p) => a + p.n_players, 0));
+  const fmt = (n) => n.toLocaleString();
+  const starterRange =
+    Math.min(...perSeason) === Math.max(...perSeason)
+      ? fmt(perSeason[0])
+      : `${fmt(Math.min(...perSeason))}–${fmt(Math.max(...perSeason))}`;
   useEffect(() => {
-    document.title = `How the Ratings Work ${idx.season}`;
-  }, [idx.season]);
+    document.title = "How the Ratings Work";
+  }, []);
 
   return (
     <>
@@ -114,8 +120,9 @@ export default function Method() {
 
             <Section id="m-data" title="Where the data comes from">
               <p>
-                Everything is free, public data from the {idx.season} regular season, loaded through{" "}
-                <strong>nflverse</strong>. No paid data (like PFF grades) is used.
+                Everything is free, public data from NFL regular seasons, loaded through <strong>nflverse</strong>. No
+                paid data (like PFF grades) is used. Each season is rated on its own, using only that season's games, and
+                you can switch seasons on the home page or any position page.
               </p>
               <div className="table-wrap">
                 <table className="doc-table">
@@ -164,8 +171,8 @@ export default function Method() {
 
             <Section id="m-who" title="Who gets rated">
               <p>
-                <strong>{totalPlayers.toLocaleString()} starters.</strong> A player counts as a starter if he was on the
-                field for his team's first offensive or defensive snap of at least one game. "Average" always means the
+                <strong>About {starterRange} starters per season.</strong> A player counts as a starter if he was on the
+                field for his team's first offensive or defensive snap of at least one game that season. "Average" always means the
                 average starter at that position, so a backup-heavy group doesn't drag the scale down.
               </p>
               <p>
@@ -174,7 +181,7 @@ export default function Method() {
                 linebackers rush the edge; in a 4-3, the ends are the edge.
               </p>
               <p>
-                The models that set expectations and adjust for teammates are fit on <em>every</em> {idx.season} play,
+                The models that set expectations and adjust for teammates are fit on <em>every</em> play of the season,
                 including backups, so they have as much data as possible.
               </p>
             </Section>
@@ -200,7 +207,7 @@ export default function Method() {
                 <p>
                   Here <Tex>{t`y_i`}</Tex> is what happened on play <Tex>i</Tex> and <Tex>{t`E[y_i]`}</Tex> is what the model
                   expected. Some expectations come ready-made from nflverse (completion probability, expected yards after
-                  catch, rush yards over expected). The rest were fit on {idx.season} plays:
+                  catch, rush yards over expected). The rest were fit on that season's plays:
                 </p>
                 <div className="table-wrap">
                   <table className="doc-table">
@@ -396,8 +403,9 @@ export default function Method() {
             <Section id="m-limits" title="Limits">
               <ul className="doc-list">
                 <li>
-                  <strong>One season.</strong> Ratings use only {idx.season}. The plan is to blend in older seasons at lower weight
-                  (1.0, 0.6, 0.3) so one fluky year doesn't define a player.
+                  <strong>One season at a time.</strong> Each season's ratings use only that season's games, so a player's
+                  ratings in different seasons are calculated independently. The plan is to blend in prior seasons at lower
+                  weight (1.0, 0.6, 0.3) so one fluky year doesn't define a player.
                 </li>
                 <li>
                   <strong>No tracking data.</strong> Play recognition needs frame-by-frame tracking, so it's set to average for
@@ -418,8 +426,8 @@ export default function Method() {
                   measuring how quickly each stat stabilizes.
                 </li>
                 <li>
-                  <strong>Not yet validated.</strong> The real test is whether {idx.season} ratings predict {idx.season + 1}{" "}
-                  performance better than raw {idx.season} stats do.
+                  <strong>Not yet validated.</strong> The real test is whether one season's ratings predict the next
+                  season's performance better than that season's raw stats do.
                 </li>
               </ul>
             </Section>

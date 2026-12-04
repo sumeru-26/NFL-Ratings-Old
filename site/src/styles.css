@@ -191,6 +191,28 @@ a { color: inherit; }
 .suggest .s-pos { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
 .suggest .s-team { font-family: var(--mono); font-size: 0.75rem; text-align: right; }
 .suggest li.s-empty { display: block; cursor: default; color: var(--muted); font-size: 0.85rem; }
+
+/* Season picker: a button that opens the same panel as the player search */
+.select-btn {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 14px; min-width: 112px;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 8px;
+  font: inherit; font-size: 0.9rem; padding: 8px 10px; cursor: pointer;
+}
+.select-btn:hover { border-color: #2a3760; }
+.select-btn[aria-expanded="true"] { border-color: var(--accent-dim); box-shadow: 0 0 0 3px var(--accent-soft); }
+.select-btn svg { width: 12px; height: 12px; color: var(--muted); transition: transform 0.15s; }
+.select-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.suggest.season-list { width: max(100%, 230px); outline: none; }
+.suggest.season-list li { grid-template-columns: minmax(0, 1fr) auto auto; }
+.suggest.season-list .s-name { font-family: var(--mono); font-size: 0.88rem; }
+.suggest.season-list .s-pos { color: var(--accent); }
+.suggest.season-list .s-count { color: var(--muted); white-space: nowrap; min-width: 0; }
+.suggest.season-list li.chosen .s-name { color: #fff; font-weight: 600; }
+#charts { transition: opacity 0.15s; }
+#charts.is-loading { opacity: 0.5; }
+.hero .season-row { display: flex; align-items: center; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
+.hero .season-row label { font-size: 0.85rem; color: var(--muted); }
+.hero .season-row + .figures { margin-top: 18px; }
 @media (max-width: 760px) {
   .ctl .search-box input { width: 100%; }
   .suggest { width: 100%; }

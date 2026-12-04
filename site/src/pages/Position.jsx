@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { useIndex, useRatingsFile } from "../lib/data.js";
+import { useIndex, useRatingsFile, useSeason } from "../lib/data.js";
 import { buildCharts, slug } from "../lib/charts.js";
 import TopBar from "../components/TopBar.jsx";
 import Footer from "../components/Footer.jsx";
@@ -9,18 +9,21 @@ import Tooltip from "../components/Tooltip.jsx";
 import Toc from "../components/Toc.jsx";
 import Pager from "../components/Pager.jsx";
 import PlayerSearch, { playerLabel } from "../components/PlayerSearch.jsx";
+import SeasonSelect from "../components/SeasonSelect.jsx";
 
 const TOP_OPTIONS = [10, 20, 0];
 const DEFAULT_TOP = 20;
 
 export default function Position({ pos }) {
   const idx = useIndex();
+  const { season } = useSeason();
   const meta = idx.positions.find((p) => p.position === pos);
-  const { data, error } = useRatingsFile(meta ? pos : null);
+  // keepPrevious: switching seasons keeps the current charts (and filters) on screen until the new data arrives
+  const { data, error, loading } = useRatingsFile(meta ? `${season}/${pos}` : null, { keepPrevious: true });
 
   useEffect(() => {
-    if (meta) document.title = `${meta.name} Ratings ${idx.season}`;
-  }, [meta, idx.season]);
+    if (meta) document.title = `${meta.name} Ratings`;
+  }, [meta]);
 
   let body;
   if (!meta) {
@@ -32,7 +35,7 @@ export default function Position({ pos }) {
   } else if (error) {
     body = (
       <p className="error">
-        The data file ratings/{pos}.json is missing. Run <code>python site/build_data.py</code> to rebuild it.
+        The data file ratings/{season}/{pos}.json is missing. Run <code>python site/build_data.py</code> to rebuild it.
       </p>
     );
   } else if (!data) {
@@ -42,13 +45,14 @@ export default function Position({ pos }) {
   return (
     <>
       <TopBar current={meta ? pos : null} />
-      {body ? <main className="wrap">{body}</main> : <PositionView D={data} meta={meta} />}
+      {body ? <main className="wrap">{body}</main> : <PositionView D={data} meta={meta} loading={loading} />}
     </>
   );
 }
 
-function PositionView({ D, meta }) {
+function PositionView({ D, meta, loading }) {
   const pos = meta.position;
+  const { season, defaultSeason } = useSeason();
   const players = D.players;
   const charts = useMemo(() => buildCharts(D), [D]);
   const skillCharts = charts.filter((c) => c.group === "skill");
@@ -75,16 +79,21 @@ function PositionView({ D, meta }) {
   const hi = useMemo(() => {
     const q = playerInput.trim().toLowerCase();
     if (!q) return -1;
-    return players.findIndex((p) => playerLabel(p).toLowerCase() === q || p.n.toLowerCase() === q);
+    const exact = players.findIndex((p) => playerLabel(p).toLowerCase() === q || p.n.toLowerCase() === q);
+    if (exact >= 0) return exact;
+    // Same player in another season may be on a different team: fall back to the name alone.
+    const name = q.replace(/\s*\([a-z]{2,3}\)$/, "");
+    return players.findIndex((p) => p.n.toLowerCase() === name);
   }, [playerInput, players]);
 
   useEffect(() => {
     const q = new URLSearchParams();
+    if (season !== defaultSeason) q.set("season", season);
     if (top !== DEFAULT_TOP) q.set("top", top);
     if (team) q.set("team", team);
     if (hi >= 0) q.set("player", playerInput.trim());
     if (q.toString() !== params.toString()) setParams(q, { replace: true });
-  }, [top, team, hi, playerInput, params, setParams]);
+  }, [season, defaultSeason, top, team, hi, playerInput, params, setParams]);
 
   const chooseTop = (t) => {
     setTop(t);
@@ -142,6 +151,7 @@ function PositionView({ D, meta }) {
     }
     placeTip();
   };
+  useEffect(hideTip, [D, hideTip]);
   useEffect(() => {
     window.addEventListener("scroll", hideTip, { passive: true });
     return () => window.removeEventListener("scroll", hideTip);
@@ -171,11 +181,15 @@ function PositionView({ D, meta }) {
             <h1>{D.name}</h1>
           </div>
           <p className="pos-sub">
-            {players.length} players who started at least one {D.season} regular-season game, compared on{" "}
+            {players.length} players who started at least one regular-season game that season, compared on{" "}
             {skillCharts.length} skill ratings and {physCharts.length} physical measures. Hover any bar for details,
             or read <Link to="/method">how the ratings are calculated</Link>.
           </p>
           <div className="controls">
+            <div className="ctl">
+              <label htmlFor="season">Season</label>
+              <SeasonSelect />
+            </div>
             <div className="ctl">
               <span className="lbl" id="lbl-top">Show</span>
               <div className="seg" role="group" aria-labelledby="lbl-top">
@@ -207,7 +221,7 @@ function PositionView({ D, meta }) {
 
         <div className="layout">
           <Toc groups={tocGroups} selector=".chart" label="Ratings on this page" />
-          <div id="charts" onMouseMove={onMouseMove} onMouseLeave={hideTip}>
+          <div id="charts" className={loading ? "is-loading" : undefined} aria-busy={loading} onMouseMove={onMouseMove} onMouseLeave={hideTip}>
             {skillCharts.map((c) => (
               <BarChart key={c.key} {...chartProps(c)} />
             ))}

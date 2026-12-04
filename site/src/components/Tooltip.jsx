@@ -1,6 +1,9 @@
 import { forwardRef } from "react";
 import { prettySample } from "../lib/charts.js";
 
+// Every season in the data (2022 onward) has a 17-game regular season.
+const GAMES_PER_SEASON = 17;
+
 /** Hover card for a bar. Positioned imperatively by the parent through the forwarded ref. */
 const Tooltip = forwardRef(function Tooltip({ chart: c, player: p, index: i }, ref) {
   const show = Boolean(c && p);
@@ -9,11 +12,11 @@ const Tooltip = forwardRef(function Tooltip({ chart: c, player: p, index: i }, r
     const v = c.get(p);
     const z = c.z ? c.z(p) : null;
     const rows = [
+      ["Games started", `${p.gs}/${GAMES_PER_SEASON}`],
       [c.label, c.fmt(v)],
       ["Rank", `${c.rank.get(i)} of ${c.sorted.length}`],
     ];
     if (z != null) rows.push(["z-score", `${z >= 0 ? "+" : ""}${z.toFixed(2)}`]);
-    rows.push(["Games started", p.gs]);
     if (c.group === "skill") Object.entries(p.s || {}).forEach(([k, val]) => rows.push([prettySample(k), val]));
 
     body = (

@@ -4,8 +4,9 @@
   "season": 2025,
   "season_type": "REG",
   "population": "players who started at least one game (on field for the team's first offensive or defensive snap)",
-  "generated_at": "2026-12-03T23:42:06+00:00",
+  "generated_at": "2026-12-04T03:02:55+00:00",
   "scale": "R is a z-score within starters at this position (sim input); ovr = round(99·Φ(R)) for display, 50 = average starter",
+  "reliability": "n / (n + k) with the n and k from the shrinkage step: share of the rating from the player's own data (0 = position average, near 1 = fully data-driven). Blended ratings average their components' reliabilities with the blend weights; ridge components use plays on field and the ridge penalty as k; physical inputs are 1 if measured, 0 if position average; fallbacks with no skill data are 0.",
   "attribution": "FTN Data via nflverse (CC-BY-SA 4.0); nflverse, Next Gen Stats, Pro Football Reference",
   "ratings_info": {
     "short_accuracy": "0.6·Z(CPOE, air < 10) + 0.4·Z(catchable-ball rate over expected, air < 10); k=250 att",
@@ -45,45 +46,56 @@
       "ratings": {
         "short_accuracy": {
           "R": -0.283,
-          "ovr": 38
+          "ovr": 38,
+          "reliability": 0.555
         },
         "deep_accuracy": {
           "R": -0.637,
-          "ovr": 26
+          "ovr": 26,
+          "reliability": 0.35
         },
         "arm_strength": {
           "R": -0.639,
-          "ovr": 26
+          "ovr": 26,
+          "reliability": 0.621
         },
         "processing": {
           "R": -0.244,
-          "ovr": 40
+          "ovr": 40,
+          "reliability": 0.518
         },
         "decision_making": {
           "R": 0.748,
-          "ovr": 77
+          "ovr": 77,
+          "reliability": 0.529
         },
         "accuracy_under_pressure": {
           "R": 1.422,
-          "ovr": 91
+          "ovr": 91,
+          "reliability": 0.469
         },
         "pocket_presence": {
           "R": -0.51,
-          "ovr": 30
+          "ovr": 30,
+          "reliability": 0.644
         },
         "throw_on_the_run": {
           "R": -1.271,
-          "ovr": 10
+          "ovr": 10,
+          "reliability": 0.341
         },
         "scramble_ability": {
           "R": -1.324,
-          "ovr": 9
+          "ovr": 9,
+          "reliability": 0.613
         },
         "aggressiveness": {
-          "value": 0.1611
+          "value": 0.1611,
+          "reliability": 0.708
         },
         "scramble_tendency": {
-          "value": 0.045
+          "value": 0.045,
+          "reliability": 0.649
         }
       },
       "physical": {
@@ -92,11 +104,13 @@
         "speed_source": "combine",
         "agility": {
           "R": -1.605,
-          "ovr": 5
+          "ovr": 5,
+          "reliability": 1.0
         },
         "strength": {
           "R": 1.526,
-          "ovr": 93
+          "ovr": 93,
+          "reliability": 0.6
         },
         "mass_kg": 106.6,
         "height_in": 76.0,
@@ -121,45 +135,56 @@
       "ratings": {
         "short_accuracy": {
           "R": 0.13,
-          "ovr": 55
+          "ovr": 55,
+          "reliability": 0.313
         },
         "deep_accuracy": {
           "R": -1.409,
-          "ovr": 8
+          "ovr": 8,
+          "reliability": 0.167
         },
         "arm_strength": {
           "R": -0.645,
-          "ovr": 26
+          "ovr": 26,
+          "reliability": 0.418
         },
         "processing": {
           "R": 0.328,
-          "ovr": 62
+          "ovr": 62,
+          "reliability": 0.304
         },
         "decision_making": {
           "R": 0.119,
-          "ovr": 54
+          "ovr": 54,
+          "reliability": 0.28
         },
         "accuracy_under_pressure": {
           "R": 0.618,
-          "ovr": 72
+          "ovr": 72,
+          "reliability": 0.167
         },
         "pocket_presence": {
           "R": -0.904,
-          "ovr": 18
+          "ovr": 18,
+          "reliability": 0.342
         },
         "throw_on_the_run": {
           "R": -0.698,
-          "ovr": 24
+          "ovr": 24,
+          "reliability": 0.221
         },
         "scramble_ability": {
           "R": 0.728,
-          "ovr": 76
+          "ovr": 76,
+          "reliability": 0.171
         },
         "aggressiveness": {
-          "value": 0.1419
+          "value": 0.1419,
+          "reliability": 0.446
         },
         "scramble_tendency": {
-          "value": 0.0653
+          "value": 0.0653,
+          "reliability": 0.395
         }
       },
       "physical": {
@@ -168,11 +193,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -1.338,
-          "ovr": 9
+          "ovr": 9,
+          "reliability": 0.6
         },
         "mass_kg": 93.9,
         "height_in": 70.0,
@@ -197,45 +224,56 @@
       "ratings": {
         "short_accuracy": {
           "R": 0.297,
-          "ovr": 61
+          "ovr": 61,
+          "reliability": 0.402
         },
         "deep_accuracy": {
           "R": -2.062,
-          "ovr": 2
+          "ovr": 2,
+          "reliability": 0.238
         },
         "arm_strength": {
           "R": -1.12,
-          "ovr": 13
+          "ovr": 13,
+          "reliability": 0.513
         },
         "processing": {
           "R": -0.583,
-          "ovr": 28
+          "ovr": 28,
+          "reliability": 0.387
         },
         "decision_making": {
           "R": 0.414,
-          "ovr": 65
+          "ovr": 65,
+          "reliability": 0.377
         },
         "accuracy_under_pressure": {
           "R": -0.21,
-          "ovr": 41
+          "ovr": 41,
+          "reliability": 0.372
         },
         "pocket_presence": {
           "R": 1.357,
-          "ovr": 90
+          "ovr": 90,
+          "reliability": 0.487
         },
         "throw_on_the_run": {
           "R": -0.262,
-          "ovr": 39
+          "ovr": 39,
+          "reliability": 0.118
         },
         "scramble_ability": {
           "R": -1.404,
-          "ovr": 8
+          "ovr": 8,
+          "reliability": 0.429
         },
         "aggressiveness": {
-          "value": 0.1612
+          "value": 0.1612,
+          "reliability": 0.554
         },
         "scramble_tendency": {
-          "value": 0.0316
+          "value": 0.0316,
+          "reliability": 0.485
         }
       },
       "physical": {
@@ -244,11 +282,13 @@
         "speed_source": "combine",
         "agility": {
           "R": -0.891,
-          "ovr": 18
+          "ovr": 18,
+          "reliability": 1.0
         },
         "strength": {
           "R": -1.849,
-          "ovr": 3
+          "ovr": 3,
+          "reliability": 0.6
         },
         "mass_kg": 91.6,
         "height_in": 75.0,
@@ -273,45 +313,56 @@
       "ratings": {
         "short_accuracy": {
           "R": -0.959,
-          "ovr": 17
+          "ovr": 17,
+          "reliability": 0.384
         },
         "deep_accuracy": {
           "R": -2.37,
-          "ovr": 1
+          "ovr": 1,
+          "reliability": 0.298
         },
         "arm_strength": {
           "R": -0.29,
-          "ovr": 38
+          "ovr": 38,
+          "reliability": 0.529
         },
         "processing": {
           "R": 0.548,
-          "ovr": 70
+          "ovr": 70,
+          "reliability": 0.399
         },
         "decision_making": {
           "R": -0.593,
-          "ovr": 27
+          "ovr": 27,
+          "reliability": 0.396
         },
         "accuracy_under_pressure": {
           "R": -1.647,
-          "ovr": 5
+          "ovr": 5,
+          "reliability": 0.273
         },
         "pocket_presence": {
           "R": 0.132,
-          "ovr": 55
+          "ovr": 55,
+          "reliability": 0.422
         },
         "throw_on_the_run": {
           "R": -0.332,
-          "ovr": 37
+          "ovr": 37,
+          "reliability": 0.294
         },
         "scramble_ability": {
           "R": -0.822,
-          "ovr": 20
+          "ovr": 20,
+          "reliability": 0.147
         },
         "aggressiveness": {
-          "value": 0.1496
+          "value": 0.1496,
+          "reliability": 0.58
         },
         "scramble_tendency": {
-          "value": 0.0488
+          "value": 0.0488,
+          "reliability": 0.502
         }
       },
       "physical": {
@@ -320,11 +371,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -0.724,
-          "ovr": 23
+          "ovr": 23,
+          "reliability": 0.6
         },
         "mass_kg": 96.6,
         "height_in": 75.0,
@@ -349,45 +402,56 @@
       "ratings": {
         "short_accuracy": {
           "R": 0.351,
-          "ovr": 63
+          "ovr": 63,
+          "reliability": 0.12
         },
         "deep_accuracy": {
           "R": -0.226,
-          "ovr": 41
+          "ovr": 41,
+          "reliability": 0.036
         },
         "arm_strength": {
           "R": -0.89,
-          "ovr": 18
+          "ovr": 18,
+          "reliability": 0.192
         },
         "processing": {
           "R": -0.824,
-          "ovr": 20
+          "ovr": 20,
+          "reliability": 0.119
         },
         "decision_making": {
           "R": -1.532,
-          "ovr": 6
+          "ovr": 6,
+          "reliability": 0.107
         },
         "accuracy_under_pressure": {
           "R": -0.061,
-          "ovr": 47
+          "ovr": 47,
+          "reliability": 0.091
         },
         "pocket_presence": {
           "R": 0.352,
-          "ovr": 63
+          "ovr": 63,
+          "reliability": 0.13
         },
         "throw_on_the_run": {
           "R": -0.263,
-          "ovr": 39
+          "ovr": 39,
+          "reliability": 0.062
         },
         "scramble_ability": {
           "R": -0.667,
-          "ovr": 25
+          "ovr": 25,
+          "reliability": 0.4
         },
         "aggressiveness": {
-          "value": 0.1641
+          "value": 0.1641,
+          "reliability": 0.163
         },
         "scramble_tendency": {
-          "value": 0.0463
+          "value": 0.0463,
+          "reliability": 0.153
         }
       },
       "physical": {
@@ -396,11 +460,13 @@
         "speed_source": "combine",
         "agility": {
           "R": -1.527,
-          "ovr": 6
+          "ovr": 6,
+          "reliability": 1.0
         },
         "strength": {
           "R": 0.503,
-          "ovr": 69
+          "ovr": 69,
+          "reliability": 0.6
         },
         "mass_kg": 102.1,
         "height_in": 75.0,
@@ -425,45 +491,56 @@
       "ratings": {
         "short_accuracy": {
           "R": -0.592,
-          "ovr": 27
+          "ovr": 27,
+          "reliability": 0.406
         },
         "deep_accuracy": {
           "R": 0.988,
-          "ovr": 83
+          "ovr": 83,
+          "reliability": 0.339
         },
         "arm_strength": {
           "R": 1.094,
-          "ovr": 85
+          "ovr": 85,
+          "reliability": 0.548
         },
         "processing": {
           "R": -0.546,
-          "ovr": 29
+          "ovr": 29,
+          "reliability": 0.423
         },
         "decision_making": {
           "R": 0.771,
-          "ovr": 77
+          "ovr": 77,
+          "reliability": 0.415
         },
         "accuracy_under_pressure": {
           "R": 0.075,
-          "ovr": 52
+          "ovr": 52,
+          "reliability": 0.337
         },
         "pocket_presence": {
           "R": -1.408,
-          "ovr": 8
+          "ovr": 8,
+          "reliability": 0.554
         },
         "throw_on_the_run": {
           "R": 1.563,
-          "ovr": 93
+          "ovr": 93,
+          "reliability": 0.412
         },
         "scramble_ability": {
           "R": -0.224,
-          "ovr": 41
+          "ovr": 41,
+          "reliability": 0.257
         },
         "aggressiveness": {
-          "value": 0.1296
+          "value": 0.1296,
+          "reliability": 0.583
         },
         "scramble_tendency": {
-          "value": 0.0694
+          "value": 0.0694,
+          "reliability": 0.552
         }
       },
       "physical": {
@@ -472,11 +549,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -1.542,
-          "ovr": 6
+          "ovr": 6,
+          "reliability": 0.6
         },
         "mass_kg": 93.0,
         "height_in": 74.0,
@@ -501,45 +580,56 @@
       "ratings": {
         "short_accuracy": {
           "R": 1.134,
-          "ovr": 86
+          "ovr": 86,
+          "reliability": 0.175
         },
         "deep_accuracy": {
           "R": -0.263,
-          "ovr": 39
+          "ovr": 39,
+          "reliability": 0.036
         },
         "arm_strength": {
           "R": -1.257,
-          "ovr": 10
+          "ovr": 10,
+          "reliability": 0.237
         },
         "processing": {
           "R": 0.976,
-          "ovr": 83
+          "ovr": 83,
+          "reliability": 0.155
         },
         "decision_making": {
           "R": 0.383,
-          "ovr": 64
+          "ovr": 64,
+          "reliability": 0.135
         },
         "accuracy_under_pressure": {
           "R": 0.233,
-          "ovr": 59
+          "ovr": 59,
+          "reliability": 0.111
         },
         "pocket_presence": {
           "R": -0.492,
-          "ovr": 31
+          "ovr": 31,
+          "reliability": 0.213
         },
         "throw_on_the_run": {
           "R": 0.026,
-          "ovr": 51
+          "ovr": 51,
+          "reliability": 0.13
         },
         "scramble_ability": {
           "R": 1.28,
-          "ovr": 89
+          "ovr": 89,
+          "reliability": 0.089
         },
         "aggressiveness": {
-          "value": 0.1565
+          "value": 0.1565,
+          "reliability": 0.222
         },
         "scramble_tendency": {
-          "value": 0.0614
+          "value": 0.0614,
+          "reliability": 0.213
         }
       },
       "physical": {
@@ -548,11 +638,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -1.542,
-          "ovr": 6
+          "ovr": 6,
+          "reliability": 0.6
         },
         "mass_kg": 93.0,
         "height_in": 73.0,
@@ -577,45 +669,56 @@
       "ratings": {
         "short_accuracy": {
           "R": 1.191,
-          "ovr": 87
+          "ovr": 87,
+          "reliability": 0.541
         },
         "deep_accuracy": {
           "R": 0.491,
-          "ovr": 68
+          "ovr": 68,
+          "reliability": 0.38
         },
         "arm_strength": {
           "R": 0.263,
-          "ovr": 60
+          "ovr": 60,
+          "reliability": 0.613
         },
         "processing": {
           "R": -0.344,
-          "ovr": 36
+          "ovr": 36,
+          "reliability": 0.518
         },
         "decision_making": {
           "R": -0.559,
-          "ovr": 29
+          "ovr": 29,
+          "reliability": 0.528
         },
         "accuracy_under_pressure": {
           "R": 0.404,
-          "ovr": 65
+          "ovr": 65,
+          "reliability": 0.372
         },
         "pocket_presence": {
           "R": -0.675,
-          "ovr": 25
+          "ovr": 25,
+          "reliability": 0.598
         },
         "throw_on_the_run": {
           "R": 0.507,
-          "ovr": 69
+          "ovr": 69,
+          "reliability": 0.538
         },
         "scramble_ability": {
           "R": 1.662,
-          "ovr": 94
+          "ovr": 94,
+          "reliability": 0.727
         },
         "aggressiveness": {
-          "value": 0.1246
+          "value": 0.1246,
+          "reliability": 0.697
         },
         "scramble_tendency": {
-          "value": 0.0752
+          "value": 0.0752,
+          "reliability": 0.65
         }
       },
       "physical": {
@@ -624,11 +727,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.364,
-          "ovr": 64
+          "ovr": 64,
+          "reliability": 1.0
         },
         "strength": {
           "R": 1.73,
-          "ovr": 95
+          "ovr": 95,
+          "reliability": 0.6
         },
         "mass_kg": 107.5,
         "height_in": 77.0,
@@ -653,45 +758,56 @@
       "ratings": {
         "short_accuracy": {
           "R": 0.163,
-          "ovr": 56
+          "ovr": 56,
+          "reliability": 0.077
         },
         "deep_accuracy": {
           "R": -0.316,
-          "ovr": 37
+          "ovr": 37,
+          "reliability": 0.036
         },
         "arm_strength": {
           "R": -0.519,
-          "ovr": 30
+          "ovr": 30,
+          "reliability": 0.14
         },
         "processing": {
           "R": 0.478,
-          "ovr": 68
+          "ovr": 68,
+          "reliability": 0.092
         },
         "decision_making": {
           "R": -0.276,
-          "ovr": 39
+          "ovr": 39,
+          "reliability": 0.08
         },
         "accuracy_under_pressure": {
           "R": 0.472,
-          "ovr": 67
+          "ovr": 67,
+          "reliability": 0.062
         },
         "pocket_presence": {
           "R": -1.211,
-          "ovr": 11
+          "ovr": 11,
+          "reliability": 0.145
         },
         "throw_on_the_run": {
           "R": -0.463,
-          "ovr": 32
+          "ovr": 32,
+          "reliability": 0.077
         },
         "scramble_ability": {
           "R": -1.462,
-          "ovr": 7
+          "ovr": 7,
+          "reliability": 0.415
         },
         "aggressiveness": {
-          "value": 0.1438
+          "value": 0.1438,
+          "reliability": 0.107
         },
         "scramble_tendency": {
-          "value": 0.0503
+          "value": 0.0503,
+          "reliability": 0.133
         }
       },
       "physical": {
@@ -700,11 +816,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.983,
-          "ovr": 83
+          "ovr": 83,
+          "reliability": 1.0
         },
         "strength": {
           "R": -0.008,
-          "ovr": 49
+          "ovr": 49,
+          "reliability": 0.6
         },
         "mass_kg": 99.8,
         "height_in": 74.0,
@@ -729,45 +847,56 @@
       "ratings": {
         "short_accuracy": {
           "R": 1.099,
-          "ovr": 86
+          "ovr": 86,
+          "reliability": 0.549
         },
         "deep_accuracy": {
           "R": 1.033,
-          "ovr": 84
+          "ovr": 84,
+          "reliability": 0.316
         },
         "arm_strength": {
           "R": -1.784,
-          "ovr": 4
+          "ovr": 4,
+          "reliability": 0.626
         },
         "processing": {
           "R": -1.106,
-          "ovr": 13
+          "ovr": 13,
+          "reliability": 0.54
         },
         "decision_making": {
           "R": -0.005,
-          "ovr": 49
+          "ovr": 49,
+          "reliability": 0.527
         },
         "accuracy_under_pressure": {
           "R": 1.867,
-          "ovr": 96
+          "ovr": 96,
+          "reliability": 0.444
         },
         "pocket_presence": {
           "R": 1.004,
-          "ovr": 83
+          "ovr": 83,
+          "reliability": 0.624
         },
         "throw_on_the_run": {
           "R": 1.607,
-          "ovr": 94
+          "ovr": 94,
+          "reliability": 0.531
         },
         "scramble_ability": {
           "R": -0.803,
-          "ovr": 21
+          "ovr": 21,
+          "reliability": 0.271
         },
         "aggressiveness": {
-          "value": 0.1301
+          "value": 0.1301,
+          "reliability": 0.705
         },
         "scramble_tendency": {
-          "value": 0.0586
+          "value": 0.0586,
+          "reliability": 0.644
         }
       },
       "physical": {
@@ -776,11 +905,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -1.644,
-          "ovr": 5
+          "ovr": 5,
+          "reliability": 0.6
         },
         "mass_kg": 92.5,
         "height_in": 70.0,
@@ -805,45 +936,56 @@
       "ratings": {
         "short_accuracy": {
           "R": -1.063,
-          "ovr": 14
+          "ovr": 14,
+          "reliability": 0.573
         },
         "deep_accuracy": {
           "R": -0.219,
-          "ovr": 41
+          "ovr": 41,
+          "reliability": 0.487
         },
         "arm_strength": {
           "R": 0.958,
-          "ovr": 82
+          "ovr": 82,
+          "reliability": 0.659
         },
         "processing": {
           "R": -1.593,
-          "ovr": 6
+          "ovr": 6,
+          "reliability": 0.551
         },
         "decision_making": {
           "R": 0.112,
-          "ovr": 54
+          "ovr": 54,
+          "reliability": 0.569
         },
         "accuracy_under_pressure": {
           "R": 0.513,
-          "ovr": 69
+          "ovr": 69,
+          "reliability": 0.492
         },
         "pocket_presence": {
           "R": 2.062,
-          "ovr": 97
+          "ovr": 97,
+          "reliability": 0.666
         },
         "throw_on_the_run": {
           "R": -1.631,
-          "ovr": 5
+          "ovr": 5,
+          "reliability": 0.632
         },
         "scramble_ability": {
           "R": 0.916,
-          "ovr": 81
+          "ovr": 81,
+          "reliability": 0.311
         },
         "aggressiveness": {
-          "value": 0.1227
+          "value": 0.1227,
+          "reliability": 0.74
         },
         "scramble_tendency": {
-          "value": 0.063
+          "value": 0.063,
+          "reliability": 0.682
         }
       },
       "physical": {
@@ -852,11 +994,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.605,
-          "ovr": 72
+          "ovr": 72,
+          "reliability": 0.6
         },
         "mass_kg": 102.5,
         "height_in": 73.0,
@@ -881,45 +1025,56 @@
       "ratings": {
         "short_accuracy": {
           "R": 0.061,
-          "ovr": 52
+          "ovr": 52,
+          "reliability": 0.249
         },
         "deep_accuracy": {
           "R": -0.944,
-          "ovr": 17
+          "ovr": 17,
+          "reliability": 0.175
         },
         "arm_strength": {
           "R": 0.345,
-          "ovr": 63
+          "ovr": 63,
+          "reliability": 0.369
         },
         "processing": {
           "R": -0.813,
-          "ovr": 21
+          "ovr": 21,
+          "reliability": 0.25
         },
         "decision_making": {
           "R": -2.671,
-          "ovr": 0
+          "ovr": 0,
+          "reliability": 0.22
         },
         "accuracy_under_pressure": {
           "R": 0.026,
-          "ovr": 51
+          "ovr": 51,
+          "reliability": 0.231
         },
         "pocket_presence": {
           "R": -0.233,
-          "ovr": 40
+          "ovr": 40,
+          "reliability": 0.342
         },
         "throw_on_the_run": {
           "R": -0.135,
-          "ovr": 44
+          "ovr": 44,
+          "reliability": 0.2
         },
         "scramble_ability": {
           "R": 0.234,
-          "ovr": 59
+          "ovr": 59,
+          "reliability": 0.455
         },
         "aggressiveness": {
-          "value": 0.1735
+          "value": 0.1735,
+          "reliability": 0.383
         },
         "scramble_tendency": {
-          "value": 0.0466
+          "value": 0.0466,
+          "reliability": 0.315
         }
       },
       "physical": {
@@ -928,11 +1083,13 @@
         "speed_source": "combine",
         "agility": {
           "R": -1.173,
-          "ovr": 12
+          "ovr": 12,
+          "reliability": 1.0
         },
         "strength": {
           "R": -1.133,
-          "ovr": 13
+          "ovr": 13,
+          "reliability": 0.6
         },
         "mass_kg": 94.8,
         "height_in": 74.0,
@@ -957,45 +1114,56 @@
       "ratings": {
         "short_accuracy": {
           "R": 0.586,
-          "ovr": 71
+          "ovr": 71,
+          "reliability": 0.398
         },
         "deep_accuracy": {
           "R": 0.541,
-          "ovr": 70
+          "ovr": 70,
+          "reliability": 0.252
         },
         "arm_strength": {
           "R": -0.149,
-          "ovr": 44
+          "ovr": 44,
+          "reliability": 0.519
         },
         "processing": {
           "R": 0.36,
-          "ovr": 63
+          "ovr": 63,
+          "reliability": 0.406
         },
         "decision_making": {
           "R": 0.713,
-          "ovr": 75
+          "ovr": 75,
+          "reliability": 0.376
         },
         "accuracy_under_pressure": {
           "R": 1.402,
-          "ovr": 91
+          "ovr": 91,
+          "reliability": 0.314
         },
         "pocket_presence": {
           "R": 0.58,
-          "ovr": 71
+          "ovr": 71,
+          "reliability": 0.471
         },
         "throw_on_the_run": {
           "R": 1.463,
-          "ovr": 92
+          "ovr": 92,
+          "reliability": 0.31
         },
         "scramble_ability": {
           "R": -1.461,
-          "ovr": 7
+          "ovr": 7,
+          "reliability": 0.1
         },
         "aggressiveness": {
-          "value": 0.1552
+          "value": 0.1552,
+          "reliability": 0.552
         },
         "scramble_tendency": {
-          "value": 0.0416
+          "value": 0.0416,
+          "reliability": 0.489
         }
       },
       "physical": {
@@ -1004,11 +1172,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -0.417,
-          "ovr": 33
+          "ovr": 33,
+          "reliability": 0.6
         },
         "mass_kg": 98.0,
         "height_in": 76.0,
@@ -1033,45 +1203,56 @@
       "ratings": {
         "short_accuracy": {
           "R": -0.711,
-          "ovr": 24
+          "ovr": 24,
+          "reliability": 0.51
         },
         "deep_accuracy": {
           "R": -1.201,
-          "ovr": 11
+          "ovr": 11,
+          "reliability": 0.355
         },
         "arm_strength": {
           "R": -0.31,
-          "ovr": 37
+          "ovr": 37,
+          "reliability": 0.6
         },
         "processing": {
           "R": -0.391,
-          "ovr": 34
+          "ovr": 34,
+          "reliability": 0.507
         },
         "decision_making": {
           "R": -0.159,
-          "ovr": 43
+          "ovr": 43,
+          "reliability": 0.486
         },
         "accuracy_under_pressure": {
           "R": -0.662,
-          "ovr": 25
+          "ovr": 25,
+          "reliability": 0.417
         },
         "pocket_presence": {
           "R": 0.142,
-          "ovr": 55
+          "ovr": 55,
+          "reliability": 0.569
         },
         "throw_on_the_run": {
           "R": -1.006,
-          "ovr": 16
+          "ovr": 16,
+          "reliability": 0.231
         },
         "scramble_ability": {
           "R": -1.524,
-          "ovr": 6
+          "ovr": 6,
+          "reliability": 0.455
         },
         "aggressiveness": {
-          "value": 0.1561
+          "value": 0.1561,
+          "reliability": 0.672
         },
         "scramble_tendency": {
-          "value": 0.0277
+          "value": 0.0277,
+          "reliability": 0.592
         }
       },
       "physical": {
@@ -1080,11 +1261,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 1.478,
-          "ovr": 92
+          "ovr": 92,
+          "reliability": 1.0
         },
         "strength": {
           "R": 2.548,
-          "ovr": 98
+          "ovr": 98,
+          "reliability": 0.6
         },
         "mass_kg": 111.1,
         "height_in": 78.0,
@@ -1109,45 +1292,56 @@
       "ratings": {
         "short_accuracy": {
           "R": -2.328,
-          "ovr": 1
+          "ovr": 1,
+          "reliability": 0.346
         },
         "deep_accuracy": {
           "R": -1.056,
-          "ovr": 14
+          "ovr": 14,
+          "reliability": 0.111
         },
         "arm_strength": {
           "R": -2.339,
-          "ovr": 1
+          "ovr": 1,
+          "reliability": 0.441
         },
         "processing": {
           "R": -1.102,
-          "ovr": 13
+          "ovr": 13,
+          "reliability": 0.322
         },
         "decision_making": {
           "R": -1.249,
-          "ovr": 10
+          "ovr": 10,
+          "reliability": 0.305
         },
         "accuracy_under_pressure": {
           "R": 1.966,
-          "ovr": 97
+          "ovr": 97,
+          "reliability": 0.245
         },
         "pocket_presence": {
           "R": -0.796,
-          "ovr": 21
+          "ovr": 21,
+          "reliability": 0.383
         },
         "throw_on_the_run": {
           "R": -1.7,
-          "ovr": 4
+          "ovr": 4,
+          "reliability": 0.318
         },
         "scramble_ability": {
           "R": 0.2,
-          "ovr": 57
+          "ovr": 57,
+          "reliability": 0.129
         },
         "aggressiveness": {
-          "value": 0.1492
+          "value": 0.1492,
+          "reliability": 0.459
         },
         "scramble_tendency": {
-          "value": 0.0531
+          "value": 0.0531,
+          "reliability": 0.419
         }
       },
       "physical": {
@@ -1156,11 +1350,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -1.542,
-          "ovr": 6
+          "ovr": 6,
+          "reliability": 0.6
         },
         "mass_kg": 93.0,
         "height_in": 71.0,
@@ -1185,45 +1381,56 @@
       "ratings": {
         "short_accuracy": {
           "R": -2.553,
-          "ovr": 1
+          "ovr": 1,
+          "reliability": 0.351
         },
         "deep_accuracy": {
           "R": -0.292,
-          "ovr": 38
+          "ovr": 38,
+          "reliability": 0.252
         },
         "arm_strength": {
           "R": 0.885,
-          "ovr": 80
+          "ovr": 80,
+          "reliability": 0.482
         },
         "processing": {
           "R": -3.157,
-          "ovr": 0
+          "ovr": 0,
+          "reliability": 0.314
         },
         "decision_making": {
           "R": -2.319,
-          "ovr": 1
+          "ovr": 1,
+          "reliability": 0.319
         },
         "accuracy_under_pressure": {
           "R": -0.815,
-          "ovr": 21
+          "ovr": 21,
+          "reliability": 0.368
         },
         "pocket_presence": {
           "R": -0.258,
-          "ovr": 39
+          "ovr": 39,
+          "reliability": 0.537
         },
         "throw_on_the_run": {
           "R": -1.573,
-          "ovr": 6
+          "ovr": 6,
+          "reliability": 0.31
         },
         "scramble_ability": {
           "R": 1.044,
-          "ovr": 84
+          "ovr": 84,
+          "reliability": 0.186
         },
         "aggressiveness": {
-          "value": 0.1413
+          "value": 0.1413,
+          "reliability": 0.515
         },
         "scramble_tendency": {
-          "value": 0.0621
+          "value": 0.0621,
+          "reliability": 0.458
         }
       },
       "physical": {
@@ -1232,11 +1439,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -0.519,
-          "ovr": 30
+          "ovr": 30,
+          "reliability": 0.6
         },
         "mass_kg": 97.5,
         "height_in": 74.0,
@@ -1261,45 +1470,56 @@
       "ratings": {
         "short_accuracy": {
           "R": 0.6,
-          "ovr": 72
+          "ovr": 72,
+          "reliability": 0.61
         },
         "deep_accuracy": {
           "R": 1.334,
-          "ovr": 90
+          "ovr": 90,
+          "reliability": 0.441
         },
         "arm_strength": {
           "R": 0.484,
-          "ovr": 68
+          "ovr": 68,
+          "reliability": 0.662
         },
         "processing": {
           "R": 1.239,
-          "ovr": 88
+          "ovr": 88,
+          "reliability": 0.575
         },
         "decision_making": {
           "R": 0.696,
-          "ovr": 75
+          "ovr": 75,
+          "reliability": 0.58
         },
         "accuracy_under_pressure": {
           "R": 0.666,
-          "ovr": 74
+          "ovr": 74,
+          "reliability": 0.552
         },
         "pocket_presence": {
           "R": 1.595,
-          "ovr": 94
+          "ovr": 94,
+          "reliability": 0.67
         },
         "throw_on_the_run": {
           "R": -0.733,
-          "ovr": 23
+          "ovr": 23,
+          "reliability": 0.556
         },
         "scramble_ability": {
           "R": -0.881,
-          "ovr": 19
+          "ovr": 19,
+          "reliability": 0.636
         },
         "aggressiveness": {
-          "value": 0.1904
+          "value": 0.1904,
+          "reliability": 0.747
         },
         "scramble_tendency": {
-          "value": 0.0442
+          "value": 0.0442,
+          "reliability": 0.688
         }
       },
       "physical": {
@@ -1308,11 +1528,13 @@
         "speed_source": "combine",
         "agility": {
           "R": -0.117,
-          "ovr": 45
+          "ovr": 45,
+          "reliability": 1.0
         },
         "strength": {
           "R": 1.833,
-          "ovr": 96
+          "ovr": 96,
+          "reliability": 0.6
         },
         "mass_kg": 108.0,
         "height_in": 74.0,
@@ -1337,45 +1559,56 @@
       "ratings": {
         "short_accuracy": {
           "R": -1.043,
-          "ovr": 15
+          "ovr": 15,
+          "reliability": 0.623
         },
         "deep_accuracy": {
           "R": 0.379,
-          "ovr": 64
+          "ovr": 64,
+          "reliability": 0.463
         },
         "arm_strength": {
           "R": 0.613,
-          "ovr": 72
+          "ovr": 72,
+          "reliability": 0.676
         },
         "processing": {
           "R": 0.165,
-          "ovr": 56
+          "ovr": 56,
+          "reliability": 0.569
         },
         "decision_making": {
           "R": -0.178,
-          "ovr": 43
+          "ovr": 43,
+          "reliability": 0.59
         },
         "accuracy_under_pressure": {
           "R": -0.604,
-          "ovr": 27
+          "ovr": 27,
+          "reliability": 0.508
         },
         "pocket_presence": {
           "R": 1.652,
-          "ovr": 94
+          "ovr": 94,
+          "reliability": 0.643
         },
         "throw_on_the_run": {
           "R": -1.831,
-          "ovr": 3
+          "ovr": 3,
+          "reliability": 0.672
         },
         "scramble_ability": {
           "R": 0.914,
-          "ovr": 81
+          "ovr": 81,
+          "reliability": 0.284
         },
         "aggressiveness": {
-          "value": 0.121
+          "value": 0.121,
+          "reliability": 0.754
         },
         "scramble_tendency": {
-          "value": 0.0538
+          "value": 0.0538,
+          "reliability": 0.692
         }
       },
       "physical": {
@@ -1384,11 +1617,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -0.315,
-          "ovr": 37
+          "ovr": 37,
+          "reliability": 0.6
         },
         "mass_kg": 98.4,
         "height_in": 74.0,
@@ -1413,45 +1648,56 @@
       "ratings": {
         "short_accuracy": {
           "R": -0.142,
-          "ovr": 44
+          "ovr": 44,
+          "reliability": 0.606
         },
         "deep_accuracy": {
           "R": 0.716,
-          "ovr": 76
+          "ovr": 76,
+          "reliability": 0.328
         },
         "arm_strength": {
           "R": -1.618,
-          "ovr": 5
+          "ovr": 5,
+          "reliability": 0.652
         },
         "processing": {
           "R": 2.284,
-          "ovr": 98
+          "ovr": 98,
+          "reliability": 0.587
         },
         "decision_making": {
           "R": 2.093,
-          "ovr": 97
+          "ovr": 97,
+          "reliability": 0.569
         },
         "accuracy_under_pressure": {
           "R": -1.169,
-          "ovr": 12
+          "ovr": 12,
+          "reliability": 0.506
         },
         "pocket_presence": {
           "R": 0.162,
-          "ovr": 56
+          "ovr": 56,
+          "reliability": 0.652
         },
         "throw_on_the_run": {
           "R": -1.342,
-          "ovr": 9
+          "ovr": 9,
+          "reliability": 0.406
         },
         "scramble_ability": {
           "R": 0.222,
-          "ovr": 58
+          "ovr": 58,
+          "reliability": 0.467
         },
         "aggressiveness": {
-          "value": 0.1314
+          "value": 0.1314,
+          "reliability": 0.743
         },
         "scramble_tendency": {
-          "value": 0.0233
+          "value": 0.0233,
+          "reliability": 0.674
         }
       },
       "physical": {
@@ -1460,11 +1706,13 @@
         "speed_source": "combine",
         "agility": {
           "R": -1.257,
-          "ovr": 10
+          "ovr": 10,
+          "reliability": 1.0
         },
         "strength": {
           "R": -0.315,
-          "ovr": 37
+          "ovr": 37,
+          "reliability": 0.6
         },
         "mass_kg": 98.4,
         "height_in": 76.0,
@@ -1489,45 +1737,56 @@
       "ratings": {
         "short_accuracy": {
           "R": -0.657,
-          "ovr": 25
+          "ovr": 25,
+          "reliability": 0.049
         },
         "deep_accuracy": {
           "R": -0.231,
-          "ovr": 40
+          "ovr": 40,
+          "reliability": 0.0
         },
         "arm_strength": {
           "R": -0.614,
-          "ovr": 27
+          "ovr": 27,
+          "reliability": 0.045
         },
         "processing": {
           "R": -0.688,
-          "ovr": 24
+          "ovr": 24,
+          "reliability": 0.037
         },
         "decision_making": {
           "R": -0.727,
-          "ovr": 23
+          "ovr": 23,
+          "reliability": 0.035
         },
         "accuracy_under_pressure": {
           "R": 0.213,
-          "ovr": 58
+          "ovr": 58,
+          "reliability": 0.024
         },
         "pocket_presence": {
           "R": -1.016,
-          "ovr": 15
+          "ovr": 15,
+          "reliability": 0.074
         },
         "throw_on_the_run": {
           "R": -0.008,
-          "ovr": 49
+          "ovr": 49,
+          "reliability": 0.062
         },
         "scramble_ability": {
           "R": 0.785,
-          "ovr": 78
+          "ovr": 78,
+          "reliability": 0.429
         },
         "aggressiveness": {
-          "value": 0.1511
+          "value": 0.1511,
+          "reliability": 0.0
         },
         "scramble_tendency": {
-          "value": 0.0572
+          "value": 0.0572,
+          "reliability": 0.068
         }
       },
       "physical": {
@@ -1536,11 +1795,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 1.279,
-          "ovr": 89
+          "ovr": 89,
+          "reliability": 1.0
         },
         "strength": {
           "R": -0.008,
-          "ovr": 49
+          "ovr": 49,
+          "reliability": 0.6
         },
         "mass_kg": 99.8,
         "height_in": 75.0,
@@ -1565,45 +1826,56 @@
       "ratings": {
         "short_accuracy": {
           "R": 0.924,
-          "ovr": 81
+          "ovr": 81,
+          "reliability": 0.501
         },
         "deep_accuracy": {
           "R": 0.998,
-          "ovr": 83
+          "ovr": 83,
+          "reliability": 0.424
         },
         "arm_strength": {
           "R": 1.789,
-          "ovr": 95
+          "ovr": 95,
+          "reliability": 0.612
         },
         "processing": {
           "R": 1.55,
-          "ovr": 93
+          "ovr": 93,
+          "reliability": 0.502
         },
         "decision_making": {
           "R": 1.638,
-          "ovr": 94
+          "ovr": 94,
+          "reliability": 0.506
         },
         "accuracy_under_pressure": {
           "R": -3.588,
-          "ovr": 0
+          "ovr": 0,
+          "reliability": 0.42
         },
         "pocket_presence": {
           "R": 0.654,
-          "ovr": 74
+          "ovr": 74,
+          "reliability": 0.58
         },
         "throw_on_the_run": {
           "R": 0.991,
-          "ovr": 83
+          "ovr": 83,
+          "reliability": 0.412
         },
         "scramble_ability": {
           "R": 0.46,
-          "ovr": 67
+          "ovr": 67,
+          "reliability": 0.625
         },
         "aggressiveness": {
-          "value": 0.1585
+          "value": 0.1585,
+          "reliability": 0.681
         },
         "scramble_tendency": {
-          "value": 0.0515
+          "value": 0.0515,
+          "reliability": 0.618
         }
       },
       "physical": {
@@ -1612,11 +1884,13 @@
         "speed_source": "combine",
         "agility": {
           "R": -1.727,
-          "ovr": 4
+          "ovr": 4,
+          "reliability": 1.0
         },
         "strength": {
           "R": -0.008,
-          "ovr": 49
+          "ovr": 49,
+          "reliability": 0.6
         },
         "mass_kg": 99.8,
         "height_in": 76.0,
@@ -1641,45 +1915,56 @@
       "ratings": {
         "short_accuracy": {
           "R": 0.426,
-          "ovr": 66
+          "ovr": 66,
+          "reliability": 0.081
         },
         "deep_accuracy": {
           "R": 1.464,
-          "ovr": 92
+          "ovr": 92,
+          "reliability": 0.091
         },
         "arm_strength": {
           "R": 0.899,
-          "ovr": 81
+          "ovr": 81,
+          "reliability": 0.138
         },
         "processing": {
           "R": 0.935,
-          "ovr": 82
+          "ovr": 82,
+          "reliability": 0.085
         },
         "decision_making": {
           "R": 0.47,
-          "ovr": 67
+          "ovr": 67,
+          "reliability": 0.08
         },
         "accuracy_under_pressure": {
           "R": 0.653,
-          "ovr": 74
+          "ovr": 74,
+          "reliability": 0.062
         },
         "pocket_presence": {
           "R": 0.404,
-          "ovr": 65
+          "ovr": 65,
+          "reliability": 0.123
         },
         "throw_on_the_run": {
           "R": 1.171,
-          "ovr": 87
+          "ovr": 87,
+          "reliability": 0.104
         },
         "scramble_ability": {
           "R": -0.073,
-          "ovr": 47
+          "ovr": 47,
+          "reliability": 0.11
         },
         "aggressiveness": {
-          "value": 0.1458
+          "value": 0.1458,
+          "reliability": 0.095
         },
         "scramble_tendency": {
-          "value": 0.073
+          "value": 0.073,
+          "reliability": 0.138
         }
       },
       "physical": {
@@ -1688,11 +1973,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -0.519,
-          "ovr": 30
+          "ovr": 30,
+          "reliability": 0.6
         },
         "mass_kg": 97.5,
         "height_in": 73.0,
@@ -1717,45 +2004,56 @@
       "ratings": {
         "short_accuracy": {
           "R": 0.593,
-          "ovr": 72
+          "ovr": 72,
+          "reliability": 0.516
         },
         "deep_accuracy": {
           "R": -1.029,
-          "ovr": 15
+          "ovr": 15,
+          "reliability": 0.365
         },
         "arm_strength": {
           "R": -0.908,
-          "ovr": 18
+          "ovr": 18,
+          "reliability": 0.61
         },
         "processing": {
           "R": 0.303,
-          "ovr": 61
+          "ovr": 61,
+          "reliability": 0.508
         },
         "decision_making": {
           "R": -0.135,
-          "ovr": 44
+          "ovr": 44,
+          "reliability": 0.497
         },
         "accuracy_under_pressure": {
           "R": 1.331,
-          "ovr": 90
+          "ovr": 90,
+          "reliability": 0.42
         },
         "pocket_presence": {
           "R": 0.707,
-          "ovr": 75
+          "ovr": 75,
+          "reliability": 0.574
         },
         "throw_on_the_run": {
           "R": 0.473,
-          "ovr": 67
+          "ovr": 67,
+          "reliability": 0.52
         },
         "scramble_ability": {
           "R": 0.145,
-          "ovr": 55
+          "ovr": 55,
+          "reliability": 0.231
         },
         "aggressiveness": {
-          "value": 0.1341
+          "value": 0.1341,
+          "reliability": 0.674
         },
         "scramble_tendency": {
-          "value": 0.0536
+          "value": 0.0536,
+          "reliability": 0.611
         }
       },
       "physical": {
@@ -1764,11 +2062,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -0.213,
-          "ovr": 41
+          "ovr": 41,
+          "reliability": 0.6
         },
         "mass_kg": 98.9,
         "height_in": 75.0,
@@ -1793,45 +2093,56 @@
       "ratings": {
         "short_accuracy": {
           "R": -1.944,
-          "ovr": 3
+          "ovr": 3,
+          "reliability": 0.282
         },
         "deep_accuracy": {
           "R": -1.077,
-          "ovr": 14
+          "ovr": 14,
+          "reliability": 0.175
         },
         "arm_strength": {
           "R": -0.303,
-          "ovr": 38
+          "ovr": 38,
+          "reliability": 0.415
         },
         "processing": {
           "R": -0.03,
-          "ovr": 48
+          "ovr": 48,
+          "reliability": 0.307
         },
         "decision_making": {
           "R": -0.519,
-          "ovr": 30
+          "ovr": 30,
+          "reliability": 0.275
         },
         "accuracy_under_pressure": {
           "R": 0.46,
-          "ovr": 67
+          "ovr": 67,
+          "reliability": 0.167
         },
         "pocket_presence": {
           "R": 0.034,
-          "ovr": 51
+          "ovr": 51,
+          "reliability": 0.31
         },
         "throw_on_the_run": {
           "R": 0.28,
-          "ovr": 60
+          "ovr": 60,
+          "reliability": 0.221
         },
         "scramble_ability": {
           "R": 0.354,
-          "ovr": 63
+          "ovr": 63,
+          "reliability": 0.489
         },
         "aggressiveness": {
-          "value": 0.174
+          "value": 0.174,
+          "reliability": 0.422
         },
         "scramble_tendency": {
-          "value": 0.0491
+          "value": 0.0491,
+          "reliability": 0.371
         }
       },
       "physical": {
@@ -1840,11 +2151,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.139,
-          "ovr": 55
+          "ovr": 55,
+          "reliability": 1.0
         },
         "strength": {
           "R": 0.503,
-          "ovr": 69
+          "ovr": 69,
+          "reliability": 0.6
         },
         "mass_kg": 102.1,
         "height_in": 76.0,
@@ -1869,45 +2182,56 @@
       "ratings": {
         "short_accuracy": {
           "R": -0.316,
-          "ovr": 37
+          "ovr": 37,
+          "reliability": 0.498
         },
         "deep_accuracy": {
           "R": 0.263,
-          "ovr": 60
+          "ovr": 60,
+          "reliability": 0.316
         },
         "arm_strength": {
           "R": 0.086,
-          "ovr": 53
+          "ovr": 53,
+          "reliability": 0.593
         },
         "processing": {
           "R": 1.535,
-          "ovr": 93
+          "ovr": 93,
+          "reliability": 0.481
         },
         "decision_making": {
           "R": -0.456,
-          "ovr": 32
+          "ovr": 32,
+          "reliability": 0.475
         },
         "accuracy_under_pressure": {
           "R": 0.812,
-          "ovr": 78
+          "ovr": 78,
+          "reliability": 0.406
         },
         "pocket_presence": {
           "R": 1.059,
-          "ovr": 85
+          "ovr": 85,
+          "reliability": 0.545
         },
         "throw_on_the_run": {
           "R": 1.051,
-          "ovr": 84
+          "ovr": 84,
+          "reliability": 0.355
         },
         "scramble_ability": {
           "R": -0.428,
-          "ovr": 33
+          "ovr": 33,
+          "reliability": 0.613
         },
         "aggressiveness": {
-          "value": 0.1702
+          "value": 0.1702,
+          "reliability": 0.653
         },
         "scramble_tendency": {
-          "value": 0.0525
+          "value": 0.0525,
+          "reliability": 0.59
         }
       },
       "physical": {
@@ -1916,11 +2240,13 @@
         "speed_source": "combine",
         "agility": {
           "R": -0.144,
-          "ovr": 44
+          "ovr": 44,
+          "reliability": 1.0
         },
         "strength": {
           "R": -0.008,
-          "ovr": 49
+          "ovr": 49,
+          "reliability": 0.6
         },
         "mass_kg": 99.8,
         "height_in": 77.0,
@@ -1945,45 +2271,56 @@
       "ratings": {
         "short_accuracy": {
           "R": 0.28,
-          "ovr": 60
+          "ovr": 60,
+          "reliability": 0.178
         },
         "deep_accuracy": {
           "R": -1.378,
-          "ovr": 8
+          "ovr": 8,
+          "reliability": 0.101
         },
         "arm_strength": {
           "R": -0.898,
-          "ovr": 18
+          "ovr": 18,
+          "reliability": 0.305
         },
         "processing": {
           "R": 0.275,
-          "ovr": 60
+          "ovr": 60,
+          "reliability": 0.205
         },
         "decision_making": {
           "R": -0.838,
-          "ovr": 20
+          "ovr": 20,
+          "reliability": 0.177
         },
         "accuracy_under_pressure": {
           "R": -0.952,
-          "ovr": 17
+          "ovr": 17,
+          "reliability": 0.13
         },
         "pocket_presence": {
           "R": -0.29,
-          "ovr": 38
+          "ovr": 38,
+          "reliability": 0.2
         },
         "throw_on_the_run": {
           "R": 0.273,
-          "ovr": 60
+          "ovr": 60,
+          "reliability": 0.032
         },
         "scramble_ability": {
           "R": -2.486,
-          "ovr": 1
+          "ovr": 1,
+          "reliability": 0.4
         },
         "aggressiveness": {
-          "value": 0.1686
+          "value": 0.1686,
+          "reliability": 0.315
         },
         "scramble_tendency": {
-          "value": 0.0413
+          "value": 0.0413,
+          "reliability": 0.244
         }
       },
       "physical": {
@@ -1992,11 +2329,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.81,
-          "ovr": 78
+          "ovr": 78,
+          "reliability": 0.6
         },
         "mass_kg": 103.4,
         "height_in": 77.0,
@@ -2021,45 +2360,56 @@
       "ratings": {
         "short_accuracy": {
           "R": -0.532,
-          "ovr": 29
+          "ovr": 29,
+          "reliability": 0.158
         },
         "deep_accuracy": {
           "R": 0.229,
-          "ovr": 58
+          "ovr": 58,
+          "reliability": 0.08
         },
         "arm_strength": {
           "R": -0.0,
-          "ovr": 49
+          "ovr": 49,
+          "reliability": 0.246
         },
         "processing": {
           "R": -0.905,
-          "ovr": 18
+          "ovr": 18,
+          "reliability": 0.147
         },
         "decision_making": {
           "R": -1.445,
-          "ovr": 7
+          "ovr": 7,
+          "reliability": 0.137
         },
         "accuracy_under_pressure": {
           "R": -0.681,
-          "ovr": 25
+          "ovr": 25,
+          "reliability": 0.091
         },
         "pocket_presence": {
           "R": -0.156,
-          "ovr": 43
+          "ovr": 43,
+          "reliability": 0.16
         },
         "throw_on_the_run": {
           "R": -0.145,
-          "ovr": 44
+          "ovr": 44,
+          "reliability": 0.118
         },
         "scramble_ability": {
           "R": 0.109,
-          "ovr": 54
+          "ovr": 54,
+          "reliability": 0.042
         },
         "aggressiveness": {
-          "value": 0.1757
+          "value": 0.1757,
+          "reliability": 0.24
         },
         "scramble_tendency": {
-          "value": 0.052
+          "value": 0.052,
+          "reliability": 0.196
         }
       },
       "physical": {
@@ -2068,11 +2418,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -0.417,
-          "ovr": 33
+          "ovr": 33,
+          "reliability": 0.6
         },
         "mass_kg": 98.0,
         "height_in": 76.0,
@@ -2097,45 +2449,56 @@
       "ratings": {
         "short_accuracy": {
           "R": -1.631,
-          "ovr": 5
+          "ovr": 5,
+          "reliability": 0.57
         },
         "deep_accuracy": {
           "R": 0.425,
-          "ovr": 66
+          "ovr": 66,
+          "reliability": 0.481
         },
         "arm_strength": {
           "R": 0.35,
-          "ovr": 63
+          "ovr": 63,
+          "reliability": 0.665
         },
         "processing": {
           "R": 0.228,
-          "ovr": 58
+          "ovr": 58,
+          "reliability": 0.562
         },
         "decision_making": {
           "R": -0.261,
-          "ovr": 39
+          "ovr": 39,
+          "reliability": 0.569
         },
         "accuracy_under_pressure": {
           "R": 0.718,
-          "ovr": 76
+          "ovr": 76,
+          "reliability": 0.467
         },
         "pocket_presence": {
           "R": -0.05,
-          "ovr": 48
+          "ovr": 48,
+          "reliability": 0.644
         },
         "throw_on_the_run": {
           "R": -0.561,
-          "ovr": 28
+          "ovr": 28,
+          "reliability": 0.504
         },
         "scramble_ability": {
           "R": -0.353,
-          "ovr": 36
+          "ovr": 36,
+          "reliability": 0.311
         },
         "aggressiveness": {
-          "value": 0.1634
+          "value": 0.1634,
+          "reliability": 0.737
         },
         "scramble_tendency": {
-          "value": 0.0627
+          "value": 0.0627,
+          "reliability": 0.683
         }
       },
       "physical": {
@@ -2144,11 +2507,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -0.008,
-          "ovr": 49
+          "ovr": 49,
+          "reliability": 0.6
         },
         "mass_kg": 99.8,
         "height_in": 78.0,
@@ -2173,45 +2538,56 @@
       "ratings": {
         "short_accuracy": {
           "R": -0.383,
-          "ovr": 35
+          "ovr": 35,
+          "reliability": 0.138
         },
         "deep_accuracy": {
           "R": -1.291,
-          "ovr": 10
+          "ovr": 10,
+          "reliability": 0.07
         },
         "arm_strength": {
           "R": -0.808,
-          "ovr": 21
+          "ovr": 21,
+          "reliability": 0.214
         },
         "processing": {
           "R": -1.027,
-          "ovr": 15
+          "ovr": 15,
+          "reliability": 0.122
         },
         "decision_making": {
           "R": -0.174,
-          "ovr": 43
+          "ovr": 43,
+          "reliability": 0.112
         },
         "accuracy_under_pressure": {
           "R": 0.137,
-          "ovr": 55
+          "ovr": 55,
+          "reliability": 0.098
         },
         "pocket_presence": {
           "R": -0.904,
-          "ovr": 18
+          "ovr": 18,
+          "reliability": 0.2
         },
         "throw_on_the_run": {
           "R": 0.286,
-          "ovr": 61
+          "ovr": 61,
+          "reliability": 0.118
         },
         "scramble_ability": {
           "R": -0.595,
-          "ovr": 27
+          "ovr": 27,
+          "reliability": 0.055
         },
         "aggressiveness": {
-          "value": 0.142
+          "value": 0.142,
+          "reliability": 0.216
         },
         "scramble_tendency": {
-          "value": 0.0556
+          "value": 0.0556,
+          "reliability": 0.183
         }
       },
       "physical": {
@@ -2220,11 +2596,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -2.565,
-          "ovr": 1
+          "ovr": 1,
+          "reliability": 0.6
         },
         "mass_kg": 88.5,
         "height_in": 73.0,
@@ -2249,45 +2627,56 @@
       "ratings": {
         "short_accuracy": {
           "R": -0.612,
-          "ovr": 27
+          "ovr": 27,
+          "reliability": 0.038
         },
         "deep_accuracy": {
           "R": -0.498,
-          "ovr": 31
+          "ovr": 31,
+          "reliability": 0.012
         },
         "arm_strength": {
           "R": -0.171,
-          "ovr": 43
+          "ovr": 43,
+          "reliability": 0.04
         },
         "processing": {
           "R": -0.172,
-          "ovr": 43
+          "ovr": 43,
+          "reliability": 0.034
         },
         "decision_making": {
           "R": -0.696,
-          "ovr": 24
+          "ovr": 24,
+          "reliability": 0.031
         },
         "accuracy_under_pressure": {
           "R": 0.297,
-          "ovr": 61
+          "ovr": 61,
+          "reliability": 0.008
         },
         "pocket_presence": {
           "R": -0.019,
-          "ovr": 49
+          "ovr": 49,
+          "reliability": 0.02
         },
         "throw_on_the_run": {
           "R": -0.0,
-          "ovr": 49
+          "ovr": 49,
+          "reliability": 0.0
         },
         "scramble_ability": {
           "R": -0.45,
-          "ovr": 32
+          "ovr": 32,
+          "reliability": 0.415
         },
         "aggressiveness": {
-          "value": 0.1511
+          "value": 0.1511,
+          "reliability": 0.0
         },
         "scramble_tendency": {
-          "value": 0.0554
+          "value": 0.0554,
+          "reliability": 0.045
         }
       },
       "physical": {
@@ -2296,11 +2685,13 @@
         "speed_source": "combine",
         "agility": {
           "R": -1.006,
-          "ovr": 16
+          "ovr": 16,
+          "reliability": 1.0
         },
         "strength": {
           "R": 0.503,
-          "ovr": 69
+          "ovr": 69,
+          "reliability": 0.6
         },
         "mass_kg": 102.1,
         "height_in": 73.0,
@@ -2325,45 +2716,56 @@
       "ratings": {
         "short_accuracy": {
           "R": -0.625,
-          "ovr": 26
+          "ovr": 26,
+          "reliability": 0.562
         },
         "deep_accuracy": {
           "R": -0.184,
-          "ovr": 42
+          "ovr": 42,
+          "reliability": 0.444
         },
         "arm_strength": {
           "R": 1.966,
-          "ovr": 97
+          "ovr": 97,
+          "reliability": 0.638
         },
         "processing": {
           "R": -0.082,
-          "ovr": 46
+          "ovr": 46,
+          "reliability": 0.556
         },
         "decision_making": {
           "R": -0.355,
-          "ovr": 36
+          "ovr": 36,
+          "reliability": 0.543
         },
         "accuracy_under_pressure": {
           "R": 0.519,
-          "ovr": 69
+          "ovr": 69,
+          "reliability": 0.471
         },
         "pocket_presence": {
           "R": 1.278,
-          "ovr": 89
+          "ovr": 89,
+          "reliability": 0.638
         },
         "throw_on_the_run": {
           "R": 1.147,
-          "ovr": 87
+          "ovr": 87,
+          "reliability": 0.542
         },
         "scramble_ability": {
           "R": 0.581,
-          "ovr": 71
+          "ovr": 71,
+          "reliability": 0.739
         },
         "aggressiveness": {
-          "value": 0.1385
+          "value": 0.1385,
+          "reliability": 0.715
         },
         "scramble_tendency": {
-          "value": 0.0764
+          "value": 0.0764,
+          "reliability": 0.665
         }
       },
       "physical": {
@@ -2372,11 +2774,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 2.31,
-          "ovr": 98
+          "ovr": 98,
+          "reliability": 1.0
         },
         "strength": {
           "R": 1.015,
-          "ovr": 84
+          "ovr": 84,
+          "reliability": 0.6
         },
         "mass_kg": 104.3,
         "height_in": 74.0,
@@ -2401,45 +2805,56 @@
       "ratings": {
         "short_accuracy": {
           "R": 0.291,
-          "ovr": 61
+          "ovr": 61,
+          "reliability": 0.59
         },
         "deep_accuracy": {
           "R": 1.083,
-          "ovr": 85
+          "ovr": 85,
+          "reliability": 0.521
         },
         "arm_strength": {
           "R": 1.595,
-          "ovr": 94
+          "ovr": 94,
+          "reliability": 0.67
         },
         "processing": {
           "R": 2.555,
-          "ovr": 98
+          "ovr": 98,
+          "reliability": 0.578
         },
         "decision_making": {
           "R": 1.317,
-          "ovr": 90
+          "ovr": 90,
+          "reliability": 0.581
         },
         "accuracy_under_pressure": {
           "R": 0.314,
-          "ovr": 62
+          "ovr": 62,
+          "reliability": 0.476
         },
         "pocket_presence": {
           "R": 1.284,
-          "ovr": 89
+          "ovr": 89,
+          "reliability": 0.598
         },
         "throw_on_the_run": {
           "R": 1.806,
-          "ovr": 95
+          "ovr": 95,
+          "reliability": 0.552
         },
         "scramble_ability": {
           "R": -2.348,
-          "ovr": 1
+          "ovr": 1,
+          "reliability": 0.489
         },
         "aggressiveness": {
-          "value": 0.1822
+          "value": 0.1822,
+          "reliability": 0.749
         },
         "scramble_tendency": {
-          "value": 0.0253
+          "value": 0.0253,
+          "reliability": 0.675
         }
       },
       "physical": {
@@ -2448,11 +2863,13 @@
         "speed_source": "combine",
         "agility": {
           "R": -0.762,
-          "ovr": 22
+          "ovr": 22,
+          "reliability": 1.0
         },
         "strength": {
           "R": -0.008,
-          "ovr": 49
+          "ovr": 49,
+          "reliability": 0.6
         },
         "mass_kg": 99.8,
         "height_in": 75.0,
@@ -2477,45 +2894,56 @@
       "ratings": {
         "short_accuracy": {
           "R": -0.53,
-          "ovr": 29
+          "ovr": 29,
+          "reliability": 0.574
         },
         "deep_accuracy": {
           "R": 0.056,
-          "ovr": 52
+          "ovr": 52,
+          "reliability": 0.429
         },
         "arm_strength": {
           "R": 0.963,
-          "ovr": 82
+          "ovr": 82,
+          "reliability": 0.652
         },
         "processing": {
           "R": -0.09,
-          "ovr": 46
+          "ovr": 46,
+          "reliability": 0.55
         },
         "decision_making": {
           "R": -0.203,
-          "ovr": 42
+          "ovr": 42,
+          "reliability": 0.541
         },
         "accuracy_under_pressure": {
           "R": -1.158,
-          "ovr": 12
+          "ovr": 12,
+          "reliability": 0.529
         },
         "pocket_presence": {
           "R": -0.391,
-          "ovr": 34
+          "ovr": 34,
+          "reliability": 0.691
         },
         "throw_on_the_run": {
           "R": 0.541,
-          "ovr": 70
+          "ovr": 70,
+          "reliability": 0.577
         },
         "scramble_ability": {
           "R": 2.155,
-          "ovr": 97
+          "ovr": 97,
+          "reliability": 0.73
         },
         "aggressiveness": {
-          "value": 0.1478
+          "value": 0.1478,
+          "reliability": 0.719
         },
         "scramble_tendency": {
-          "value": 0.0714
+          "value": 0.0714,
+          "reliability": 0.672
         }
       },
       "physical": {
@@ -2524,11 +2952,13 @@
         "speed_source": "combine",
         "agility": {
           "R": -0.704,
-          "ovr": 24
+          "ovr": 24,
+          "reliability": 1.0
         },
         "strength": {
           "R": 1.73,
-          "ovr": 95
+          "ovr": 95,
+          "reliability": 0.6
         },
         "mass_kg": 107.5,
         "height_in": 78.0,
@@ -2553,45 +2983,56 @@
       "ratings": {
         "short_accuracy": {
           "R": 0.294,
-          "ovr": 61
+          "ovr": 61,
+          "reliability": 0.113
         },
         "deep_accuracy": {
           "R": -1.043,
-          "ovr": 15
+          "ovr": 15,
+          "reliability": 0.101
         },
         "arm_strength": {
           "R": 0.487,
-          "ovr": 68
+          "ovr": 68,
+          "reliability": 0.201
         },
         "processing": {
           "R": -0.329,
-          "ovr": 37
+          "ovr": 37,
+          "reliability": 0.134
         },
         "decision_making": {
           "R": -1.337,
-          "ovr": 9
+          "ovr": 9,
+          "reliability": 0.113
         },
         "accuracy_under_pressure": {
           "R": -0.457,
-          "ovr": 32
+          "ovr": 32,
+          "reliability": 0.048
         },
         "pocket_presence": {
           "R": -0.783,
-          "ovr": 21
+          "ovr": 21,
+          "reliability": 0.167
         },
         "throw_on_the_run": {
           "R": -0.397,
-          "ovr": 34
+          "ovr": 34,
+          "reliability": 0.104
         },
         "scramble_ability": {
           "R": 0.899,
-          "ovr": 81
+          "ovr": 81,
+          "reliability": 0.089
         },
         "aggressiveness": {
-          "value": 0.1525
+          "value": 0.1525,
+          "reliability": 0.18
         },
         "scramble_tendency": {
-          "value": 0.064
+          "value": 0.064,
+          "reliability": 0.18
         }
       },
       "physical": {
@@ -2600,11 +3041,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.605,
-          "ovr": 72
+          "ovr": 72,
+          "reliability": 0.6
         },
         "mass_kg": 102.5,
         "height_in": 76.0,
@@ -2629,45 +3072,56 @@
       "ratings": {
         "short_accuracy": {
           "R": 0.816,
-          "ovr": 78
+          "ovr": 78,
+          "reliability": 0.557
         },
         "deep_accuracy": {
           "R": -0.918,
-          "ovr": 18
+          "ovr": 18,
+          "reliability": 0.355
         },
         "arm_strength": {
           "R": -1.159,
-          "ovr": 12
+          "ovr": 12,
+          "reliability": 0.622
         },
         "processing": {
           "R": -0.485,
-          "ovr": 31
+          "ovr": 31,
+          "reliability": 0.517
         },
         "decision_making": {
           "R": -0.703,
-          "ovr": 24
+          "ovr": 24,
+          "reliability": 0.509
         },
         "accuracy_under_pressure": {
           "R": -0.881,
-          "ovr": 19
+          "ovr": 19,
+          "reliability": 0.439
         },
         "pocket_presence": {
           "R": -2.806,
-          "ovr": 0
+          "ovr": 0,
+          "reliability": 0.635
         },
         "throw_on_the_run": {
           "R": 0.296,
-          "ovr": 61
+          "ovr": 61,
+          "reliability": 0.434
         },
         "scramble_ability": {
           "R": -0.923,
-          "ovr": 18
+          "ovr": 18,
+          "reliability": 0.586
         },
         "aggressiveness": {
-          "value": 0.1531
+          "value": 0.1531,
+          "reliability": 0.691
         },
         "scramble_tendency": {
-          "value": 0.0419
+          "value": 0.0419,
+          "reliability": 0.635
         }
       },
       "physical": {
@@ -2676,11 +3130,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.094,
-          "ovr": 53
+          "ovr": 53,
+          "reliability": 0.6
         },
         "mass_kg": 100.2,
         "height_in": 75.0,
@@ -2705,45 +3161,56 @@
       "ratings": {
         "short_accuracy": {
           "R": -1.098,
-          "ovr": 13
+          "ovr": 13,
+          "reliability": 0.123
         },
         "deep_accuracy": {
           "R": -0.085,
-          "ovr": 46
+          "ovr": 46,
+          "reliability": 0.048
         },
         "arm_strength": {
           "R": -1.169,
-          "ovr": 12
+          "ovr": 12,
+          "reliability": 0.158
         },
         "processing": {
           "R": -0.786,
-          "ovr": 21
+          "ovr": 21,
+          "reliability": 0.098
         },
         "decision_making": {
           "R": -1.359,
-          "ovr": 9
+          "ovr": 9,
+          "reliability": 0.097
         },
         "accuracy_under_pressure": {
           "R": 1.049,
-          "ovr": 84
+          "ovr": 84,
+          "reliability": 0.062
         },
         "pocket_presence": {
           "R": -0.986,
-          "ovr": 16
+          "ovr": 16,
+          "reliability": 0.138
         },
         "throw_on_the_run": {
           "R": 0.177,
-          "ovr": 56
+          "ovr": 56,
+          "reliability": 0.104
         },
         "scramble_ability": {
           "R": 0.423,
-          "ovr": 66
+          "ovr": 66,
+          "reliability": 0.442
         },
         "aggressiveness": {
-          "value": 0.1476
+          "value": 0.1476,
+          "reliability": 0.111
         },
         "scramble_tendency": {
-          "value": 0.0545
+          "value": 0.0545,
+          "reliability": 0.157
         }
       },
       "physical": {
@@ -2752,11 +3219,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.297,
-          "ovr": 61
+          "ovr": 61,
+          "reliability": 0.5
         },
         "strength": {
           "R": -0.008,
-          "ovr": 49
+          "ovr": 49,
+          "reliability": 0.6
         },
         "mass_kg": 99.8,
         "height_in": 75.0,
@@ -2781,45 +3250,56 @@
       "ratings": {
         "short_accuracy": {
           "R": 0.551,
-          "ovr": 70
+          "ovr": 70,
+          "reliability": 0.167
         },
         "deep_accuracy": {
           "R": -0.951,
-          "ovr": 17
+          "ovr": 17,
+          "reliability": 0.121
         },
         "arm_strength": {
           "R": -0.537,
-          "ovr": 29
+          "ovr": 29,
+          "reliability": 0.282
         },
         "processing": {
           "R": 0.875,
-          "ovr": 80
+          "ovr": 80,
+          "reliability": 0.173
         },
         "decision_making": {
           "R": -1.563,
-          "ovr": 6
+          "ovr": 6,
+          "reliability": 0.158
         },
         "accuracy_under_pressure": {
           "R": 0.231,
-          "ovr": 59
+          "ovr": 59,
+          "reliability": 0.189
         },
         "pocket_presence": {
           "R": 0.167,
-          "ovr": 56
+          "ovr": 56,
+          "reliability": 0.265
         },
         "throw_on_the_run": {
           "R": -0.473,
-          "ovr": 32
+          "ovr": 32,
+          "reliability": 0.211
         },
         "scramble_ability": {
           "R": -0.122,
-          "ovr": 45
+          "ovr": 45,
+          "reliability": 0.042
         },
         "aggressiveness": {
-          "value": 0.179
+          "value": 0.179,
+          "reliability": 0.273
         },
         "scramble_tendency": {
-          "value": 0.0493
+          "value": 0.0493,
+          "reliability": 0.239
         }
       },
       "physical": {
@@ -2828,11 +3308,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -1.031,
-          "ovr": 15
+          "ovr": 15,
+          "reliability": 0.6
         },
         "mass_kg": 95.3,
         "height_in": 74.0,
@@ -2857,45 +3339,56 @@
       "ratings": {
         "short_accuracy": {
           "R": 0.732,
-          "ovr": 76
+          "ovr": 76,
+          "reliability": 0.505
         },
         "deep_accuracy": {
           "R": -1.201,
-          "ovr": 11
+          "ovr": 11,
+          "reliability": 0.292
         },
         "arm_strength": {
           "R": -0.692,
-          "ovr": 24
+          "ovr": 24,
+          "reliability": 0.591
         },
         "processing": {
           "R": 1.058,
-          "ovr": 85
+          "ovr": 85,
+          "reliability": 0.497
         },
         "decision_making": {
           "R": -2.223,
-          "ovr": 1
+          "ovr": 1,
+          "reliability": 0.474
         },
         "accuracy_under_pressure": {
           "R": -0.489,
-          "ovr": 31
+          "ovr": 31,
+          "reliability": 0.378
         },
         "pocket_presence": {
           "R": -0.829,
-          "ovr": 20
+          "ovr": 20,
+          "reliability": 0.543
         },
         "throw_on_the_run": {
           "R": 0.079,
-          "ovr": 53
+          "ovr": 53,
+          "reliability": 0.459
         },
         "scramble_ability": {
           "R": -1.554,
-          "ovr": 6
+          "ovr": 6,
+          "reliability": 0.129
         },
         "aggressiveness": {
-          "value": 0.1356
+          "value": 0.1356,
+          "reliability": 0.658
         },
         "scramble_tendency": {
-          "value": 0.0378
+          "value": 0.0378,
+          "reliability": 0.587
         }
       },
       "physical": {
@@ -2904,11 +3397,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -0.213,
-          "ovr": 41
+          "ovr": 41,
+          "reliability": 0.6
         },
         "mass_kg": 98.9,
         "height_in": 73.0,
@@ -2933,45 +3428,56 @@
       "ratings": {
         "short_accuracy": {
           "R": -0.023,
-          "ovr": 49
+          "ovr": 49,
+          "reliability": 0.292
         },
         "deep_accuracy": {
           "R": -0.828,
-          "ovr": 20
+          "ovr": 20,
+          "reliability": 0.192
         },
         "arm_strength": {
           "R": -0.63,
-          "ovr": 26
+          "ovr": 26,
+          "reliability": 0.437
         },
         "processing": {
           "R": 0.268,
-          "ovr": 60
+          "ovr": 60,
+          "reliability": 0.3
         },
         "decision_making": {
           "R": -1.354,
-          "ovr": 9
+          "ovr": 9,
+          "reliability": 0.28
         },
         "accuracy_under_pressure": {
           "R": 0.166,
-          "ovr": 56
+          "ovr": 56,
+          "reliability": 0.25
         },
         "pocket_presence": {
           "R": -0.876,
-          "ovr": 19
+          "ovr": 19,
+          "reliability": 0.412
         },
         "throw_on_the_run": {
           "R": -0.311,
-          "ovr": 37
+          "ovr": 37,
+          "reliability": 0.211
         },
         "scramble_ability": {
           "R": -0.748,
-          "ovr": 22
+          "ovr": 22,
+          "reliability": 0.51
         },
         "aggressiveness": {
-          "value": 0.1496
+          "value": 0.1496,
+          "reliability": 0.458
         },
         "scramble_tendency": {
-          "value": 0.0511
+          "value": 0.0511,
+          "reliability": 0.396
         }
       },
       "physical": {
@@ -2980,11 +3486,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 1.994,
-          "ovr": 97
+          "ovr": 97,
+          "reliability": 1.0
         },
         "strength": {
           "R": 1.73,
-          "ovr": 95
+          "ovr": 95,
+          "reliability": 0.6
         },
         "mass_kg": 107.5,
         "height_in": 77.0,
@@ -3009,45 +3517,56 @@
       "ratings": {
         "short_accuracy": {
           "R": -2.348,
-          "ovr": 1
+          "ovr": 1,
+          "reliability": 0.362
         },
         "deep_accuracy": {
           "R": -1.026,
-          "ovr": 15
+          "ovr": 15,
+          "reliability": 0.298
         },
         "arm_strength": {
           "R": 1.099,
-          "ovr": 86
+          "ovr": 86,
+          "reliability": 0.507
         },
         "processing": {
           "R": -0.937,
-          "ovr": 17
+          "ovr": 17,
+          "reliability": 0.355
         },
         "decision_making": {
           "R": -2.012,
-          "ovr": 2
+          "ovr": 2,
+          "reliability": 0.364
         },
         "accuracy_under_pressure": {
           "R": 1.62,
-          "ovr": 94
+          "ovr": 94,
+          "reliability": 0.314
         },
         "pocket_presence": {
           "R": -0.964,
-          "ovr": 17
+          "ovr": 17,
+          "reliability": 0.497
         },
         "throw_on_the_run": {
           "R": -0.231,
-          "ovr": 40
+          "ovr": 40,
+          "reliability": 0.31
         },
         "scramble_ability": {
           "R": 0.941,
-          "ovr": 82
+          "ovr": 82,
+          "reliability": 0.179
         },
         "aggressiveness": {
-          "value": 0.1637
+          "value": 0.1637,
+          "reliability": 0.534
         },
         "scramble_tendency": {
-          "value": 0.0565
+          "value": 0.0565,
+          "reliability": 0.492
         }
       },
       "physical": {
@@ -3056,11 +3575,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 1.71,
-          "ovr": 95
+          "ovr": 95,
+          "reliability": 1.0
         },
         "strength": {
           "R": -1.849,
-          "ovr": 3
+          "ovr": 3,
+          "reliability": 0.6
         },
         "mass_kg": 91.6,
         "height_in": 75.0,
@@ -3085,45 +3606,56 @@
       "ratings": {
         "short_accuracy": {
           "R": 0.358,
-          "ovr": 63
+          "ovr": 63,
+          "reliability": 0.175
         },
         "deep_accuracy": {
           "R": -0.44,
-          "ovr": 33
+          "ovr": 33,
+          "reliability": 0.059
         },
         "arm_strength": {
           "R": -1.171,
-          "ovr": 12
+          "ovr": 12,
+          "reliability": 0.234
         },
         "processing": {
           "R": -0.772,
-          "ovr": 22
+          "ovr": 22,
+          "reliability": 0.161
         },
         "decision_making": {
           "R": -1.217,
-          "ovr": 11
+          "ovr": 11,
+          "reliability": 0.142
         },
         "accuracy_under_pressure": {
           "R": 0.906,
-          "ovr": 81
+          "ovr": 81,
+          "reliability": 0.111
         },
         "pocket_presence": {
           "R": -2.319,
-          "ovr": 1
+          "ovr": 1,
+          "reliability": 0.242
         },
         "throw_on_the_run": {
           "R": -0.891,
-          "ovr": 18
+          "ovr": 18,
+          "reliability": 0.118
         },
         "scramble_ability": {
           "R": -0.005,
-          "ovr": 49
+          "ovr": 49,
+          "reliability": 0.029
         },
         "aggressiveness": {
-          "value": 0.1472
+          "value": 0.1472,
+          "reliability": 0.187
         },
         "scramble_tendency": {
-          "value": 0.0476
+          "value": 0.0476,
+          "reliability": 0.225
         }
       },
       "physical": {
@@ -3132,11 +3664,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.503,
-          "ovr": 69
+          "ovr": 69,
+          "reliability": 0.6
         },
         "mass_kg": 102.1,
         "height_in": 74.0,
@@ -3161,45 +3695,56 @@
       "ratings": {
         "short_accuracy": {
           "R": 2.748,
-          "ovr": 99
+          "ovr": 99,
+          "reliability": 0.545
         },
         "deep_accuracy": {
           "R": 1.917,
-          "ovr": 96
+          "ovr": 96,
+          "reliability": 0.459
         },
         "arm_strength": {
           "R": 0.92,
-          "ovr": 81
+          "ovr": 81,
+          "reliability": 0.64
         },
         "processing": {
           "R": 0.953,
-          "ovr": 82
+          "ovr": 82,
+          "reliability": 0.526
         },
         "decision_making": {
           "R": 1.164,
-          "ovr": 87
+          "ovr": 87,
+          "reliability": 0.539
         },
         "accuracy_under_pressure": {
           "R": 0.088,
-          "ovr": 53
+          "ovr": 53,
+          "reliability": 0.474
         },
         "pocket_presence": {
           "R": 0.283,
-          "ovr": 61
+          "ovr": 61,
+          "reliability": 0.654
         },
         "throw_on_the_run": {
           "R": 0.52,
-          "ovr": 69
+          "ovr": 69,
+          "reliability": 0.483
         },
         "scramble_ability": {
           "R": -0.756,
-          "ovr": 22
+          "ovr": 22,
+          "reliability": 0.365
         },
         "aggressiveness": {
-          "value": 0.1708
+          "value": 0.1708,
+          "reliability": 0.711
         },
         "scramble_tendency": {
-          "value": 0.0868
+          "value": 0.0868,
+          "reliability": 0.668
         }
       },
       "physical": {
@@ -3208,11 +3753,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.503,
-          "ovr": 69
+          "ovr": 69,
+          "reliability": 0.6
         },
         "mass_kg": 102.1,
         "height_in": 76.0,
@@ -3237,45 +3784,56 @@
       "ratings": {
         "short_accuracy": {
           "R": 1.375,
-          "ovr": 91
+          "ovr": 91,
+          "reliability": 0.396
         },
         "deep_accuracy": {
           "R": -0.854,
-          "ovr": 19
+          "ovr": 19,
+          "reliability": 0.279
         },
         "arm_strength": {
           "R": -0.421,
-          "ovr": 33
+          "ovr": 33,
+          "reliability": 0.519
         },
         "processing": {
           "R": 0.137,
-          "ovr": 55
+          "ovr": 55,
+          "reliability": 0.409
         },
         "decision_making": {
           "R": -1.424,
-          "ovr": 8
+          "ovr": 8,
+          "reliability": 0.371
         },
         "accuracy_under_pressure": {
           "R": 1.146,
-          "ovr": 87
+          "ovr": 87,
+          "reliability": 0.333
         },
         "pocket_presence": {
           "R": 0.49,
-          "ovr": 68
+          "ovr": 68,
+          "reliability": 0.487
         },
         "throw_on_the_run": {
           "R": 0.443,
-          "ovr": 66
+          "ovr": 66,
+          "reliability": 0.381
         },
         "scramble_ability": {
           "R": -0.473,
-          "ovr": 31
+          "ovr": 31,
+          "reliability": 0.571
         },
         "aggressiveness": {
-          "value": 0.1606
+          "value": 0.1606,
+          "reliability": 0.561
         },
         "scramble_tendency": {
-          "value": 0.0548
+          "value": 0.0548,
+          "reliability": 0.492
         }
       },
       "physical": {
@@ -3284,11 +3842,13 @@
         "speed_source": "combine",
         "agility": {
           "R": -0.857,
-          "ovr": 19
+          "ovr": 19,
+          "reliability": 1.0
         },
         "strength": {
           "R": -0.213,
-          "ovr": 41
+          "ovr": 41,
+          "reliability": 0.6
         },
         "mass_kg": 98.9,
         "height_in": 72.0,
@@ -3313,45 +3873,56 @@
       "ratings": {
         "short_accuracy": {
           "R": -0.643,
-          "ovr": 26
+          "ovr": 26,
+          "reliability": 0.008
         },
         "deep_accuracy": {
           "R": 0.088,
-          "ovr": 53
+          "ovr": 53,
+          "reliability": 0.012
         },
         "arm_strength": {
           "R": 0.038,
-          "ovr": 51
+          "ovr": 51,
+          "reliability": 0.019
         },
         "processing": {
           "R": -0.038,
-          "ovr": 48
+          "ovr": 48,
+          "reliability": 0.015
         },
         "decision_making": {
           "R": -0.552,
-          "ovr": 29
+          "ovr": 29,
+          "reliability": 0.014
         },
         "accuracy_under_pressure": {
           "R": 0.091,
-          "ovr": 53
+          "ovr": 53,
+          "reliability": 0.0
         },
         "pocket_presence": {
           "R": -0.049,
-          "ovr": 48
+          "ovr": 48,
+          "reliability": 0.01
         },
         "throw_on_the_run": {
           "R": -0.525,
-          "ovr": 30
+          "ovr": 30,
+          "reliability": 0.016
         },
         "scramble_ability": {
           "R": -0.052,
-          "ovr": 47
+          "ovr": 47,
+          "reliability": 0.0
         },
         "aggressiveness": {
-          "value": 0.1511
+          "value": 0.1511,
+          "reliability": 0.0
         },
         "scramble_tendency": {
-          "value": 0.0536
+          "value": 0.0536,
+          "reliability": 0.02
         }
       },
       "physical": {
@@ -3360,11 +3931,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.094,
-          "ovr": 53
+          "ovr": 53,
+          "reliability": 0.6
         },
         "mass_kg": 100.2,
         "height_in": 74.0,
@@ -3389,45 +3962,56 @@
       "ratings": {
         "short_accuracy": {
           "R": 0.548,
-          "ovr": 70
+          "ovr": 70,
+          "reliability": 0.438
         },
         "deep_accuracy": {
           "R": -2.019,
-          "ovr": 2
+          "ovr": 2,
+          "reliability": 0.328
         },
         "arm_strength": {
           "R": -0.628,
-          "ovr": 26
+          "ovr": 26,
+          "reliability": 0.567
         },
         "processing": {
           "R": 0.447,
-          "ovr": 67
+          "ovr": 67,
+          "reliability": 0.452
         },
         "decision_making": {
           "R": -0.038,
-          "ovr": 48
+          "ovr": 48,
+          "reliability": 0.437
         },
         "accuracy_under_pressure": {
           "R": -0.615,
-          "ovr": 27
+          "ovr": 27,
+          "reliability": 0.294
         },
         "pocket_presence": {
           "R": -1.458,
-          "ovr": 7
+          "ovr": 7,
+          "reliability": 0.502
         },
         "throw_on_the_run": {
           "R": 1.184,
-          "ovr": 87
+          "ovr": 87,
+          "reliability": 0.355
         },
         "scramble_ability": {
           "R": -0.106,
-          "ovr": 45
+          "ovr": 45,
+          "reliability": 0.6
         },
         "aggressiveness": {
-          "value": 0.1357
+          "value": 0.1357,
+          "reliability": 0.619
         },
         "scramble_tendency": {
-          "value": 0.0536
+          "value": 0.0536,
+          "reliability": 0.558
         }
       },
       "physical": {
@@ -3436,11 +4020,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.503,
-          "ovr": 69
+          "ovr": 69,
+          "reliability": 0.6
         },
         "mass_kg": 102.1,
         "height_in": 77.0,
@@ -3465,45 +4051,56 @@
       "ratings": {
         "short_accuracy": {
           "R": -0.808,
-          "ovr": 21
+          "ovr": 21,
+          "reliability": 0.113
         },
         "deep_accuracy": {
           "R": 1.076,
-          "ovr": 85
+          "ovr": 85,
+          "reliability": 0.091
         },
         "arm_strength": {
           "R": 0.148,
-          "ovr": 55
+          "ovr": 55,
+          "reliability": 0.249
         },
         "processing": {
           "R": -0.719,
-          "ovr": 23
+          "ovr": 23,
+          "reliability": 0.136
         },
         "decision_making": {
           "R": -1.168,
-          "ovr": 12
+          "ovr": 12,
+          "reliability": 0.131
         },
         "accuracy_under_pressure": {
           "R": 1.888,
-          "ovr": 96
+          "ovr": 96,
+          "reliability": 0.118
         },
         "pocket_presence": {
           "R": 0.779,
-          "ovr": 77
+          "ovr": 77,
+          "reliability": 0.187
         },
         "throw_on_the_run": {
           "R": 0.461,
-          "ovr": 67
+          "ovr": 67,
+          "reliability": 0.118
         },
         "scramble_ability": {
           "R": -0.591,
-          "ovr": 27
+          "ovr": 27,
+          "reliability": 0.415
         },
         "aggressiveness": {
-          "value": 0.1518
+          "value": 0.1518,
+          "reliability": 0.245
         },
         "scramble_tendency": {
-          "value": 0.047
+          "value": 0.047,
+          "reliability": 0.189
         }
       },
       "physical": {
@@ -3512,11 +4109,13 @@
         "speed_source": "combine",
         "agility": {
           "R": -0.574,
-          "ovr": 28
+          "ovr": 28,
+          "reliability": 1.0
         },
         "strength": {
           "R": 1.117,
-          "ovr": 86
+          "ovr": 86,
+          "reliability": 0.6
         },
         "mass_kg": 104.8,
         "height_in": 76.0,
@@ -3541,45 +4140,56 @@
       "ratings": {
         "short_accuracy": {
           "R": -0.048,
-          "ovr": 48
+          "ovr": 48,
+          "reliability": 0.466
         },
         "deep_accuracy": {
           "R": -0.729,
-          "ovr": 23
+          "ovr": 23,
+          "reliability": 0.36
         },
         "arm_strength": {
           "R": -0.227,
-          "ovr": 41
+          "ovr": 41,
+          "reliability": 0.565
         },
         "processing": {
           "R": -0.653,
-          "ovr": 25
+          "ovr": 25,
+          "reliability": 0.458
         },
         "decision_making": {
           "R": 0.169,
-          "ovr": 56
+          "ovr": 56,
+          "reliability": 0.448
         },
         "accuracy_under_pressure": {
           "R": -1.011,
-          "ovr": 15
+          "ovr": 15,
+          "reliability": 0.355
         },
         "pocket_presence": {
           "R": -0.969,
-          "ovr": 16
+          "ovr": 16,
+          "reliability": 0.554
         },
         "throw_on_the_run": {
           "R": -0.538,
-          "ovr": 29
+          "ovr": 29,
+          "reliability": 0.412
         },
         "scramble_ability": {
           "R": 0.074,
-          "ovr": 52
+          "ovr": 52,
+          "reliability": 0.292
         },
         "aggressiveness": {
-          "value": 0.1411
+          "value": 0.1411,
+          "reliability": 0.62
         },
         "scramble_tendency": {
-          "value": 0.0761
+          "value": 0.0761,
+          "reliability": 0.58
         }
       },
       "physical": {
@@ -3588,11 +4198,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.503,
-          "ovr": 69
+          "ovr": 69,
+          "reliability": 0.6
         },
         "mass_kg": 102.1,
         "height_in": 74.0,
@@ -3617,45 +4229,56 @@
       "ratings": {
         "short_accuracy": {
           "R": -0.388,
-          "ovr": 35
+          "ovr": 35,
+          "reliability": 0.211
         },
         "deep_accuracy": {
           "R": 0.272,
-          "ovr": 60
+          "ovr": 60,
+          "reliability": 0.184
         },
         "arm_strength": {
           "R": 1.492,
-          "ovr": 92
+          "ovr": 92,
+          "reliability": 0.355
         },
         "processing": {
           "R": 0.613,
-          "ovr": 72
+          "ovr": 72,
+          "reliability": 0.226
         },
         "decision_making": {
           "R": -0.251,
-          "ovr": 40
+          "ovr": 40,
+          "reliability": 0.217
         },
         "accuracy_under_pressure": {
           "R": -0.326,
-          "ovr": 37
+          "ovr": 37,
+          "reliability": 0.167
         },
         "pocket_presence": {
           "R": -0.332,
-          "ovr": 37
+          "ovr": 37,
+          "reliability": 0.324
         },
         "throw_on_the_run": {
           "R": -0.811,
-          "ovr": 21
+          "ovr": 21,
+          "reliability": 0.167
         },
         "scramble_ability": {
           "R": -0.086,
-          "ovr": 46
+          "ovr": 46,
+          "reliability": 0.538
         },
         "aggressiveness": {
-          "value": 0.1491
+          "value": 0.1491,
+          "reliability": 0.355
         },
         "scramble_tendency": {
-          "value": 0.0644
+          "value": 0.0644,
+          "reliability": 0.32
         }
       },
       "physical": {
@@ -3664,11 +4287,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 1.847,
-          "ovr": 96
+          "ovr": 96,
+          "reliability": 1.0
         },
         "strength": {
           "R": -0.519,
-          "ovr": 30
+          "ovr": 30,
+          "reliability": 0.6
         },
         "mass_kg": 97.5,
         "height_in": 71.0,
@@ -3693,45 +4318,56 @@
       "ratings": {
         "short_accuracy": {
           "R": -1.756,
-          "ovr": 4
+          "ovr": 4,
+          "reliability": 0.306
         },
         "deep_accuracy": {
           "R": -0.746,
-          "ovr": 23
+          "ovr": 23,
+          "reliability": 0.08
         },
         "arm_strength": {
           "R": -1.831,
-          "ovr": 3
+          "ovr": 3,
+          "reliability": 0.407
         },
         "processing": {
           "R": -0.974,
-          "ovr": 16
+          "ovr": 16,
+          "reliability": 0.296
         },
         "decision_making": {
           "R": -2.599,
-          "ovr": 0
+          "ovr": 0,
+          "reliability": 0.27
         },
         "accuracy_under_pressure": {
           "R": 0.36,
-          "ovr": 63
+          "ovr": 63,
+          "reliability": 0.13
         },
         "pocket_presence": {
           "R": -2.729,
-          "ovr": 0
+          "ovr": 0,
+          "reliability": 0.31
         },
         "throw_on_the_run": {
           "R": -0.934,
-          "ovr": 17
+          "ovr": 17,
+          "reliability": 0.231
         },
         "scramble_ability": {
           "R": 0.498,
-          "ovr": 68
+          "ovr": 68,
+          "reliability": 0.489
         },
         "aggressiveness": {
-          "value": 0.1479
+          "value": 0.1479,
+          "reliability": 0.433
         },
         "scramble_tendency": {
-          "value": 0.0488
+          "value": 0.0488,
+          "reliability": 0.375
         }
       },
       "physical": {
@@ -3740,11 +4376,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 1.203,
-          "ovr": 88
+          "ovr": 88,
+          "reliability": 1.0
         },
         "strength": {
           "R": -0.519,
-          "ovr": 30
+          "ovr": 30,
+          "reliability": 0.6
         },
         "mass_kg": 97.5,
         "height_in": 74.0,
@@ -3769,45 +4407,56 @@
       "ratings": {
         "short_accuracy": {
           "R": -0.666,
-          "ovr": 25
+          "ovr": 25,
+          "reliability": 0.369
         },
         "deep_accuracy": {
           "R": -0.82,
-          "ovr": 20
+          "ovr": 20,
+          "reliability": 0.158
         },
         "arm_strength": {
           "R": -1.381,
-          "ovr": 8
+          "ovr": 8,
+          "reliability": 0.455
         },
         "processing": {
           "R": -0.516,
-          "ovr": 30
+          "ovr": 30,
+          "reliability": 0.329
         },
         "decision_making": {
           "R": 1.299,
-          "ovr": 89
+          "ovr": 89,
+          "reliability": 0.327
         },
         "accuracy_under_pressure": {
           "R": 0.22,
-          "ovr": 58
+          "ovr": 58,
+          "reliability": 0.264
         },
         "pocket_presence": {
           "R": -0.992,
-          "ovr": 16
+          "ovr": 16,
+          "reliability": 0.482
         },
         "throw_on_the_run": {
           "R": -1.381,
-          "ovr": 8
+          "ovr": 8,
+          "reliability": 0.231
         },
         "scramble_ability": {
           "R": 2.283,
-          "ovr": 98
+          "ovr": 98,
+          "reliability": 0.647
         },
         "aggressiveness": {
-          "value": 0.1573
+          "value": 0.1573,
+          "reliability": 0.459
         },
         "scramble_tendency": {
-          "value": 0.079
+          "value": 0.079,
+          "reliability": 0.466
         }
       },
       "physical": {
@@ -3816,11 +4465,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.299,
-          "ovr": 61
+          "ovr": 61,
+          "reliability": 0.6
         },
         "mass_kg": 101.2,
         "height_in": 75.0,
@@ -3845,45 +4496,56 @@
       "ratings": {
         "short_accuracy": {
           "R": -0.032,
-          "ovr": 48
+          "ovr": 48,
+          "reliability": 0.265
         },
         "deep_accuracy": {
           "R": -1.6,
-          "ovr": 5
+          "ovr": 5,
+          "reliability": 0.192
         },
         "arm_strength": {
           "R": 0.47,
-          "ovr": 67
+          "ovr": 67,
+          "reliability": 0.375
         },
         "processing": {
           "R": -1.092,
-          "ovr": 14
+          "ovr": 14,
+          "reliability": 0.254
         },
         "decision_making": {
           "R": -0.958,
-          "ovr": 17
+          "ovr": 17,
+          "reliability": 0.238
         },
         "accuracy_under_pressure": {
           "R": 1.769,
-          "ovr": 95
+          "ovr": 95,
+          "reliability": 0.211
         },
         "pocket_presence": {
           "R": 0.028,
-          "ovr": 51
+          "ovr": 51,
+          "reliability": 0.379
         },
         "throw_on_the_run": {
           "R": 1.034,
-          "ovr": 84
+          "ovr": 84,
+          "reliability": 0.241
         },
         "scramble_ability": {
           "R": -0.607,
-          "ovr": 27
+          "ovr": 27,
+          "reliability": 0.613
         },
         "aggressiveness": {
-          "value": 0.1574
+          "value": 0.1574,
+          "reliability": 0.373
         },
         "scramble_tendency": {
-          "value": 0.0819
+          "value": 0.0819,
+          "reliability": 0.36
         }
       },
       "physical": {
@@ -3892,11 +4554,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 2.702,
-          "ovr": 99
+          "ovr": 99,
+          "reliability": 1.0
         },
         "strength": {
           "R": -0.519,
-          "ovr": 30
+          "ovr": 30,
+          "reliability": 0.6
         },
         "mass_kg": 97.5,
         "height_in": 73.0,
@@ -3921,45 +4585,56 @@
       "ratings": {
         "short_accuracy": {
           "R": 1.918,
-          "ovr": 96
+          "ovr": 96,
+          "reliability": 0.529
         },
         "deep_accuracy": {
           "R": 0.09,
-          "ovr": 53
+          "ovr": 53,
+          "reliability": 0.437
         },
         "arm_strength": {
           "R": 1.33,
-          "ovr": 90
+          "ovr": 90,
+          "reliability": 0.627
         },
         "processing": {
           "R": -0.5,
-          "ovr": 31
+          "ovr": 31,
+          "reliability": 0.52
         },
         "decision_making": {
           "R": 1.014,
-          "ovr": 84
+          "ovr": 84,
+          "reliability": 0.517
         },
         "accuracy_under_pressure": {
           "R": -1.747,
-          "ovr": 4
+          "ovr": 4,
+          "reliability": 0.4
         },
         "pocket_presence": {
           "R": -0.028,
-          "ovr": 48
+          "ovr": 48,
+          "reliability": 0.611
         },
         "throw_on_the_run": {
           "R": -0.513,
-          "ovr": 30
+          "ovr": 30,
+          "reliability": 0.531
         },
         "scramble_ability": {
           "R": 0.011,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.7
         },
         "aggressiveness": {
-          "value": 0.1701
+          "value": 0.1701,
+          "reliability": 0.694
         },
         "scramble_tendency": {
-          "value": 0.068
+          "value": 0.068,
+          "reliability": 0.639
         }
       },
       "physical": {
@@ -3968,11 +4643,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.299,
-          "ovr": 61
+          "ovr": 61,
+          "reliability": 0.6
         },
         "mass_kg": 101.2,
         "height_in": 73.0,
@@ -3997,45 +4674,56 @@
       "ratings": {
         "short_accuracy": {
           "R": 0.009,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.067
         },
         "deep_accuracy": {
           "R": -0.23,
-          "ovr": 41
+          "ovr": 41,
+          "reliability": 0.036
         },
         "arm_strength": {
           "R": -0.843,
-          "ovr": 20
+          "ovr": 20,
+          "reliability": 0.175
         },
         "processing": {
           "R": -0.117,
-          "ovr": 45
+          "ovr": 45,
+          "reliability": 0.098
         },
         "decision_making": {
           "R": -0.194,
-          "ovr": 42
+          "ovr": 42,
+          "reliability": 0.092
         },
         "accuracy_under_pressure": {
           "R": -0.155,
-          "ovr": 43
+          "ovr": 43,
+          "reliability": 0.024
         },
         "pocket_presence": {
           "R": -0.218,
-          "ovr": 41
+          "ovr": 41,
+          "reliability": 0.123
         },
         "throw_on_the_run": {
           "R": -0.357,
-          "ovr": 36
+          "ovr": 36,
+          "reliability": 0.077
         },
         "scramble_ability": {
           "R": -0.538,
-          "ovr": 29
+          "ovr": 29,
+          "reliability": 0.042
         },
         "aggressiveness": {
-          "value": 0.1467
+          "value": 0.1467,
+          "reliability": 0.167
         },
         "scramble_tendency": {
-          "value": 0.0556
+          "value": 0.0556,
+          "reliability": 0.14
         }
       },
       "physical": {
@@ -4044,11 +4732,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": -1.134,
-          "ovr": 13
+          "ovr": 13,
+          "reliability": 1.0
         },
         "strength": {
           "R": 1.015,
-          "ovr": 84
+          "ovr": 84,
+          "reliability": 0.6
         },
         "mass_kg": 104.3,
         "height_in": 78.0,
@@ -4073,45 +4763,56 @@
       "ratings": {
         "short_accuracy": {
           "R": 0.421,
-          "ovr": 66
+          "ovr": 66,
+          "reliability": 0.579
         },
         "deep_accuracy": {
           "R": -1.107,
-          "ovr": 13
+          "ovr": 13,
+          "reliability": 0.365
         },
         "arm_strength": {
           "R": -0.744,
-          "ovr": 23
+          "ovr": 23,
+          "reliability": 0.633
         },
         "processing": {
           "R": 1.016,
-          "ovr": 84
+          "ovr": 84,
+          "reliability": 0.564
         },
         "decision_making": {
           "R": 0.68,
-          "ovr": 74
+          "ovr": 74,
+          "reliability": 0.543
         },
         "accuracy_under_pressure": {
           "R": -0.776,
-          "ovr": 22
+          "ovr": 22,
+          "reliability": 0.333
         },
         "pocket_presence": {
           "R": -1.197,
-          "ovr": 11
+          "ovr": 11,
+          "reliability": 0.531
         },
         "throw_on_the_run": {
           "R": -1.415,
-          "ovr": 8
+          "ovr": 8,
+          "reliability": 0.52
         },
         "scramble_ability": {
           "R": -2.16,
-          "ovr": 2
+          "ovr": 2,
+          "reliability": 0.538
         },
         "aggressiveness": {
-          "value": 0.1464
+          "value": 0.1464,
+          "reliability": 0.713
         },
         "scramble_tendency": {
-          "value": 0.0338
+          "value": 0.0338,
+          "reliability": 0.643
         }
       },
       "physical": {
@@ -4120,11 +4821,13 @@
         "speed_source": "combine",
         "agility": {
           "R": -1.456,
-          "ovr": 7
+          "ovr": 7,
+          "reliability": 0.5
         },
         "strength": {
           "R": 0.503,
-          "ovr": 69
+          "ovr": 69,
+          "reliability": 0.6
         },
         "mass_kg": 102.1,
         "height_in": 74.0,
@@ -4149,45 +4852,56 @@
       "ratings": {
         "short_accuracy": {
           "R": 1.053,
-          "ovr": 85
+          "ovr": 85,
+          "reliability": 0.138
         },
         "deep_accuracy": {
           "R": -1.301,
-          "ovr": 10
+          "ovr": 10,
+          "reliability": 0.059
         },
         "arm_strength": {
           "R": -1.216,
-          "ovr": 11
+          "ovr": 11,
+          "reliability": 0.204
         },
         "processing": {
           "R": -0.167,
-          "ovr": 43
+          "ovr": 43,
+          "reliability": 0.117
         },
         "decision_making": {
           "R": -0.878,
-          "ovr": 19
+          "ovr": 19,
+          "reliability": 0.111
         },
         "accuracy_under_pressure": {
           "R": 0.545,
-          "ovr": 70
+          "ovr": 70,
+          "reliability": 0.032
         },
         "pocket_presence": {
           "R": -0.091,
-          "ovr": 46
+          "ovr": 46,
+          "reliability": 0.091
         },
         "throw_on_the_run": {
           "R": -0.167,
-          "ovr": 43
+          "ovr": 43,
+          "reliability": 0.048
         },
         "scramble_ability": {
           "R": -0.597,
-          "ovr": 27
+          "ovr": 27,
+          "reliability": 0.415
         },
         "aggressiveness": {
-          "value": 0.1426
+          "value": 0.1426,
+          "reliability": 0.19
         },
         "scramble_tendency": {
-          "value": 0.0489
+          "value": 0.0489,
+          "reliability": 0.157
         }
       },
       "physical": {
@@ -4196,11 +4910,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 1.526,
-          "ovr": 93
+          "ovr": 93,
+          "reliability": 0.6
         },
         "mass_kg": 106.6,
         "height_in": 77.0,
@@ -4225,45 +4941,56 @@
       "ratings": {
         "short_accuracy": {
           "R": -0.28,
-          "ovr": 39
+          "ovr": 39,
+          "reliability": 0.54
         },
         "deep_accuracy": {
           "R": 2.079,
-          "ovr": 97
+          "ovr": 97,
+          "reliability": 0.389
         },
         "arm_strength": {
           "R": 0.264,
-          "ovr": 60
+          "ovr": 60,
+          "reliability": 0.626
         },
         "processing": {
           "R": -0.833,
-          "ovr": 20
+          "ovr": 20,
+          "reliability": 0.528
         },
         "decision_making": {
           "R": -0.659,
-          "ovr": 25
+          "ovr": 25,
+          "reliability": 0.525
         },
         "accuracy_under_pressure": {
           "R": -0.058,
-          "ovr": 47
+          "ovr": 47,
+          "reliability": 0.447
         },
         "pocket_presence": {
           "R": 0.271,
-          "ovr": 60
+          "ovr": 60,
+          "reliability": 0.592
         },
         "throw_on_the_run": {
           "R": 2.654,
-          "ovr": 99
+          "ovr": 99,
+          "reliability": 0.528
         },
         "scramble_ability": {
           "R": -0.588,
-          "ovr": 28
+          "ovr": 28,
+          "reliability": 0.556
         },
         "aggressiveness": {
-          "value": 0.1342
+          "value": 0.1342,
+          "reliability": 0.699
         },
         "scramble_tendency": {
-          "value": 0.0372
+          "value": 0.0372,
+          "reliability": 0.633
         }
       },
       "physical": {
@@ -4272,11 +4999,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.094,
-          "ovr": 53
+          "ovr": 53,
+          "reliability": 1.0
         },
         "strength": {
           "R": 0.503,
-          "ovr": 69
+          "ovr": 69,
+          "reliability": 0.6
         },
         "mass_kg": 102.1,
         "height_in": 75.0,
@@ -4301,45 +5030,56 @@
       "ratings": {
         "short_accuracy": {
           "R": 1.313,
-          "ovr": 90
+          "ovr": 90,
+          "reliability": 0.413
         },
         "deep_accuracy": {
           "R": 1.356,
-          "ovr": 90
+          "ovr": 90,
+          "reliability": 0.304
         },
         "arm_strength": {
           "R": -0.175,
-          "ovr": 43
+          "ovr": 43,
+          "reliability": 0.535
         },
         "processing": {
           "R": -0.621,
-          "ovr": 26
+          "ovr": 26,
+          "reliability": 0.383
         },
         "decision_making": {
           "R": -0.516,
-          "ovr": 30
+          "ovr": 30,
+          "reliability": 0.401
         },
         "accuracy_under_pressure": {
           "R": 0.362,
-          "ovr": 64
+          "ovr": 64,
+          "reliability": 0.333
         },
         "pocket_presence": {
           "R": 0.993,
-          "ovr": 83
+          "ovr": 83,
+          "reliability": 0.474
         },
         "throw_on_the_run": {
           "R": 1.313,
-          "ovr": 90
+          "ovr": 90,
+          "reliability": 0.362
         },
         "scramble_ability": {
           "R": -0.077,
-          "ovr": 46
+          "ovr": 46,
+          "reliability": 0.586
         },
         "aggressiveness": {
-          "value": 0.1554
+          "value": 0.1554,
+          "reliability": 0.587
         },
         "scramble_tendency": {
-          "value": 0.0559
+          "value": 0.0559,
+          "reliability": 0.513
         }
       },
       "physical": {
@@ -4348,11 +5088,13 @@
         "speed_source": "combine",
         "agility": {
           "R": -1.321,
-          "ovr": 9
+          "ovr": 9,
+          "reliability": 1.0
         },
         "strength": {
           "R": -0.008,
-          "ovr": 49
+          "ovr": 49,
+          "reliability": 0.6
         },
         "mass_kg": 99.8,
         "height_in": 73.0,
@@ -4377,45 +5119,56 @@
       "ratings": {
         "short_accuracy": {
           "R": 0.65,
-          "ovr": 73
+          "ovr": 73,
+          "reliability": 0.434
         },
         "deep_accuracy": {
           "R": -1.351,
-          "ovr": 9
+          "ovr": 9,
+          "reliability": 0.2
         },
         "arm_strength": {
           "R": -2.324,
-          "ovr": 1
+          "ovr": 1,
+          "reliability": 0.541
         },
         "processing": {
           "R": 0.874,
-          "ovr": 80
+          "ovr": 80,
+          "reliability": 0.424
         },
         "decision_making": {
           "R": -0.301,
-          "ovr": 38
+          "ovr": 38,
+          "reliability": 0.407
         },
         "accuracy_under_pressure": {
           "R": -0.895,
-          "ovr": 18
+          "ovr": 18,
+          "reliability": 0.281
         },
         "pocket_presence": {
           "R": -0.624,
-          "ovr": 26
+          "ovr": 26,
+          "reliability": 0.408
         },
         "throw_on_the_run": {
           "R": 2.161,
-          "ovr": 97
+          "ovr": 97,
+          "reliability": 0.241
         },
         "scramble_ability": {
           "R": 0.224,
-          "ovr": 58
+          "ovr": 58,
+          "reliability": 0.5
         },
         "aggressiveness": {
-          "value": 0.162
+          "value": 0.162,
+          "reliability": 0.591
         },
         "scramble_tendency": {
-          "value": 0.0398
+          "value": 0.0398,
+          "reliability": 0.511
         }
       },
       "physical": {
@@ -4424,11 +5177,13 @@
         "speed_source": "combine",
         "agility": {
           "R": -0.208,
-          "ovr": 41
+          "ovr": 41,
+          "reliability": 1.0
         },
         "strength": {
           "R": -0.008,
-          "ovr": 49
+          "ovr": 49,
+          "reliability": 0.6
         },
         "mass_kg": 99.8,
         "height_in": 75.0,
@@ -4453,45 +5208,56 @@
       "ratings": {
         "short_accuracy": {
           "R": 0.069,
-          "ovr": 52
+          "ovr": 52,
+          "reliability": 0.568
         },
         "deep_accuracy": {
           "R": -1.375,
-          "ovr": 8
+          "ovr": 8,
+          "reliability": 0.452
         },
         "arm_strength": {
           "R": 0.87,
-          "ovr": 80
+          "ovr": 80,
+          "reliability": 0.654
         },
         "processing": {
           "R": -0.345,
-          "ovr": 36
+          "ovr": 36,
+          "reliability": 0.567
         },
         "decision_making": {
           "R": -0.019,
-          "ovr": 49
+          "ovr": 49,
+          "reliability": 0.563
         },
         "accuracy_under_pressure": {
           "R": -0.663,
-          "ovr": 25
+          "ovr": 25,
+          "reliability": 0.464
         },
         "pocket_presence": {
           "R": 0.57,
-          "ovr": 71
+          "ovr": 71,
+          "reliability": 0.64
         },
         "throw_on_the_run": {
           "R": -1.418,
-          "ovr": 8
+          "ovr": 8,
+          "reliability": 0.568
         },
         "scramble_ability": {
           "R": 1.166,
-          "ovr": 87
+          "ovr": 87,
+          "reliability": 0.707
         },
         "aggressiveness": {
-          "value": 0.1605
+          "value": 0.1605,
+          "reliability": 0.731
         },
         "scramble_tendency": {
-          "value": 0.063
+          "value": 0.063,
+          "reliability": 0.676
         }
       },
       "physical": {
@@ -4500,11 +5266,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.61,
-          "ovr": 72
+          "ovr": 72,
+          "reliability": 1.0
         },
         "strength": {
           "R": -0.519,
-          "ovr": 30
+          "ovr": 30,
+          "reliability": 0.6
         },
         "mass_kg": 97.5,
         "height_in": 73.0,
@@ -4529,45 +5297,56 @@
       "ratings": {
         "short_accuracy": {
           "R": -0.691,
-          "ovr": 24
+          "ovr": 24,
+          "reliability": 0.573
         },
         "deep_accuracy": {
           "R": -0.122,
-          "ovr": 45
+          "ovr": 45,
+          "reliability": 0.398
         },
         "arm_strength": {
           "R": -1.058,
-          "ovr": 14
+          "ovr": 14,
+          "reliability": 0.651
         },
         "processing": {
           "R": -2.973,
-          "ovr": 0
+          "ovr": 0,
+          "reliability": 0.561
         },
         "decision_making": {
           "R": -0.214,
-          "ovr": 41
+          "ovr": 41,
+          "reliability": 0.555
         },
         "accuracy_under_pressure": {
           "R": 0.655,
-          "ovr": 74
+          "ovr": 74,
+          "reliability": 0.442
         },
         "pocket_presence": {
           "R": -1.952,
-          "ovr": 3
+          "ovr": 3,
+          "reliability": 0.662
         },
         "throw_on_the_run": {
           "R": 0.113,
-          "ovr": 54
+          "ovr": 54,
+          "reliability": 0.535
         },
         "scramble_ability": {
           "R": -0.732,
-          "ovr": 23
+          "ovr": 23,
+          "reliability": 0.219
         },
         "aggressiveness": {
-          "value": 0.1333
+          "value": 0.1333,
+          "reliability": 0.729
         },
         "scramble_tendency": {
-          "value": 0.043
+          "value": 0.043,
+          "reliability": 0.673
         }
       },
       "physical": {
@@ -4576,11 +5355,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -0.11,
-          "ovr": 45
+          "ovr": 45,
+          "reliability": 0.6
         },
         "mass_kg": 99.3,
         "height_in": 74.0,
@@ -4605,45 +5386,56 @@
       "ratings": {
         "short_accuracy": {
           "R": -0.716,
-          "ovr": 23
+          "ovr": 23,
+          "reliability": 0.315
         },
         "deep_accuracy": {
           "R": 1.327,
-          "ovr": 90
+          "ovr": 90,
+          "reliability": 0.175
         },
         "arm_strength": {
           "R": -0.158,
-          "ovr": 43
+          "ovr": 43,
+          "reliability": 0.456
         },
         "processing": {
           "R": -1.01,
-          "ovr": 15
+          "ovr": 15,
+          "reliability": 0.306
         },
         "decision_making": {
           "R": 0.422,
-          "ovr": 66
+          "ovr": 66,
+          "reliability": 0.307
         },
         "accuracy_under_pressure": {
           "R": 1.812,
-          "ovr": 96
+          "ovr": 96,
+          "reliability": 0.25
         },
         "pocket_presence": {
           "R": 0.581,
-          "ovr": 71
+          "ovr": 71,
+          "reliability": 0.474
         },
         "throw_on_the_run": {
           "R": 1.215,
-          "ovr": 88
+          "ovr": 88,
+          "reliability": 0.259
         },
         "scramble_ability": {
           "R": -1.048,
-          "ovr": 15
+          "ovr": 15,
+          "reliability": 0.292
         },
         "aggressiveness": {
-          "value": 0.1397
+          "value": 0.1397,
+          "reliability": 0.485
         },
         "scramble_tendency": {
-          "value": 0.0996
+          "value": 0.0996,
+          "reliability": 0.451
         }
       },
       "physical": {
@@ -4652,11 +5444,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -1.031,
-          "ovr": 15
+          "ovr": 15,
+          "reliability": 0.6
         },
         "mass_kg": 95.3,
         "height_in": 76.0,
@@ -4681,45 +5475,56 @@
       "ratings": {
         "short_accuracy": {
           "R": -0.684,
-          "ovr": 24
+          "ovr": 24,
+          "reliability": 0.12
         },
         "deep_accuracy": {
           "R": -0.602,
-          "ovr": 27
+          "ovr": 27,
+          "reliability": 0.024
         },
         "arm_strength": {
           "R": -1.496,
-          "ovr": 7
+          "ovr": 7,
+          "reliability": 0.198
         },
         "processing": {
           "R": -0.16,
-          "ovr": 43
+          "ovr": 43,
+          "reliability": 0.109
         },
         "decision_making": {
           "R": -1.043,
-          "ovr": 15
+          "ovr": 15,
+          "reliability": 0.11
         },
         "accuracy_under_pressure": {
           "R": -0.31,
-          "ovr": 37
+          "ovr": 37,
+          "reliability": 0.077
         },
         "pocket_presence": {
           "R": 0.262,
-          "ovr": 60
+          "ovr": 60,
+          "reliability": 0.153
         },
         "throw_on_the_run": {
           "R": 0.089,
-          "ovr": 53
+          "ovr": 53,
+          "reliability": 0.062
         },
         "scramble_ability": {
           "R": -0.717,
-          "ovr": 23
+          "ovr": 23,
+          "reliability": 0.5
         },
         "aggressiveness": {
-          "value": 0.1519
+          "value": 0.1519,
+          "reliability": 0.184
         },
         "scramble_tendency": {
-          "value": 0.0674
+          "value": 0.0674,
+          "reliability": 0.171
         }
       },
       "physical": {
@@ -4728,11 +5533,13 @@
         "speed_source": "combine",
         "agility": {
           "R": -2.723,
-          "ovr": 0
+          "ovr": 0,
+          "reliability": 1.0
         },
         "strength": {
           "R": -0.11,
-          "ovr": 45
+          "ovr": 45,
+          "reliability": 0.6
         },
         "mass_kg": 99.3,
         "height_in": 75.0,
@@ -4757,45 +5564,56 @@
       "ratings": {
         "short_accuracy": {
           "R": 0.26,
-          "ovr": 60
+          "ovr": 60,
+          "reliability": 0.304
         },
         "deep_accuracy": {
           "R": -0.543,
-          "ovr": 29
+          "ovr": 29,
+          "reliability": 0.298
         },
         "arm_strength": {
           "R": 0.703,
-          "ovr": 75
+          "ovr": 75,
+          "reliability": 0.486
         },
         "processing": {
           "R": 0.014,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.357
         },
         "decision_making": {
           "R": -0.398,
-          "ovr": 34
+          "ovr": 34,
+          "reliability": 0.351
         },
         "accuracy_under_pressure": {
           "R": -0.304,
-          "ovr": 38
+          "ovr": 38,
+          "reliability": 0.231
         },
         "pocket_presence": {
           "R": -0.43,
-          "ovr": 33
+          "ovr": 33,
+          "reliability": 0.419
         },
         "throw_on_the_run": {
           "R": -0.411,
-          "ovr": 34
+          "ovr": 34,
+          "reliability": 0.302
         },
         "scramble_ability": {
           "R": 1.536,
-          "ovr": 93
+          "ovr": 93,
+          "reliability": 0.586
         },
         "aggressiveness": {
-          "value": 0.171
+          "value": 0.171,
+          "reliability": 0.499
         },
         "scramble_tendency": {
-          "value": 0.0611
+          "value": 0.0611,
+          "reliability": 0.467
         }
       },
       "physical": {
@@ -4804,11 +5622,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 2.181,
-          "ovr": 98
+          "ovr": 98,
+          "reliability": 1.0
         },
         "strength": {
           "R": 0.196,
-          "ovr": 57
+          "ovr": 57,
+          "reliability": 0.6
         },
         "mass_kg": 100.7,
         "height_in": 76.0,

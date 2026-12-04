@@ -1,0 +1,7627 @@
+{
+  "position": "TE",
+  "side": "offense",
+  "season": 2024,
+  "season_type": "REG",
+  "population": "players who started at least one game (on field for the team's first offensive or defensive snap)",
+  "generated_at": "2026-12-04T03:02:41+00:00",
+  "scale": "R is a z-score within starters at this position (sim input); ovr = round(99·Φ(R)) for display, 50 = average starter",
+  "reliability": "n / (n + k) with the n and k from the shrinkage step: share of the rating from the player's own data (0 = position average, near 1 = fully data-driven). Blended ratings average their components' reliabilities with the blend weights; ridge components use plays on field and the ridge penalty as k; physical inputs are 1 if measured, 0 if position average; fallbacks with no skill data are 0.",
+  "attribution": "FTN Data via nflverse (CC-BY-SA 4.0); nflverse, Next Gen Stats, Pro Football Reference",
+  "ratings_info": {
+    "route_running": "0.6·Z(NGS separation residual on cushion + depth) + 0.4·Z(targets per route run); k=80 tgt",
+    "release": "fallback (no press tracking): 0.7·route running + 0.3·Z(weight)",
+    "hands": "−Z(drops ÷ catchable targets); k=150 catchable",
+    "contested_catch": "0.7·Z(catch rate on contested targets) + 0.3·Z(height + vertical); k=40 contested",
+    "deep_threat": "0.5·Z(yards per route on 20+ air-yard targets) + 0.3·Z(top speed); deep-separation term dropped (no per-play separation), weights rescaled; k=30 deep tgt",
+    "yac": "0.7·Z(YAC over expected per reception) + 0.3·Z(broken tackles per reception); k=60 rec",
+    "run_blocking": "Z(run-block coefficient from the RYOE ridge regression, all 22 players)"
+  },
+  "physical_info": {
+    "top_speed_yps": "v_max from combine 40 via d(t) = v_max(t − τ(1 − e^(−t/τ))), τ = 0.65 s fixed; −1%/season after 28; position average if no 40",
+    "acceleration_yps2": "a0 = v_max / τ",
+    "agility": "0.5·(−Z(3-cone)) + 0.5·(−Z(shuttle)) within position; missing drills = position average",
+    "strength": "0.6·Z(weight) + 0.4·Z(bench reps) within position",
+    "reach": "standing reach ≈ 1.33 × height; max catch height = reach + vertical; catch radius ≈ arm (est. 0.44 × height) + 0.5 yd"
+  },
+  "n_players": 107,
+  "players": [
+    {
+      "gsis_id": "00-0039041",
+      "pfr_id": "HiggEl00",
+      "name": "Elijah Higgins",
+      "team": "ARI",
+      "position": "TE",
+      "games_started": 6,
+      "samples": {
+        "routes": 177,
+        "targets": 24,
+        "receptions": 20,
+        "off_run_snaps": 213
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.172,
+          "ovr": 43,
+          "reliability": 0.101
+        },
+        "release": {
+          "R": -0.768,
+          "ovr": 22,
+          "reliability": 0.371
+        },
+        "hands": {
+          "R": 0.804,
+          "ovr": 78,
+          "reliability": 0.118
+        },
+        "contested_catch": {
+          "R": -0.41,
+          "ovr": 34,
+          "reliability": 0.333
+        },
+        "deep_threat": {
+          "R": 0.303,
+          "ovr": 61,
+          "reliability": 0.407
+        },
+        "yac": {
+          "R": -0.254,
+          "ovr": 40,
+          "reliability": 0.25
+        },
+        "run_blocking": {
+          "R": 1.918,
+          "ovr": 96,
+          "reliability": 0.066
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.28,
+        "acceleration_yps2": 15.82,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.352,
+          "ovr": 63,
+          "reliability": 0.5
+        },
+        "strength": {
+          "R": -1.227,
+          "ovr": 11,
+          "reliability": 0.6
+        },
+        "mass_kg": 106.1,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 134.8,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0039737",
+      "pfr_id": "ReimTi00",
+      "name": "Tip Reiman",
+      "team": "ARI",
+      "position": "TE",
+      "games_started": 10,
+      "samples": {
+        "routes": 170,
+        "targets": 7,
+        "receptions": 6,
+        "off_run_snaps": 254
+      },
+      "ratings": {
+        "route_running": {
+          "R": -1.162,
+          "ovr": 12,
+          "reliability": 0.098
+        },
+        "release": {
+          "R": -0.389,
+          "ovr": 35,
+          "reliability": 0.369
+        },
+        "hands": {
+          "R": 0.211,
+          "ovr": 58,
+          "reliability": 0.038
+        },
+        "contested_catch": {
+          "R": -0.189,
+          "ovr": 42,
+          "reliability": 0.317
+        },
+        "deep_threat": {
+          "R": -0.218,
+          "ovr": 41,
+          "reliability": 0.406
+        },
+        "yac": {
+          "R": 0.011,
+          "ovr": 50,
+          "reliability": 0.091
+        },
+        "run_blocking": {
+          "R": -0.1,
+          "ovr": 46,
+          "reliability": 0.078
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.02,
+        "acceleration_yps2": 15.42,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.768,
+          "ovr": 77,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 3.0,
+          "ovr": 99,
+          "reliability": 1.0
+        },
+        "mass_kg": 122.5,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 134.6,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0037744",
+      "pfr_id": "McBrTr01",
+      "name": "Trey McBride",
+      "team": "ARI",
+      "position": "TE",
+      "games_started": 15,
+      "samples": {
+        "routes": 545,
+        "targets": 147,
+        "receptions": 111,
+        "off_run_snaps": 331
+      },
+      "ratings": {
+        "route_running": {
+          "R": 3.189,
+          "ovr": 99,
+          "reliability": 0.585
+        },
+        "release": {
+          "R": 2.918,
+          "ovr": 99,
+          "reliability": 0.709
+        },
+        "hands": {
+          "R": 1.295,
+          "ovr": 89,
+          "reliability": 0.442
+        },
+        "contested_catch": {
+          "R": -1.217,
+          "ovr": 11,
+          "reliability": 0.491
+        },
+        "deep_threat": {
+          "R": 0.368,
+          "ovr": 64,
+          "reliability": 0.089
+        },
+        "yac": {
+          "R": -0.218,
+          "ovr": 41,
+          "reliability": 0.649
+        },
+        "run_blocking": {
+          "R": 1.317,
+          "ovr": 90,
+          "reliability": 0.099
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.87,
+        "acceleration_yps2": 15.18,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.649,
+          "ovr": 26,
+          "reliability": 1.0
+        },
+        "mass_kg": 111.1,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 134.1,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0036429",
+      "pfr_id": "WoerCh00",
+      "name": "Charlie Woerner",
+      "team": "ATL",
+      "position": "TE",
+      "games_started": 5,
+      "samples": {
+        "routes": 132,
+        "targets": 12,
+        "receptions": 7,
+        "off_run_snaps": 306
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.52,
+          "ovr": 30,
+          "reliability": 0.08
+        },
+        "release": {
+          "R": -0.696,
+          "ovr": 24,
+          "reliability": 0.356
+        },
+        "hands": {
+          "R": 0.302,
+          "ovr": 61,
+          "reliability": 0.051
+        },
+        "contested_catch": {
+          "R": 0.001,
+          "ovr": 50,
+          "reliability": 0.333
+        },
+        "deep_threat": {
+          "R": -0.832,
+          "ovr": 20,
+          "reliability": 0.399
+        },
+        "yac": {
+          "R": -0.791,
+          "ovr": 21,
+          "reliability": 0.104
+        },
+        "run_blocking": {
+          "R": 1.634,
+          "ovr": 94,
+          "reliability": 0.093
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.68,
+        "acceleration_yps2": 14.9,
+        "speed_source": "combine",
+        "agility": {
+          "R": -1.393,
+          "ovr": 8,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.127,
+          "ovr": 45,
+          "reliability": 1.0
+        },
+        "mass_kg": 111.1,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 136.9,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0036970",
+      "pfr_id": "PittKy00",
+      "name": "Kyle Pitts",
+      "team": "ATL",
+      "position": "TE",
+      "games_started": 15,
+      "samples": {
+        "routes": 473,
+        "targets": 74,
+        "receptions": 47,
+        "off_run_snaps": 188
+      },
+      "ratings": {
+        "route_running": {
+          "R": 1.495,
+          "ovr": 92,
+          "reliability": 0.418
+        },
+        "release": {
+          "R": 1.454,
+          "ovr": 92,
+          "reliability": 0.592
+        },
+        "hands": {
+          "R": -0.656,
+          "ovr": 25,
+          "reliability": 0.265
+        },
+        "contested_catch": {
+          "R": -2.73,
+          "ovr": 0,
+          "reliability": 0.509
+        },
+        "deep_threat": {
+          "R": 1.872,
+          "ovr": 96,
+          "reliability": 0.454
+        },
+        "yac": {
+          "R": 1.614,
+          "ovr": 94,
+          "reliability": 0.439
+        },
+        "run_blocking": {
+          "R": 0.061,
+          "ovr": 52,
+          "reliability": 0.059
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.55,
+        "acceleration_yps2": 16.23,
+        "speed_source": "combine",
+        "agility": {
+          "R": -0.015,
+          "ovr": 49,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.429,
+          "ovr": 66,
+          "reliability": 1.0
+        },
+        "mass_kg": 113.4,
+        "height_in": 78.0,
+        "standing_reach_in": 103.7,
+        "max_catch_height_in": 137.2,
+        "catch_radius_yd": 1.45
+      }
+    },
+    {
+      "gsis_id": "00-0038046",
+      "pfr_id": "KolaCh00",
+      "name": "Charlie Kolar",
+      "team": "BAL",
+      "position": "TE",
+      "games_started": 3,
+      "samples": {
+        "routes": 62,
+        "targets": 11,
+        "receptions": 9,
+        "off_run_snaps": 171
+      },
+      "ratings": {
+        "route_running": {
+          "R": 0.13,
+          "ovr": 55,
+          "reliability": 0.042
+        },
+        "release": {
+          "R": 0.31,
+          "ovr": 62,
+          "reliability": 0.33
+        },
+        "hands": {
+          "R": 0.302,
+          "ovr": 61,
+          "reliability": 0.051
+        },
+        "contested_catch": {
+          "R": 0.231,
+          "ovr": 59,
+          "reliability": 0.183
+        },
+        "deep_threat": {
+          "R": 1.17,
+          "ovr": 87,
+          "reliability": 0.012
+        },
+        "yac": {
+          "R": 0.935,
+          "ovr": 82,
+          "reliability": 0.13
+        },
+        "run_blocking": {
+          "R": 1.138,
+          "ovr": 86,
+          "reliability": 0.054
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.87,
+        "acceleration_yps2": 15.18,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.375,
+          "ovr": 64,
+          "reliability": 0.6
+        },
+        "mass_kg": 115.7,
+        "height_in": 78.0,
+        "standing_reach_in": 103.7,
+        "max_catch_height_in": 138.1,
+        "catch_radius_yd": 1.45
+      }
+    },
+    {
+      "gsis_id": "00-0037838",
+      "pfr_id": "LikeIs00",
+      "name": "Isaiah Likely",
+      "team": "BAL",
+      "position": "TE",
+      "games_started": 9,
+      "samples": {
+        "routes": 330,
+        "targets": 58,
+        "receptions": 42,
+        "off_run_snaps": 273
+      },
+      "ratings": {
+        "route_running": {
+          "R": 3.078,
+          "ovr": 99,
+          "reliability": 0.318
+        },
+        "release": {
+          "R": 2.623,
+          "ovr": 99,
+          "reliability": 0.523
+        },
+        "hands": {
+          "R": 1.562,
+          "ovr": 93,
+          "reliability": 0.219
+        },
+        "contested_catch": {
+          "R": -0.641,
+          "ovr": 26,
+          "reliability": 0.429
+        },
+        "deep_threat": {
+          "R": -0.308,
+          "ovr": 38,
+          "reliability": 0.057
+        },
+        "yac": {
+          "R": 1.482,
+          "ovr": 92,
+          "reliability": 0.412
+        },
+        "run_blocking": {
+          "R": 2.66,
+          "ovr": 99,
+          "reliability": 0.083
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.87,
+        "acceleration_yps2": 15.18,
+        "speed_source": "position_average",
+        "agility": {
+          "R": -1.603,
+          "ovr": 5,
+          "reliability": 0.5
+        },
+        "strength": {
+          "R": -0.769,
+          "ovr": 22,
+          "reliability": 0.6
+        },
+        "mass_kg": 108.9,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 137.1,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0034753",
+      "pfr_id": "AndrMa00",
+      "name": "Mark Andrews",
+      "team": "BAL",
+      "position": "TE",
+      "games_started": 13,
+      "samples": {
+        "routes": 393,
+        "targets": 69,
+        "receptions": 55,
+        "off_run_snaps": 256
+      },
+      "ratings": {
+        "route_running": {
+          "R": 1.536,
+          "ovr": 93,
+          "reliability": 0.396
+        },
+        "release": {
+          "R": 1.68,
+          "ovr": 94,
+          "reliability": 0.577
+        },
+        "hands": {
+          "R": 1.053,
+          "ovr": 85,
+          "reliability": 0.265
+        },
+        "contested_catch": {
+          "R": 0.572,
+          "ovr": 71,
+          "reliability": 0.44
+        },
+        "deep_threat": {
+          "R": 1.041,
+          "ovr": 84,
+          "reliability": 0.442
+        },
+        "yac": {
+          "R": -0.503,
+          "ovr": 30,
+          "reliability": 0.478
+        },
+        "run_blocking": {
+          "R": 1.364,
+          "ovr": 90,
+          "reliability": 0.079
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.85,
+        "acceleration_yps2": 15.15,
+        "speed_source": "combine",
+        "agility": {
+          "R": -1.685,
+          "ovr": 5,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.06,
+          "ovr": 47,
+          "reliability": 1.0
+        },
+        "mass_kg": 115.7,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 133.4,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0038933",
+      "pfr_id": "KincDa00",
+      "name": "Dalton Kincaid",
+      "team": "BUF",
+      "position": "TE",
+      "games_started": 9,
+      "samples": {
+        "routes": 285,
+        "targets": 75,
+        "receptions": 44,
+        "off_run_snaps": 152
+      },
+      "ratings": {
+        "route_running": {
+          "R": 2.507,
+          "ovr": 98,
+          "reliability": 0.414
+        },
+        "release": {
+          "R": 2.067,
+          "ovr": 97,
+          "reliability": 0.59
+        },
+        "hands": {
+          "R": 0.017,
+          "ovr": 50,
+          "reliability": 0.246
+        },
+        "contested_catch": {
+          "R": -0.578,
+          "ovr": 28,
+          "reliability": 0.228
+        },
+        "deep_threat": {
+          "R": 0.489,
+          "ovr": 68,
+          "reliability": 0.05
+        },
+        "yac": {
+          "R": 0.829,
+          "ovr": 79,
+          "reliability": 0.423
+        },
+        "run_blocking": {
+          "R": 0.48,
+          "ovr": 68,
+          "reliability": 0.048
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.87,
+        "acceleration_yps2": 15.18,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.769,
+          "ovr": 22,
+          "reliability": 0.6
+        },
+        "mass_kg": 108.9,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 135.4,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0035689",
+      "pfr_id": "KnoxDa00",
+      "name": "Dawson Knox",
+      "team": "BUF",
+      "position": "TE",
+      "games_started": 13,
+      "samples": {
+        "routes": 322,
+        "targets": 33,
+        "receptions": 22,
+        "off_run_snaps": 262
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.687,
+          "ovr": 24,
+          "reliability": 0.194
+        },
+        "release": {
+          "R": -0.523,
+          "ovr": 30,
+          "reliability": 0.436
+        },
+        "hands": {
+          "R": 0.956,
+          "ovr": 82,
+          "reliability": 0.138
+        },
+        "contested_catch": {
+          "R": 0.185,
+          "ovr": 57,
+          "reliability": 0.378
+        },
+        "deep_threat": {
+          "R": 2.079,
+          "ovr": 97,
+          "reliability": 0.056
+        },
+        "yac": {
+          "R": -0.835,
+          "ovr": 20,
+          "reliability": 0.268
+        },
+        "run_blocking": {
+          "R": -0.253,
+          "ovr": 40,
+          "reliability": 0.08
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.87,
+        "acceleration_yps2": 15.18,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.185,
+          "ovr": 57,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.311,
+          "ovr": 37,
+          "reliability": 1.0
+        },
+        "mass_kg": 115.2,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 135.6,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0036590",
+      "pfr_id": null,
+      "name": "Quintin Morris",
+      "team": "BUF",
+      "position": "TE",
+      "games_started": 3,
+      "samples": {
+        "routes": 80,
+        "targets": 8,
+        "receptions": 5,
+        "off_run_snaps": 107
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.284,
+          "ovr": 38,
+          "reliability": 0.053
+        },
+        "release": {
+          "R": -0.242,
+          "ovr": 40,
+          "reliability": 0.337
+        },
+        "hands": {
+          "R": -0.906,
+          "ovr": 18,
+          "reliability": 0.038
+        },
+        "contested_catch": {
+          "R": -0.939,
+          "ovr": 17,
+          "reliability": 0.15
+        },
+        "deep_threat": {
+          "R": -0.31,
+          "ovr": 37,
+          "reliability": 0.015
+        },
+        "yac": {
+          "R": -0.145,
+          "ovr": 44,
+          "reliability": 0.077
+        },
+        "run_blocking": {
+          "R": -1.115,
+          "ovr": 13,
+          "reliability": 0.034
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.87,
+        "acceleration_yps2": 15.18,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.07,
+          "ovr": 52,
+          "reliability": 0.6
+        },
+        "mass_kg": 113.9,
+        "height_in": 74.0,
+        "standing_reach_in": 98.4,
+        "max_catch_height_in": 132.8,
+        "catch_radius_yd": 1.4
+      }
+    },
+    {
+      "gsis_id": "00-0034365",
+      "pfr_id": "ThomIa00",
+      "name": "Ian Thomas",
+      "team": "CAR",
+      "position": "TE",
+      "games_started": 2,
+      "samples": {
+        "routes": 36,
+        "targets": 6,
+        "receptions": 3,
+        "off_run_snaps": 53
+      },
+      "ratings": {
+        "route_running": {
+          "R": 0.057,
+          "ovr": 52,
+          "reliability": 0.026
+        },
+        "release": {
+          "R": 0.426,
+          "ovr": 66,
+          "reliability": 0.318
+        },
+        "hands": {
+          "R": 0.117,
+          "ovr": 54,
+          "reliability": 0.026
+        },
+        "contested_catch": {
+          "R": 0.064,
+          "ovr": 52,
+          "reliability": 0.3
+        },
+        "deep_threat": {
+          "R": -0.425,
+          "ovr": 33,
+          "reliability": 0.382
+        },
+        "yac": {
+          "R": -0.629,
+          "ovr": 26,
+          "reliability": 0.048
+        },
+        "run_blocking": {
+          "R": 0.439,
+          "ovr": 66,
+          "reliability": 0.017
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.76,
+        "acceleration_yps2": 15.01,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.498,
+          "ovr": 68,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.757,
+          "ovr": 77,
+          "reliability": 0.6
+        },
+        "mass_kg": 117.9,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 137.1,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0039356",
+      "pfr_id": "SandJa01",
+      "name": "Ja'Tavion Sanders",
+      "team": "CAR",
+      "position": "TE",
+      "games_started": 8,
+      "samples": {
+        "routes": 341,
+        "targets": 43,
+        "receptions": 33,
+        "off_run_snaps": 159
+      },
+      "ratings": {
+        "route_running": {
+          "R": 1.722,
+          "ovr": 95,
+          "reliability": 0.313
+        },
+        "release": {
+          "R": 1.414,
+          "ovr": 91,
+          "reliability": 0.519
+        },
+        "hands": {
+          "R": -1.437,
+          "ovr": 7,
+          "reliability": 0.194
+        },
+        "contested_catch": {
+          "R": 0.485,
+          "ovr": 68,
+          "reliability": 0.214
+        },
+        "deep_threat": {
+          "R": 0.477,
+          "ovr": 68,
+          "reliability": 0.434
+        },
+        "yac": {
+          "R": -0.117,
+          "ovr": 45,
+          "reliability": 0.355
+        },
+        "run_blocking": {
+          "R": 0.038,
+          "ovr": 51,
+          "reliability": 0.05
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.9,
+        "acceleration_yps2": 15.23,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.067,
+          "ovr": 52,
+          "reliability": 0.5
+        },
+        "strength": {
+          "R": -0.54,
+          "ovr": 29,
+          "reliability": 0.6
+        },
+        "mass_kg": 110.2,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 135.4,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0031299",
+      "pfr_id": "MattJo00",
+      "name": "Jordan Matthews",
+      "team": "CAR",
+      "position": "TE",
+      "games_started": 1,
+      "samples": {
+        "routes": 13,
+        "targets": 1,
+        "receptions": 0,
+        "off_run_snaps": 10
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.06,
+          "ovr": 47,
+          "reliability": 0.01
+        },
+        "release": {
+          "R": -1.368,
+          "ovr": 8,
+          "reliability": 0.307
+        },
+        "hands": {
+          "R": -0.078,
+          "ovr": 46,
+          "reliability": 0.0
+        },
+        "contested_catch": {
+          "R": -0.347,
+          "ovr": 36,
+          "reliability": 0.3
+        },
+        "deep_threat": {
+          "R": 0.284,
+          "ovr": 61,
+          "reliability": 0.377
+        },
+        "yac": {
+          "R": -0.078,
+          "ovr": 46,
+          "reliability": 0.0
+        },
+        "run_blocking": {
+          "R": -0.147,
+          "ovr": 44,
+          "reliability": 0.003
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.06,
+        "acceleration_yps2": 15.48,
+        "speed_source": "combine",
+        "agility": {
+          "R": 1.664,
+          "ovr": 94,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -2.415,
+          "ovr": 1,
+          "reliability": 1.0
+        },
+        "mass_kg": 97.5,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 135.2,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0037005",
+      "pfr_id": "TremTo00",
+      "name": "Tommy Tremble",
+      "team": "CAR",
+      "position": "TE",
+      "games_started": 11,
+      "samples": {
+        "routes": 294,
+        "targets": 32,
+        "receptions": 23,
+        "off_run_snaps": 203
+      },
+      "ratings": {
+        "route_running": {
+          "R": -1.331,
+          "ovr": 9,
+          "reliability": 0.198
+        },
+        "release": {
+          "R": -1.375,
+          "ovr": 8,
+          "reliability": 0.439
+        },
+        "hands": {
+          "R": 0.956,
+          "ovr": 82,
+          "reliability": 0.138
+        },
+        "contested_catch": {
+          "R": -0.704,
+          "ovr": 24,
+          "reliability": 0.378
+        },
+        "deep_threat": {
+          "R": 0.615,
+          "ovr": 72,
+          "reliability": 0.426
+        },
+        "yac": {
+          "R": 0.318,
+          "ovr": 62,
+          "reliability": 0.277
+        },
+        "run_blocking": {
+          "R": 1.39,
+          "ovr": 91,
+          "reliability": 0.063
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.13,
+        "acceleration_yps2": 15.58,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.072,
+          "ovr": 47,
+          "reliability": 1.0
+        },
+        "mass_kg": 112.5,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 137.6,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0036290",
+      "pfr_id": "KmetCo00",
+      "name": "Cole Kmet",
+      "team": "CHI",
+      "position": "TE",
+      "games_started": 17,
+      "samples": {
+        "routes": 606,
+        "targets": 59,
+        "receptions": 47,
+        "off_run_snaps": 325
+      },
+      "ratings": {
+        "route_running": {
+          "R": 0.59,
+          "ovr": 72,
+          "reliability": 0.382
+        },
+        "release": {
+          "R": 0.87,
+          "ovr": 80,
+          "reliability": 0.567
+        },
+        "hands": {
+          "R": 0.054,
+          "ovr": 52,
+          "reliability": 0.25
+        },
+        "contested_catch": {
+          "R": 2.162,
+          "ovr": 97,
+          "reliability": 0.429
+        },
+        "deep_threat": {
+          "R": 0.03,
+          "ovr": 51,
+          "reliability": 0.472
+        },
+        "yac": {
+          "R": -1.057,
+          "ovr": 14,
+          "reliability": 0.439
+        },
+        "run_blocking": {
+          "R": -1.719,
+          "ovr": 4,
+          "reliability": 0.098
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.88,
+        "acceleration_yps2": 15.19,
+        "speed_source": "combine",
+        "agility": {
+          "R": -2.402,
+          "ovr": 1,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.604,
+          "ovr": 72,
+          "reliability": 0.6
+        },
+        "mass_kg": 117.0,
+        "height_in": 78.0,
+        "standing_reach_in": 103.7,
+        "max_catch_height_in": 140.7,
+        "catch_radius_yd": 1.45
+      }
+    },
+    {
+      "gsis_id": "00-0033895",
+      "pfr_id": "EverGe00",
+      "name": "Gerald Everett",
+      "team": "CHI",
+      "position": "TE",
+      "games_started": 4,
+      "samples": {
+        "routes": 138,
+        "targets": 13,
+        "receptions": 8,
+        "off_run_snaps": 92
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.51,
+          "ovr": 30,
+          "reliability": 0.083
+        },
+        "release": {
+          "R": -0.873,
+          "ovr": 19,
+          "reliability": 0.358
+        },
+        "hands": {
+          "R": -0.749,
+          "ovr": 22,
+          "reliability": 0.057
+        },
+        "contested_catch": {
+          "R": -0.155,
+          "ovr": 43,
+          "reliability": 0.317
+        },
+        "deep_threat": {
+          "R": -0.492,
+          "ovr": 31,
+          "reliability": 0.4
+        },
+        "yac": {
+          "R": -0.107,
+          "ovr": 45,
+          "reliability": 0.118
+        },
+        "run_blocking": {
+          "R": -0.468,
+          "ovr": 32,
+          "reliability": 0.03
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.85,
+        "acceleration_yps2": 15.16,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.456,
+          "ovr": 67,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.334,
+          "ovr": 37,
+          "reliability": 1.0
+        },
+        "mass_kg": 108.9,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 137.2,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0024243",
+      "pfr_id": "LewiMa00",
+      "name": "Marcedes Lewis",
+      "team": "CHI",
+      "position": "TE",
+      "games_started": 3,
+      "samples": {
+        "routes": 62,
+        "targets": 1,
+        "receptions": 1,
+        "off_run_snaps": 141
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.604,
+          "ovr": 27,
+          "reliability": 0.042
+        },
+        "release": {
+          "R": 0.042,
+          "ovr": 51,
+          "reliability": 0.33
+        },
+        "hands": {
+          "R": -0.028,
+          "ovr": 48,
+          "reliability": 0.007
+        },
+        "contested_catch": {
+          "R": 0.887,
+          "ovr": 80,
+          "reliability": 0.3
+        },
+        "deep_threat": {
+          "R": -3.225,
+          "ovr": 0,
+          "reliability": 0.387
+        },
+        "yac": {
+          "R": -0.253,
+          "ovr": 40,
+          "reliability": 0.016
+        },
+        "run_blocking": {
+          "R": -1.41,
+          "ovr": 8,
+          "reliability": 0.045
+        }
+      },
+      "physical": {
+        "top_speed_yps": 8.45,
+        "acceleration_yps2": 13.01,
+        "speed_source": "combine",
+        "agility": {
+          "R": -4.107,
+          "ovr": 0,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 1.9,
+          "ovr": 96,
+          "reliability": 1.0
+        },
+        "mass_kg": 121.1,
+        "height_in": 78.0,
+        "standing_reach_in": 103.7,
+        "max_catch_height_in": 140.7,
+        "catch_radius_yd": 1.45
+      }
+    },
+    {
+      "gsis_id": "00-0039631",
+      "pfr_id": null,
+      "name": "Cam Grandy",
+      "team": "CIN",
+      "position": "TE",
+      "games_started": 4,
+      "samples": {
+        "routes": 34,
+        "targets": 5,
+        "receptions": 5,
+        "off_run_snaps": 34
+      },
+      "ratings": {
+        "route_running": {
+          "R": 0.004,
+          "ovr": 50,
+          "reliability": 0.024
+        },
+        "release": {
+          "R": 0.374,
+          "ovr": 64,
+          "reliability": 0.317
+        },
+        "hands": {
+          "R": 0.164,
+          "ovr": 56,
+          "reliability": 0.032
+        },
+        "contested_catch": {
+          "R": -0.117,
+          "ovr": 45,
+          "reliability": 0.15
+        },
+        "deep_threat": {
+          "R": -0.185,
+          "ovr": 42,
+          "reliability": 0.006
+        },
+        "yac": {
+          "R": -0.418,
+          "ovr": 33,
+          "reliability": 0.077
+        },
+        "run_blocking": {
+          "R": 0.907,
+          "ovr": 81,
+          "reliability": 0.011
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.87,
+        "acceleration_yps2": 15.18,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.757,
+          "ovr": 77,
+          "reliability": 0.6
+        },
+        "mass_kg": 117.9,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 136.7,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0035631",
+      "pfr_id": "SampDr00",
+      "name": "Drew Sample",
+      "team": "CIN",
+      "position": "TE",
+      "games_started": 14,
+      "samples": {
+        "routes": 328,
+        "targets": 22,
+        "receptions": 20,
+        "off_run_snaps": 286
+      },
+      "ratings": {
+        "route_running": {
+          "R": -1.408,
+          "ovr": 8,
+          "reliability": 0.154
+        },
+        "release": {
+          "R": -1.04,
+          "ovr": 15,
+          "reliability": 0.408
+        },
+        "hands": {
+          "R": 0.804,
+          "ovr": 78,
+          "reliability": 0.118
+        },
+        "contested_catch": {
+          "R": -0.703,
+          "ovr": 24,
+          "reliability": 0.317
+        },
+        "deep_threat": {
+          "R": -1.043,
+          "ovr": 15,
+          "reliability": 0.432
+        },
+        "yac": {
+          "R": -1.04,
+          "ovr": 15,
+          "reliability": 0.25
+        },
+        "run_blocking": {
+          "R": -0.532,
+          "ovr": 29,
+          "reliability": 0.087
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.81,
+        "acceleration_yps2": 15.1,
+        "speed_source": "combine",
+        "agility": {
+          "R": -0.237,
+          "ovr": 40,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.68,
+          "ovr": 74,
+          "reliability": 0.6
+        },
+        "mass_kg": 117.5,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 135.9,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0039814",
+      "pfr_id": "AllxEr00",
+      "name": "Erick All",
+      "team": "CIN",
+      "position": "TE",
+      "games_started": 6,
+      "samples": {
+        "routes": 120,
+        "targets": 22,
+        "receptions": 20,
+        "off_run_snaps": 108
+      },
+      "ratings": {
+        "route_running": {
+          "R": 0.261,
+          "ovr": 60,
+          "reliability": 0.074
+        },
+        "release": {
+          "R": 0.438,
+          "ovr": 66,
+          "reliability": 0.352
+        },
+        "hands": {
+          "R": -0.176,
+          "ovr": 43,
+          "reliability": 0.123
+        },
+        "contested_catch": {
+          "R": 0.316,
+          "ovr": 62,
+          "reliability": 0.167
+        },
+        "deep_threat": {
+          "R": -0.416,
+          "ovr": 34,
+          "reliability": 0.022
+        },
+        "yac": {
+          "R": -0.762,
+          "ovr": 22,
+          "reliability": 0.25
+        },
+        "run_blocking": {
+          "R": 0.021,
+          "ovr": 50,
+          "reliability": 0.035
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.87,
+        "acceleration_yps2": 15.18,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.375,
+          "ovr": 64,
+          "reliability": 0.6
+        },
+        "mass_kg": 115.7,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 136.7,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0034829",
+      "pfr_id": "GesiMi00",
+      "name": "Mike Gesicki",
+      "team": "CIN",
+      "position": "TE",
+      "games_started": 4,
+      "samples": {
+        "routes": 431,
+        "targets": 83,
+        "receptions": 65,
+        "off_run_snaps": 72
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.384,
+          "ovr": 35,
+          "reliability": 0.447
+        },
+        "release": {
+          "R": -0.303,
+          "ovr": 38,
+          "reliability": 0.613
+        },
+        "hands": {
+          "R": -1.531,
+          "ovr": 6,
+          "reliability": 0.327
+        },
+        "contested_catch": {
+          "R": 2.772,
+          "ovr": 99,
+          "reliability": 0.451
+        },
+        "deep_threat": {
+          "R": -0.494,
+          "ovr": 31,
+          "reliability": 0.447
+        },
+        "yac": {
+          "R": -1.324,
+          "ovr": 9,
+          "reliability": 0.52
+        },
+        "run_blocking": {
+          "R": -0.317,
+          "ovr": 37,
+          "reliability": 0.023
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.19,
+        "acceleration_yps2": 15.67,
+        "speed_source": "combine",
+        "agility": {
+          "R": 3.179,
+          "ovr": 99,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.582,
+          "ovr": 71,
+          "reliability": 1.0
+        },
+        "mass_kg": 114.3,
+        "height_in": 78.0,
+        "standing_reach_in": 103.7,
+        "max_catch_height_in": 145.2,
+        "catch_radius_yd": 1.45
+      }
+    },
+    {
+      "gsis_id": "00-0038710",
+      "pfr_id": null,
+      "name": "Blake Whiteheart",
+      "team": "CLE",
+      "position": "TE",
+      "games_started": 2,
+      "samples": {
+        "routes": 93,
+        "targets": 9,
+        "receptions": 6,
+        "off_run_snaps": 100
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.346,
+          "ovr": 36,
+          "reliability": 0.06
+        },
+        "release": {
+          "R": -0.602,
+          "ovr": 27,
+          "reliability": 0.342
+        },
+        "hands": {
+          "R": 0.211,
+          "ovr": 58,
+          "reliability": 0.038
+        },
+        "contested_catch": {
+          "R": -0.073,
+          "ovr": 47,
+          "reliability": 0.3
+        },
+        "deep_threat": {
+          "R": 0.419,
+          "ovr": 66,
+          "reliability": 0.392
+        },
+        "yac": {
+          "R": -0.832,
+          "ovr": 20,
+          "reliability": 0.091
+        },
+        "run_blocking": {
+          "R": -1.508,
+          "ovr": 7,
+          "reliability": 0.032
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.88,
+        "acceleration_yps2": 15.19,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.453,
+          "ovr": 32,
+          "reliability": 1.0
+        },
+        "mass_kg": 110.2,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 136.6,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0033885",
+      "pfr_id": "NjokDa00",
+      "name": "David Njoku",
+      "team": "CLE",
+      "position": "TE",
+      "games_started": 11,
+      "samples": {
+        "routes": 398,
+        "targets": 99,
+        "receptions": 64,
+        "off_run_snaps": 171
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.587,
+          "ovr": 28,
+          "reliability": 0.497
+        },
+        "release": {
+          "R": -0.724,
+          "ovr": 23,
+          "reliability": 0.648
+        },
+        "hands": {
+          "R": -3.047,
+          "ovr": 0,
+          "reliability": 0.33
+        },
+        "contested_catch": {
+          "R": 1.548,
+          "ovr": 93,
+          "reliability": 0.548
+        },
+        "deep_threat": {
+          "R": 0.224,
+          "ovr": 58,
+          "reliability": 0.443
+        },
+        "yac": {
+          "R": -1.082,
+          "ovr": 14,
+          "reliability": 0.516
+        },
+        "run_blocking": {
+          "R": -0.811,
+          "ovr": 21,
+          "reliability": 0.054
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.01,
+        "acceleration_yps2": 15.4,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.492,
+          "ovr": 68,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.05,
+          "ovr": 48,
+          "reliability": 1.0
+        },
+        "mass_kg": 111.6,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 138.6,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0032141",
+      "pfr_id": "SwaiGe00",
+      "name": "Geoff Swaim",
+      "team": "CLE",
+      "position": "TE",
+      "games_started": 2,
+      "samples": {
+        "routes": 79,
+        "targets": 1,
+        "receptions": 1,
+        "off_run_snaps": 52
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.773,
+          "ovr": 22,
+          "reliability": 0.052
+        },
+        "release": {
+          "R": -0.383,
+          "ovr": 35,
+          "reliability": 0.337
+        },
+        "hands": {
+          "R": -0.028,
+          "ovr": 48,
+          "reliability": 0.007
+        },
+        "contested_catch": {
+          "R": -0.391,
+          "ovr": 34,
+          "reliability": 0.15
+        },
+        "deep_threat": {
+          "R": -0.307,
+          "ovr": 38,
+          "reliability": 0.015
+        },
+        "yac": {
+          "R": -0.12,
+          "ovr": 45,
+          "reliability": 0.016
+        },
+        "run_blocking": {
+          "R": -0.525,
+          "ovr": 30,
+          "reliability": 0.017
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.87,
+        "acceleration_yps2": 15.18,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.757,
+          "ovr": 77,
+          "reliability": 0.6
+        },
+        "mass_kg": 117.9,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 135.4,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0034364",
+      "pfr_id": "AkinJo00",
+      "name": "Jordan Akins",
+      "team": "CLE",
+      "position": "TE",
+      "games_started": 6,
+      "samples": {
+        "routes": 335,
+        "targets": 58,
+        "receptions": 40,
+        "off_run_snaps": 98
+      },
+      "ratings": {
+        "route_running": {
+          "R": 1.16,
+          "ovr": 87,
+          "reliability": 0.29
+        },
+        "release": {
+          "R": 0.866,
+          "ovr": 80,
+          "reliability": 0.503
+        },
+        "hands": {
+          "R": 1.562,
+          "ovr": 93,
+          "reliability": 0.219
+        },
+        "contested_catch": {
+          "R": -0.132,
+          "ovr": 44,
+          "reliability": 0.267
+        },
+        "deep_threat": {
+          "R": -0.946,
+          "ovr": 17,
+          "reliability": 0.058
+        },
+        "yac": {
+          "R": -0.889,
+          "ovr": 19,
+          "reliability": 0.4
+        },
+        "run_blocking": {
+          "R": -0.028,
+          "ovr": 48,
+          "reliability": 0.032
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.87,
+        "acceleration_yps2": 15.18,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.54,
+          "ovr": 29,
+          "reliability": 0.6
+        },
+        "mass_kg": 110.2,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 135.4,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0038041",
+      "pfr_id": "FergJa00",
+      "name": "Jake Ferguson",
+      "team": "DAL",
+      "position": "TE",
+      "games_started": 14,
+      "samples": {
+        "routes": 408,
+        "targets": 86,
+        "receptions": 59,
+        "off_run_snaps": 180
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.304,
+          "ovr": 38,
+          "reliability": 0.461
+        },
+        "release": {
+          "R": -0.299,
+          "ovr": 38,
+          "reliability": 0.623
+        },
+        "hands": {
+          "R": -0.351,
+          "ovr": 36,
+          "reliability": 0.292
+        },
+        "contested_catch": {
+          "R": -0.877,
+          "ovr": 19,
+          "reliability": 0.451
+        },
+        "deep_threat": {
+          "R": -1.03,
+          "ovr": 15,
+          "reliability": 0.444
+        },
+        "yac": {
+          "R": 0.049,
+          "ovr": 51,
+          "reliability": 0.496
+        },
+        "run_blocking": {
+          "R": -1.454,
+          "ovr": 7,
+          "reliability": 0.057
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.61,
+        "acceleration_yps2": 14.79,
+        "speed_source": "combine",
+        "agility": {
+          "R": -0.752,
+          "ovr": 22,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.79,
+          "ovr": 21,
+          "reliability": 1.0
+        },
+        "mass_kg": 113.4,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 133.9,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0038547",
+      "pfr_id": "SchoLu00",
+      "name": "Luke Schoonmaker",
+      "team": "DAL",
+      "position": "TE",
+      "games_started": 6,
+      "samples": {
+        "routes": 199,
+        "targets": 36,
+        "receptions": 27,
+        "off_run_snaps": 185
+      },
+      "ratings": {
+        "route_running": {
+          "R": -1.286,
+          "ovr": 10,
+          "reliability": 0.239
+        },
+        "release": {
+          "R": -1.257,
+          "ovr": 10,
+          "reliability": 0.468
+        },
+        "hands": {
+          "R": 1.066,
+          "ovr": 85,
+          "reliability": 0.153
+        },
+        "contested_catch": {
+          "R": 0.138,
+          "ovr": 55,
+          "reliability": 0.349
+        },
+        "deep_threat": {
+          "R": 0.311,
+          "ovr": 62,
+          "reliability": 0.411
+        },
+        "yac": {
+          "R": -1.347,
+          "ovr": 9,
+          "reliability": 0.31
+        },
+        "run_blocking": {
+          "R": -0.472,
+          "ovr": 32,
+          "reliability": 0.058
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.05,
+        "acceleration_yps2": 15.46,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.401,
+          "ovr": 65,
+          "reliability": 0.5
+        },
+        "strength": {
+          "R": -0.006,
+          "ovr": 49,
+          "reliability": 0.6
+        },
+        "mass_kg": 113.4,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 135.9,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0036422",
+      "pfr_id": "TrauAd00",
+      "name": "Adam Trautman",
+      "team": "DEN",
+      "position": "TE",
+      "games_started": 13,
+      "samples": {
+        "routes": 274,
+        "targets": 22,
+        "receptions": 13,
+        "off_run_snaps": 272
+      },
+      "ratings": {
+        "route_running": {
+          "R": -1.058,
+          "ovr": 14,
+          "reliability": 0.137
+        },
+        "release": {
+          "R": -0.923,
+          "ovr": 18,
+          "reliability": 0.396
+        },
+        "hands": {
+          "R": -0.5,
+          "ovr": 31,
+          "reliability": 0.085
+        },
+        "contested_catch": {
+          "R": -0.429,
+          "ovr": 33,
+          "reliability": 0.317
+        },
+        "deep_threat": {
+          "R": -1.285,
+          "ovr": 10,
+          "reliability": 0.423
+        },
+        "yac": {
+          "R": 1.358,
+          "ovr": 90,
+          "reliability": 0.178
+        },
+        "run_blocking": {
+          "R": 0.126,
+          "ovr": 54,
+          "reliability": 0.083
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.64,
+        "acceleration_yps2": 14.83,
+        "speed_source": "combine",
+        "agility": {
+          "R": 1.941,
+          "ovr": 96,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.039,
+          "ovr": 48,
+          "reliability": 1.0
+        },
+        "mass_kg": 114.8,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 136.9,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0037539",
+      "pfr_id": "KrulLu00",
+      "name": "Lucas Krull",
+      "team": "DEN",
+      "position": "TE",
+      "games_started": 2,
+      "samples": {
+        "routes": 224,
+        "targets": 23,
+        "receptions": 19,
+        "off_run_snaps": 59
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.632,
+          "ovr": 26,
+          "reliability": 0.12
+        },
+        "release": {
+          "R": -0.246,
+          "ovr": 40,
+          "reliability": 0.384
+        },
+        "hands": {
+          "R": 0.765,
+          "ovr": 77,
+          "reliability": 0.112
+        },
+        "contested_catch": {
+          "R": -0.199,
+          "ovr": 42,
+          "reliability": 0.167
+        },
+        "deep_threat": {
+          "R": -0.681,
+          "ovr": 25,
+          "reliability": 0.04
+        },
+        "yac": {
+          "R": -0.701,
+          "ovr": 24,
+          "reliability": 0.241
+        },
+        "run_blocking": {
+          "R": -0.37,
+          "ovr": 35,
+          "reliability": 0.019
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.87,
+        "acceleration_yps2": 15.18,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.757,
+          "ovr": 77,
+          "reliability": 0.6
+        },
+        "mass_kg": 117.9,
+        "height_in": 78.0,
+        "standing_reach_in": 103.7,
+        "max_catch_height_in": 138.1,
+        "catch_radius_yd": 1.45
+      }
+    },
+    {
+      "gsis_id": "00-0038783",
+      "pfr_id": "AdkiNa00",
+      "name": "Nate Adkins",
+      "team": "DEN",
+      "position": "TE",
+      "games_started": 10,
+      "samples": {
+        "routes": 172,
+        "targets": 15,
+        "receptions": 14,
+        "off_run_snaps": 218
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.682,
+          "ovr": 25,
+          "reliability": 0.099
+        },
+        "release": {
+          "R": -0.594,
+          "ovr": 27,
+          "reliability": 0.369
+        },
+        "hands": {
+          "R": 0.562,
+          "ovr": 71,
+          "reliability": 0.085
+        },
+        "contested_catch": {
+          "R": -0.233,
+          "ovr": 40,
+          "reliability": 0.167
+        },
+        "deep_threat": {
+          "R": -0.551,
+          "ovr": 29,
+          "reliability": 0.031
+        },
+        "yac": {
+          "R": 0.319,
+          "ovr": 62,
+          "reliability": 0.189
+        },
+        "run_blocking": {
+          "R": -1.792,
+          "ovr": 4,
+          "reliability": 0.068
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.87,
+        "acceleration_yps2": 15.18,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.146,
+          "ovr": 55,
+          "reliability": 0.6
+        },
+        "mass_kg": 114.3,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 134.1,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0036754",
+      "pfr_id": "WrigBr01",
+      "name": "Brock Wright",
+      "team": "DET",
+      "position": "TE",
+      "games_started": 8,
+      "samples": {
+        "routes": 235,
+        "targets": 16,
+        "receptions": 13,
+        "off_run_snaps": 315
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.54,
+          "ovr": 29,
+          "reliability": 0.159
+        },
+        "release": {
+          "R": -0.343,
+          "ovr": 36,
+          "reliability": 0.411
+        },
+        "hands": {
+          "R": 0.52,
+          "ovr": 69,
+          "reliability": 0.08
+        },
+        "contested_catch": {
+          "R": -0.117,
+          "ovr": 45,
+          "reliability": 0.15
+        },
+        "deep_threat": {
+          "R": -0.708,
+          "ovr": 24,
+          "reliability": 0.042
+        },
+        "yac": {
+          "R": 0.468,
+          "ovr": 67,
+          "reliability": 0.178
+        },
+        "run_blocking": {
+          "R": 0.095,
+          "ovr": 53,
+          "reliability": 0.095
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.87,
+        "acceleration_yps2": 15.18,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.375,
+          "ovr": 64,
+          "reliability": 0.6
+        },
+        "mass_kg": 115.7,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 136.7,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0035572",
+      "pfr_id": null,
+      "name": "Parker Hesse",
+      "team": "DET",
+      "position": "TE",
+      "games_started": 1,
+      "samples": {
+        "routes": 19,
+        "targets": 0,
+        "receptions": 0,
+        "off_run_snaps": 33
+      },
+      "ratings": {
+        "route_running": {
+          "R": 0.02,
+          "ovr": 50,
+          "reliability": 0.014
+        },
+        "release": {
+          "R": 0.427,
+          "ovr": 66,
+          "reliability": 0.31
+        },
+        "hands": {
+          "R": -0.078,
+          "ovr": 46,
+          "reliability": 0.0
+        },
+        "contested_catch": {
+          "R": -0.665,
+          "ovr": 25,
+          "reliability": 0.15
+        },
+        "deep_threat": {
+          "R": -0.143,
+          "ovr": 44,
+          "reliability": 0.004
+        },
+        "yac": {
+          "R": -0.078,
+          "ovr": 46,
+          "reliability": 0.0
+        },
+        "run_blocking": {
+          "R": -0.019,
+          "ovr": 49,
+          "reliability": 0.011
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.87,
+        "acceleration_yps2": 15.18,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.833,
+          "ovr": 79,
+          "reliability": 0.6
+        },
+        "mass_kg": 118.4,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 134.1,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0039065",
+      "pfr_id": "LaPoSa01",
+      "name": "Sam LaPorta",
+      "team": "DET",
+      "position": "TE",
+      "games_started": 16,
+      "samples": {
+        "routes": 498,
+        "targets": 83,
+        "receptions": 60,
+        "off_run_snaps": 378
+      },
+      "ratings": {
+        "route_running": {
+          "R": 0.287,
+          "ovr": 61,
+          "reliability": 0.47
+        },
+        "release": {
+          "R": 0.24,
+          "ovr": 59,
+          "reliability": 0.629
+        },
+        "hands": {
+          "R": 1.322,
+          "ovr": 90,
+          "reliability": 0.296
+        },
+        "contested_catch": {
+          "R": -0.126,
+          "ovr": 45,
+          "reliability": 0.462
+        },
+        "deep_threat": {
+          "R": 4.214,
+          "ovr": 99,
+          "reliability": 0.457
+        },
+        "yac": {
+          "R": 0.976,
+          "ovr": 83,
+          "reliability": 0.5
+        },
+        "run_blocking": {
+          "R": 3.16,
+          "ovr": 99,
+          "reliability": 0.112
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.15,
+        "acceleration_yps2": 15.62,
+        "speed_source": "combine",
+        "agility": {
+          "R": 1.403,
+          "ovr": 91,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.083,
+          "ovr": 46,
+          "reliability": 0.6
+        },
+        "mass_kg": 112.9,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 134.8,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0036534",
+      "pfr_id": "ZylsSh00",
+      "name": "Shane Zylstra",
+      "team": "DET",
+      "position": "TE",
+      "games_started": 1,
+      "samples": {
+        "routes": 48,
+        "targets": 1,
+        "receptions": 1,
+        "off_run_snaps": 50
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.458,
+          "ovr": 32,
+          "reliability": 0.034
+        },
+        "release": {
+          "R": -1.756,
+          "ovr": 4,
+          "reliability": 0.323
+        },
+        "hands": {
+          "R": -0.028,
+          "ovr": 48,
+          "reliability": 0.007
+        },
+        "contested_catch": {
+          "R": -0.391,
+          "ovr": 34,
+          "reliability": 0.15
+        },
+        "deep_threat": {
+          "R": -0.223,
+          "ovr": 41,
+          "reliability": 0.009
+        },
+        "yac": {
+          "R": 0.248,
+          "ovr": 59,
+          "reliability": 0.016
+        },
+        "run_blocking": {
+          "R": -1.312,
+          "ovr": 9,
+          "reliability": 0.016
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.87,
+        "acceleration_yps2": 15.18,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -2.677,
+          "ovr": 0,
+          "reliability": 0.6
+        },
+        "mass_kg": 97.5,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 135.4,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0038809",
+      "pfr_id": "SimsBe00",
+      "name": "Ben Sims",
+      "team": "GB",
+      "position": "TE",
+      "games_started": 5,
+      "samples": {
+        "routes": 68,
+        "targets": 5,
+        "receptions": 4,
+        "off_run_snaps": 141
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.374,
+          "ovr": 35,
+          "reliability": 0.046
+        },
+        "release": {
+          "R": -0.069,
+          "ovr": 47,
+          "reliability": 0.332
+        },
+        "hands": {
+          "R": 0.117,
+          "ovr": 54,
+          "reliability": 0.026
+        },
+        "contested_catch": {
+          "R": -0.117,
+          "ovr": 45,
+          "reliability": 0.15
+        },
+        "deep_threat": {
+          "R": -0.278,
+          "ovr": 39,
+          "reliability": 0.013
+        },
+        "yac": {
+          "R": -0.187,
+          "ovr": 42,
+          "reliability": 0.062
+        },
+        "run_blocking": {
+          "R": -1.259,
+          "ovr": 10,
+          "reliability": 0.045
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.87,
+        "acceleration_yps2": 15.18,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.604,
+          "ovr": 72,
+          "reliability": 0.6
+        },
+        "mass_kg": 117.0,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 136.7,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0039144",
+      "pfr_id": "MusgLu00",
+      "name": "Luke Musgrave",
+      "team": "GB",
+      "position": "TE",
+      "games_started": 3,
+      "samples": {
+        "routes": 72,
+        "targets": 10,
+        "receptions": 7,
+        "off_run_snaps": 68
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.055,
+          "ovr": 47,
+          "reliability": 0.048
+        },
+        "release": {
+          "R": 0.018,
+          "ovr": 50,
+          "reliability": 0.334
+        },
+        "hands": {
+          "R": 0.257,
+          "ovr": 60,
+          "reliability": 0.045
+        },
+        "contested_catch": {
+          "R": 0.256,
+          "ovr": 60,
+          "reliability": 0.317
+        },
+        "deep_threat": {
+          "R": 0.197,
+          "ovr": 57,
+          "reliability": 0.388
+        },
+        "yac": {
+          "R": -0.841,
+          "ovr": 20,
+          "reliability": 0.104
+        },
+        "run_blocking": {
+          "R": -1.099,
+          "ovr": 13,
+          "reliability": 0.022
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.1,
+        "acceleration_yps2": 15.54,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.146,
+          "ovr": 55,
+          "reliability": 0.6
+        },
+        "mass_kg": 114.3,
+        "height_in": 78.0,
+        "standing_reach_in": 103.7,
+        "max_catch_height_in": 139.7,
+        "catch_radius_yd": 1.45
+      }
+    },
+    {
+      "gsis_id": "00-0038996",
+      "pfr_id": "KrafTu00",
+      "name": "Tucker Kraft",
+      "team": "GB",
+      "position": "TE",
+      "games_started": 17,
+      "samples": {
+        "routes": 465,
+        "targets": 71,
+        "receptions": 50,
+        "off_run_snaps": 412
+      },
+      "ratings": {
+        "route_running": {
+          "R": 2.778,
+          "ovr": 99,
+          "reliability": 0.385
+        },
+        "release": {
+          "R": 2.891,
+          "ovr": 99,
+          "reliability": 0.569
+        },
+        "hands": {
+          "R": -0.577,
+          "ovr": 28,
+          "reliability": 0.272
+        },
+        "contested_catch": {
+          "R": -0.71,
+          "ovr": 24,
+          "reliability": 0.391
+        },
+        "deep_threat": {
+          "R": 1.804,
+          "ovr": 95,
+          "reliability": 0.452
+        },
+        "yac": {
+          "R": 5.506,
+          "ovr": 99,
+          "reliability": 0.455
+        },
+        "run_blocking": {
+          "R": 1.998,
+          "ovr": 97,
+          "reliability": 0.121
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.9,
+        "acceleration_yps2": 15.23,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.258,
+          "ovr": 60,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.985,
+          "ovr": 83,
+          "reliability": 1.0
+        },
+        "mass_kg": 115.7,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 136.4,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0036556",
+      "pfr_id": "JordBr00",
+      "name": "Brevin Jordan",
+      "team": "HOU",
+      "position": "TE",
+      "games_started": 1,
+      "samples": {
+        "routes": 23,
+        "targets": 3,
+        "receptions": 2,
+        "off_run_snaps": 40
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.021,
+          "ovr": 49,
+          "reliability": 0.017
+        },
+        "release": {
+          "R": -0.211,
+          "ovr": 41,
+          "reliability": 0.312
+        },
+        "hands": {
+          "R": 0.021,
+          "ovr": 50,
+          "reliability": 0.013
+        },
+        "contested_catch": {
+          "R": -1.58,
+          "ovr": 6,
+          "reliability": 0.3
+        },
+        "deep_threat": {
+          "R": 0.173,
+          "ovr": 56,
+          "reliability": 0.379
+        },
+        "yac": {
+          "R": -0.42,
+          "ovr": 33,
+          "reliability": 0.032
+        },
+        "run_blocking": {
+          "R": 0.947,
+          "ovr": 82,
+          "reliability": 0.013
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.02,
+        "acceleration_yps2": 15.42,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.823,
+          "ovr": 20,
+          "reliability": 1.0
+        },
+        "mass_kg": 111.1,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 130.8,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0039359",
+      "pfr_id": "StovCa00",
+      "name": "Cade Stover",
+      "team": "HOU",
+      "position": "TE",
+      "games_started": 8,
+      "samples": {
+        "routes": 179,
+        "targets": 22,
+        "receptions": 15,
+        "off_run_snaps": 195
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.312,
+          "ovr": 37,
+          "reliability": 0.102
+        },
+        "release": {
+          "R": -0.27,
+          "ovr": 39,
+          "reliability": 0.371
+        },
+        "hands": {
+          "R": -1.401,
+          "ovr": 8,
+          "reliability": 0.102
+        },
+        "contested_catch": {
+          "R": -0.703,
+          "ovr": 24,
+          "reliability": 0.317
+        },
+        "deep_threat": {
+          "R": -0.294,
+          "ovr": 38,
+          "reliability": 0.407
+        },
+        "yac": {
+          "R": 0.518,
+          "ovr": 69,
+          "reliability": 0.2
+        },
+        "run_blocking": {
+          "R": 0.04,
+          "ovr": 51,
+          "reliability": 0.061
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.0,
+        "acceleration_yps2": 15.38,
+        "speed_source": "combine",
+        "agility": {
+          "R": -0.801,
+          "ovr": 21,
+          "reliability": 0.5
+        },
+        "strength": {
+          "R": 0.07,
+          "ovr": 52,
+          "reliability": 0.6
+        },
+        "mass_kg": 113.9,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 135.6,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0034383",
+      "pfr_id": "SchuDa00",
+      "name": "Dalton Schultz",
+      "team": "HOU",
+      "position": "TE",
+      "games_started": 14,
+      "samples": {
+        "routes": 573,
+        "targets": 85,
+        "receptions": 53,
+        "off_run_snaps": 240
+      },
+      "ratings": {
+        "route_running": {
+          "R": -1.097,
+          "ovr": 14,
+          "reliability": 0.475
+        },
+        "release": {
+          "R": -1.371,
+          "ovr": 8,
+          "reliability": 0.633
+        },
+        "hands": {
+          "R": -2.04,
+          "ovr": 2,
+          "reliability": 0.289
+        },
+        "contested_catch": {
+          "R": -0.682,
+          "ovr": 25,
+          "reliability": 0.472
+        },
+        "deep_threat": {
+          "R": -1.097,
+          "ovr": 13,
+          "reliability": 0.468
+        },
+        "yac": {
+          "R": -1.305,
+          "ovr": 10,
+          "reliability": 0.469
+        },
+        "run_blocking": {
+          "R": -0.012,
+          "ovr": 49,
+          "reliability": 0.074
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.74,
+        "acceleration_yps2": 14.99,
+        "speed_source": "combine",
+        "agility": {
+          "R": -0.063,
+          "ovr": 47,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -1.401,
+          "ovr": 8,
+          "reliability": 1.0
+        },
+        "mass_kg": 109.8,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 134.4,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0034970",
+      "pfr_id": "SmitIr01",
+      "name": "Irv Smith",
+      "team": "HOU",
+      "position": "TE",
+      "games_started": 1,
+      "samples": {
+        "routes": 30,
+        "targets": 0,
+        "receptions": 0,
+        "off_run_snaps": 47
+      },
+      "ratings": {
+        "route_running": {
+          "R": 0.02,
+          "ovr": 50,
+          "reliability": 0.022
+        },
+        "release": {
+          "R": -0.357,
+          "ovr": 36,
+          "reliability": 0.315
+        },
+        "hands": {
+          "R": -0.078,
+          "ovr": 46,
+          "reliability": 0.0
+        },
+        "contested_catch": {
+          "R": -1.443,
+          "ovr": 7,
+          "reliability": 0.3
+        },
+        "deep_threat": {
+          "R": 0.206,
+          "ovr": 58,
+          "reliability": 0.381
+        },
+        "yac": {
+          "R": -0.078,
+          "ovr": 46,
+          "reliability": 0.0
+        },
+        "run_blocking": {
+          "R": 0.047,
+          "ovr": 51,
+          "reliability": 0.015
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.05,
+        "acceleration_yps2": 15.46,
+        "speed_source": "combine",
+        "agility": {
+          "R": -1.248,
+          "ovr": 10,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.856,
+          "ovr": 19,
+          "reliability": 1.0
+        },
+        "mass_kg": 108.9,
+        "height_in": 74.0,
+        "standing_reach_in": 98.4,
+        "max_catch_height_in": 130.9,
+        "catch_radius_yd": 1.4
+      }
+    },
+    {
+      "gsis_id": "00-0037277",
+      "pfr_id": "QuitTe00",
+      "name": "Teagan Quitoriano",
+      "team": "HOU",
+      "position": "TE",
+      "games_started": 3,
+      "samples": {
+        "routes": 29,
+        "targets": 0,
+        "receptions": 0,
+        "off_run_snaps": 66
+      },
+      "ratings": {
+        "route_running": {
+          "R": 0.02,
+          "ovr": 50,
+          "reliability": 0.021
+        },
+        "release": {
+          "R": 0.352,
+          "ovr": 63,
+          "reliability": 0.315
+        },
+        "hands": {
+          "R": -0.078,
+          "ovr": 46,
+          "reliability": 0.0
+        },
+        "contested_catch": {
+          "R": 0.157,
+          "ovr": 56,
+          "reliability": 0.15
+        },
+        "deep_threat": {
+          "R": -0.171,
+          "ovr": 43,
+          "reliability": 0.005
+        },
+        "yac": {
+          "R": -0.078,
+          "ovr": 46,
+          "reliability": 0.0
+        },
+        "run_blocking": {
+          "R": -1.447,
+          "ovr": 7,
+          "reliability": 0.022
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.87,
+        "acceleration_yps2": 15.18,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 1.116,
+          "ovr": 86,
+          "reliability": 1.0
+        },
+        "mass_kg": 117.5,
+        "height_in": 78.0,
+        "standing_reach_in": 103.7,
+        "max_catch_height_in": 138.1,
+        "catch_radius_yd": 1.45
+      }
+    },
+    {
+      "gsis_id": "00-0037292",
+      "pfr_id": "OgleAn00",
+      "name": "Andrew Ogletree",
+      "team": "IND",
+      "position": "TE",
+      "games_started": 6,
+      "samples": {
+        "routes": 163,
+        "targets": 14,
+        "receptions": 9,
+        "off_run_snaps": 253
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.668,
+          "ovr": 25,
+          "reliability": 0.095
+        },
+        "release": {
+          "R": -0.654,
+          "ovr": 25,
+          "reliability": 0.366
+        },
+        "hands": {
+          "R": -0.698,
+          "ovr": 24,
+          "reliability": 0.062
+        },
+        "contested_catch": {
+          "R": -0.117,
+          "ovr": 45,
+          "reliability": 0.15
+        },
+        "deep_threat": {
+          "R": -0.528,
+          "ovr": 30,
+          "reliability": 0.03
+        },
+        "yac": {
+          "R": 0.021,
+          "ovr": 50,
+          "reliability": 0.13
+        },
+        "run_blocking": {
+          "R": 0.509,
+          "ovr": 69,
+          "reliability": 0.078
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.87,
+        "acceleration_yps2": 15.18,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.006,
+          "ovr": 49,
+          "reliability": 0.6
+        },
+        "mass_kg": 113.4,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 136.7,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0036876",
+      "pfr_id": "GranKy00",
+      "name": "Kylen Granson",
+      "team": "IND",
+      "position": "TE",
+      "games_started": 6,
+      "samples": {
+        "routes": 255,
+        "targets": 31,
+        "receptions": 14,
+        "off_run_snaps": 148
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.426,
+          "ovr": 33,
+          "reliability": 0.131
+        },
+        "release": {
+          "R": -0.979,
+          "ovr": 16,
+          "reliability": 0.392
+        },
+        "hands": {
+          "R": -0.358,
+          "ovr": 36,
+          "reliability": 0.102
+        },
+        "contested_catch": {
+          "R": -1.57,
+          "ovr": 6,
+          "reliability": 0.228
+        },
+        "deep_threat": {
+          "R": -0.757,
+          "ovr": 22,
+          "reliability": 0.045
+        },
+        "yac": {
+          "R": 0.77,
+          "ovr": 77,
+          "reliability": 0.189
+        },
+        "run_blocking": {
+          "R": 0.537,
+          "ovr": 70,
+          "reliability": 0.047
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.87,
+        "acceleration_yps2": 15.18,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -1.151,
+          "ovr": 12,
+          "reliability": 0.6
+        },
+        "mass_kg": 106.6,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 134.1,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0033217",
+      "pfr_id": "AlieMo00",
+      "name": "Mo Alie-Cox",
+      "team": "IND",
+      "position": "TE",
+      "games_started": 12,
+      "samples": {
+        "routes": 212,
+        "targets": 23,
+        "receptions": 12,
+        "off_run_snaps": 236
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.535,
+          "ovr": 29,
+          "reliability": 0.115
+        },
+        "release": {
+          "R": 0.11,
+          "ovr": 54,
+          "reliability": 0.381
+        },
+        "hands": {
+          "R": -0.549,
+          "ovr": 29,
+          "reliability": 0.08
+        },
+        "contested_catch": {
+          "R": -0.385,
+          "ovr": 35,
+          "reliability": 0.199
+        },
+        "deep_threat": {
+          "R": -0.651,
+          "ovr": 25,
+          "reliability": 0.038
+        },
+        "yac": {
+          "R": -0.407,
+          "ovr": 34,
+          "reliability": 0.167
+        },
+        "run_blocking": {
+          "R": 0.425,
+          "ovr": 66,
+          "reliability": 0.073
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.87,
+        "acceleration_yps2": 15.18,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 1.291,
+          "ovr": 89,
+          "reliability": 0.6
+        },
+        "mass_kg": 121.1,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 136.7,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0038935",
+      "pfr_id": "StraBr00",
+      "name": "Brenton Strange",
+      "team": "JAX",
+      "position": "TE",
+      "games_started": 10,
+      "samples": {
+        "routes": 311,
+        "targets": 53,
+        "receptions": 40,
+        "off_run_snaps": 239
+      },
+      "ratings": {
+        "route_running": {
+          "R": -1.157,
+          "ovr": 12,
+          "reliability": 0.304
+        },
+        "release": {
+          "R": -1.243,
+          "ovr": 11,
+          "reliability": 0.513
+        },
+        "hands": {
+          "R": 0.619,
+          "ovr": 72,
+          "reliability": 0.215
+        },
+        "contested_catch": {
+          "R": 0.267,
+          "ovr": 60,
+          "reliability": 0.391
+        },
+        "deep_threat": {
+          "R": 1.113,
+          "ovr": 86,
+          "reliability": 0.429
+        },
+        "yac": {
+          "R": 0.052,
+          "ovr": 52,
+          "reliability": 0.4
+        },
+        "run_blocking": {
+          "R": -0.055,
+          "ovr": 47,
+          "reliability": 0.074
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.88,
+        "acceleration_yps2": 15.19,
+        "speed_source": "combine",
+        "agility": {
+          "R": -1.755,
+          "ovr": 4,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.374,
+          "ovr": 64,
+          "reliability": 1.0
+        },
+        "mass_kg": 112.0,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 137.1,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0033881",
+      "pfr_id": "EngrEv00",
+      "name": "Evan Engram",
+      "team": "JAX",
+      "position": "TE",
+      "games_started": 9,
+      "samples": {
+        "routes": 256,
+        "targets": 67,
+        "receptions": 47,
+        "off_run_snaps": 102
+      },
+      "ratings": {
+        "route_running": {
+          "R": 1.57,
+          "ovr": 93,
+          "reliability": 0.388
+        },
+        "release": {
+          "R": 1.154,
+          "ovr": 87,
+          "reliability": 0.572
+        },
+        "hands": {
+          "R": 0.958,
+          "ovr": 82,
+          "reliability": 0.254
+        },
+        "contested_catch": {
+          "R": -0.915,
+          "ovr": 18,
+          "reliability": 0.429
+        },
+        "deep_threat": {
+          "R": 0.939,
+          "ovr": 82,
+          "reliability": 0.42
+        },
+        "yac": {
+          "R": -2.701,
+          "ovr": 0,
+          "reliability": 0.439
+        },
+        "run_blocking": {
+          "R": 0.089,
+          "ovr": 53,
+          "reliability": 0.033
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.4,
+        "acceleration_yps2": 15.99,
+        "speed_source": "combine",
+        "agility": {
+          "R": 1.485,
+          "ovr": 92,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.856,
+          "ovr": 19,
+          "reliability": 1.0
+        },
+        "mass_kg": 108.9,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 135.8,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0036887",
+      "pfr_id": "FarrLu00",
+      "name": "Luke Farrell",
+      "team": "JAX",
+      "position": "TE",
+      "games_started": 8,
+      "samples": {
+        "routes": 145,
+        "targets": 17,
+        "receptions": 12,
+        "off_run_snaps": 229
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.316,
+          "ovr": 37,
+          "reliability": 0.087
+        },
+        "release": {
+          "R": -0.012,
+          "ovr": 49,
+          "reliability": 0.361
+        },
+        "hands": {
+          "R": -0.5,
+          "ovr": 31,
+          "reliability": 0.085
+        },
+        "contested_catch": {
+          "R": 0.549,
+          "ovr": 70,
+          "reliability": 0.333
+        },
+        "deep_threat": {
+          "R": -0.915,
+          "ovr": 18,
+          "reliability": 0.401
+        },
+        "yac": {
+          "R": -0.747,
+          "ovr": 23,
+          "reliability": 0.167
+        },
+        "run_blocking": {
+          "R": 0.116,
+          "ovr": 54,
+          "reliability": 0.071
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.66,
+        "acceleration_yps2": 14.86,
+        "speed_source": "combine",
+        "agility": {
+          "R": -0.519,
+          "ovr": 30,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 1.039,
+          "ovr": 84,
+          "reliability": 1.0
+        },
+        "mass_kg": 117.0,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 138.9,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0039824",
+      "pfr_id": "WileJa00",
+      "name": "Jared Wiley",
+      "team": "KC",
+      "position": "TE",
+      "games_started": 2,
+      "samples": {
+        "routes": 26,
+        "targets": 1,
+        "receptions": 1,
+        "off_run_snaps": 47
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.214,
+          "ovr": 41,
+          "reliability": 0.019
+        },
+        "release": {
+          "R": 0.162,
+          "ovr": 56,
+          "reliability": 0.313
+        },
+        "hands": {
+          "R": -0.078,
+          "ovr": 46,
+          "reliability": 0.0
+        },
+        "contested_catch": {
+          "R": 0.887,
+          "ovr": 80,
+          "reliability": 0.3
+        },
+        "deep_threat": {
+          "R": 0.27,
+          "ovr": 60,
+          "reliability": 0.38
+        },
+        "yac": {
+          "R": -0.164,
+          "ovr": 43,
+          "reliability": 0.016
+        },
+        "run_blocking": {
+          "R": -0.048,
+          "ovr": 48,
+          "reliability": 0.015
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.07,
+        "acceleration_yps2": 15.5,
+        "speed_source": "combine",
+        "agility": {
+          "R": -0.577,
+          "ovr": 28,
+          "reliability": 0.5
+        },
+        "strength": {
+          "R": 0.757,
+          "ovr": 77,
+          "reliability": 0.6
+        },
+        "mass_kg": 117.9,
+        "height_in": 78.0,
+        "standing_reach_in": 103.7,
+        "max_catch_height_in": 140.7,
+        "catch_radius_yd": 1.45
+      }
+    },
+    {
+      "gsis_id": "00-0036637",
+      "pfr_id": "GrayNo00",
+      "name": "Noah Gray",
+      "team": "KC",
+      "position": "TE",
+      "games_started": 10,
+      "samples": {
+        "routes": 347,
+        "targets": 49,
+        "receptions": 40,
+        "off_run_snaps": 273
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.082,
+          "ovr": 46,
+          "reliability": 0.284
+        },
+        "release": {
+          "R": -0.456,
+          "ovr": 32,
+          "reliability": 0.499
+        },
+        "hands": {
+          "R": 0.619,
+          "ovr": 72,
+          "reliability": 0.215
+        },
+        "contested_catch": {
+          "R": 0.767,
+          "ovr": 77,
+          "reliability": 0.378
+        },
+        "deep_threat": {
+          "R": 0.677,
+          "ovr": 74,
+          "reliability": 0.435
+        },
+        "yac": {
+          "R": -0.093,
+          "ovr": 46,
+          "reliability": 0.4
+        },
+        "run_blocking": {
+          "R": -0.797,
+          "ovr": 21,
+          "reliability": 0.083
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.25,
+        "acceleration_yps2": 15.78,
+        "speed_source": "combine",
+        "agility": {
+          "R": 1.015,
+          "ovr": 84,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -1.553,
+          "ovr": 6,
+          "reliability": 1.0
+        },
+        "mass_kg": 108.9,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 134.8,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0037569",
+      "pfr_id": "HendPe01",
+      "name": "Peyton Hendershot",
+      "team": "KC",
+      "position": "TE",
+      "games_started": 1,
+      "samples": {
+        "routes": 36,
+        "targets": 5,
+        "receptions": 5,
+        "off_run_snaps": 28
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.02,
+          "ovr": 49,
+          "reliability": 0.026
+        },
+        "release": {
+          "R": -0.209,
+          "ovr": 41,
+          "reliability": 0.318
+        },
+        "hands": {
+          "R": 0.164,
+          "ovr": 56,
+          "reliability": 0.032
+        },
+        "contested_catch": {
+          "R": -0.463,
+          "ovr": 32,
+          "reliability": 0.317
+        },
+        "deep_threat": {
+          "R": -0.673,
+          "ovr": 25,
+          "reliability": 0.382
+        },
+        "yac": {
+          "R": 0.031,
+          "ovr": 51,
+          "reliability": 0.077
+        },
+        "run_blocking": {
+          "R": 0.236,
+          "ovr": 59,
+          "reliability": 0.009
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.64,
+        "acceleration_yps2": 14.83,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.534,
+          "ovr": 70,
+          "reliability": 0.5
+        },
+        "strength": {
+          "R": -0.388,
+          "ovr": 35,
+          "reliability": 0.6
+        },
+        "mass_kg": 111.1,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 133.6,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0030506",
+      "pfr_id": "KelcTr00",
+      "name": "Travis Kelce",
+      "team": "KC",
+      "position": "TE",
+      "games_started": 16,
+      "samples": {
+        "routes": 607,
+        "targets": 134,
+        "receptions": 97,
+        "off_run_snaps": 291
+      },
+      "ratings": {
+        "route_running": {
+          "R": 1.421,
+          "ovr": 91,
+          "reliability": 0.577
+        },
+        "release": {
+          "R": 1.755,
+          "ovr": 95,
+          "reliability": 0.704
+        },
+        "hands": {
+          "R": -1.025,
+          "ovr": 15,
+          "reliability": 0.416
+        },
+        "contested_catch": {
+          "R": -0.912,
+          "ovr": 18,
+          "reliability": 0.331
+        },
+        "deep_threat": {
+          "R": -0.638,
+          "ovr": 26,
+          "reliability": 0.472
+        },
+        "yac": {
+          "R": -2.204,
+          "ovr": 1,
+          "reliability": 0.618
+        },
+        "run_blocking": {
+          "R": 0.043,
+          "ovr": 51,
+          "reliability": 0.088
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.35,
+        "acceleration_yps2": 14.39,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.757,
+          "ovr": 77,
+          "reliability": 0.6
+        },
+        "mass_kg": 117.9,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 136.7,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0036244",
+      "pfr_id": "ParkCo02",
+      "name": "Colby Parkinson",
+      "team": "LA",
+      "position": "TE",
+      "games_started": 9,
+      "samples": {
+        "routes": 345,
+        "targets": 49,
+        "receptions": 30,
+        "off_run_snaps": 225
+      },
+      "ratings": {
+        "route_running": {
+          "R": -1.409,
+          "ovr": 8,
+          "reliability": 0.341
+        },
+        "release": {
+          "R": -1.339,
+          "ovr": 9,
+          "reliability": 0.539
+        },
+        "hands": {
+          "R": -1.485,
+          "ovr": 7,
+          "reliability": 0.189
+        },
+        "contested_catch": {
+          "R": -1.562,
+          "ovr": 6,
+          "reliability": 0.404
+        },
+        "deep_threat": {
+          "R": -1.305,
+          "ovr": 10,
+          "reliability": 0.434
+        },
+        "yac": {
+          "R": 0.307,
+          "ovr": 61,
+          "reliability": 0.333
+        },
+        "run_blocking": {
+          "R": -0.121,
+          "ovr": 45,
+          "reliability": 0.07
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.71,
+        "acceleration_yps2": 14.93,
+        "speed_source": "combine",
+        "agility": {
+          "R": -1.239,
+          "ovr": 11,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.191,
+          "ovr": 42,
+          "reliability": 1.0
+        },
+        "mass_kg": 113.9,
+        "height_in": 79.0,
+        "standing_reach_in": 105.1,
+        "max_catch_height_in": 137.6,
+        "catch_radius_yd": 1.47
+      }
+    },
+    {
+      "gsis_id": "00-0039074",
+      "pfr_id": "AlleDa02",
+      "name": "Davis Allen",
+      "team": "LA",
+      "position": "TE",
+      "games_started": 5,
+      "samples": {
+        "routes": 160,
+        "targets": 13,
+        "receptions": 6,
+        "off_run_snaps": 124
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.582,
+          "ovr": 28,
+          "reliability": 0.135
+        },
+        "release": {
+          "R": -0.57,
+          "ovr": 28,
+          "reliability": 0.395
+        },
+        "hands": {
+          "R": -0.801,
+          "ovr": 21,
+          "reliability": 0.051
+        },
+        "contested_catch": {
+          "R": -0.031,
+          "ovr": 48,
+          "reliability": 0.364
+        },
+        "deep_threat": {
+          "R": -1.195,
+          "ovr": 11,
+          "reliability": 0.404
+        },
+        "yac": {
+          "R": -0.46,
+          "ovr": 32,
+          "reliability": 0.091
+        },
+        "run_blocking": {
+          "R": 0.245,
+          "ovr": 59,
+          "reliability": 0.04
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.55,
+        "acceleration_yps2": 14.69,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.006,
+          "ovr": 49,
+          "reliability": 0.6
+        },
+        "mass_kg": 113.4,
+        "height_in": 78.0,
+        "standing_reach_in": 103.7,
+        "max_catch_height_in": 142.2,
+        "catch_radius_yd": 1.45
+      }
+    },
+    {
+      "gsis_id": "00-0037004",
+      "pfr_id": "LongHu00",
+      "name": "Hunter Long",
+      "team": "LA",
+      "position": "TE",
+      "games_started": 2,
+      "samples": {
+        "routes": 98,
+        "targets": 9,
+        "receptions": 7,
+        "off_run_snaps": 154
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.396,
+          "ovr": 34,
+          "reliability": 0.063
+        },
+        "release": {
+          "R": -0.277,
+          "ovr": 39,
+          "reliability": 0.344
+        },
+        "hands": {
+          "R": 0.257,
+          "ovr": 60,
+          "reliability": 0.045
+        },
+        "contested_catch": {
+          "R": -0.043,
+          "ovr": 48,
+          "reliability": 0.183
+        },
+        "deep_threat": {
+          "R": -0.358,
+          "ovr": 36,
+          "reliability": 0.018
+        },
+        "yac": {
+          "R": -0.291,
+          "ovr": 38,
+          "reliability": 0.104
+        },
+        "run_blocking": {
+          "R": -0.92,
+          "ovr": 18,
+          "reliability": 0.049
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.87,
+        "acceleration_yps2": 15.18,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.222,
+          "ovr": 58,
+          "reliability": 0.6
+        },
+        "mass_kg": 114.8,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 136.7,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0033110",
+      "pfr_id": "HigbTy00",
+      "name": "Tyler Higbee",
+      "team": "LA",
+      "position": "TE",
+      "games_started": 3,
+      "samples": {
+        "routes": 37,
+        "targets": 12,
+        "receptions": 8,
+        "off_run_snaps": 21
+      },
+      "ratings": {
+        "route_running": {
+          "R": 0.167,
+          "ovr": 56,
+          "reliability": 0.075
+        },
+        "release": {
+          "R": 0.421,
+          "ovr": 66,
+          "reliability": 0.352
+        },
+        "hands": {
+          "R": 0.302,
+          "ovr": 61,
+          "reliability": 0.051
+        },
+        "contested_catch": {
+          "R": -0.199,
+          "ovr": 42,
+          "reliability": 0.167
+        },
+        "deep_threat": {
+          "R": -1.274,
+          "ovr": 10,
+          "reliability": 0.382
+        },
+        "yac": {
+          "R": 0.012,
+          "ovr": 50,
+          "reliability": 0.118
+        },
+        "run_blocking": {
+          "R": 0.285,
+          "ovr": 61,
+          "reliability": 0.007
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.35,
+        "acceleration_yps2": 14.39,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.528,
+          "ovr": 69,
+          "reliability": 0.6
+        },
+        "mass_kg": 116.6,
+        "height_in": 78.0,
+        "standing_reach_in": 103.7,
+        "max_catch_height_in": 138.1,
+        "catch_radius_yd": 1.45
+      }
+    },
+    {
+      "gsis_id": "00-0031690",
+      "pfr_id": "TomlEr01",
+      "name": "Eric Tomlinson",
+      "team": "LAC",
+      "position": "TE",
+      "games_started": 1,
+      "samples": {
+        "routes": 44,
+        "targets": 4,
+        "receptions": 2,
+        "off_run_snaps": 75
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.188,
+          "ovr": 42,
+          "reliability": 0.031
+        },
+        "release": {
+          "R": 0.299,
+          "ovr": 61,
+          "reliability": 0.322
+        },
+        "hands": {
+          "R": -2.146,
+          "ovr": 2,
+          "reliability": 0.026
+        },
+        "contested_catch": {
+          "R": -1.251,
+          "ovr": 10,
+          "reliability": 0.317
+        },
+        "deep_threat": {
+          "R": -2.378,
+          "ovr": 1,
+          "reliability": 0.383
+        },
+        "yac": {
+          "R": 0.191,
+          "ovr": 57,
+          "reliability": 0.032
+        },
+        "run_blocking": {
+          "R": -0.754,
+          "ovr": 22,
+          "reliability": 0.024
+        }
+      },
+      "physical": {
+        "top_speed_yps": 8.83,
+        "acceleration_yps2": 13.59,
+        "speed_source": "combine",
+        "agility": {
+          "R": -3.373,
+          "ovr": 0,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.898,
+          "ovr": 81,
+          "reliability": 1.0
+        },
+        "mass_kg": 119.3,
+        "height_in": 78.0,
+        "standing_reach_in": 103.7,
+        "max_catch_height_in": 134.2,
+        "catch_radius_yd": 1.45
+      }
+    },
+    {
+      "gsis_id": "00-0034830",
+      "pfr_id": "HursHa00",
+      "name": "Hayden Hurst",
+      "team": "LAC",
+      "position": "TE",
+      "games_started": 2,
+      "samples": {
+        "routes": 95,
+        "targets": 13,
+        "receptions": 8,
+        "off_run_snaps": 66
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.088,
+          "ovr": 46,
+          "reliability": 0.061
+        },
+        "release": {
+          "R": -0.276,
+          "ovr": 39,
+          "reliability": 0.343
+        },
+        "hands": {
+          "R": -0.749,
+          "ovr": 22,
+          "reliability": 0.057
+        },
+        "contested_catch": {
+          "R": -1.169,
+          "ovr": 12,
+          "reliability": 0.3
+        },
+        "deep_threat": {
+          "R": -0.81,
+          "ovr": 21,
+          "reliability": 0.393
+        },
+        "yac": {
+          "R": -0.72,
+          "ovr": 23,
+          "reliability": 0.118
+        },
+        "run_blocking": {
+          "R": -0.122,
+          "ovr": 45,
+          "reliability": 0.022
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.65,
+        "acceleration_yps2": 14.84,
+        "speed_source": "combine",
+        "agility": {
+          "R": -0.844,
+          "ovr": 20,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.388,
+          "ovr": 35,
+          "reliability": 0.6
+        },
+        "mass_kg": 111.1,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 132.6,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0037475",
+      "pfr_id": "SmarSt00",
+      "name": "Stone Smartt",
+      "team": "LAC",
+      "position": "TE",
+      "games_started": 2,
+      "samples": {
+        "routes": 119,
+        "targets": 19,
+        "receptions": 16,
+        "off_run_snaps": 44
+      },
+      "ratings": {
+        "route_running": {
+          "R": 0.712,
+          "ovr": 75,
+          "reliability": 0.116
+        },
+        "release": {
+          "R": 0.019,
+          "ovr": 50,
+          "reliability": 0.381
+        },
+        "hands": {
+          "R": 0.645,
+          "ovr": 73,
+          "reliability": 0.096
+        },
+        "contested_catch": {
+          "R": 0.86,
+          "ovr": 80,
+          "reliability": 0.228
+        },
+        "deep_threat": {
+          "R": 1.711,
+          "ovr": 95,
+          "reliability": 0.022
+        },
+        "yac": {
+          "R": -0.814,
+          "ovr": 21,
+          "reliability": 0.211
+        },
+        "run_blocking": {
+          "R": -0.095,
+          "ovr": 46,
+          "reliability": 0.014
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.87,
+        "acceleration_yps2": 15.18,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -1.38,
+          "ovr": 8,
+          "reliability": 0.6
+        },
+        "mass_kg": 105.2,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 135.4,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0037654",
+      "pfr_id": null,
+      "name": "Tucker Fisk",
+      "team": "LAC",
+      "position": "TE",
+      "games_started": 5,
+      "samples": {
+        "routes": 73,
+        "targets": 8,
+        "receptions": 7,
+        "off_run_snaps": 120
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.21,
+          "ovr": 41,
+          "reliability": 0.049
+        },
+        "release": {
+          "R": 1.099,
+          "ovr": 86,
+          "reliability": 0.334
+        },
+        "hands": {
+          "R": 0.257,
+          "ovr": 60,
+          "reliability": 0.045
+        },
+        "contested_catch": {
+          "R": -0.747,
+          "ovr": 23,
+          "reliability": 0.167
+        },
+        "deep_threat": {
+          "R": -0.291,
+          "ovr": 38,
+          "reliability": 0.014
+        },
+        "yac": {
+          "R": -0.765,
+          "ovr": 22,
+          "reliability": 0.104
+        },
+        "run_blocking": {
+          "R": 0.055,
+          "ovr": 52,
+          "reliability": 0.038
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.87,
+        "acceleration_yps2": 15.18,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 2.664,
+          "ovr": 99,
+          "reliability": 0.6
+        },
+        "mass_kg": 129.3,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 135.4,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0034159",
+      "pfr_id": "DissWi00",
+      "name": "Will Dissly",
+      "team": "LAC",
+      "position": "TE",
+      "games_started": 8,
+      "samples": {
+        "routes": 318,
+        "targets": 64,
+        "receptions": 50,
+        "off_run_snaps": 195
+      },
+      "ratings": {
+        "route_running": {
+          "R": -1.474,
+          "ovr": 7,
+          "reliability": 0.354
+        },
+        "release": {
+          "R": -0.805,
+          "ovr": 21,
+          "reliability": 0.548
+        },
+        "hands": {
+          "R": -0.577,
+          "ovr": 28,
+          "reliability": 0.272
+        },
+        "contested_catch": {
+          "R": -2.465,
+          "ovr": 1,
+          "reliability": 0.44
+        },
+        "deep_threat": {
+          "R": -1.052,
+          "ovr": 14,
+          "reliability": 0.43
+        },
+        "yac": {
+          "R": 0.843,
+          "ovr": 79,
+          "reliability": 0.455
+        },
+        "run_blocking": {
+          "R": 0.521,
+          "ovr": 69,
+          "reliability": 0.061
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.46,
+        "acceleration_yps2": 14.56,
+        "speed_source": "combine",
+        "agility": {
+          "R": -0.425,
+          "ovr": 33,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.507,
+          "ovr": 69,
+          "reliability": 1.0
+        },
+        "mass_kg": 121.1,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 129.1,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0039338",
+      "pfr_id": "BoweBr01",
+      "name": "Brock Bowers",
+      "team": "LV",
+      "position": "TE",
+      "games_started": 15,
+      "samples": {
+        "routes": 626,
+        "targets": 153,
+        "receptions": 112,
+        "off_run_snaps": 273
+      },
+      "ratings": {
+        "route_running": {
+          "R": 0.766,
+          "ovr": 77,
+          "reliability": 0.605
+        },
+        "release": {
+          "R": -0.003,
+          "ovr": 49,
+          "reliability": 0.724
+        },
+        "hands": {
+          "R": 0.081,
+          "ovr": 53,
+          "reliability": 0.449
+        },
+        "contested_catch": {
+          "R": -2.033,
+          "ovr": 2,
+          "reliability": 0.419
+        },
+        "deep_threat": {
+          "R": 2.172,
+          "ovr": 98,
+          "reliability": 0.1
+        },
+        "yac": {
+          "R": 0.491,
+          "ovr": 68,
+          "reliability": 0.651
+        },
+        "run_blocking": {
+          "R": -1.364,
+          "ovr": 9,
+          "reliability": 0.083
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.87,
+        "acceleration_yps2": 15.18,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -1.532,
+          "ovr": 6,
+          "reliability": 0.6
+        },
+        "mass_kg": 104.3,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 135.4,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0036232",
+      "pfr_id": "BryaHa00",
+      "name": "Harrison Bryant",
+      "team": "LV",
+      "position": "TE",
+      "games_started": 3,
+      "samples": {
+        "routes": 95,
+        "targets": 12,
+        "receptions": 9,
+        "off_run_snaps": 98
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.034,
+          "ovr": 48,
+          "reliability": 0.097
+        },
+        "release": {
+          "R": -0.409,
+          "ovr": 34,
+          "reliability": 0.368
+        },
+        "hands": {
+          "R": 0.347,
+          "ovr": 63,
+          "reliability": 0.057
+        },
+        "contested_catch": {
+          "R": -0.621,
+          "ovr": 26,
+          "reliability": 0.3
+        },
+        "deep_threat": {
+          "R": -0.486,
+          "ovr": 31,
+          "reliability": 0.393
+        },
+        "yac": {
+          "R": 1.109,
+          "ovr": 86,
+          "reliability": 0.13
+        },
+        "run_blocking": {
+          "R": 0.029,
+          "ovr": 51,
+          "reliability": 0.032
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.8,
+        "acceleration_yps2": 15.08,
+        "speed_source": "combine",
+        "agility": {
+          "R": -1.98,
+          "ovr": 2,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -1.901,
+          "ovr": 3,
+          "reliability": 1.0
+        },
+        "mass_kg": 108.9,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 134.9,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0039066",
+      "pfr_id": "MayeMi00",
+      "name": "Michael Mayer",
+      "team": "LV",
+      "position": "TE",
+      "games_started": 8,
+      "samples": {
+        "routes": 275,
+        "targets": 32,
+        "receptions": 21,
+        "off_run_snaps": 160
+      },
+      "ratings": {
+        "route_running": {
+          "R": 0.351,
+          "ovr": 63,
+          "reliability": 0.198
+        },
+        "release": {
+          "R": 0.898,
+          "ovr": 81,
+          "reliability": 0.439
+        },
+        "hands": {
+          "R": -0.045,
+          "ovr": 48,
+          "reliability": 0.138
+        },
+        "contested_catch": {
+          "R": -1.489,
+          "ovr": 7,
+          "reliability": 0.364
+        },
+        "deep_threat": {
+          "R": -0.079,
+          "ovr": 46,
+          "reliability": 0.423
+        },
+        "yac": {
+          "R": -0.594,
+          "ovr": 27,
+          "reliability": 0.259
+        },
+        "run_blocking": {
+          "R": -0.743,
+          "ovr": 23,
+          "reliability": 0.051
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.88,
+        "acceleration_yps2": 15.19,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 1.138,
+          "ovr": 86,
+          "reliability": 0.6
+        },
+        "mass_kg": 120.2,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 133.6,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0034798",
+      "pfr_id": "SmytDu00",
+      "name": "Durham Smythe",
+      "team": "MIA",
+      "position": "TE",
+      "games_started": 4,
+      "samples": {
+        "routes": 152,
+        "targets": 17,
+        "receptions": 9,
+        "off_run_snaps": 198
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.381,
+          "ovr": 35,
+          "reliability": 0.09
+        },
+        "release": {
+          "R": -0.001,
+          "ovr": 49,
+          "reliability": 0.363
+        },
+        "hands": {
+          "R": -1.618,
+          "ovr": 5,
+          "reliability": 0.08
+        },
+        "contested_catch": {
+          "R": -1.961,
+          "ovr": 2,
+          "reliability": 0.391
+        },
+        "deep_threat": {
+          "R": -1.245,
+          "ovr": 11,
+          "reliability": 0.403
+        },
+        "yac": {
+          "R": -0.982,
+          "ovr": 16,
+          "reliability": 0.13
+        },
+        "run_blocking": {
+          "R": -0.9,
+          "ovr": 18,
+          "reliability": 0.062
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.51,
+        "acceleration_yps2": 14.63,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.194,
+          "ovr": 57,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.495,
+          "ovr": 68,
+          "reliability": 1.0
+        },
+        "mass_kg": 117.9,
+        "height_in": 78.0,
+        "standing_reach_in": 103.7,
+        "max_catch_height_in": 134.7,
+        "catch_radius_yd": 1.45
+      }
+    },
+    {
+      "gsis_id": "00-0036741",
+      "pfr_id": "StolJa00",
+      "name": "Jack Stoll",
+      "team": "MIA",
+      "position": "TE",
+      "games_started": 2,
+      "samples": {
+        "routes": 58,
+        "targets": 3,
+        "receptions": 2,
+        "off_run_snaps": 127
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.415,
+          "ovr": 34,
+          "reliability": 0.04
+        },
+        "release": {
+          "R": -0.035,
+          "ovr": 48,
+          "reliability": 0.328
+        },
+        "hands": {
+          "R": 0.021,
+          "ovr": 50,
+          "reliability": 0.013
+        },
+        "contested_catch": {
+          "R": -1.169,
+          "ovr": 12,
+          "reliability": 0.3
+        },
+        "deep_threat": {
+          "R": 0.289,
+          "ovr": 61,
+          "reliability": 0.386
+        },
+        "yac": {
+          "R": -0.351,
+          "ovr": 36,
+          "reliability": 0.032
+        },
+        "run_blocking": {
+          "R": -0.474,
+          "ovr": 31,
+          "reliability": 0.041
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.13,
+        "acceleration_yps2": 15.58,
+        "speed_source": "combine",
+        "agility": {
+          "R": 1.194,
+          "ovr": 87,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.147,
+          "ovr": 55,
+          "reliability": 1.0
+        },
+        "mass_kg": 117.9,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 132.6,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0033858",
+      "pfr_id": "SmitJo01",
+      "name": "Jonnu Smith",
+      "team": "MIA",
+      "position": "TE",
+      "games_started": 6,
+      "samples": {
+        "routes": 480,
+        "targets": 111,
+        "receptions": 88,
+        "off_run_snaps": 116
+      },
+      "ratings": {
+        "route_running": {
+          "R": 0.892,
+          "ovr": 81,
+          "reliability": 0.514
+        },
+        "release": {
+          "R": 0.792,
+          "ovr": 78,
+          "reliability": 0.66
+        },
+        "hands": {
+          "R": -0.077,
+          "ovr": 46,
+          "reliability": 0.383
+        },
+        "contested_catch": {
+          "R": 1.634,
+          "ovr": 94,
+          "reliability": 0.472
+        },
+        "deep_threat": {
+          "R": 0.265,
+          "ovr": 60,
+          "reliability": 0.455
+        },
+        "yac": {
+          "R": 1.498,
+          "ovr": 92,
+          "reliability": 0.595
+        },
+        "run_blocking": {
+          "R": -0.49,
+          "ovr": 31,
+          "reliability": 0.037
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.97,
+        "acceleration_yps2": 15.34,
+        "speed_source": "combine",
+        "agility": {
+          "R": 1.002,
+          "ovr": 83,
+          "reliability": 0.5
+        },
+        "strength": {
+          "R": 0.276,
+          "ovr": 60,
+          "reliability": 1.0
+        },
+        "mass_kg": 112.5,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 137.8,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0038720",
+      "pfr_id": "HillJu02",
+      "name": "Julian Hill",
+      "team": "MIA",
+      "position": "TE",
+      "games_started": 11,
+      "samples": {
+        "routes": 213,
+        "targets": 20,
+        "receptions": 12,
+        "off_run_snaps": 271
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.718,
+          "ovr": 23,
+          "reliability": 0.115
+        },
+        "release": {
+          "R": -0.703,
+          "ovr": 24,
+          "reliability": 0.381
+        },
+        "hands": {
+          "R": -1.508,
+          "ovr": 7,
+          "reliability": 0.091
+        },
+        "contested_catch": {
+          "R": -0.317,
+          "ovr": 37,
+          "reliability": 0.183
+        },
+        "deep_threat": {
+          "R": -0.654,
+          "ovr": 25,
+          "reliability": 0.038
+        },
+        "yac": {
+          "R": 1.041,
+          "ovr": 84,
+          "reliability": 0.167
+        },
+        "run_blocking": {
+          "R": -1.336,
+          "ovr": 9,
+          "reliability": 0.083
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.87,
+        "acceleration_yps2": 15.18,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.006,
+          "ovr": 49,
+          "reliability": 0.6
+        },
+        "mass_kg": 113.4,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 135.4,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0033246",
+      "pfr_id": "MundJo00",
+      "name": "Johnny Mundt",
+      "team": "MIN",
+      "position": "TE",
+      "games_started": 3,
+      "samples": {
+        "routes": 209,
+        "targets": 27,
+        "receptions": 19,
+        "off_run_snaps": 198
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.291,
+          "ovr": 38,
+          "reliability": 0.149
+        },
+        "release": {
+          "R": -0.959,
+          "ovr": 17,
+          "reliability": 0.404
+        },
+        "hands": {
+          "R": -0.176,
+          "ovr": 43,
+          "reliability": 0.123
+        },
+        "contested_catch": {
+          "R": 0.453,
+          "ovr": 67,
+          "reliability": 0.183
+        },
+        "deep_threat": {
+          "R": -0.644,
+          "ovr": 26,
+          "reliability": 0.037
+        },
+        "yac": {
+          "R": -0.031,
+          "ovr": 48,
+          "reliability": 0.241
+        },
+        "run_blocking": {
+          "R": -0.341,
+          "ovr": 36,
+          "reliability": 0.062
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.87,
+        "acceleration_yps2": 15.18,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -1.38,
+          "ovr": 8,
+          "reliability": 0.6
+        },
+        "mass_kg": 105.2,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 135.4,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0035249",
+      "pfr_id": "OlivJo00",
+      "name": "Josh Oliver",
+      "team": "MIN",
+      "position": "TE",
+      "games_started": 12,
+      "samples": {
+        "routes": 231,
+        "targets": 28,
+        "receptions": 22,
+        "off_run_snaps": 278
+      },
+      "ratings": {
+        "route_running": {
+          "R": 0.235,
+          "ovr": 59,
+          "reliability": 0.195
+        },
+        "release": {
+          "R": 0.225,
+          "ovr": 58,
+          "reliability": 0.436
+        },
+        "hands": {
+          "R": 0.919,
+          "ovr": 81,
+          "reliability": 0.133
+        },
+        "contested_catch": {
+          "R": -0.906,
+          "ovr": 18,
+          "reliability": 0.333
+        },
+        "deep_threat": {
+          "R": 0.921,
+          "ovr": 81,
+          "reliability": 0.416
+        },
+        "yac": {
+          "R": 0.477,
+          "ovr": 68,
+          "reliability": 0.268
+        },
+        "run_blocking": {
+          "R": 0.696,
+          "ovr": 75,
+          "reliability": 0.085
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.05,
+        "acceleration_yps2": 15.46,
+        "speed_source": "combine",
+        "agility": {
+          "R": -1.615,
+          "ovr": 5,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.429,
+          "ovr": 66,
+          "reliability": 1.0
+        },
+        "mass_kg": 113.4,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 136.4,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0035229",
+      "pfr_id": "HockTJ00",
+      "name": "T.J. Hockenson",
+      "team": "MIN",
+      "position": "TE",
+      "games_started": 9,
+      "samples": {
+        "routes": 309,
+        "targets": 62,
+        "receptions": 41,
+        "off_run_snaps": 87
+      },
+      "ratings": {
+        "route_running": {
+          "R": 0.271,
+          "ovr": 60,
+          "reliability": 0.393
+        },
+        "release": {
+          "R": 0.186,
+          "ovr": 57,
+          "reliability": 0.575
+        },
+        "hands": {
+          "R": 0.724,
+          "ovr": 76,
+          "reliability": 0.227
+        },
+        "contested_catch": {
+          "R": 0.486,
+          "ovr": 68,
+          "reliability": 0.462
+        },
+        "deep_threat": {
+          "R": -0.191,
+          "ovr": 42,
+          "reliability": 0.429
+        },
+        "yac": {
+          "R": -0.897,
+          "ovr": 18,
+          "reliability": 0.406
+        },
+        "run_blocking": {
+          "R": -0.36,
+          "ovr": 36,
+          "reliability": 0.028
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.88,
+        "acceleration_yps2": 15.19,
+        "speed_source": "combine",
+        "agility": {
+          "R": 1.302,
+          "ovr": 89,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.594,
+          "ovr": 27,
+          "reliability": 1.0
+        },
+        "mass_kg": 112.5,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 139.9,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0032392",
+      "pfr_id": "HoopAu00",
+      "name": "Austin Hooper",
+      "team": "NE",
+      "position": "TE",
+      "games_started": 8,
+      "samples": {
+        "routes": 307,
+        "targets": 59,
+        "receptions": 45,
+        "off_run_snaps": 233
+      },
+      "ratings": {
+        "route_running": {
+          "R": 0.143,
+          "ovr": 55,
+          "reliability": 0.248
+        },
+        "release": {
+          "R": 0.286,
+          "ovr": 61,
+          "reliability": 0.473
+        },
+        "hands": {
+          "R": 1.682,
+          "ovr": 94,
+          "reliability": 0.235
+        },
+        "contested_catch": {
+          "R": 0.199,
+          "ovr": 57,
+          "reliability": 0.44
+        },
+        "deep_threat": {
+          "R": 0.886,
+          "ovr": 80,
+          "reliability": 0.428
+        },
+        "yac": {
+          "R": 0.147,
+          "ovr": 55,
+          "reliability": 0.429
+        },
+        "run_blocking": {
+          "R": -0.946,
+          "ovr": 17,
+          "reliability": 0.072
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.65,
+        "acceleration_yps2": 14.84,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.471,
+          "ovr": 67,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.212,
+          "ovr": 58,
+          "reliability": 1.0
+        },
+        "mass_kg": 115.2,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 134.1,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0033090",
+      "pfr_id": "HenrHu00",
+      "name": "Hunter Henry",
+      "team": "NE",
+      "position": "TE",
+      "games_started": 16,
+      "samples": {
+        "routes": 512,
+        "targets": 97,
+        "receptions": 66,
+        "off_run_snaps": 271
+      },
+      "ratings": {
+        "route_running": {
+          "R": -1.266,
+          "ovr": 10,
+          "reliability": 0.486
+        },
+        "release": {
+          "R": -1.237,
+          "ovr": 11,
+          "reliability": 0.64
+        },
+        "hands": {
+          "R": 0.724,
+          "ovr": 76,
+          "reliability": 0.318
+        },
+        "contested_catch": {
+          "R": -0.251,
+          "ovr": 40,
+          "reliability": 0.35
+        },
+        "deep_threat": {
+          "R": -0.814,
+          "ovr": 21,
+          "reliability": 0.459
+        },
+        "yac": {
+          "R": -0.8,
+          "ovr": 21,
+          "reliability": 0.524
+        },
+        "run_blocking": {
+          "R": 0.197,
+          "ovr": 57,
+          "reliability": 0.083
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.49,
+        "acceleration_yps2": 14.6,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -1.139,
+          "ovr": 13,
+          "reliability": 1.0
+        },
+        "mass_kg": 113.4,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 136.7,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0039613",
+      "pfr_id": null,
+      "name": "Dallin Holker",
+      "team": "NO",
+      "position": "TE",
+      "games_started": 2,
+      "samples": {
+        "routes": 35,
+        "targets": 4,
+        "receptions": 3,
+        "off_run_snaps": 31
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.085,
+          "ovr": 46,
+          "reliability": 0.025
+        },
+        "release": {
+          "R": -0.646,
+          "ovr": 26,
+          "reliability": 0.318
+        },
+        "hands": {
+          "R": 0.069,
+          "ovr": 52,
+          "reliability": 0.02
+        },
+        "contested_catch": {
+          "R": -1.169,
+          "ovr": 12,
+          "reliability": 0.3
+        },
+        "deep_threat": {
+          "R": -0.572,
+          "ovr": 28,
+          "reliability": 0.382
+        },
+        "yac": {
+          "R": -0.226,
+          "ovr": 41,
+          "reliability": 0.048
+        },
+        "run_blocking": {
+          "R": 0.652,
+          "ovr": 74,
+          "reliability": 0.01
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.68,
+        "acceleration_yps2": 14.9,
+        "speed_source": "combine",
+        "agility": {
+          "R": 2.083,
+          "ovr": 97,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -1.151,
+          "ovr": 12,
+          "reliability": 0.6
+        },
+        "mass_kg": 106.6,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 132.2,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0034981",
+      "pfr_id": "MoreFo00",
+      "name": "Foster Moreau",
+      "team": "NO",
+      "position": "TE",
+      "games_started": 17,
+      "samples": {
+        "routes": 372,
+        "targets": 43,
+        "receptions": 32,
+        "off_run_snaps": 341
+      },
+      "ratings": {
+        "route_running": {
+          "R": 0.012,
+          "ovr": 50,
+          "reliability": 0.201
+        },
+        "release": {
+          "R": 0.008,
+          "ovr": 50,
+          "reliability": 0.441
+        },
+        "hands": {
+          "R": 1.241,
+          "ovr": 88,
+          "reliability": 0.176
+        },
+        "contested_catch": {
+          "R": 0.343,
+          "ovr": 63,
+          "reliability": 0.364
+        },
+        "deep_threat": {
+          "R": 1.645,
+          "ovr": 94,
+          "reliability": 0.439
+        },
+        "yac": {
+          "R": 0.816,
+          "ovr": 78,
+          "reliability": 0.348
+        },
+        "run_blocking": {
+          "R": -0.105,
+          "ovr": 45,
+          "reliability": 0.102
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.97,
+        "acceleration_yps2": 15.34,
+        "speed_source": "combine",
+        "agility": {
+          "R": 1.047,
+          "ovr": 84,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.429,
+          "ovr": 66,
+          "reliability": 1.0
+        },
+        "mass_kg": 113.4,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 137.6,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0036040",
+      "pfr_id": "JohnJu02",
+      "name": "Juwan Johnson",
+      "team": "NO",
+      "position": "TE",
+      "games_started": 5,
+      "samples": {
+        "routes": 434,
+        "targets": 68,
+        "receptions": 50,
+        "off_run_snaps": 213
+      },
+      "ratings": {
+        "route_running": {
+          "R": 0.242,
+          "ovr": 59,
+          "reliability": 0.381
+        },
+        "release": {
+          "R": -0.477,
+          "ovr": 31,
+          "reliability": 0.567
+        },
+        "hands": {
+          "R": 1.907,
+          "ovr": 96,
+          "reliability": 0.265
+        },
+        "contested_catch": {
+          "R": -1.559,
+          "ovr": 6,
+          "reliability": 0.404
+        },
+        "deep_threat": {
+          "R": 1.235,
+          "ovr": 88,
+          "reliability": 0.448
+        },
+        "yac": {
+          "R": -0.486,
+          "ovr": 31,
+          "reliability": 0.455
+        },
+        "run_blocking": {
+          "R": 0.763,
+          "ovr": 77,
+          "reliability": 0.066
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.18,
+        "acceleration_yps2": 15.66,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.447,
+          "ovr": 67,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -2.414,
+          "ovr": 1,
+          "reliability": 1.0
+        },
+        "mass_kg": 104.8,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 134.1,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0033357",
+      "pfr_id": "HillTa00",
+      "name": "Taysom Hill",
+      "team": "NO",
+      "position": "TE",
+      "games_started": 8,
+      "samples": {
+        "routes": 116,
+        "targets": 31,
+        "receptions": 23,
+        "off_run_snaps": 104
+      },
+      "ratings": {
+        "route_running": {
+          "R": 0.593,
+          "ovr": 72,
+          "reliability": 0.202
+        },
+        "release": {
+          "R": -0.508,
+          "ovr": 30,
+          "reliability": 0.441
+        },
+        "hands": {
+          "R": -0.002,
+          "ovr": 49,
+          "reliability": 0.143
+        },
+        "contested_catch": {
+          "R": -1.533,
+          "ovr": 6,
+          "reliability": 0.214
+        },
+        "deep_threat": {
+          "R": -0.406,
+          "ovr": 34,
+          "reliability": 0.021
+        },
+        "yac": {
+          "R": 0.334,
+          "ovr": 62,
+          "reliability": 0.277
+        },
+        "run_blocking": {
+          "R": 3.044,
+          "ovr": 99,
+          "reliability": 0.034
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.87,
+        "acceleration_yps2": 15.18,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -2.219,
+          "ovr": 1,
+          "reliability": 0.6
+        },
+        "mass_kg": 100.2,
+        "height_in": 74.0,
+        "standing_reach_in": 98.4,
+        "max_catch_height_in": 132.8,
+        "catch_radius_yd": 1.4
+      }
+    },
+    {
+      "gsis_id": "00-0031484",
+      "pfr_id": "ManhCh00",
+      "name": "Chris Manhertz",
+      "team": "NYG",
+      "position": "TE",
+      "games_started": 11,
+      "samples": {
+        "routes": 131,
+        "targets": 4,
+        "receptions": 3,
+        "off_run_snaps": 188
+      },
+      "ratings": {
+        "route_running": {
+          "R": -1.036,
+          "ovr": 15,
+          "reliability": 0.08
+        },
+        "release": {
+          "R": -0.827,
+          "ovr": 20,
+          "reliability": 0.356
+        },
+        "hands": {
+          "R": 0.069,
+          "ovr": 52,
+          "reliability": 0.02
+        },
+        "contested_catch": {
+          "R": 0.59,
+          "ovr": 72,
+          "reliability": 0.167
+        },
+        "deep_threat": {
+          "R": -0.445,
+          "ovr": 32,
+          "reliability": 0.024
+        },
+        "yac": {
+          "R": 0.327,
+          "ovr": 62,
+          "reliability": 0.048
+        },
+        "run_blocking": {
+          "R": -0.773,
+          "ovr": 22,
+          "reliability": 0.059
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.87,
+        "acceleration_yps2": 15.18,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.375,
+          "ovr": 64,
+          "reliability": 0.6
+        },
+        "mass_kg": 115.7,
+        "height_in": 78.0,
+        "standing_reach_in": 103.7,
+        "max_catch_height_in": 138.1,
+        "catch_radius_yd": 1.45
+      }
+    },
+    {
+      "gsis_id": "00-0038115",
+      "pfr_id": "BellDa00",
+      "name": "Daniel Bellinger",
+      "team": "NYG",
+      "position": "TE",
+      "games_started": 8,
+      "samples": {
+        "routes": 193,
+        "targets": 17,
+        "receptions": 14,
+        "off_run_snaps": 138
+      },
+      "ratings": {
+        "route_running": {
+          "R": -1.391,
+          "ovr": 8,
+          "reliability": 0.156
+        },
+        "release": {
+          "R": -1.173,
+          "ovr": 12,
+          "reliability": 0.409
+        },
+        "hands": {
+          "R": 0.562,
+          "ovr": 71,
+          "reliability": 0.085
+        },
+        "contested_catch": {
+          "R": 0.634,
+          "ovr": 73,
+          "reliability": 0.317
+        },
+        "deep_threat": {
+          "R": -0.224,
+          "ovr": 41,
+          "reliability": 0.41
+        },
+        "yac": {
+          "R": -0.778,
+          "ovr": 22,
+          "reliability": 0.189
+        },
+        "run_blocking": {
+          "R": -1.644,
+          "ovr": 5,
+          "reliability": 0.044
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.05,
+        "acceleration_yps2": 15.46,
+        "speed_source": "combine",
+        "agility": {
+          "R": -0.789,
+          "ovr": 21,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.81,
+          "ovr": 78,
+          "reliability": 1.0
+        },
+        "mass_kg": 115.7,
+        "height_in": 78.0,
+        "standing_reach_in": 103.7,
+        "max_catch_height_in": 138.2,
+        "catch_radius_yd": 1.45
+      }
+    },
+    {
+      "gsis_id": "00-0037252",
+      "pfr_id": "DulcGr00",
+      "name": "Greg Dulcich",
+      "team": "NYG",
+      "position": "TE",
+      "games_started": 2,
+      "samples": {
+        "routes": 113,
+        "targets": 12,
+        "receptions": 5,
+        "off_run_snaps": 23
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.215,
+          "ovr": 41,
+          "reliability": 0.125
+        },
+        "release": {
+          "R": -0.213,
+          "ovr": 41,
+          "reliability": 0.388
+        },
+        "hands": {
+          "R": -1.963,
+          "ovr": 2,
+          "reliability": 0.045
+        },
+        "contested_catch": {
+          "R": -1.18,
+          "ovr": 12,
+          "reliability": 0.333
+        },
+        "deep_threat": {
+          "R": -0.331,
+          "ovr": 37,
+          "reliability": 0.396
+        },
+        "yac": {
+          "R": -0.657,
+          "ovr": 25,
+          "reliability": 0.077
+        },
+        "run_blocking": {
+          "R": -0.632,
+          "ovr": 26,
+          "reliability": 0.008
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.9,
+        "acceleration_yps2": 15.23,
+        "speed_source": "combine",
+        "agility": {
+          "R": -0.121,
+          "ovr": 45,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.616,
+          "ovr": 27,
+          "reliability": 1.0
+        },
+        "mass_kg": 113.4,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 135.1,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0039847",
+      "pfr_id": "JohnTh00",
+      "name": "Theo Johnson",
+      "team": "NYG",
+      "position": "TE",
+      "games_started": 11,
+      "samples": {
+        "routes": 424,
+        "targets": 43,
+        "receptions": 29,
+        "off_run_snaps": 217
+      },
+      "ratings": {
+        "route_running": {
+          "R": 0.621,
+          "ovr": 73,
+          "reliability": 0.334
+        },
+        "release": {
+          "R": 0.975,
+          "ovr": 83,
+          "reliability": 0.534
+        },
+        "hands": {
+          "R": -1.583,
+          "ovr": 6,
+          "reliability": 0.18
+        },
+        "contested_catch": {
+          "R": -0.343,
+          "ovr": 36,
+          "reliability": 0.241
+        },
+        "deep_threat": {
+          "R": 0.262,
+          "ovr": 60,
+          "reliability": 0.071
+        },
+        "yac": {
+          "R": -0.599,
+          "ovr": 27,
+          "reliability": 0.326
+        },
+        "run_blocking": {
+          "R": 0.403,
+          "ovr": 65,
+          "reliability": 0.067
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.87,
+        "acceleration_yps2": 15.18,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.757,
+          "ovr": 77,
+          "reliability": 0.6
+        },
+        "mass_kg": 117.9,
+        "height_in": 78.0,
+        "standing_reach_in": 103.7,
+        "max_catch_height_in": 138.1,
+        "catch_radius_yd": 1.45
+      }
+    },
+    {
+      "gsis_id": "00-0037805",
+      "pfr_id": "RuckJe00",
+      "name": "Jeremy Ruckert",
+      "team": "NYJ",
+      "position": "TE",
+      "games_started": 9,
+      "samples": {
+        "routes": 194,
+        "targets": 28,
+        "receptions": 18,
+        "off_run_snaps": 182
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.084,
+          "ovr": 46,
+          "reliability": 0.108
+        },
+        "release": {
+          "R": -0.085,
+          "ovr": 46,
+          "reliability": 0.376
+        },
+        "hands": {
+          "R": -2.103,
+          "ovr": 2,
+          "reliability": 0.133
+        },
+        "contested_catch": {
+          "R": -0.304,
+          "ovr": 38,
+          "reliability": 0.228
+        },
+        "deep_threat": {
+          "R": -0.606,
+          "ovr": 27,
+          "reliability": 0.035
+        },
+        "yac": {
+          "R": -1.212,
+          "ovr": 11,
+          "reliability": 0.231
+        },
+        "run_blocking": {
+          "R": -0.824,
+          "ovr": 20,
+          "reliability": 0.057
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.87,
+        "acceleration_yps2": 15.18,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.094,
+          "ovr": 46,
+          "reliability": 1.0
+        },
+        "mass_kg": 113.4,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 136.7,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0036510",
+      "pfr_id": "YeboKe00",
+      "name": "Kenny Yeboah",
+      "team": "NYJ",
+      "position": "TE",
+      "games_started": 1,
+      "samples": {
+        "routes": 43,
+        "targets": 8,
+        "receptions": 5,
+        "off_run_snaps": 54
+      },
+      "ratings": {
+        "route_running": {
+          "R": 0.127,
+          "ovr": 55,
+          "reliability": 0.03
+        },
+        "release": {
+          "R": -0.253,
+          "ovr": 40,
+          "reliability": 0.321
+        },
+        "hands": {
+          "R": -0.906,
+          "ovr": 18,
+          "reliability": 0.038
+        },
+        "contested_catch": {
+          "R": -0.84,
+          "ovr": 20,
+          "reliability": 0.317
+        },
+        "deep_threat": {
+          "R": -0.21,
+          "ovr": 41,
+          "reliability": 0.008
+        },
+        "yac": {
+          "R": -0.009,
+          "ovr": 49,
+          "reliability": 0.077
+        },
+        "run_blocking": {
+          "R": 0.677,
+          "ovr": 74,
+          "reliability": 0.018
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.87,
+        "acceleration_yps2": 15.18,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.769,
+          "ovr": 22,
+          "reliability": 0.6
+        },
+        "mass_kg": 108.9,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 135.1,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0034270",
+      "pfr_id": "ConkTy00",
+      "name": "Tyler Conklin",
+      "team": "NYJ",
+      "position": "TE",
+      "games_started": 15,
+      "samples": {
+        "routes": 530,
+        "targets": 73,
+        "receptions": 51,
+        "off_run_snaps": 238
+      },
+      "ratings": {
+        "route_running": {
+          "R": 1.179,
+          "ovr": 87,
+          "reliability": 0.426
+        },
+        "release": {
+          "R": 1.296,
+          "ovr": 89,
+          "reliability": 0.598
+        },
+        "hands": {
+          "R": 1.021,
+          "ovr": 84,
+          "reliability": 0.261
+        },
+        "contested_catch": {
+          "R": -0.75,
+          "ovr": 22,
+          "reliability": 0.417
+        },
+        "deep_threat": {
+          "R": -1.005,
+          "ovr": 16,
+          "reliability": 0.462
+        },
+        "yac": {
+          "R": -1.558,
+          "ovr": 6,
+          "reliability": 0.459
+        },
+        "run_blocking": {
+          "R": 0.241,
+          "ovr": 59,
+          "reliability": 0.074
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.53,
+        "acceleration_yps2": 14.67,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.401,
+          "ovr": 65,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.037,
+          "ovr": 51,
+          "reliability": 1.0
+        },
+        "mass_kg": 115.2,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 137.8,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0032134",
+      "pfr_id": "UzomC.00",
+      "name": "C.J. Uzomah",
+      "team": "PHI",
+      "position": "TE",
+      "games_started": 2,
+      "samples": {
+        "routes": 29,
+        "targets": 0,
+        "receptions": 0,
+        "off_run_snaps": 89
+      },
+      "ratings": {
+        "route_running": {
+          "R": 0.02,
+          "ovr": 50,
+          "reliability": 0.021
+        },
+        "release": {
+          "R": 0.39,
+          "ovr": 65,
+          "reliability": 0.315
+        },
+        "hands": {
+          "R": -0.078,
+          "ovr": 46,
+          "reliability": 0.0
+        },
+        "contested_catch": {
+          "R": 0.157,
+          "ovr": 56,
+          "reliability": 0.15
+        },
+        "deep_threat": {
+          "R": -0.171,
+          "ovr": 43,
+          "reliability": 0.005
+        },
+        "yac": {
+          "R": -0.078,
+          "ovr": 46,
+          "reliability": 0.0
+        },
+        "run_blocking": {
+          "R": -1.033,
+          "ovr": 15,
+          "reliability": 0.029
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.87,
+        "acceleration_yps2": 15.18,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.757,
+          "ovr": 77,
+          "reliability": 0.6
+        },
+        "mass_kg": 117.9,
+        "height_in": 78.0,
+        "standing_reach_in": 103.7,
+        "max_catch_height_in": 138.1,
+        "catch_radius_yd": 1.45
+      }
+    },
+    {
+      "gsis_id": "00-0034351",
+      "pfr_id": "GoedDa00",
+      "name": "Dallas Goedert",
+      "team": "PHI",
+      "position": "TE",
+      "games_started": 10,
+      "samples": {
+        "routes": 231,
+        "targets": 52,
+        "receptions": 42,
+        "off_run_snaps": 190
+      },
+      "ratings": {
+        "route_running": {
+          "R": 1.415,
+          "ovr": 91,
+          "reliability": 0.322
+        },
+        "release": {
+          "R": 1.6,
+          "ovr": 94,
+          "reliability": 0.526
+        },
+        "hands": {
+          "R": -0.985,
+          "ovr": 16,
+          "reliability": 0.235
+        },
+        "contested_catch": {
+          "R": 0.024,
+          "ovr": 50,
+          "reliability": 0.214
+        },
+        "deep_threat": {
+          "R": 1.161,
+          "ovr": 87,
+          "reliability": 0.041
+        },
+        "yac": {
+          "R": 1.013,
+          "ovr": 84,
+          "reliability": 0.412
+        },
+        "run_blocking": {
+          "R": 1.404,
+          "ovr": 91,
+          "reliability": 0.06
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.87,
+        "acceleration_yps2": 15.18,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 1.061,
+          "ovr": 85,
+          "reliability": 1.0
+        },
+        "mass_kg": 116.1,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 136.7,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0037086",
+      "pfr_id": "CalcGr00",
+      "name": "Grant Calcaterra",
+      "team": "PHI",
+      "position": "TE",
+      "games_started": 13,
+      "samples": {
+        "routes": 313,
+        "targets": 30,
+        "receptions": 24,
+        "off_run_snaps": 404
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.346,
+          "ovr": 36,
+          "reliability": 0.185
+        },
+        "release": {
+          "R": -1.423,
+          "ovr": 8,
+          "reliability": 0.429
+        },
+        "hands": {
+          "R": 1.03,
+          "ovr": 84,
+          "reliability": 0.148
+        },
+        "contested_catch": {
+          "R": -0.659,
+          "ovr": 25,
+          "reliability": 0.199
+        },
+        "deep_threat": {
+          "R": 0.894,
+          "ovr": 81,
+          "reliability": 0.429
+        },
+        "yac": {
+          "R": -0.227,
+          "ovr": 41,
+          "reliability": 0.286
+        },
+        "run_blocking": {
+          "R": -0.407,
+          "ovr": 34,
+          "reliability": 0.119
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.07,
+        "acceleration_yps2": 15.5,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -2.132,
+          "ovr": 2,
+          "reliability": 1.0
+        },
+        "mass_kg": 100.2,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 135.4,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0037304",
+      "pfr_id": "HeywCo00",
+      "name": "Connor Heyward",
+      "team": "PIT",
+      "position": "TE",
+      "games_started": 5,
+      "samples": {
+        "routes": 73,
+        "targets": 9,
+        "receptions": 6,
+        "off_run_snaps": 110
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.138,
+          "ovr": 44,
+          "reliability": 0.049
+        },
+        "release": {
+          "R": -0.884,
+          "ovr": 19,
+          "reliability": 0.334
+        },
+        "hands": {
+          "R": 0.257,
+          "ovr": 60,
+          "reliability": 0.045
+        },
+        "contested_catch": {
+          "R": -2.348,
+          "ovr": 1,
+          "reliability": 0.317
+        },
+        "deep_threat": {
+          "R": -0.377,
+          "ovr": 35,
+          "reliability": 0.389
+        },
+        "yac": {
+          "R": -0.802,
+          "ovr": 21,
+          "reliability": 0.091
+        },
+        "run_blocking": {
+          "R": 0.062,
+          "ovr": 52,
+          "reliability": 0.035
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.83,
+        "acceleration_yps2": 15.12,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -1.532,
+          "ovr": 6,
+          "reliability": 0.6
+        },
+        "mass_kg": 104.3,
+        "height_in": 72.0,
+        "standing_reach_in": 95.8,
+        "max_catch_height_in": 128.3,
+        "catch_radius_yd": 1.38
+      }
+    },
+    {
+      "gsis_id": "00-0038558",
+      "pfr_id": "WashDa03",
+      "name": "Darnell Washington",
+      "team": "PIT",
+      "position": "TE",
+      "games_started": 10,
+      "samples": {
+        "routes": 232,
+        "targets": 25,
+        "receptions": 19,
+        "off_run_snaps": 317
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.581,
+          "ovr": 28,
+          "reliability": 0.123
+        },
+        "release": {
+          "R": -0.009,
+          "ovr": 49,
+          "reliability": 0.386
+        },
+        "hands": {
+          "R": 0.765,
+          "ovr": 77,
+          "reliability": 0.112
+        },
+        "contested_catch": {
+          "R": 0.001,
+          "ovr": 50,
+          "reliability": 0.349
+        },
+        "deep_threat": {
+          "R": -0.373,
+          "ovr": 35,
+          "reliability": 0.416
+        },
+        "yac": {
+          "R": 1.117,
+          "ovr": 86,
+          "reliability": 0.241
+        },
+        "run_blocking": {
+          "R": -0.364,
+          "ovr": 35,
+          "reliability": 0.096
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.02,
+        "acceleration_yps2": 15.42,
+        "speed_source": "combine",
+        "agility": {
+          "R": 1.669,
+          "ovr": 94,
+          "reliability": 0.5
+        },
+        "strength": {
+          "R": 1.399,
+          "ovr": 91,
+          "reliability": 1.0
+        },
+        "mass_kg": 120.2,
+        "height_in": 79.0,
+        "standing_reach_in": 105.1,
+        "max_catch_height_in": 136.1,
+        "catch_radius_yd": 1.47
+      }
+    },
+    {
+      "gsis_id": "00-0031585",
+      "pfr_id": "PruiMy00",
+      "name": "MyCole Pruitt",
+      "team": "PIT",
+      "position": "TE",
+      "games_started": 5,
+      "samples": {
+        "routes": 84,
+        "targets": 10,
+        "receptions": 6,
+        "off_run_snaps": 169
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.183,
+          "ovr": 42,
+          "reliability": 0.055
+        },
+        "release": {
+          "R": -0.443,
+          "ovr": 33,
+          "reliability": 0.339
+        },
+        "hands": {
+          "R": 0.211,
+          "ovr": 58,
+          "reliability": 0.038
+        },
+        "contested_catch": {
+          "R": 0.064,
+          "ovr": 52,
+          "reliability": 0.3
+        },
+        "deep_threat": {
+          "R": -0.62,
+          "ovr": 26,
+          "reliability": 0.391
+        },
+        "yac": {
+          "R": -0.766,
+          "ovr": 22,
+          "reliability": 0.091
+        },
+        "run_blocking": {
+          "R": -0.842,
+          "ovr": 20,
+          "reliability": 0.053
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.72,
+        "acceleration_yps2": 14.96,
+        "speed_source": "combine",
+        "agility": {
+          "R": -1.154,
+          "ovr": 12,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.976,
+          "ovr": 16,
+          "reliability": 1.0
+        },
+        "mass_kg": 110.2,
+        "height_in": 74.0,
+        "standing_reach_in": 98.4,
+        "max_catch_height_in": 136.4,
+        "catch_radius_yd": 1.4
+      }
+    },
+    {
+      "gsis_id": "00-0036894",
+      "pfr_id": "FreiPa00",
+      "name": "Pat Freiermuth",
+      "team": "PIT",
+      "position": "TE",
+      "games_started": 11,
+      "samples": {
+        "routes": 469,
+        "targets": 78,
+        "receptions": 65,
+        "off_run_snaps": 276
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.315,
+          "ovr": 37,
+          "reliability": 0.402
+        },
+        "release": {
+          "R": -0.012,
+          "ovr": 49,
+          "reliability": 0.581
+        },
+        "hands": {
+          "R": -0.137,
+          "ovr": 44,
+          "reliability": 0.312
+        },
+        "contested_catch": {
+          "R": 2.781,
+          "ovr": 99,
+          "reliability": 0.29
+        },
+        "deep_threat": {
+          "R": -0.759,
+          "ovr": 22,
+          "reliability": 0.078
+        },
+        "yac": {
+          "R": -0.019,
+          "ovr": 49,
+          "reliability": 0.52
+        },
+        "run_blocking": {
+          "R": -0.132,
+          "ovr": 44,
+          "reliability": 0.084
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.87,
+        "acceleration_yps2": 15.18,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 1.736,
+          "ovr": 95,
+          "reliability": 1.0
+        },
+        "mass_kg": 117.0,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 136.7,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0039793",
+      "pfr_id": "BarnAJ00",
+      "name": "AJ Barner",
+      "team": "SEA",
+      "position": "TE",
+      "games_started": 6,
+      "samples": {
+        "routes": 240,
+        "targets": 38,
+        "receptions": 30,
+        "off_run_snaps": 219
+      },
+      "ratings": {
+        "route_running": {
+          "R": 0.223,
+          "ovr": 58,
+          "reliability": 0.204
+        },
+        "release": {
+          "R": 0.252,
+          "ovr": 59,
+          "reliability": 0.443
+        },
+        "hands": {
+          "R": -1.534,
+          "ovr": 6,
+          "reliability": 0.185
+        },
+        "contested_catch": {
+          "R": -0.539,
+          "ovr": 29,
+          "reliability": 0.183
+        },
+        "deep_threat": {
+          "R": -0.72,
+          "ovr": 23,
+          "reliability": 0.043
+        },
+        "yac": {
+          "R": -0.06,
+          "ovr": 47,
+          "reliability": 0.333
+        },
+        "run_blocking": {
+          "R": -1.214,
+          "ovr": 11,
+          "reliability": 0.068
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.87,
+        "acceleration_yps2": 15.18,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.07,
+          "ovr": 52,
+          "reliability": 0.6
+        },
+        "mass_kg": 113.9,
+        "height_in": 78.0,
+        "standing_reach_in": 103.7,
+        "max_catch_height_in": 138.1,
+        "catch_radius_yd": 1.45
+      }
+    },
+    {
+      "gsis_id": "00-0035644",
+      "pfr_id": "FantNo00",
+      "name": "Noah Fant",
+      "team": "SEA",
+      "position": "TE",
+      "games_started": 9,
+      "samples": {
+        "routes": 410,
+        "targets": 64,
+        "receptions": 48,
+        "off_run_snaps": 122
+      },
+      "ratings": {
+        "route_running": {
+          "R": 2.072,
+          "ovr": 97,
+          "reliability": 0.362
+        },
+        "release": {
+          "R": 1.978,
+          "ovr": 97,
+          "reliability": 0.553
+        },
+        "hands": {
+          "R": 0.054,
+          "ovr": 52,
+          "reliability": 0.25
+        },
+        "contested_catch": {
+          "R": 1.555,
+          "ovr": 93,
+          "reliability": 0.378
+        },
+        "deep_threat": {
+          "R": -0.027,
+          "ovr": 48,
+          "reliability": 0.444
+        },
+        "yac": {
+          "R": 0.801,
+          "ovr": 78,
+          "reliability": 0.444
+        },
+        "run_blocking": {
+          "R": 0.739,
+          "ovr": 76,
+          "reliability": 0.039
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.39,
+        "acceleration_yps2": 15.98,
+        "speed_source": "combine",
+        "agility": {
+          "R": 2.12,
+          "ovr": 97,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.004,
+          "ovr": 50,
+          "reliability": 1.0
+        },
+        "mass_kg": 112.9,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 140.6,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0033439",
+      "pfr_id": "BrowPh01",
+      "name": "Pharaoh Brown",
+      "team": "SEA",
+      "position": "TE",
+      "games_started": 7,
+      "samples": {
+        "routes": 101,
+        "targets": 12,
+        "receptions": 8,
+        "off_run_snaps": 139
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.219,
+          "ovr": 41,
+          "reliability": 0.065
+        },
+        "release": {
+          "R": 0.082,
+          "ovr": 53,
+          "reliability": 0.345
+        },
+        "hands": {
+          "R": -1.787,
+          "ovr": 4,
+          "reliability": 0.062
+        },
+        "contested_catch": {
+          "R": -0.566,
+          "ovr": 28,
+          "reliability": 0.317
+        },
+        "deep_threat": {
+          "R": -0.366,
+          "ovr": 35,
+          "reliability": 0.019
+        },
+        "yac": {
+          "R": -0.187,
+          "ovr": 42,
+          "reliability": 0.118
+        },
+        "run_blocking": {
+          "R": -0.99,
+          "ovr": 16,
+          "reliability": 0.044
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.87,
+        "acceleration_yps2": 15.18,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 1.388,
+          "ovr": 91,
+          "reliability": 1.0
+        },
+        "mass_kg": 117.0,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 136.4,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0033576",
+      "pfr_id": "SaubEr00",
+      "name": "Eric Saubert",
+      "team": "SF",
+      "position": "TE",
+      "games_started": 3,
+      "samples": {
+        "routes": 171,
+        "targets": 14,
+        "receptions": 11,
+        "off_run_snaps": 180
+      },
+      "ratings": {
+        "route_running": {
+          "R": -1.493,
+          "ovr": 7,
+          "reliability": 0.134
+        },
+        "release": {
+          "R": -1.346,
+          "ovr": 9,
+          "reliability": 0.394
+        },
+        "hands": {
+          "R": 0.478,
+          "ovr": 68,
+          "reliability": 0.074
+        },
+        "contested_catch": {
+          "R": 0.36,
+          "ovr": 63,
+          "reliability": 0.333
+        },
+        "deep_threat": {
+          "R": -0.548,
+          "ovr": 29,
+          "reliability": 0.031
+        },
+        "yac": {
+          "R": -1.186,
+          "ovr": 12,
+          "reliability": 0.155
+        },
+        "run_blocking": {
+          "R": -0.547,
+          "ovr": 29,
+          "reliability": 0.057
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.87,
+        "acceleration_yps2": 15.18,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.658,
+          "ovr": 74,
+          "reliability": 1.0
+        },
+        "mass_kg": 114.8,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 135.4,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0033288",
+      "pfr_id": "KittGe00",
+      "name": "George Kittle",
+      "team": "SF",
+      "position": "TE",
+      "games_started": 15,
+      "samples": {
+        "routes": 474,
+        "targets": 94,
+        "receptions": 78,
+        "off_run_snaps": 298
+      },
+      "ratings": {
+        "route_running": {
+          "R": 2.798,
+          "ovr": 99,
+          "reliability": 0.492
+        },
+        "release": {
+          "R": 2.723,
+          "ovr": 99,
+          "reliability": 0.644
+        },
+        "hands": {
+          "R": 1.097,
+          "ovr": 86,
+          "reliability": 0.356
+        },
+        "contested_catch": {
+          "R": 2.806,
+          "ovr": 99,
+          "reliability": 0.509
+        },
+        "deep_threat": {
+          "R": 1.388,
+          "ovr": 91,
+          "reliability": 0.454
+        },
+        "yac": {
+          "R": 2.811,
+          "ovr": 99,
+          "reliability": 0.565
+        },
+        "run_blocking": {
+          "R": 2.524,
+          "ovr": 98,
+          "reliability": 0.09
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.03,
+        "acceleration_yps2": 15.44,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.268,
+          "ovr": 39,
+          "reliability": 1.0
+        },
+        "mass_kg": 113.4,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 136.1,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0038129",
+      "pfr_id": "OttoCa00",
+      "name": "Cade Otton",
+      "team": "TB",
+      "position": "TE",
+      "games_started": 14,
+      "samples": {
+        "routes": 516,
+        "targets": 87,
+        "receptions": 59,
+        "off_run_snaps": 299
+      },
+      "ratings": {
+        "route_running": {
+          "R": -2.389,
+          "ovr": 1,
+          "reliability": 0.476
+        },
+        "release": {
+          "R": -2.332,
+          "ovr": 1,
+          "reliability": 0.633
+        },
+        "hands": {
+          "R": -3.798,
+          "ovr": 0,
+          "reliability": 0.282
+        },
+        "contested_catch": {
+          "R": -0.162,
+          "ovr": 43,
+          "reliability": 0.279
+        },
+        "deep_threat": {
+          "R": -0.177,
+          "ovr": 43,
+          "reliability": 0.085
+        },
+        "yac": {
+          "R": 1.35,
+          "ovr": 90,
+          "reliability": 0.496
+        },
+        "run_blocking": {
+          "R": 1.51,
+          "ovr": 93,
+          "reliability": 0.091
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.87,
+        "acceleration_yps2": 15.18,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.006,
+          "ovr": 49,
+          "reliability": 0.6
+        },
+        "mass_kg": 113.4,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 136.7,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0037311",
+      "pfr_id": "KiefKo00",
+      "name": "Ko Kieft",
+      "team": "TB",
+      "position": "TE",
+      "games_started": 1,
+      "samples": {
+        "routes": 17,
+        "targets": 0,
+        "receptions": 0,
+        "off_run_snaps": 75
+      },
+      "ratings": {
+        "route_running": {
+          "R": 0.02,
+          "ovr": 50,
+          "reliability": 0.013
+        },
+        "release": {
+          "R": 0.576,
+          "ovr": 71,
+          "reliability": 0.309
+        },
+        "hands": {
+          "R": -0.078,
+          "ovr": 46,
+          "reliability": 0.0
+        },
+        "contested_catch": {
+          "R": -0.117,
+          "ovr": 45,
+          "reliability": 0.15
+        },
+        "deep_threat": {
+          "R": -0.138,
+          "ovr": 44,
+          "reliability": 0.003
+        },
+        "yac": {
+          "R": -0.078,
+          "ovr": 46,
+          "reliability": 0.0
+        },
+        "run_blocking": {
+          "R": 0.619,
+          "ovr": 72,
+          "reliability": 0.024
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.87,
+        "acceleration_yps2": 15.18,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 1.138,
+          "ovr": 86,
+          "reliability": 0.6
+        },
+        "mass_kg": 120.2,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 136.7,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0039050",
+      "pfr_id": "DurhPa00",
+      "name": "Payne Durham",
+      "team": "TB",
+      "position": "TE",
+      "games_started": 6,
+      "samples": {
+        "routes": 181,
+        "targets": 14,
+        "receptions": 11,
+        "off_run_snaps": 227
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.162,
+          "ovr": 43,
+          "reliability": 0.151
+        },
+        "release": {
+          "R": 0.025,
+          "ovr": 50,
+          "reliability": 0.406
+        },
+        "hands": {
+          "R": 0.478,
+          "ovr": 68,
+          "reliability": 0.074
+        },
+        "contested_catch": {
+          "R": 0.001,
+          "ovr": 50,
+          "reliability": 0.333
+        },
+        "deep_threat": {
+          "R": -0.737,
+          "ovr": 23,
+          "reliability": 0.408
+        },
+        "yac": {
+          "R": -0.958,
+          "ovr": 17,
+          "reliability": 0.155
+        },
+        "run_blocking": {
+          "R": 1.113,
+          "ovr": 86,
+          "reliability": 0.07
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.48,
+        "acceleration_yps2": 14.58,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.375,
+          "ovr": 64,
+          "reliability": 0.6
+        },
+        "mass_kg": 115.7,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 136.9,
+        "catch_radius_yd": 1.44
+      }
+    },
+    {
+      "gsis_id": "00-0037809",
+      "pfr_id": "OkonCh00",
+      "name": "Chig Okonkwo",
+      "team": "TEN",
+      "position": "TE",
+      "games_started": 10,
+      "samples": {
+        "routes": 402,
+        "targets": 71,
+        "receptions": 52,
+        "off_run_snaps": 218
+      },
+      "ratings": {
+        "route_running": {
+          "R": 1.157,
+          "ovr": 87,
+          "reliability": 0.37
+        },
+        "release": {
+          "R": 1.124,
+          "ovr": 86,
+          "reliability": 0.559
+        },
+        "hands": {
+          "R": 0.303,
+          "ovr": 61,
+          "reliability": 0.275
+        },
+        "contested_catch": {
+          "R": 0.939,
+          "ovr": 82,
+          "reliability": 0.451
+        },
+        "deep_threat": {
+          "R": 0.493,
+          "ovr": 68,
+          "reliability": 0.443
+        },
+        "yac": {
+          "R": 0.3,
+          "ovr": 61,
+          "reliability": 0.464
+        },
+        "run_blocking": {
+          "R": 0.194,
+          "ovr": 57,
+          "reliability": 0.068
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.33,
+        "acceleration_yps2": 15.9,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.006,
+          "ovr": 49,
+          "reliability": 0.6
+        },
+        "mass_kg": 113.4,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 135.2,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0039648",
+      "pfr_id": null,
+      "name": "David Martin-Robinson",
+      "team": "TEN",
+      "position": "TE",
+      "games_started": 2,
+      "samples": {
+        "routes": 15,
+        "targets": 2,
+        "receptions": 1,
+        "off_run_snaps": 30
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.004,
+          "ovr": 49,
+          "reliability": 0.011
+        },
+        "release": {
+          "R": 0.18,
+          "ovr": 57,
+          "reliability": 0.308
+        },
+        "hands": {
+          "R": -0.028,
+          "ovr": 48,
+          "reliability": 0.007
+        },
+        "contested_catch": {
+          "R": -0.665,
+          "ovr": 25,
+          "reliability": 0.15
+        },
+        "deep_threat": {
+          "R": -0.132,
+          "ovr": 44,
+          "reliability": 0.003
+        },
+        "yac": {
+          "R": -0.121,
+          "ovr": 45,
+          "reliability": 0.016
+        },
+        "run_blocking": {
+          "R": 0.163,
+          "ovr": 56,
+          "reliability": 0.01
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.87,
+        "acceleration_yps2": 15.18,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.375,
+          "ovr": 64,
+          "reliability": 0.6
+        },
+        "mass_kg": 115.7,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 134.1,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0038589",
+      "pfr_id": "WhylJo01",
+      "name": "Josh Whyle",
+      "team": "TEN",
+      "position": "TE",
+      "games_started": 4,
+      "samples": {
+        "routes": 200,
+        "targets": 38,
+        "receptions": 28,
+        "off_run_snaps": 131
+      },
+      "ratings": {
+        "route_running": {
+          "R": 1.155,
+          "ovr": 87,
+          "reliability": 0.216
+        },
+        "release": {
+          "R": 1.123,
+          "ovr": 86,
+          "reliability": 0.451
+        },
+        "hands": {
+          "R": 0.204,
+          "ovr": 57,
+          "reliability": 0.167
+        },
+        "contested_catch": {
+          "R": -0.155,
+          "ovr": 43,
+          "reliability": 0.317
+        },
+        "deep_threat": {
+          "R": -0.554,
+          "ovr": 29,
+          "reliability": 0.411
+        },
+        "yac": {
+          "R": -0.109,
+          "ovr": 45,
+          "reliability": 0.318
+        },
+        "run_blocking": {
+          "R": -0.528,
+          "ovr": 30,
+          "reliability": 0.042
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.9,
+        "acceleration_yps2": 15.23,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.006,
+          "ovr": 49,
+          "reliability": 0.6
+        },
+        "mass_kg": 113.4,
+        "height_in": 79.0,
+        "standing_reach_in": 105.1,
+        "max_catch_height_in": 138.6,
+        "catch_radius_yd": 1.47
+      }
+    },
+    {
+      "gsis_id": "00-0032394",
+      "pfr_id": "VannNi00",
+      "name": "Nick Vannett",
+      "team": "TEN",
+      "position": "TE",
+      "games_started": 10,
+      "samples": {
+        "routes": 141,
+        "targets": 20,
+        "receptions": 17,
+        "off_run_snaps": 232
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.084,
+          "ovr": 46,
+          "reliability": 0.085
+        },
+        "release": {
+          "R": 0.326,
+          "ovr": 62,
+          "reliability": 0.359
+        },
+        "hands": {
+          "R": 0.686,
+          "ovr": 75,
+          "reliability": 0.102
+        },
+        "contested_catch": {
+          "R": -0.463,
+          "ovr": 32,
+          "reliability": 0.317
+        },
+        "deep_threat": {
+          "R": -1.469,
+          "ovr": 7,
+          "reliability": 0.401
+        },
+        "yac": {
+          "R": -0.031,
+          "ovr": 48,
+          "reliability": 0.221
+        },
+        "run_blocking": {
+          "R": -1.23,
+          "ovr": 11,
+          "reliability": 0.072
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.39,
+        "acceleration_yps2": 14.45,
+        "speed_source": "combine",
+        "agility": {
+          "R": 1.014,
+          "ovr": 84,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.397,
+          "ovr": 65,
+          "reliability": 1.0
+        },
+        "mass_kg": 118.4,
+        "height_in": 78.0,
+        "standing_reach_in": 103.7,
+        "max_catch_height_in": 134.2,
+        "catch_radius_yd": 1.45
+      }
+    },
+    {
+      "gsis_id": "00-0039912",
+      "pfr_id": "SinnBe00",
+      "name": "Ben Sinnott",
+      "team": "WAS",
+      "position": "TE",
+      "games_started": 2,
+      "samples": {
+        "routes": 123,
+        "targets": 5,
+        "receptions": 5,
+        "off_run_snaps": 162
+      },
+      "ratings": {
+        "route_running": {
+          "R": -0.901,
+          "ovr": 18,
+          "reliability": 0.076
+        },
+        "release": {
+          "R": -1.068,
+          "ovr": 14,
+          "reliability": 0.353
+        },
+        "hands": {
+          "R": 0.164,
+          "ovr": 56,
+          "reliability": 0.032
+        },
+        "contested_catch": {
+          "R": 1.161,
+          "ovr": 87,
+          "reliability": 0.3
+        },
+        "deep_threat": {
+          "R": -0.305,
+          "ovr": 38,
+          "reliability": 0.398
+        },
+        "yac": {
+          "R": -0.358,
+          "ovr": 36,
+          "reliability": 0.077
+        },
+        "run_blocking": {
+          "R": 0.005,
+          "ovr": 50,
+          "reliability": 0.051
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.92,
+        "acceleration_yps2": 15.27,
+        "speed_source": "combine",
+        "agility": {
+          "R": 2.001,
+          "ovr": 97,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.388,
+          "ovr": 35,
+          "reliability": 0.6
+        },
+        "mass_kg": 111.1,
+        "height_in": 76.0,
+        "standing_reach_in": 101.1,
+        "max_catch_height_in": 141.1,
+        "catch_radius_yd": 1.43
+      }
+    },
+    {
+      "gsis_id": "00-0036628",
+      "pfr_id": "BateJo00",
+      "name": "John Bates",
+      "team": "WAS",
+      "position": "TE",
+      "games_started": 6,
+      "samples": {
+        "routes": 206,
+        "targets": 13,
+        "receptions": 8,
+        "off_run_snaps": 273
+      },
+      "ratings": {
+        "route_running": {
+          "R": -1.075,
+          "ovr": 14,
+          "reliability": 0.113
+        },
+        "release": {
+          "R": -0.827,
+          "ovr": 20,
+          "reliability": 0.379
+        },
+        "hands": {
+          "R": -1.787,
+          "ovr": 4,
+          "reliability": 0.062
+        },
+        "contested_catch": {
+          "R": -0.199,
+          "ovr": 42,
+          "reliability": 0.167
+        },
+        "deep_threat": {
+          "R": -0.636,
+          "ovr": 26,
+          "reliability": 0.037
+        },
+        "yac": {
+          "R": 0.516,
+          "ovr": 69,
+          "reliability": 0.118
+        },
+        "run_blocking": {
+          "R": 0.042,
+          "ovr": 51,
+          "reliability": 0.083
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.87,
+        "acceleration_yps2": 15.18,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.451,
+          "ovr": 67,
+          "reliability": 0.6
+        },
+        "mass_kg": 116.1,
+        "height_in": 78.0,
+        "standing_reach_in": 103.7,
+        "max_catch_height_in": 138.1,
+        "catch_radius_yd": 1.45
+      }
+    },
+    {
+      "gsis_id": "00-0030061",
+      "pfr_id": "ErtzZa00",
+      "name": "Zach Ertz",
+      "team": "WAS",
+      "position": "TE",
+      "games_started": 17,
+      "samples": {
+        "routes": 518,
+        "targets": 93,
+        "receptions": 66,
+        "off_run_snaps": 219
+      },
+      "ratings": {
+        "route_running": {
+          "R": 0.633,
+          "ovr": 73,
+          "reliability": 0.489
+        },
+        "release": {
+          "R": 0.614,
+          "ovr": 72,
+          "reliability": 0.642
+        },
+        "hands": {
+          "R": 0.162,
+          "ovr": 56,
+          "reliability": 0.339
+        },
+        "contested_catch": {
+          "R": -1.874,
+          "ovr": 3,
+          "reliability": 0.429
+        },
+        "deep_threat": {
+          "R": -2.821,
+          "ovr": 0,
+          "reliability": 0.46
+        },
+        "yac": {
+          "R": -2.191,
+          "ovr": 1,
+          "reliability": 0.524
+        },
+        "run_blocking": {
+          "R": 1.384,
+          "ovr": 91,
+          "reliability": 0.068
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.17,
+        "acceleration_yps2": 14.1,
+        "speed_source": "combine",
+        "agility": {
+          "R": -0.944,
+          "ovr": 17,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.777,
+          "ovr": 77,
+          "reliability": 1.0
+        },
+        "mass_kg": 113.4,
+        "height_in": 77.0,
+        "standing_reach_in": 102.4,
+        "max_catch_height_in": 132.9,
+        "catch_radius_yd": 1.44
+      }
+    }
+  ]
+}

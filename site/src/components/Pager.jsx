@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
-import { posHref, useIndex } from "../lib/data.js";
+import { useIndex, usePosHref } from "../lib/data.js";
 
 /** Previous / next position links (wrapping around the list). */
 export default function Pager({ pos }) {
   const { positions } = useIndex();
+  const posHref = usePosHref();
   const k = positions.findIndex((p) => p.position === pos);
   const prev = positions[(k - 1 + positions.length) % positions.length];
   const next = positions[(k + 1) % positions.length];

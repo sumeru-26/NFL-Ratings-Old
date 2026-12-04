@@ -1,12 +1,14 @@
-"""Copy the rating JSONs in ../ratings/<season>/ into site/public/ratings/ as
-trimmed JSON files that the React app fetches. Re-run after regenerating the
-ratings:
+"""Copy every season in ../ratings/<season>/ into site/public/ratings/<season>/ as
+trimmed JSON files that the React app fetches, plus an index.json listing the seasons.
+Re-run after regenerating or adding ratings:
 
-    python site/build_data.py            # defaults to season 2025
-    python site/build_data.py --season 2025
+    python site/build_data.py
+
+site/public/ratings/ is fully generated: it is cleared and rebuilt on every run.
+The newest season is the site's default.
 """
-import argparse
 import json
+import shutil
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent
@@ -52,39 +54,54 @@ def dump(path, obj):
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--season", default="2025")
-    season = ap.parse_args().season
-    src = ROOT / "ratings" / season
+    src_root = ROOT / "ratings"
     out = SITE / "public" / "ratings"
-    out.mkdir(parents=True, exist_ok=True)
+    seasons = sorted((d.name for d in src_root.iterdir() if d.is_dir() and d.name.isdigit()), reverse=True)
+    if not seasons:
+        raise SystemExit(f"No season folders found in {src_root}")
 
-    files = {f.stem: f for f in src.glob("*/*.json")}
-    if not files:
-        raise SystemExit(f"No rating files found in {src}")
-    index = []
+    if out.exists():
+        shutil.rmtree(out)  # generated output only; rebuilt below
+    out.mkdir(parents=True)
+
+    positions = {}  # position -> name/side/ratings (taken from the newest season)
+    counts = {}  # season -> position -> {n_players, teams}
     attribution = None
-    for pos in [p for p in ORDER if p in files] + sorted(set(files) - set(ORDER)):
-        d = json.loads(files[pos].read_text(encoding="utf-8"))
-        attribution = attribution or d.get("attribution")
-        dump(out / f"{pos}.json", {
-            "position": pos, "name": NAMES.get(pos, pos), "side": d["side"],
-            "season": d["season"], "season_type": d.get("season_type"),
-            "population": d.get("population"), "scale": d.get("scale"),
-            "attribution": d.get("attribution"), "generated_at": d.get("generated_at"),
-            "ratings_info": d.get("ratings_info", {}),
-            "physical_info": d.get("physical_info", {}),
-            "players": [slim_player(p) for p in d["players"]],
-        })
-        index.append({
-            "position": pos, "name": NAMES.get(pos, pos), "side": d["side"],
-            "n_players": len(d["players"]),
-            "ratings": list(d.get("ratings_info", {}).keys()),
-            "teams": len({p["team"] for p in d["players"]}),
-        })
-        print(f"{pos:5s} {len(d['players']):4d} players -> public/ratings/{pos}.json")
+    for season in seasons:
+        files = {f.stem: f for f in (src_root / season).glob("*/*.json")}
+        (out / season).mkdir()
+        counts[season] = {}
+        for pos in [p for p in ORDER if p in files] + sorted(set(files) - set(ORDER)):
+            d = json.loads(files[pos].read_text(encoding="utf-8"))
+            attribution = attribution or d.get("attribution")
+            dump(out / season / f"{pos}.json", {
+                "position": pos, "name": NAMES.get(pos, pos), "side": d["side"],
+                "season": d["season"], "season_type": d.get("season_type"),
+                "population": d.get("population"), "scale": d.get("scale"),
+                "attribution": d.get("attribution"), "generated_at": d.get("generated_at"),
+                "ratings_info": d.get("ratings_info", {}),
+                "physical_info": d.get("physical_info", {}),
+                "players": [slim_player(p) for p in d["players"]],
+            })
+            positions.setdefault(pos, {
+                "position": pos, "name": NAMES.get(pos, pos), "side": d["side"],
+                "ratings": list(d.get("ratings_info", {}).keys()),
+            })
+            counts[season][pos] = {
+                "n_players": len(d["players"]),
+                "teams": len({p["team"] for p in d["players"]}),
+            }
+        total = sum(c["n_players"] for c in counts[season].values())
+        print(f"{season}: {len(files)} positions, {total:,} players -> public/ratings/{season}/")
 
-    dump(out / "index.json", {"season": int(season), "attribution": attribution, "positions": index})
+    order = [p for p in ORDER if p in positions] + sorted(set(positions) - set(ORDER))
+    dump(out / "index.json", {
+        "seasons": [int(s) for s in seasons],  # newest first
+        "default_season": int(seasons[0]),
+        "attribution": attribution,
+        "positions": [positions[p] for p in order],
+        "counts": counts,
+    })
     print("index -> public/ratings/index.json")
 
 

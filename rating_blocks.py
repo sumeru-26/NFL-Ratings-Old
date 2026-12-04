@@ -2,13 +2,18 @@
 
 Every rating is built from these. Conventions:
   * Per-player tables are pandas DataFrames indexed by gsis_id.
-  * A "component" is one stat inside a rating formula. It is shrunk toward the position
-    mean and turned into a z-score with `component_z`.
-  * Ratings are z-scores (R). `scale` turns R into the 0-99 display number.
+  * A "component" is one stat inside a rating formula. `component_z` shrinks it toward the
+    position mean and turns it into a z-score.
+  * Components and ratings are `Comp` objects: a z-score Series plus a reliability Series.
+    Reliability = n / (n + k), the share of the estimate that comes from the player's own
+    data rather than the position average. A blended rating's reliability is the
+    blend-weighted average of its components' reliabilities.
+  * `scale` turns R into the 0-99 display number.
 """
 from __future__ import annotations
 
 import warnings
+from dataclasses import dataclass
 
 import numpy as np
 import pandas as pd
@@ -19,6 +24,25 @@ from sklearn.linear_model import LogisticRegressionCV, RidgeCV
 # Spec weights for pooling seasons. Ratings here use only the past season, so only the
 # first weight applies; `pool` still works if more seasons are passed.
 POOL_WEIGHTS = (1.0, 0.6, 0.3)
+
+
+@dataclass
+class Comp:
+    """A rating or rating component: z-score and reliability, both indexed by gsis_id."""
+    z: pd.Series
+    rel: pd.Series
+
+
+def reliability(n: pd.Series, k: float) -> pd.Series:
+    """n / (n + k): how much of a shrunk estimate is the player's own data."""
+    n = n.fillna(0).clip(lower=0)
+    return n / (n + k)
+
+
+def measured(x: pd.Series, index=None) -> pd.Series:
+    """Reliability of a direct measurement: 1 if measured, 0 if filled with the position average."""
+    x = x if index is None else x.reindex(index)
+    return x.notna().astype(float)
 
 
 # ---------------------------------------------------------------- OE: over expected
@@ -70,12 +94,13 @@ def zscore(x: pd.Series, w: pd.Series | None = None, higher_is_better=True) -> p
 
 
 def component_z(x: pd.Series, n: pd.Series, k: float, higher_is_better=True,
-                min_frac=0.25) -> pd.Series:
+                min_frac=0.25) -> Comp:
     """One formula component: shrink toward the position mean, then Z.
 
     x: the player's observed rate; n: his sample size in the units of k.
     μ is the sample-weighted mean of the group. σ comes from players with at least
     min_frac·k of sample, weighted by sample (the spec's "players above a minimum sample").
+    Reliability is n / (n + k) with the same n and k used to shrink.
     """
     n = n.reindex(x.index).fillna(0)
     mu = weighted_mean(x, n)
@@ -84,20 +109,23 @@ def component_z(x: pd.Series, n: pd.Series, k: float, higher_is_better=True,
     if qualified.sum() < 5:  # tiny group: fall back to everyone with data
         qualified = n > 0
     w = n.where(qualified, 0)
-    return zscore(xhat, w, higher_is_better)
+    return Comp(zscore(xhat, w, higher_is_better), reliability(n, k))
 
 
 # ---------------------------------------------------------------- Blend
-def blend(parts: dict[str, tuple[float, pd.Series]], renormalize=True) -> pd.Series:
-    """R = Σ w_j z_j / sd(Σ w_j z_j). Components that are None are dropped and the
-    remaining weights rescaled to sum to 1 (used when a spec input isn't available)."""
+def blend(parts: dict[str, tuple[float, Comp | None]], renormalize=True) -> Comp:
+    """R = Σ w_j z_j / sd(Σ w_j z_j); reliability = Σ w_j rel_j (weights summing to 1).
+    Components that are None are dropped and the remaining weights rescaled to sum to 1
+    (used when a spec input isn't available)."""
     parts = {k: v for k, v in parts.items() if v[1] is not None}
     total = sum(w for w, _ in parts.values())
-    s = sum((w / total) * z.fillna(0) for w, z in parts.values())
-    if not renormalize:
-        return s
-    sd = s.std()
-    return s / sd if sd and np.isfinite(sd) else s
+    s = sum((w / total) * c.z.fillna(0) for w, c in parts.values())
+    rel = sum((w / total) * c.rel.fillna(0) for w, c in parts.values())
+    if renormalize:
+        sd = s.std()
+        if sd and np.isfinite(sd):
+            s = s / sd
+    return Comp(s, rel)
 
 
 # ---------------------------------------------------------------- Scale
@@ -108,6 +136,18 @@ def scale(R: pd.Series) -> pd.Series:
 
 
 # ---------------------------------------------------------------- Adj
+@dataclass
+class RidgeFit:
+    """Per-player ridge coefficients, plays each player appears in, and the penalty
+    expressed as an equivalent k (so reliability = n / (n + k) like everywhere else)."""
+    coef: pd.Series
+    n: pd.Series
+    k: float
+
+    def comp(self, ids, sign=1.0) -> Comp:
+        return Comp(zscore(sign * self.coef.reindex(ids)), reliability(self.n.reindex(ids), self.k))
+
+
 def player_design(lists: pd.Series, weights: pd.Series | None = None, sign=1.0,
                   players: list[str] | None = None):
     """Sparse indicator matrix: one column per player, one row per play.
@@ -134,22 +174,38 @@ def player_design(lists: pd.Series, weights: pd.Series | None = None, sign=1.0,
     return X, players
 
 
+def plays_per_player(X) -> np.ndarray:
+    """Number of plays (rows) each player column appears in."""
+    return np.asarray((X != 0).sum(axis=0)).ravel()
+
+
 def adj_logistic(X_players, covariates: np.ndarray, y, Cs=(0.0003, 0.001, 0.003, 0.01, 0.03, 0.1)):
     """Ridge-penalized logistic regression. λ (=1/C) chosen by 5-fold CV log loss.
-    Returns the per-player coefficients (same column order as X_players)."""
+
+    Returns (coefficients, C, equivalent k). sklearn minimizes C·Σ logloss + ½‖w‖², so a player
+    on n plays has curvature ≈ C·n·p̄(1−p̄) against a penalty of 1: his coefficient keeps
+    n / (n + k) of its data-driven size with k = 1 / (C·p̄(1−p̄)).
+    """
     cov = (covariates - covariates.mean(0)) / (covariates.std(0) + 1e-9)
     X = sp.hstack([X_players, sp.csr_matrix(cov)]).tocsr()
+    y = np.asarray(y, dtype=int)
     m = LogisticRegressionCV(Cs=list(Cs), cv=5, scoring="neg_log_loss",
                              max_iter=2000, solver="lbfgs")
     with warnings.catch_warnings():  # sklearn 1.9 API-transition notices
         warnings.simplefilter("ignore", FutureWarning)
-        m.fit(X, np.asarray(y, dtype=int))
-    return m.coef_[0][: X_players.shape[1]], float(m.C_[0])
+        m.fit(X, y)
+    C = float(m.C_[0])
+    p = y.mean()
+    return m.coef_[0][: X_players.shape[1]], C, 1.0 / (C * p * (1 - p))
 
 
 def adj_linear(X_players, covariates: np.ndarray | None, y,
                alphas=(10, 30, 100, 300, 1000, 3000)):
-    """Ridge-penalized linear regression (RAPM style). λ chosen by CV."""
+    """Ridge-penalized linear regression (RAPM style). λ chosen by CV.
+
+    Returns (coefficients, λ). With 0/1 player indicators, a player on n plays keeps
+    n / (n + λ) of his coefficient, so λ is the equivalent k.
+    """
     X = X_players
     if covariates is not None and covariates.size:
         cov = (covariates - covariates.mean(0)) / (covariates.std(0) + 1e-9)

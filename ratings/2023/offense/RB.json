@@ -1,0 +1,7496 @@
+{
+  "position": "RB",
+  "side": "offense",
+  "season": 2023,
+  "season_type": "REG",
+  "population": "players who started at least one game (on field for the team's first offensive or defensive snap)",
+  "generated_at": "2026-12-04T03:02:27+00:00",
+  "scale": "R is a z-score within starters at this position (sim input); ovr = round(99·Φ(R)) for display, 50 = average starter",
+  "reliability": "n / (n + k) with the n and k from the shrinkage step: share of the rating from the player's own data (0 = position average, near 1 = fully data-driven). Blended ratings average their components' reliabilities with the blend weights; ridge components use plays on field and the ridge penalty as k; physical inputs are 1 if measured, 0 if position average; fallbacks with no skill data are 0.",
+  "attribution": "FTN Data via nflverse (CC-BY-SA 4.0); nflverse, Next Gen Stats, Pro Football Reference",
+  "ratings_info": {
+    "vision": "0.6·Z(NGS RYOE per carry) + 0.4·Z(rush success rate over expected); k=150 car",
+    "elusiveness": "0.6·Z(broken tackles per touch) + 0.4·Z(YAC over expected per reception); k=120 touches",
+    "power": "0.5·Z(yards after contact residual on yards before contact) + 0.3·Z(3rd/4th & ≤2 conversion over expected) + 0.2·Z(weight); k=150 car",
+    "ball_security": "−Z(fumbles per touch, all fumbles); k=500 touches",
+    "pass_protection": "free fallback: position average + 0.3·Z(weight) (not re-standardized)",
+    "receiving_route_running": "0.6·Z(NGS separation residual on cushion + depth) + 0.4·Z(targets per route run); k=80 tgt",
+    "receiving_release": "fallback (no press tracking): 0.7·route running + 0.3·Z(weight)",
+    "receiving_hands": "−Z(drops ÷ catchable targets); k=150 catchable",
+    "receiving_contested_catch": "0.7·Z(catch rate on contested targets) + 0.3·Z(height + vertical); k=40 contested",
+    "receiving_deep_threat": "0.5·Z(yards per route on 20+ air-yard targets) + 0.3·Z(top speed); deep-separation term dropped (no per-play separation), weights rescaled; k=30 deep tgt",
+    "receiving_yac": "0.7·Z(YAC over expected per reception) + 0.3·Z(broken tackles per reception); k=60 rec"
+  },
+  "physical_info": {
+    "top_speed_yps": "v_max from combine 40 via d(t) = v_max(t − τ(1 − e^(−t/τ))), τ = 0.65 s fixed; −1%/season after 28; position average if no 40",
+    "acceleration_yps2": "a0 = v_max / τ",
+    "agility": "0.5·(−Z(3-cone)) + 0.5·(−Z(shuttle)) within position; missing drills = position average",
+    "strength": "0.6·Z(weight) + 0.4·Z(bench reps) within position",
+    "reach": "standing reach ≈ 1.33 × height; max catch height = reach + vertical; catch radius ≈ arm (est. 0.44 × height) + 0.5 yd"
+  },
+  "n_players": 82,
+  "players": [
+    {
+      "gsis_id": "00-0038705",
+      "pfr_id": "DemeEm00",
+      "name": "Emari Demercado",
+      "team": "ARI",
+      "position": "RB",
+      "games_started": 2,
+      "samples": {
+        "carries": 58,
+        "touches": 79,
+        "routes": 209,
+        "targets": 30
+      },
+      "ratings": {
+        "vision": {
+          "R": 0.011,
+          "ovr": 50,
+          "reliability": 0.245
+        },
+        "elusiveness": {
+          "R": -1.66,
+          "ovr": 5,
+          "reliability": 0.298
+        },
+        "power": {
+          "R": 0.055,
+          "ovr": 52,
+          "reliability": 0.343
+        },
+        "ball_security": {
+          "R": 0.518,
+          "ovr": 69,
+          "reliability": 0.136
+        },
+        "pass_protection": {
+          "R": -0.131,
+          "ovr": 44,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -0.179,
+          "ovr": 42,
+          "reliability": 0.112
+        },
+        "receiving_release": {
+          "R": -0.381,
+          "ovr": 35,
+          "reliability": 0.378
+        },
+        "receiving_hands": {
+          "R": -0.43,
+          "ovr": 33,
+          "reliability": 0.133
+        },
+        "receiving_contested_catch": {
+          "R": -0.968,
+          "ovr": 16,
+          "reliability": 0.167
+        },
+        "receiving_deep_threat": {
+          "R": -0.432,
+          "ovr": 33,
+          "reliability": 0.007
+        },
+        "receiving_yac": {
+          "R": -1.609,
+          "ovr": 5,
+          "reliability": 0.259
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.29,
+        "acceleration_yps2": 15.83,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.376,
+          "ovr": 35,
+          "reliability": 0.6
+        },
+        "mass_kg": 95.3,
+        "height_in": 69.0,
+        "standing_reach_in": 91.8,
+        "max_catch_height_in": 126.4,
+        "catch_radius_yd": 1.34
+      }
+    },
+    {
+      "gsis_id": "00-0033553",
+      "pfr_id": "ConnJa00",
+      "name": "James Conner",
+      "team": "ARI",
+      "position": "RB",
+      "games_started": 13,
+      "samples": {
+        "carries": 210,
+        "touches": 237,
+        "routes": 250,
+        "targets": 35
+      },
+      "ratings": {
+        "vision": {
+          "R": 1.667,
+          "ovr": 94,
+          "reliability": 0.573
+        },
+        "elusiveness": {
+          "R": 1.903,
+          "ovr": 96,
+          "reliability": 0.472
+        },
+        "power": {
+          "R": 1.836,
+          "ovr": 96,
+          "reliability": 0.509
+        },
+        "ball_security": {
+          "R": 1.383,
+          "ovr": 91,
+          "reliability": 0.322
+        },
+        "pass_protection": {
+          "R": 0.22,
+          "ovr": 58,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -0.274,
+          "ovr": 39,
+          "reliability": 0.127
+        },
+        "receiving_release": {
+          "R": 0.042,
+          "ovr": 51,
+          "reliability": 0.389
+        },
+        "receiving_hands": {
+          "R": 1.471,
+          "ovr": 92,
+          "reliability": 0.153
+        },
+        "receiving_contested_catch": {
+          "R": -0.133,
+          "ovr": 44,
+          "reliability": 0.364
+        },
+        "receiving_deep_threat": {
+          "R": -1.148,
+          "ovr": 12,
+          "reliability": 0.384
+        },
+        "receiving_yac": {
+          "R": 0.066,
+          "ovr": 52,
+          "reliability": 0.31
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.97,
+        "acceleration_yps2": 15.33,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.69,
+          "ovr": 75,
+          "reliability": 1.0
+        },
+        "mass_kg": 105.7,
+        "height_in": 73.0,
+        "standing_reach_in": 97.1,
+        "max_catch_height_in": 126.1,
+        "catch_radius_yd": 1.39
+      }
+    },
+    {
+      "gsis_id": "00-0035860",
+      "pfr_id": "JoneTo04",
+      "name": "Tony Jones",
+      "team": "ARI",
+      "position": "RB",
+      "games_started": 1,
+      "samples": {
+        "carries": 26,
+        "touches": 33,
+        "routes": 95,
+        "targets": 10
+      },
+      "ratings": {
+        "vision": {
+          "R": -0.394,
+          "ovr": 34,
+          "reliability": 0.104
+        },
+        "elusiveness": {
+          "R": -0.711,
+          "ovr": 24,
+          "reliability": 0.151
+        },
+        "power": {
+          "R": 0.355,
+          "ovr": 63,
+          "reliability": 0.282
+        },
+        "ball_security": {
+          "R": 0.169,
+          "ovr": 56,
+          "reliability": 0.062
+        },
+        "pass_protection": {
+          "R": 0.098,
+          "ovr": 53,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -0.554,
+          "ovr": 29,
+          "reliability": 0.06
+        },
+        "receiving_release": {
+          "R": -0.43,
+          "ovr": 33,
+          "reliability": 0.342
+        },
+        "receiving_hands": {
+          "R": -0.34,
+          "ovr": 36,
+          "reliability": 0.057
+        },
+        "receiving_contested_catch": {
+          "R": -0.333,
+          "ovr": 37,
+          "reliability": 0.3
+        },
+        "receiving_deep_threat": {
+          "R": -1.051,
+          "ovr": 15,
+          "reliability": 0.378
+        },
+        "receiving_yac": {
+          "R": -0.578,
+          "ovr": 28,
+          "reliability": 0.104
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.92,
+        "acceleration_yps2": 15.27,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.368,
+          "ovr": 64,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.581,
+          "ovr": 28,
+          "reliability": 1.0
+        },
+        "mass_kg": 102.1,
+        "height_in": 71.0,
+        "standing_reach_in": 94.4,
+        "max_catch_height_in": 126.9,
+        "catch_radius_yd": 1.37
+      }
+    },
+    {
+      "gsis_id": "00-0038542",
+      "pfr_id": "RobiBi01",
+      "name": "Bijan Robinson",
+      "team": "ATL",
+      "position": "RB",
+      "games_started": 16,
+      "samples": {
+        "carries": 214,
+        "touches": 272,
+        "routes": 478,
+        "targets": 86
+      },
+      "ratings": {
+        "vision": {
+          "R": 0.327,
+          "ovr": 62,
+          "reliability": 0.582
+        },
+        "elusiveness": {
+          "R": 1.207,
+          "ovr": 88,
+          "reliability": 0.547
+        },
+        "power": {
+          "R": -0.065,
+          "ovr": 47,
+          "reliability": 0.513
+        },
+        "ball_security": {
+          "R": -1.638,
+          "ovr": 5,
+          "reliability": 0.352
+        },
+        "pass_protection": {
+          "R": -0.07,
+          "ovr": 47,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": 1.005,
+          "ovr": 83,
+          "reliability": 0.188
+        },
+        "receiving_release": {
+          "R": 0.941,
+          "ovr": 82,
+          "reliability": 0.432
+        },
+        "receiving_hands": {
+          "R": -1.811,
+          "ovr": 3,
+          "reliability": 0.315
+        },
+        "receiving_contested_catch": {
+          "R": -0.778,
+          "ovr": 22,
+          "reliability": 0.429
+        },
+        "receiving_deep_threat": {
+          "R": 0.884,
+          "ovr": 80,
+          "reliability": 0.391
+        },
+        "receiving_yac": {
+          "R": 1.365,
+          "ovr": 90,
+          "reliability": 0.492
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.5,
+        "acceleration_yps2": 16.15,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.2,
+          "ovr": 42,
+          "reliability": 0.6
+        },
+        "mass_kg": 97.1,
+        "height_in": 71.0,
+        "standing_reach_in": 94.4,
+        "max_catch_height_in": 131.4,
+        "catch_radius_yd": 1.37
+      }
+    },
+    {
+      "gsis_id": "00-0030968",
+      "pfr_id": null,
+      "name": "Keith Smith",
+      "team": "ATL",
+      "position": "FB",
+      "games_started": 7,
+      "samples": {
+        "carries": 0,
+        "touches": 3,
+        "routes": 55,
+        "targets": 3
+      },
+      "ratings": {
+        "vision": {
+          "R": -0.075,
+          "ovr": 47,
+          "reliability": 0.0
+        },
+        "elusiveness": {
+          "R": -0.179,
+          "ovr": 42,
+          "reliability": 0.024
+        },
+        "power": {
+          "R": 0.365,
+          "ovr": 64,
+          "reliability": 0.2
+        },
+        "ball_security": {
+          "R": -0.093,
+          "ovr": 46,
+          "reliability": 0.006
+        },
+        "pass_protection": {
+          "R": 0.327,
+          "ovr": 62,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -0.717,
+          "ovr": 23,
+          "reliability": 0.037
+        },
+        "receiving_release": {
+          "R": -0.259,
+          "ovr": 39,
+          "reliability": 0.326
+        },
+        "receiving_hands": {
+          "R": 0.261,
+          "ovr": 60,
+          "reliability": 0.02
+        },
+        "receiving_contested_catch": {
+          "R": 0.118,
+          "ovr": 54,
+          "reliability": 0.15
+        },
+        "receiving_deep_threat": {
+          "R": -1.551,
+          "ovr": 6,
+          "reliability": 0.377
+        },
+        "receiving_yac": {
+          "R": -0.233,
+          "ovr": 40,
+          "reliability": 0.048
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.66,
+        "acceleration_yps2": 14.86,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.939,
+          "ovr": 82,
+          "reliability": 0.6
+        },
+        "mass_kg": 108.9,
+        "height_in": 72.0,
+        "standing_reach_in": 95.8,
+        "max_catch_height_in": 130.4,
+        "catch_radius_yd": 1.38
+      }
+    },
+    {
+      "gsis_id": "00-0037263",
+      "pfr_id": "AllgTy00",
+      "name": "Tyler Allgeier",
+      "team": "ATL",
+      "position": "RB",
+      "games_started": 3,
+      "samples": {
+        "carries": 187,
+        "touches": 205,
+        "routes": 140,
+        "targets": 24
+      },
+      "ratings": {
+        "vision": {
+          "R": -0.904,
+          "ovr": 18,
+          "reliability": 0.486
+        },
+        "elusiveness": {
+          "R": 0.948,
+          "ovr": 82,
+          "reliability": 0.431
+        },
+        "power": {
+          "R": 0.748,
+          "ovr": 77,
+          "reliability": 0.502
+        },
+        "ball_security": {
+          "R": 1.239,
+          "ovr": 88,
+          "reliability": 0.291
+        },
+        "pass_protection": {
+          "R": 0.022,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": 0.266,
+          "ovr": 60,
+          "reliability": 0.082
+        },
+        "receiving_release": {
+          "R": 0.309,
+          "ovr": 62,
+          "reliability": 0.358
+        },
+        "receiving_hands": {
+          "R": 0.277,
+          "ovr": 60,
+          "reliability": 0.118
+        },
+        "receiving_contested_catch": {
+          "R": 2.252,
+          "ovr": 98,
+          "reliability": 0.349
+        },
+        "receiving_deep_threat": {
+          "R": -0.69,
+          "ovr": 24,
+          "reliability": 0.38
+        },
+        "receiving_yac": {
+          "R": 1.243,
+          "ovr": 88,
+          "reliability": 0.231
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.13,
+        "acceleration_yps2": 15.58,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.063,
+          "ovr": 52,
+          "reliability": 0.6
+        },
+        "mass_kg": 99.8,
+        "height_in": 71.0,
+        "standing_reach_in": 94.4,
+        "max_catch_height_in": 127.4,
+        "catch_radius_yd": 1.37
+      }
+    },
+    {
+      "gsis_id": "00-0033893",
+      "pfr_id": "CookDa01",
+      "name": "Dalvin Cook",
+      "team": "BAL",
+      "position": "RB",
+      "games_started": 1,
+      "samples": {
+        "carries": 67,
+        "touches": 82,
+        "routes": 122,
+        "targets": 20
+      },
+      "ratings": {
+        "vision": {
+          "R": -1.36,
+          "ovr": 9,
+          "reliability": 0.171
+        },
+        "elusiveness": {
+          "R": -0.451,
+          "ovr": 32,
+          "reliability": 0.288
+        },
+        "power": {
+          "R": -1.396,
+          "ovr": 8,
+          "reliability": 0.36
+        },
+        "ball_security": {
+          "R": -1.561,
+          "ovr": 6,
+          "reliability": 0.141
+        },
+        "pass_protection": {
+          "R": -0.131,
+          "ovr": 44,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": 0.129,
+          "ovr": 55,
+          "reliability": 0.074
+        },
+        "receiving_release": {
+          "R": -0.061,
+          "ovr": 47,
+          "reliability": 0.352
+        },
+        "receiving_hands": {
+          "R": 0.91,
+          "ovr": 81,
+          "reliability": 0.091
+        },
+        "receiving_contested_catch": {
+          "R": -0.763,
+          "ovr": 22,
+          "reliability": 0.3
+        },
+        "receiving_deep_threat": {
+          "R": -0.082,
+          "ovr": 46,
+          "reliability": 0.379
+        },
+        "receiving_yac": {
+          "R": -1.124,
+          "ovr": 13,
+          "reliability": 0.2
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.41,
+        "acceleration_yps2": 16.01,
+        "speed_source": "combine",
+        "agility": {
+          "R": -3.282,
+          "ovr": 0,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.056,
+          "ovr": 47,
+          "reliability": 1.0
+        },
+        "mass_kg": 95.3,
+        "height_in": 70.0,
+        "standing_reach_in": 93.1,
+        "max_catch_height_in": 123.6,
+        "catch_radius_yd": 1.36
+      }
+    },
+    {
+      "gsis_id": "00-0034184",
+      "pfr_id": "EdwaGu00",
+      "name": "Gus Edwards",
+      "team": "BAL",
+      "position": "RB",
+      "games_started": 9,
+      "samples": {
+        "carries": 199,
+        "touches": 211,
+        "routes": 208,
+        "targets": 13
+      },
+      "ratings": {
+        "vision": {
+          "R": 0.415,
+          "ovr": 65,
+          "reliability": 0.54
+        },
+        "elusiveness": {
+          "R": 0.225,
+          "ovr": 58,
+          "reliability": 0.419
+        },
+        "power": {
+          "R": 0.029,
+          "ovr": 51,
+          "reliability": 0.512
+        },
+        "ball_security": {
+          "R": -1.31,
+          "ovr": 9,
+          "reliability": 0.297
+        },
+        "pass_protection": {
+          "R": 0.297,
+          "ovr": 61,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -1.828,
+          "ovr": 3,
+          "reliability": 0.111
+        },
+        "receiving_release": {
+          "R": -1.461,
+          "ovr": 7,
+          "reliability": 0.378
+        },
+        "receiving_hands": {
+          "R": 0.704,
+          "ovr": 75,
+          "reliability": 0.068
+        },
+        "receiving_contested_catch": {
+          "R": 1.139,
+          "ovr": 86,
+          "reliability": 0.167
+        },
+        "receiving_deep_threat": {
+          "R": -0.431,
+          "ovr": 33,
+          "reliability": 0.007
+        },
+        "receiving_yac": {
+          "R": 1.553,
+          "ovr": 93,
+          "reliability": 0.167
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.29,
+        "acceleration_yps2": 15.83,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.852,
+          "ovr": 79,
+          "reliability": 0.6
+        },
+        "mass_kg": 108.0,
+        "height_in": 73.0,
+        "standing_reach_in": 97.1,
+        "max_catch_height_in": 131.7,
+        "catch_radius_yd": 1.39
+      }
+    },
+    {
+      "gsis_id": "00-0036158",
+      "pfr_id": "DobbJK00",
+      "name": "J.K. Dobbins",
+      "team": "BAL",
+      "position": "RB",
+      "games_started": 1,
+      "samples": {
+        "carries": 8,
+        "touches": 10,
+        "routes": 17,
+        "targets": 3
+      },
+      "ratings": {
+        "vision": {
+          "R": -0.333,
+          "ovr": 37,
+          "reliability": 0.02
+        },
+        "elusiveness": {
+          "R": 0.09,
+          "ovr": 53,
+          "reliability": 0.053
+        },
+        "power": {
+          "R": -0.426,
+          "ovr": 33,
+          "reliability": 0.225
+        },
+        "ball_security": {
+          "R": -0.029,
+          "ovr": 48,
+          "reliability": 0.02
+        },
+        "pass_protection": {
+          "R": -0.07,
+          "ovr": 47,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -0.02,
+          "ovr": 49,
+          "reliability": 0.012
+        },
+        "receiving_release": {
+          "R": -0.124,
+          "ovr": 45,
+          "reliability": 0.309
+        },
+        "receiving_hands": {
+          "R": 0.202,
+          "ovr": 57,
+          "reliability": 0.013
+        },
+        "receiving_contested_catch": {
+          "R": -0.169,
+          "ovr": 43,
+          "reliability": 0.15
+        },
+        "receiving_deep_threat": {
+          "R": -0.203,
+          "ovr": 42,
+          "reliability": 0.001
+        },
+        "receiving_yac": {
+          "R": 0.216,
+          "ovr": 58,
+          "reliability": 0.032
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.29,
+        "acceleration_yps2": 15.83,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.251,
+          "ovr": 59,
+          "reliability": 1.0
+        },
+        "mass_kg": 97.1,
+        "height_in": 70.0,
+        "standing_reach_in": 93.1,
+        "max_catch_height_in": 127.7,
+        "catch_radius_yd": 1.36
+      }
+    },
+    {
+      "gsis_id": "00-0034975",
+      "pfr_id": "HillJu00",
+      "name": "Justice Hill",
+      "team": "BAL",
+      "position": "RB",
+      "games_started": 5,
+      "samples": {
+        "carries": 84,
+        "touches": 112,
+        "routes": 297,
+        "targets": 39
+      },
+      "ratings": {
+        "vision": {
+          "R": -0.695,
+          "ovr": 24,
+          "reliability": 0.254
+        },
+        "elusiveness": {
+          "R": 0.967,
+          "ovr": 82,
+          "reliability": 0.365
+        },
+        "power": {
+          "R": -0.548,
+          "ovr": 29,
+          "reliability": 0.391
+        },
+        "ball_security": {
+          "R": -0.263,
+          "ovr": 39,
+          "reliability": 0.183
+        },
+        "pass_protection": {
+          "R": -0.284,
+          "ovr": 38,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -0.523,
+          "ovr": 30,
+          "reliability": 0.142
+        },
+        "receiving_release": {
+          "R": -0.966,
+          "ovr": 17,
+          "reliability": 0.399
+        },
+        "receiving_hands": {
+          "R": -0.056,
+          "ovr": 47,
+          "reliability": 0.167
+        },
+        "receiving_contested_catch": {
+          "R": 0.814,
+          "ovr": 78,
+          "reliability": 0.333
+        },
+        "receiving_deep_threat": {
+          "R": 0.239,
+          "ovr": 59,
+          "reliability": 0.385
+        },
+        "receiving_yac": {
+          "R": 0.032,
+          "ovr": 51,
+          "reliability": 0.318
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.66,
+        "acceleration_yps2": 16.41,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.625,
+          "ovr": 26,
+          "reliability": 1.0
+        },
+        "mass_kg": 90.7,
+        "height_in": 70.0,
+        "standing_reach_in": 93.1,
+        "max_catch_height_in": 133.1,
+        "catch_radius_yd": 1.36
+      }
+    },
+    {
+      "gsis_id": "00-0038454",
+      "pfr_id": "MitcKe01",
+      "name": "Keaton Mitchell",
+      "team": "BAL",
+      "position": "RB",
+      "games_started": 2,
+      "samples": {
+        "carries": 47,
+        "touches": 56,
+        "routes": 63,
+        "targets": 11
+      },
+      "ratings": {
+        "vision": {
+          "R": 0.894,
+          "ovr": 81,
+          "reliability": 0.095
+        },
+        "elusiveness": {
+          "R": 1.274,
+          "ovr": 89,
+          "reliability": 0.219
+        },
+        "power": {
+          "R": 1.733,
+          "ovr": 95,
+          "reliability": 0.325
+        },
+        "ball_security": {
+          "R": 0.35,
+          "ovr": 63,
+          "reliability": 0.101
+        },
+        "pass_protection": {
+          "R": -0.528,
+          "ovr": 30,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": 0.119,
+          "ovr": 54,
+          "reliability": 0.042
+        },
+        "receiving_release": {
+          "R": -0.661,
+          "ovr": 25,
+          "reliability": 0.329
+        },
+        "receiving_hands": {
+          "R": 0.651,
+          "ovr": 74,
+          "reliability": 0.062
+        },
+        "receiving_contested_catch": {
+          "R": 0.903,
+          "ovr": 81,
+          "reliability": 0.317
+        },
+        "receiving_deep_threat": {
+          "R": 0.695,
+          "ovr": 75,
+          "reliability": 0.377
+        },
+        "receiving_yac": {
+          "R": 0.62,
+          "ovr": 72,
+          "reliability": 0.13
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.75,
+        "acceleration_yps2": 16.54,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -1.515,
+          "ovr": 6,
+          "reliability": 0.6
+        },
+        "mass_kg": 83.5,
+        "height_in": 68.0,
+        "standing_reach_in": 90.4,
+        "max_catch_height_in": 128.4,
+        "catch_radius_yd": 1.33
+      }
+    },
+    {
+      "gsis_id": "00-0033376",
+      "pfr_id": "RicaPa00",
+      "name": "Patrick Ricard",
+      "team": "BAL",
+      "position": "FB",
+      "games_started": 10,
+      "samples": {
+        "carries": 0,
+        "touches": 5,
+        "routes": 140,
+        "targets": 7
+      },
+      "ratings": {
+        "vision": {
+          "R": -0.075,
+          "ovr": 47,
+          "reliability": 0.0
+        },
+        "elusiveness": {
+          "R": 0.071,
+          "ovr": 52,
+          "reliability": 0.04
+        },
+        "power": {
+          "R": 1.641,
+          "ovr": 94,
+          "reliability": 0.2
+        },
+        "ball_security": {
+          "R": -0.074,
+          "ovr": 47,
+          "reliability": 0.01
+        },
+        "pass_protection": {
+          "R": 1.411,
+          "ovr": 91,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -1.563,
+          "ovr": 6,
+          "reliability": 0.082
+        },
+        "receiving_release": {
+          "R": 0.471,
+          "ovr": 67,
+          "reliability": 0.358
+        },
+        "receiving_hands": {
+          "R": 0.376,
+          "ovr": 64,
+          "reliability": 0.032
+        },
+        "receiving_contested_catch": {
+          "R": 0.547,
+          "ovr": 70,
+          "reliability": 0.15
+        },
+        "receiving_deep_threat": {
+          "R": -0.35,
+          "ovr": 36,
+          "reliability": 0.005
+        },
+        "receiving_yac": {
+          "R": 0.32,
+          "ovr": 62,
+          "reliability": 0.077
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.29,
+        "acceleration_yps2": 15.83,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 4.051,
+          "ovr": 99,
+          "reliability": 0.6
+        },
+        "mass_kg": 141.1,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 134.4,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0037248",
+      "pfr_id": "CookJa01",
+      "name": "James Cook",
+      "team": "BUF",
+      "position": "RB",
+      "games_started": 13,
+      "samples": {
+        "carries": 237,
+        "touches": 281,
+        "routes": 347,
+        "targets": 54
+      },
+      "ratings": {
+        "vision": {
+          "R": 1.476,
+          "ovr": 92,
+          "reliability": 0.606
+        },
+        "elusiveness": {
+          "R": -0.091,
+          "ovr": 46,
+          "reliability": 0.528
+        },
+        "power": {
+          "R": 0.184,
+          "ovr": 57,
+          "reliability": 0.508
+        },
+        "ball_security": {
+          "R": -1.567,
+          "ovr": 6,
+          "reliability": 0.36
+        },
+        "pass_protection": {
+          "R": -0.436,
+          "ovr": 33,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": 0.128,
+          "ovr": 55,
+          "reliability": 0.157
+        },
+        "receiving_release": {
+          "R": -0.516,
+          "ovr": 30,
+          "reliability": 0.41
+        },
+        "receiving_hands": {
+          "R": -1.419,
+          "ovr": 8,
+          "reliability": 0.246
+        },
+        "receiving_contested_catch": {
+          "R": -0.918,
+          "ovr": 18,
+          "reliability": 0.317
+        },
+        "receiving_deep_threat": {
+          "R": 1.367,
+          "ovr": 91,
+          "reliability": 0.387
+        },
+        "receiving_yac": {
+          "R": 1.637,
+          "ovr": 94,
+          "reliability": 0.423
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.61,
+        "acceleration_yps2": 16.32,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -1.252,
+          "ovr": 10,
+          "reliability": 0.6
+        },
+        "mass_kg": 86.2,
+        "height_in": 71.0,
+        "standing_reach_in": 94.4,
+        "max_catch_height_in": 127.4,
+        "catch_radius_yd": 1.37
+      }
+    },
+    {
+      "gsis_id": "00-0030513",
+      "pfr_id": "MurrLa00",
+      "name": "Latavius Murray",
+      "team": "BUF",
+      "position": "RB",
+      "games_started": 4,
+      "samples": {
+        "carries": 79,
+        "touches": 96,
+        "routes": 229,
+        "targets": 22
+      },
+      "ratings": {
+        "vision": {
+          "R": -0.169,
+          "ovr": 43,
+          "reliability": 0.215
+        },
+        "elusiveness": {
+          "R": -1.178,
+          "ovr": 12,
+          "reliability": 0.316
+        },
+        "power": {
+          "R": -0.182,
+          "ovr": 42,
+          "reliability": 0.405
+        },
+        "ball_security": {
+          "R": -0.392,
+          "ovr": 34,
+          "reliability": 0.161
+        },
+        "pass_protection": {
+          "R": 0.174,
+          "ovr": 56,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -1.22,
+          "ovr": 11,
+          "reliability": 0.119
+        },
+        "receiving_release": {
+          "R": -1.01,
+          "ovr": 15,
+          "reliability": 0.383
+        },
+        "receiving_hands": {
+          "R": -1.476,
+          "ovr": 7,
+          "reliability": 0.118
+        },
+        "receiving_contested_catch": {
+          "R": 2.263,
+          "ovr": 98,
+          "reliability": 0.183
+        },
+        "receiving_deep_threat": {
+          "R": -0.456,
+          "ovr": 32,
+          "reliability": 0.008
+        },
+        "receiving_yac": {
+          "R": -0.488,
+          "ovr": 31,
+          "reliability": 0.221
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.29,
+        "acceleration_yps2": 15.83,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.501,
+          "ovr": 68,
+          "reliability": 0.6
+        },
+        "mass_kg": 104.3,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 134.4,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0036555",
+      "pfr_id": "HubbCh01",
+      "name": "Chuba Hubbard",
+      "team": "CAR",
+      "position": "RB",
+      "games_started": 12,
+      "samples": {
+        "carries": 238,
+        "touches": 277,
+        "routes": 396,
+        "targets": 44
+      },
+      "ratings": {
+        "vision": {
+          "R": -0.004,
+          "ovr": 49,
+          "reliability": 0.594
+        },
+        "elusiveness": {
+          "R": -0.429,
+          "ovr": 33,
+          "reliability": 0.517
+        },
+        "power": {
+          "R": -0.82,
+          "ovr": 20,
+          "reliability": 0.555
+        },
+        "ball_security": {
+          "R": 0.76,
+          "ovr": 77,
+          "reliability": 0.356
+        },
+        "pass_protection": {
+          "R": -0.177,
+          "ovr": 43,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -1.233,
+          "ovr": 11,
+          "reliability": 0.169
+        },
+        "receiving_release": {
+          "R": -1.545,
+          "ovr": 6,
+          "reliability": 0.419
+        },
+        "receiving_hands": {
+          "R": 2.037,
+          "ovr": 97,
+          "reliability": 0.215
+        },
+        "receiving_contested_catch": {
+          "R": 1.333,
+          "ovr": 90,
+          "reliability": 0.317
+        },
+        "receiving_deep_threat": {
+          "R": -0.336,
+          "ovr": 36,
+          "reliability": 0.389
+        },
+        "receiving_yac": {
+          "R": -0.884,
+          "ovr": 19,
+          "reliability": 0.394
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.44,
+        "acceleration_yps2": 16.06,
+        "speed_source": "combine",
+        "agility": {
+          "R": -0.467,
+          "ovr": 32,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.45,
+          "ovr": 32,
+          "reliability": 1.0
+        },
+        "mass_kg": 93.9,
+        "height_in": 73.0,
+        "standing_reach_in": 97.1,
+        "max_catch_height_in": 133.1,
+        "catch_radius_yd": 1.39
+      }
+    },
+    {
+      "gsis_id": "00-0035243",
+      "pfr_id": "SandMi01",
+      "name": "Miles Sanders",
+      "team": "CAR",
+      "position": "RB",
+      "games_started": 5,
+      "samples": {
+        "carries": 129,
+        "touches": 156,
+        "routes": 251,
+        "targets": 41
+      },
+      "ratings": {
+        "vision": {
+          "R": -1.044,
+          "ovr": 15,
+          "reliability": 0.395
+        },
+        "elusiveness": {
+          "R": -0.479,
+          "ovr": 31,
+          "reliability": 0.413
+        },
+        "power": {
+          "R": -0.44,
+          "ovr": 33,
+          "reliability": 0.446
+        },
+        "ball_security": {
+          "R": -0.871,
+          "ovr": 19,
+          "reliability": 0.238
+        },
+        "pass_protection": {
+          "R": -0.116,
+          "ovr": 45,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": 0.267,
+          "ovr": 60,
+          "reliability": 0.127
+        },
+        "receiving_release": {
+          "R": 0.106,
+          "ovr": 54,
+          "reliability": 0.389
+        },
+        "receiving_hands": {
+          "R": -0.056,
+          "ovr": 47,
+          "reliability": 0.167
+        },
+        "receiving_contested_catch": {
+          "R": 0.385,
+          "ovr": 64,
+          "reliability": 0.333
+        },
+        "receiving_deep_threat": {
+          "R": -0.222,
+          "ovr": 41,
+          "reliability": 0.384
+        },
+        "receiving_yac": {
+          "R": -0.746,
+          "ovr": 23,
+          "reliability": 0.31
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.41,
+        "acceleration_yps2": 16.02,
+        "speed_source": "combine",
+        "agility": {
+          "R": 2.237,
+          "ovr": 98,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.275,
+          "ovr": 39,
+          "reliability": 1.0
+        },
+        "mass_kg": 95.7,
+        "height_in": 71.0,
+        "standing_reach_in": 94.4,
+        "max_catch_height_in": 130.4,
+        "catch_radius_yd": 1.37
+      }
+    },
+    {
+      "gsis_id": "00-0033925",
+      "pfr_id": "ForeDO00",
+      "name": "D'Onta Foreman",
+      "team": "CHI",
+      "position": "RB",
+      "games_started": 8,
+      "samples": {
+        "carries": 109,
+        "touches": 120,
+        "routes": 122,
+        "targets": 16
+      },
+      "ratings": {
+        "vision": {
+          "R": 0.764,
+          "ovr": 77,
+          "reliability": 0.382
+        },
+        "elusiveness": {
+          "R": -0.084,
+          "ovr": 46,
+          "reliability": 0.334
+        },
+        "power": {
+          "R": -0.85,
+          "ovr": 20,
+          "reliability": 0.42
+        },
+        "ball_security": {
+          "R": -0.201,
+          "ovr": 42,
+          "reliability": 0.194
+        },
+        "pass_protection": {
+          "R": 0.22,
+          "ovr": 58,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -0.314,
+          "ovr": 37,
+          "reliability": 0.074
+        },
+        "receiving_release": {
+          "R": 0.001,
+          "ovr": 50,
+          "reliability": 0.352
+        },
+        "receiving_hands": {
+          "R": -0.163,
+          "ovr": 43,
+          "reliability": 0.074
+        },
+        "receiving_contested_catch": {
+          "R": -0.396,
+          "ovr": 34,
+          "reliability": 0.167
+        },
+        "receiving_deep_threat": {
+          "R": -0.329,
+          "ovr": 37,
+          "reliability": 0.004
+        },
+        "receiving_yac": {
+          "R": 0.04,
+          "ovr": 51,
+          "reliability": 0.155
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.29,
+        "acceleration_yps2": 15.83,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.427,
+          "ovr": 66,
+          "reliability": 1.0
+        },
+        "mass_kg": 105.7,
+        "height_in": 73.0,
+        "standing_reach_in": 97.1,
+        "max_catch_height_in": 131.7,
+        "catch_radius_yd": 1.39
+      }
+    },
+    {
+      "gsis_id": "00-0036906",
+      "pfr_id": "HerbKh00",
+      "name": "Khalil Herbert",
+      "team": "CHI",
+      "position": "RB",
+      "games_started": 9,
+      "samples": {
+        "carries": 133,
+        "touches": 153,
+        "routes": 180,
+        "targets": 31
+      },
+      "ratings": {
+        "vision": {
+          "R": 0.197,
+          "ovr": 57,
+          "reliability": 0.419
+        },
+        "elusiveness": {
+          "R": 0.525,
+          "ovr": 69,
+          "reliability": 0.393
+        },
+        "power": {
+          "R": 0.941,
+          "ovr": 82,
+          "reliability": 0.442
+        },
+        "ball_security": {
+          "R": 0.04,
+          "ovr": 51,
+          "reliability": 0.234
+        },
+        "pass_protection": {
+          "R": -0.1,
+          "ovr": 46,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": 0.356,
+          "ovr": 63,
+          "reliability": 0.1
+        },
+        "receiving_release": {
+          "R": 0.221,
+          "ovr": 58,
+          "reliability": 0.37
+        },
+        "receiving_hands": {
+          "R": 0.329,
+          "ovr": 62,
+          "reliability": 0.123
+        },
+        "receiving_contested_catch": {
+          "R": -0.548,
+          "ovr": 29,
+          "reliability": 0.3
+        },
+        "receiving_deep_threat": {
+          "R": 0.031,
+          "ovr": 51,
+          "reliability": 0.381
+        },
+        "receiving_yac": {
+          "R": -0.315,
+          "ovr": 37,
+          "reliability": 0.25
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.5,
+        "acceleration_yps2": 16.15,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.659,
+          "ovr": 74,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.032,
+          "ovr": 51,
+          "reliability": 1.0
+        },
+        "mass_kg": 96.2,
+        "height_in": 69.0,
+        "standing_reach_in": 91.8,
+        "max_catch_height_in": 124.8,
+        "catch_radius_yd": 1.34
+      }
+    },
+    {
+      "gsis_id": "00-0035099",
+      "pfr_id": null,
+      "name": "Khari Blasingame",
+      "team": "CHI",
+      "position": "FB",
+      "games_started": 2,
+      "samples": {
+        "carries": 8,
+        "touches": 11,
+        "routes": 74,
+        "targets": 7
+      },
+      "ratings": {
+        "vision": {
+          "R": -0.234,
+          "ovr": 40,
+          "reliability": 0.02
+        },
+        "elusiveness": {
+          "R": -0.652,
+          "ovr": 25,
+          "reliability": 0.06
+        },
+        "power": {
+          "R": 0.256,
+          "ovr": 59,
+          "reliability": 0.225
+        },
+        "ball_security": {
+          "R": -0.02,
+          "ovr": 49,
+          "reliability": 0.022
+        },
+        "pass_protection": {
+          "R": 0.22,
+          "ovr": 58,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -0.556,
+          "ovr": 29,
+          "reliability": 0.048
+        },
+        "receiving_release": {
+          "R": -0.251,
+          "ovr": 40,
+          "reliability": 0.334
+        },
+        "receiving_hands": {
+          "R": -0.585,
+          "ovr": 28,
+          "reliability": 0.032
+        },
+        "receiving_contested_catch": {
+          "R": -0.539,
+          "ovr": 29,
+          "reliability": 0.167
+        },
+        "receiving_deep_threat": {
+          "R": -0.271,
+          "ovr": 39,
+          "reliability": 0.003
+        },
+        "receiving_yac": {
+          "R": -0.707,
+          "ovr": 24,
+          "reliability": 0.048
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.29,
+        "acceleration_yps2": 15.83,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.632,
+          "ovr": 73,
+          "reliability": 0.6
+        },
+        "mass_kg": 105.7,
+        "height_in": 72.0,
+        "standing_reach_in": 95.8,
+        "max_catch_height_in": 130.4,
+        "catch_radius_yd": 1.38
+      }
+    },
+    {
+      "gsis_id": "00-0033897",
+      "pfr_id": "MixoJo00",
+      "name": "Joe Mixon",
+      "team": "CIN",
+      "position": "RB",
+      "games_started": 17,
+      "samples": {
+        "carries": 257,
+        "touches": 309,
+        "routes": 444,
+        "targets": 65
+      },
+      "ratings": {
+        "vision": {
+          "R": -0.043,
+          "ovr": 48,
+          "reliability": 0.627
+        },
+        "elusiveness": {
+          "R": -0.399,
+          "ovr": 34,
+          "reliability": 0.553
+        },
+        "power": {
+          "R": -1.638,
+          "ovr": 5,
+          "reliability": 0.549
+        },
+        "ball_security": {
+          "R": 1.666,
+          "ovr": 94,
+          "reliability": 0.382
+        },
+        "pass_protection": {
+          "R": 0.022,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -0.144,
+          "ovr": 44,
+          "reliability": 0.181
+        },
+        "receiving_release": {
+          "R": -0.118,
+          "ovr": 45,
+          "reliability": 0.426
+        },
+        "receiving_hands": {
+          "R": 0.43,
+          "ovr": 66,
+          "reliability": 0.275
+        },
+        "receiving_contested_catch": {
+          "R": -0.396,
+          "ovr": 34,
+          "reliability": 0.167
+        },
+        "receiving_deep_threat": {
+          "R": -0.707,
+          "ovr": 24,
+          "reliability": 0.015
+        },
+        "receiving_yac": {
+          "R": 0.689,
+          "ovr": 75,
+          "reliability": 0.464
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.29,
+        "acceleration_yps2": 15.83,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.063,
+          "ovr": 52,
+          "reliability": 0.6
+        },
+        "mass_kg": 99.8,
+        "height_in": 73.0,
+        "standing_reach_in": 97.1,
+        "max_catch_height_in": 131.7,
+        "catch_radius_yd": 1.39
+      }
+    },
+    {
+      "gsis_id": "00-0037267",
+      "pfr_id": "FordJe00",
+      "name": "Jerome Ford",
+      "team": "CLE",
+      "position": "RB",
+      "games_started": 12,
+      "samples": {
+        "carries": 206,
+        "touches": 250,
+        "routes": 380,
+        "targets": 63
+      },
+      "ratings": {
+        "vision": {
+          "R": -0.914,
+          "ovr": 18,
+          "reliability": 0.538
+        },
+        "elusiveness": {
+          "R": 0.55,
+          "ovr": 70,
+          "reliability": 0.513
+        },
+        "power": {
+          "R": -0.955,
+          "ovr": 17,
+          "reliability": 0.502
+        },
+        "ball_security": {
+          "R": 0.624,
+          "ovr": 73,
+          "reliability": 0.333
+        },
+        "pass_protection": {
+          "R": 0.022,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": 0.447,
+          "ovr": 67,
+          "reliability": 0.165
+        },
+        "receiving_release": {
+          "R": 0.497,
+          "ovr": 68,
+          "reliability": 0.416
+        },
+        "receiving_hands": {
+          "R": -1.944,
+          "ovr": 3,
+          "reliability": 0.261
+        },
+        "receiving_contested_catch": {
+          "R": -0.474,
+          "ovr": 31,
+          "reliability": 0.333
+        },
+        "receiving_deep_threat": {
+          "R": -0.204,
+          "ovr": 41,
+          "reliability": 0.388
+        },
+        "receiving_yac": {
+          "R": -0.713,
+          "ovr": 24,
+          "reliability": 0.423
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.5,
+        "acceleration_yps2": 16.15,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.063,
+          "ovr": 52,
+          "reliability": 0.6
+        },
+        "mass_kg": 99.8,
+        "height_in": 70.0,
+        "standing_reach_in": 93.1,
+        "max_catch_height_in": 124.1,
+        "catch_radius_yd": 1.36
+      }
+    },
+    {
+      "gsis_id": "00-0033923",
+      "pfr_id": "HuntKa00",
+      "name": "Kareem Hunt",
+      "team": "CLE",
+      "position": "RB",
+      "games_started": 2,
+      "samples": {
+        "carries": 135,
+        "touches": 150,
+        "routes": 173,
+        "targets": 21
+      },
+      "ratings": {
+        "vision": {
+          "R": -1.23,
+          "ovr": 11,
+          "reliability": 0.435
+        },
+        "elusiveness": {
+          "R": -2.18,
+          "ovr": 1,
+          "reliability": 0.378
+        },
+        "power": {
+          "R": -0.801,
+          "ovr": 21,
+          "reliability": 0.472
+        },
+        "ball_security": {
+          "R": 0.959,
+          "ovr": 82,
+          "reliability": 0.231
+        },
+        "pass_protection": {
+          "R": -0.039,
+          "ovr": 48,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -0.56,
+          "ovr": 28,
+          "reliability": 0.097
+        },
+        "receiving_release": {
+          "R": -0.641,
+          "ovr": 26,
+          "reliability": 0.368
+        },
+        "receiving_hands": {
+          "R": 0.062,
+          "ovr": 52,
+          "reliability": 0.096
+        },
+        "receiving_contested_catch": {
+          "R": 0.239,
+          "ovr": 59,
+          "reliability": 0.3
+        },
+        "receiving_deep_threat": {
+          "R": -0.849,
+          "ovr": 20,
+          "reliability": 0.381
+        },
+        "receiving_yac": {
+          "R": -1.082,
+          "ovr": 14,
+          "reliability": 0.2
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.07,
+        "acceleration_yps2": 15.49,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.318,
+          "ovr": 37,
+          "reliability": 1.0
+        },
+        "mass_kg": 98.0,
+        "height_in": 71.0,
+        "standing_reach_in": 94.4,
+        "max_catch_height_in": 130.9,
+        "catch_radius_yd": 1.37
+      }
+    },
+    {
+      "gsis_id": "00-0034791",
+      "pfr_id": "ChubNi00",
+      "name": "Nick Chubb",
+      "team": "CLE",
+      "position": "RB",
+      "games_started": 2,
+      "samples": {
+        "carries": 28,
+        "touches": 32,
+        "routes": 22,
+        "targets": 4
+      },
+      "ratings": {
+        "vision": {
+          "R": 1.349,
+          "ovr": 90,
+          "reliability": 0.157
+        },
+        "elusiveness": {
+          "R": -0.31,
+          "ovr": 37,
+          "reliability": 0.139
+        },
+        "power": {
+          "R": 0.551,
+          "ovr": 70,
+          "reliability": 0.281
+        },
+        "ball_security": {
+          "R": 0.161,
+          "ovr": 56,
+          "reliability": 0.06
+        },
+        "pass_protection": {
+          "R": 0.098,
+          "ovr": 53,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": 0.013,
+          "ovr": 50,
+          "reliability": 0.016
+        },
+        "receiving_release": {
+          "R": 0.16,
+          "ovr": 56,
+          "reliability": 0.311
+        },
+        "receiving_hands": {
+          "R": 0.319,
+          "ovr": 62,
+          "reliability": 0.026
+        },
+        "receiving_contested_catch": {
+          "R": 0.526,
+          "ovr": 69,
+          "reliability": 0.3
+        },
+        "receiving_deep_threat": {
+          "R": -0.116,
+          "ovr": 45,
+          "reliability": 0.376
+        },
+        "receiving_yac": {
+          "R": -0.432,
+          "ovr": 33,
+          "reliability": 0.062
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.33,
+        "acceleration_yps2": 15.9,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.496,
+          "ovr": 68,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 1.522,
+          "ovr": 93,
+          "reliability": 1.0
+        },
+        "mass_kg": 102.1,
+        "height_in": 71.0,
+        "standing_reach_in": 94.4,
+        "max_catch_height_in": 132.9,
+        "catch_radius_yd": 1.37
+      }
+    },
+    {
+      "gsis_id": "00-0038098",
+      "pfr_id": "StroPi00",
+      "name": "Pierre Strong",
+      "team": "CLE",
+      "position": "RB",
+      "games_started": 1,
+      "samples": {
+        "carries": 64,
+        "touches": 69,
+        "routes": 90,
+        "targets": 8
+      },
+      "ratings": {
+        "vision": {
+          "R": -0.131,
+          "ovr": 44,
+          "reliability": 0.202
+        },
+        "elusiveness": {
+          "R": -0.104,
+          "ovr": 45,
+          "reliability": 0.235
+        },
+        "power": {
+          "R": -0.543,
+          "ovr": 29,
+          "reliability": 0.35
+        },
+        "ball_security": {
+          "R": -0.627,
+          "ovr": 26,
+          "reliability": 0.121
+        },
+        "pass_protection": {
+          "R": -0.207,
+          "ovr": 41,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -0.703,
+          "ovr": 24,
+          "reliability": 0.057
+        },
+        "receiving_release": {
+          "R": -1.04,
+          "ovr": 15,
+          "reliability": 0.34
+        },
+        "receiving_hands": {
+          "R": 0.376,
+          "ovr": 64,
+          "reliability": 0.032
+        },
+        "receiving_contested_catch": {
+          "R": 0.168,
+          "ovr": 56,
+          "reliability": 0.3
+        },
+        "receiving_deep_threat": {
+          "R": 0.662,
+          "ovr": 74,
+          "reliability": 0.378
+        },
+        "receiving_yac": {
+          "R": 0.319,
+          "ovr": 62,
+          "reliability": 0.077
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.75,
+        "acceleration_yps2": 16.54,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.595,
+          "ovr": 27,
+          "reliability": 0.6
+        },
+        "mass_kg": 93.0,
+        "height_in": 71.0,
+        "standing_reach_in": 94.4,
+        "max_catch_height_in": 130.4,
+        "catch_radius_yd": 1.37
+      }
+    },
+    {
+      "gsis_id": "00-0035261",
+      "pfr_id": "PollTo00",
+      "name": "Tony Pollard",
+      "team": "DAL",
+      "position": "RB",
+      "games_started": 17,
+      "samples": {
+        "carries": 253,
+        "touches": 308,
+        "routes": 505,
+        "targets": 67
+      },
+      "ratings": {
+        "vision": {
+          "R": -0.267,
+          "ovr": 39,
+          "reliability": 0.623
+        },
+        "elusiveness": {
+          "R": 0.159,
+          "ovr": 56,
+          "reliability": 0.557
+        },
+        "power": {
+          "R": 0.112,
+          "ovr": 54,
+          "reliability": 0.541
+        },
+        "ball_security": {
+          "R": -0.606,
+          "ovr": 27,
+          "reliability": 0.381
+        },
+        "pass_protection": {
+          "R": -0.146,
+          "ovr": 44,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -0.634,
+          "ovr": 26,
+          "reliability": 0.193
+        },
+        "receiving_release": {
+          "R": -0.877,
+          "ovr": 19,
+          "reliability": 0.435
+        },
+        "receiving_hands": {
+          "R": 0.555,
+          "ovr": 70,
+          "reliability": 0.286
+        },
+        "receiving_contested_catch": {
+          "R": 1.374,
+          "ovr": 91,
+          "reliability": 0.378
+        },
+        "receiving_deep_threat": {
+          "R": -0.684,
+          "ovr": 24,
+          "reliability": 0.392
+        },
+        "receiving_yac": {
+          "R": -0.341,
+          "ovr": 36,
+          "reliability": 0.478
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.33,
+        "acceleration_yps2": 15.9,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -1.283,
+          "ovr": 10,
+          "reliability": 1.0
+        },
+        "mass_kg": 94.8,
+        "height_in": 72.0,
+        "standing_reach_in": 95.8,
+        "max_catch_height_in": 130.8,
+        "catch_radius_yd": 1.38
+      }
+    },
+    {
+      "gsis_id": "00-0038794",
+      "pfr_id": "McLaJa00",
+      "name": "Jaleel McLaughlin",
+      "team": "DEN",
+      "position": "RB",
+      "games_started": 3,
+      "samples": {
+        "carries": 76,
+        "touches": 107,
+        "routes": 102,
+        "targets": 36
+      },
+      "ratings": {
+        "vision": {
+          "R": 0.269,
+          "ovr": 60,
+          "reliability": 0.135
+        },
+        "elusiveness": {
+          "R": 0.155,
+          "ovr": 56,
+          "reliability": 0.365
+        },
+        "power": {
+          "R": -0.001,
+          "ovr": 49,
+          "reliability": 0.37
+        },
+        "ball_security": {
+          "R": 0.704,
+          "ovr": 75,
+          "reliability": 0.176
+        },
+        "pass_protection": {
+          "R": -0.543,
+          "ovr": 29,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": 2.297,
+          "ovr": 98,
+          "reliability": 0.064
+        },
+        "receiving_release": {
+          "R": 1.582,
+          "ovr": 93,
+          "reliability": 0.345
+        },
+        "receiving_hands": {
+          "R": 1.724,
+          "ovr": 95,
+          "reliability": 0.18
+        },
+        "receiving_contested_catch": {
+          "R": -1.254,
+          "ovr": 10,
+          "reliability": 0.167
+        },
+        "receiving_deep_threat": {
+          "R": -0.305,
+          "ovr": 38,
+          "reliability": 0.004
+        },
+        "receiving_yac": {
+          "R": -0.063,
+          "ovr": 47,
+          "reliability": 0.341
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.29,
+        "acceleration_yps2": 15.83,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -1.559,
+          "ovr": 6,
+          "reliability": 0.6
+        },
+        "mass_kg": 83.0,
+        "height_in": 67.0,
+        "standing_reach_in": 89.1,
+        "max_catch_height_in": 123.8,
+        "catch_radius_yd": 1.32
+      }
+    },
+    {
+      "gsis_id": "00-0036997",
+      "pfr_id": "WillJa10",
+      "name": "Javonte Williams",
+      "team": "DEN",
+      "position": "RB",
+      "games_started": 13,
+      "samples": {
+        "carries": 219,
+        "touches": 266,
+        "routes": 216,
+        "targets": 59
+      },
+      "ratings": {
+        "vision": {
+          "R": -1.541,
+          "ovr": 6,
+          "reliability": 0.585
+        },
+        "elusiveness": {
+          "R": -1.702,
+          "ovr": 4,
+          "reliability": 0.526
+        },
+        "power": {
+          "R": -0.787,
+          "ovr": 21,
+          "reliability": 0.523
+        },
+        "ball_security": {
+          "R": 0.706,
+          "ovr": 75,
+          "reliability": 0.347
+        },
+        "pass_protection": {
+          "R": 0.022,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": 2.528,
+          "ovr": 98,
+          "reliability": 0.114
+        },
+        "receiving_release": {
+          "R": 2.663,
+          "ovr": 99,
+          "reliability": 0.38
+        },
+        "receiving_hands": {
+          "R": 0.214,
+          "ovr": 58,
+          "reliability": 0.257
+        },
+        "receiving_contested_catch": {
+          "R": 0.242,
+          "ovr": 59,
+          "reliability": 0.333
+        },
+        "receiving_deep_threat": {
+          "R": -0.512,
+          "ovr": 30,
+          "reliability": 0.382
+        },
+        "receiving_yac": {
+          "R": -1.658,
+          "ovr": 5,
+          "reliability": 0.439
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.25,
+        "acceleration_yps2": 15.78,
+        "speed_source": "combine",
+        "agility": {
+          "R": 2.754,
+          "ovr": 99,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.383,
+          "ovr": 64,
+          "reliability": 1.0
+        },
+        "mass_kg": 99.8,
+        "height_in": 70.0,
+        "standing_reach_in": 93.1,
+        "max_catch_height_in": 129.1,
+        "catch_radius_yd": 1.36
+      }
+    },
+    {
+      "gsis_id": "00-0031595",
+      "pfr_id": "BurtMi00",
+      "name": "Michael Burton",
+      "team": "DEN",
+      "position": "FB",
+      "games_started": 3,
+      "samples": {
+        "carries": 8,
+        "touches": 11,
+        "routes": 72,
+        "targets": 3
+      },
+      "ratings": {
+        "vision": {
+          "R": -0.221,
+          "ovr": 41,
+          "reliability": 0.02
+        },
+        "elusiveness": {
+          "R": -0.532,
+          "ovr": 29,
+          "reliability": 0.06
+        },
+        "power": {
+          "R": -0.346,
+          "ovr": 36,
+          "reliability": 0.226
+        },
+        "ball_security": {
+          "R": -0.02,
+          "ovr": 49,
+          "reliability": 0.022
+        },
+        "pass_protection": {
+          "R": 0.327,
+          "ovr": 62,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -1.0,
+          "ovr": 16,
+          "reliability": 0.047
+        },
+        "receiving_release": {
+          "R": -0.555,
+          "ovr": 29,
+          "reliability": 0.333
+        },
+        "receiving_hands": {
+          "R": 0.261,
+          "ovr": 60,
+          "reliability": 0.02
+        },
+        "receiving_contested_catch": {
+          "R": -0.118,
+          "ovr": 45,
+          "reliability": 0.3
+        },
+        "receiving_deep_threat": {
+          "R": -1.609,
+          "ovr": 5,
+          "reliability": 0.378
+        },
+        "receiving_yac": {
+          "R": -0.469,
+          "ovr": 32,
+          "reliability": 0.048
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.64,
+        "acceleration_yps2": 14.83,
+        "speed_source": "combine",
+        "agility": {
+          "R": -1.019,
+          "ovr": 15,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 1.654,
+          "ovr": 94,
+          "reliability": 1.0
+        },
+        "mass_kg": 108.9,
+        "height_in": 72.0,
+        "standing_reach_in": 95.8,
+        "max_catch_height_in": 128.8,
+        "catch_radius_yd": 1.38
+      }
+    },
+    {
+      "gsis_id": "00-0033526",
+      "pfr_id": "PeriSa00",
+      "name": "Samaje Perine",
+      "team": "DEN",
+      "position": "RB",
+      "games_started": 1,
+      "samples": {
+        "carries": 53,
+        "touches": 103,
+        "routes": 273,
+        "targets": 56
+      },
+      "ratings": {
+        "vision": {
+          "R": 0.091,
+          "ovr": 53,
+          "reliability": 0.104
+        },
+        "elusiveness": {
+          "R": 0.951,
+          "ovr": 82,
+          "reliability": 0.395
+        },
+        "power": {
+          "R": 0.991,
+          "ovr": 83,
+          "reliability": 0.34
+        },
+        "ball_security": {
+          "R": -2.361,
+          "ovr": 1,
+          "reliability": 0.171
+        },
+        "pass_protection": {
+          "R": 0.327,
+          "ovr": 62,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": 1.314,
+          "ovr": 90,
+          "reliability": 0.134
+        },
+        "receiving_release": {
+          "R": 1.854,
+          "ovr": 96,
+          "reliability": 0.394
+        },
+        "receiving_hands": {
+          "R": 1.652,
+          "ovr": 94,
+          "reliability": 0.254
+        },
+        "receiving_contested_catch": {
+          "R": -0.405,
+          "ovr": 34,
+          "reliability": 0.3
+        },
+        "receiving_deep_threat": {
+          "R": -1.108,
+          "ovr": 13,
+          "reliability": 0.384
+        },
+        "receiving_yac": {
+          "R": 1.416,
+          "ovr": 91,
+          "reliability": 0.455
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.0,
+        "acceleration_yps2": 15.38,
+        "speed_source": "combine",
+        "agility": {
+          "R": -1.659,
+          "ovr": 5,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 2.311,
+          "ovr": 98,
+          "reliability": 1.0
+        },
+        "mass_kg": 108.9,
+        "height_in": 70.0,
+        "standing_reach_in": 93.1,
+        "max_catch_height_in": 126.1,
+        "catch_radius_yd": 1.36
+      }
+    },
+    {
+      "gsis_id": "00-0035685",
+      "pfr_id": "MontDa01",
+      "name": "David Montgomery",
+      "team": "DET",
+      "position": "RB",
+      "games_started": 14,
+      "samples": {
+        "carries": 220,
+        "touches": 236,
+        "routes": 211,
+        "targets": 24
+      },
+      "ratings": {
+        "vision": {
+          "R": 1.073,
+          "ovr": 85,
+          "reliability": 0.59
+        },
+        "elusiveness": {
+          "R": 0.227,
+          "ovr": 58,
+          "reliability": 0.445
+        },
+        "power": {
+          "R": 1.365,
+          "ovr": 90,
+          "reliability": 0.526
+        },
+        "ball_security": {
+          "R": -0.281,
+          "ovr": 39,
+          "reliability": 0.321
+        },
+        "pass_protection": {
+          "R": 0.052,
+          "ovr": 52,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -0.792,
+          "ovr": 21,
+          "reliability": 0.112
+        },
+        "receiving_release": {
+          "R": -0.747,
+          "ovr": 23,
+          "reliability": 0.379
+        },
+        "receiving_hands": {
+          "R": -0.657,
+          "ovr": 25,
+          "reliability": 0.112
+        },
+        "receiving_contested_catch": {
+          "R": -2.187,
+          "ovr": 1,
+          "reliability": 0.333
+        },
+        "receiving_deep_threat": {
+          "R": -0.931,
+          "ovr": 17,
+          "reliability": 0.382
+        },
+        "receiving_yac": {
+          "R": 0.343,
+          "ovr": 63,
+          "reliability": 0.211
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.05,
+        "acceleration_yps2": 15.46,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.45,
+          "ovr": 32,
+          "reliability": 1.0
+        },
+        "mass_kg": 100.7,
+        "height_in": 71.0,
+        "standing_reach_in": 94.4,
+        "max_catch_height_in": 122.9,
+        "catch_radius_yd": 1.37
+      }
+    },
+    {
+      "gsis_id": "00-0039139",
+      "pfr_id": "GibbJa01",
+      "name": "Jahmyr Gibbs",
+      "team": "DET",
+      "position": "RB",
+      "games_started": 4,
+      "samples": {
+        "carries": 182,
+        "touches": 234,
+        "routes": 365,
+        "targets": 72
+      },
+      "ratings": {
+        "vision": {
+          "R": 0.154,
+          "ovr": 56,
+          "reliability": 0.513
+        },
+        "elusiveness": {
+          "R": 0.785,
+          "ovr": 78,
+          "reliability": 0.518
+        },
+        "power": {
+          "R": 1.288,
+          "ovr": 89,
+          "reliability": 0.5
+        },
+        "ball_security": {
+          "R": -0.294,
+          "ovr": 38,
+          "reliability": 0.319
+        },
+        "pass_protection": {
+          "R": -0.284,
+          "ovr": 38,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": 1.363,
+          "ovr": 90,
+          "reliability": 0.161
+        },
+        "receiving_release": {
+          "R": 0.997,
+          "ovr": 83,
+          "reliability": 0.413
+        },
+        "receiving_hands": {
+          "R": -3.051,
+          "ovr": 0,
+          "reliability": 0.282
+        },
+        "receiving_contested_catch": {
+          "R": -0.89,
+          "ovr": 18,
+          "reliability": 0.349
+        },
+        "receiving_deep_threat": {
+          "R": 0.397,
+          "ovr": 65,
+          "reliability": 0.388
+        },
+        "receiving_yac": {
+          "R": -1.049,
+          "ovr": 15,
+          "reliability": 0.464
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.78,
+        "acceleration_yps2": 16.58,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.814,
+          "ovr": 21,
+          "reliability": 0.6
+        },
+        "mass_kg": 90.7,
+        "height_in": 69.0,
+        "standing_reach_in": 91.8,
+        "max_catch_height_in": 125.3,
+        "catch_radius_yd": 1.34
+      }
+    },
+    {
+      "gsis_id": "00-0036265",
+      "pfr_id": "DillAJ00",
+      "name": "AJ Dillon",
+      "team": "GB",
+      "position": "RB",
+      "games_started": 6,
+      "samples": {
+        "carries": 178,
+        "touches": 200,
+        "routes": 273,
+        "targets": 28
+      },
+      "ratings": {
+        "vision": {
+          "R": -1.124,
+          "ovr": 13,
+          "reliability": 0.501
+        },
+        "elusiveness": {
+          "R": 0.244,
+          "ovr": 59,
+          "reliability": 0.437
+        },
+        "power": {
+          "R": -0.051,
+          "ovr": 47,
+          "reliability": 0.5
+        },
+        "ball_security": {
+          "R": 1.216,
+          "ovr": 88,
+          "reliability": 0.286
+        },
+        "pass_protection": {
+          "R": 0.48,
+          "ovr": 68,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -1.205,
+          "ovr": 11,
+          "reliability": 0.134
+        },
+        "receiving_release": {
+          "R": -0.541,
+          "ovr": 29,
+          "reliability": 0.394
+        },
+        "receiving_hands": {
+          "R": 0.381,
+          "ovr": 64,
+          "reliability": 0.128
+        },
+        "receiving_contested_catch": {
+          "R": 0.37,
+          "ovr": 64,
+          "reliability": 0.317
+        },
+        "receiving_deep_threat": {
+          "R": -0.47,
+          "ovr": 32,
+          "reliability": 0.384
+        },
+        "receiving_yac": {
+          "R": 2.216,
+          "ovr": 98,
+          "reliability": 0.268
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.31,
+        "acceleration_yps2": 15.86,
+        "speed_source": "combine",
+        "agility": {
+          "R": -0.555,
+          "ovr": 29,
+          "reliability": 0.5
+        },
+        "strength": {
+          "R": 1.829,
+          "ovr": 96,
+          "reliability": 1.0
+        },
+        "mass_kg": 113.4,
+        "height_in": 72.0,
+        "standing_reach_in": 95.8,
+        "max_catch_height_in": 136.8,
+        "catch_radius_yd": 1.38
+      }
+    },
+    {
+      "gsis_id": "00-0033293",
+      "pfr_id": "JoneAa00",
+      "name": "Aaron Jones",
+      "team": "GB",
+      "position": "RB",
+      "games_started": 11,
+      "samples": {
+        "carries": 142,
+        "touches": 172,
+        "routes": 185,
+        "targets": 43
+      },
+      "ratings": {
+        "vision": {
+          "R": 0.537,
+          "ovr": 70,
+          "reliability": 0.447
+        },
+        "elusiveness": {
+          "R": 0.99,
+          "ovr": 83,
+          "reliability": 0.433
+        },
+        "power": {
+          "R": 1.348,
+          "ovr": 90,
+          "reliability": 0.462
+        },
+        "ball_security": {
+          "R": -0.742,
+          "ovr": 23,
+          "reliability": 0.256
+        },
+        "pass_protection": {
+          "R": -0.161,
+          "ovr": 43,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": 1.489,
+          "ovr": 92,
+          "reliability": 0.102
+        },
+        "receiving_release": {
+          "R": 1.309,
+          "ovr": 90,
+          "reliability": 0.371
+        },
+        "receiving_hands": {
+          "R": -0.665,
+          "ovr": 25,
+          "reliability": 0.185
+        },
+        "receiving_contested_catch": {
+          "R": 0.511,
+          "ovr": 69,
+          "reliability": 0.364
+        },
+        "receiving_deep_threat": {
+          "R": -0.687,
+          "ovr": 24,
+          "reliability": 0.381
+        },
+        "receiving_yac": {
+          "R": 0.911,
+          "ovr": 81,
+          "reliability": 0.333
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.15,
+        "acceleration_yps2": 15.62,
+        "speed_source": "combine",
+        "agility": {
+          "R": 2.544,
+          "ovr": 98,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.932,
+          "ovr": 17,
+          "reliability": 1.0
+        },
+        "mass_kg": 94.3,
+        "height_in": 69.0,
+        "standing_reach_in": 91.8,
+        "max_catch_height_in": 129.3,
+        "catch_radius_yd": 1.34
+      }
+    },
+    {
+      "gsis_id": "00-0034959",
+      "pfr_id": null,
+      "name": "Andrew Beck",
+      "team": "HOU",
+      "position": "FB",
+      "games_started": 12,
+      "samples": {
+        "carries": 5,
+        "touches": 16,
+        "routes": 130,
+        "targets": 14
+      },
+      "ratings": {
+        "vision": {
+          "R": -0.226,
+          "ovr": 41,
+          "reliability": 0.013
+        },
+        "elusiveness": {
+          "R": -0.448,
+          "ovr": 32,
+          "reliability": 0.104
+        },
+        "power": {
+          "R": 0.204,
+          "ovr": 58,
+          "reliability": 0.22
+        },
+        "ball_security": {
+          "R": -1.16,
+          "ovr": 12,
+          "reliability": 0.031
+        },
+        "pass_protection": {
+          "R": 0.556,
+          "ovr": 70,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -0.659,
+          "ovr": 25,
+          "reliability": 0.078
+        },
+        "receiving_release": {
+          "R": 0.141,
+          "ovr": 55,
+          "reliability": 0.354
+        },
+        "receiving_hands": {
+          "R": 0.757,
+          "ovr": 77,
+          "reliability": 0.074
+        },
+        "receiving_contested_catch": {
+          "R": 2.263,
+          "ovr": 98,
+          "reliability": 0.183
+        },
+        "receiving_deep_threat": {
+          "R": -0.338,
+          "ovr": 36,
+          "reliability": 0.005
+        },
+        "receiving_yac": {
+          "R": -0.747,
+          "ovr": 23,
+          "reliability": 0.155
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.29,
+        "acceleration_yps2": 15.83,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 1.597,
+          "ovr": 94,
+          "reliability": 0.6
+        },
+        "mass_kg": 115.7,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 134.4,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0037258",
+      "pfr_id": "PierDa01",
+      "name": "Dameon Pierce",
+      "team": "HOU",
+      "position": "RB",
+      "games_started": 7,
+      "samples": {
+        "carries": 145,
+        "touches": 158,
+        "routes": 133,
+        "targets": 17
+      },
+      "ratings": {
+        "vision": {
+          "R": -2.106,
+          "ovr": 2,
+          "reliability": 0.468
+        },
+        "elusiveness": {
+          "R": 0.145,
+          "ovr": 55,
+          "reliability": 0.38
+        },
+        "power": {
+          "R": -1.348,
+          "ovr": 9,
+          "reliability": 0.457
+        },
+        "ball_security": {
+          "R": 1.002,
+          "ovr": 83,
+          "reliability": 0.24
+        },
+        "pass_protection": {
+          "R": -0.055,
+          "ovr": 47,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -0.378,
+          "ovr": 35,
+          "reliability": 0.079
+        },
+        "receiving_release": {
+          "R": -0.475,
+          "ovr": 31,
+          "reliability": 0.355
+        },
+        "receiving_hands": {
+          "R": -0.896,
+          "ovr": 18,
+          "reliability": 0.091
+        },
+        "receiving_contested_catch": {
+          "R": 0.86,
+          "ovr": 80,
+          "reliability": 0.349
+        },
+        "receiving_deep_threat": {
+          "R": -0.628,
+          "ovr": 26,
+          "reliability": 0.38
+        },
+        "receiving_yac": {
+          "R": -0.22,
+          "ovr": 41,
+          "reliability": 0.178
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.15,
+        "acceleration_yps2": 15.62,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.032,
+          "ovr": 51,
+          "reliability": 1.0
+        },
+        "mass_kg": 97.5,
+        "height_in": 70.0,
+        "standing_reach_in": 93.1,
+        "max_catch_height_in": 127.6,
+        "catch_radius_yd": 1.36
+      }
+    },
+    {
+      "gsis_id": "00-0035250",
+      "pfr_id": "SingDe00",
+      "name": "Devin Singletary",
+      "team": "HOU",
+      "position": "RB",
+      "games_started": 10,
+      "samples": {
+        "carries": 216,
+        "touches": 246,
+        "routes": 356,
+        "targets": 38
+      },
+      "ratings": {
+        "vision": {
+          "R": -0.046,
+          "ovr": 48,
+          "reliability": 0.551
+        },
+        "elusiveness": {
+          "R": -1.248,
+          "ovr": 11,
+          "reliability": 0.483
+        },
+        "power": {
+          "R": -0.884,
+          "ovr": 19,
+          "reliability": 0.51
+        },
+        "ball_security": {
+          "R": 0.603,
+          "ovr": 72,
+          "reliability": 0.33
+        },
+        "pass_protection": {
+          "R": -0.238,
+          "ovr": 40,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -1.29,
+          "ovr": 10,
+          "reliability": 0.159
+        },
+        "receiving_release": {
+          "R": -1.695,
+          "ovr": 4,
+          "reliability": 0.411
+        },
+        "receiving_hands": {
+          "R": 0.046,
+          "ovr": 51,
+          "reliability": 0.176
+        },
+        "receiving_contested_catch": {
+          "R": -0.331,
+          "ovr": 37,
+          "reliability": 0.333
+        },
+        "receiving_deep_threat": {
+          "R": -1.257,
+          "ovr": 10,
+          "reliability": 0.387
+        },
+        "receiving_yac": {
+          "R": -0.821,
+          "ovr": 20,
+          "reliability": 0.333
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.97,
+        "acceleration_yps2": 15.34,
+        "speed_source": "combine",
+        "agility": {
+          "R": -2.299,
+          "ovr": 1,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -1.283,
+          "ovr": 10,
+          "reliability": 1.0
+        },
+        "mass_kg": 92.1,
+        "height_in": 67.0,
+        "standing_reach_in": 89.1,
+        "max_catch_height_in": 124.1,
+        "catch_radius_yd": 1.32
+      }
+    },
+    {
+      "gsis_id": "00-0036223",
+      "pfr_id": "TaylJo02",
+      "name": "Jonathan Taylor",
+      "team": "IND",
+      "position": "RB",
+      "games_started": 7,
+      "samples": {
+        "carries": 169,
+        "touches": 188,
+        "routes": 200,
+        "targets": 23
+      },
+      "ratings": {
+        "vision": {
+          "R": 0.229,
+          "ovr": 58,
+          "reliability": 0.517
+        },
+        "elusiveness": {
+          "R": 1.025,
+          "ovr": 84,
+          "reliability": 0.421
+        },
+        "power": {
+          "R": 1.901,
+          "ovr": 96,
+          "reliability": 0.494
+        },
+        "ball_security": {
+          "R": 0.269,
+          "ovr": 60,
+          "reliability": 0.273
+        },
+        "pass_protection": {
+          "R": 0.037,
+          "ovr": 51,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -0.741,
+          "ovr": 23,
+          "reliability": 0.108
+        },
+        "receiving_release": {
+          "R": -0.715,
+          "ovr": 23,
+          "reliability": 0.376
+        },
+        "receiving_hands": {
+          "R": -0.542,
+          "ovr": 29,
+          "reliability": 0.123
+        },
+        "receiving_contested_catch": {
+          "R": 0.242,
+          "ovr": 59,
+          "reliability": 0.333
+        },
+        "receiving_deep_threat": {
+          "R": 0.412,
+          "ovr": 65,
+          "reliability": 0.382
+        },
+        "receiving_yac": {
+          "R": 0.959,
+          "ovr": 82,
+          "reliability": 0.241
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.69,
+        "acceleration_yps2": 16.45,
+        "speed_source": "combine",
+        "agility": {
+          "R": 1.056,
+          "ovr": 85,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.231,
+          "ovr": 40,
+          "reliability": 1.0
+        },
+        "mass_kg": 100.2,
+        "height_in": 70.0,
+        "standing_reach_in": 93.1,
+        "max_catch_height_in": 129.1,
+        "catch_radius_yd": 1.36
+      }
+    },
+    {
+      "gsis_id": "00-0037120",
+      "pfr_id": null,
+      "name": "Tyler Goodson",
+      "team": "IND",
+      "position": "RB",
+      "games_started": 1,
+      "samples": {
+        "carries": 13,
+        "touches": 19,
+        "routes": 33,
+        "targets": 9
+      },
+      "ratings": {
+        "vision": {
+          "R": 0.302,
+          "ovr": 61,
+          "reliability": 0.073
+        },
+        "elusiveness": {
+          "R": -0.618,
+          "ovr": 27,
+          "reliability": 0.101
+        },
+        "power": {
+          "R": -0.119,
+          "ovr": 45,
+          "reliability": 0.24
+        },
+        "ball_security": {
+          "R": 0.051,
+          "ovr": 51,
+          "reliability": 0.037
+        },
+        "pass_protection": {
+          "R": -0.299,
+          "ovr": 38,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": 0.442,
+          "ovr": 66,
+          "reliability": 0.023
+        },
+        "receiving_release": {
+          "R": 0.015,
+          "ovr": 50,
+          "reliability": 0.316
+        },
+        "receiving_hands": {
+          "R": -0.461,
+          "ovr": 32,
+          "reliability": 0.045
+        },
+        "receiving_contested_catch": {
+          "R": -0.047,
+          "ovr": 48,
+          "reliability": 0.3
+        },
+        "receiving_deep_threat": {
+          "R": 0.437,
+          "ovr": 66,
+          "reliability": 0.376
+        },
+        "receiving_yac": {
+          "R": -0.312,
+          "ovr": 37,
+          "reliability": 0.091
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.61,
+        "acceleration_yps2": 16.32,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.858,
+          "ovr": 19,
+          "reliability": 0.6
+        },
+        "mass_kg": 90.3,
+        "height_in": 69.0,
+        "standing_reach_in": 91.8,
+        "max_catch_height_in": 128.3,
+        "catch_radius_yd": 1.34
+      }
+    },
+    {
+      "gsis_id": "00-0036251",
+      "pfr_id": "MossZa00",
+      "name": "Zack Moss",
+      "team": "IND",
+      "position": "RB",
+      "games_started": 8,
+      "samples": {
+        "carries": 183,
+        "touches": 210,
+        "routes": 307,
+        "targets": 39
+      },
+      "ratings": {
+        "vision": {
+          "R": 0.996,
+          "ovr": 83,
+          "reliability": 0.52
+        },
+        "elusiveness": {
+          "R": -1.671,
+          "ovr": 5,
+          "reliability": 0.455
+        },
+        "power": {
+          "R": -0.452,
+          "ovr": 32,
+          "reliability": 0.505
+        },
+        "ball_security": {
+          "R": 1.263,
+          "ovr": 89,
+          "reliability": 0.296
+        },
+        "pass_protection": {
+          "R": -0.055,
+          "ovr": 47,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -0.646,
+          "ovr": 26,
+          "reliability": 0.145
+        },
+        "receiving_release": {
+          "R": -0.753,
+          "ovr": 22,
+          "reliability": 0.402
+        },
+        "receiving_hands": {
+          "R": -1.417,
+          "ovr": 8,
+          "reliability": 0.189
+        },
+        "receiving_contested_catch": {
+          "R": -0.548,
+          "ovr": 29,
+          "reliability": 0.3
+        },
+        "receiving_deep_threat": {
+          "R": -1.148,
+          "ovr": 12,
+          "reliability": 0.386
+        },
+        "receiving_yac": {
+          "R": -0.427,
+          "ovr": 33,
+          "reliability": 0.31
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.0,
+        "acceleration_yps2": 15.38,
+        "speed_source": "combine",
+        "agility": {
+          "R": -0.701,
+          "ovr": 24,
+          "reliability": 0.5
+        },
+        "strength": {
+          "R": -0.231,
+          "ovr": 40,
+          "reliability": 1.0
+        },
+        "mass_kg": 97.5,
+        "height_in": 69.0,
+        "standing_reach_in": 91.8,
+        "max_catch_height_in": 124.8,
+        "catch_radius_yd": 1.34
+      }
+    },
+    {
+      "gsis_id": "00-0036973",
+      "pfr_id": "EtieTr00",
+      "name": "Travis Etienne",
+      "team": "JAX",
+      "position": "RB",
+      "games_started": 17,
+      "samples": {
+        "carries": 269,
+        "touches": 327,
+        "routes": 516,
+        "targets": 73
+      },
+      "ratings": {
+        "vision": {
+          "R": -1.376,
+          "ovr": 8,
+          "reliability": 0.633
+        },
+        "elusiveness": {
+          "R": 2.558,
+          "ovr": 98,
+          "reliability": 0.569
+        },
+        "power": {
+          "R": -2.254,
+          "ovr": 1,
+          "reliability": 0.549
+        },
+        "ball_security": {
+          "R": 1.729,
+          "ovr": 95,
+          "reliability": 0.395
+        },
+        "pass_protection": {
+          "R": -0.284,
+          "ovr": 38,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -0.325,
+          "ovr": 37,
+          "reliability": 0.196
+        },
+        "receiving_release": {
+          "R": -0.76,
+          "ovr": 22,
+          "reliability": 0.437
+        },
+        "receiving_hands": {
+          "R": 0.021,
+          "ovr": 50,
+          "reliability": 0.299
+        },
+        "receiving_contested_catch": {
+          "R": -0.526,
+          "ovr": 30,
+          "reliability": 0.378
+        },
+        "receiving_deep_threat": {
+          "R": 2.278,
+          "ovr": 98,
+          "reliability": 0.393
+        },
+        "receiving_yac": {
+          "R": 1.35,
+          "ovr": 90,
+          "reliability": 0.492
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.52,
+        "acceleration_yps2": 16.19,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -1.02,
+          "ovr": 15,
+          "reliability": 1.0
+        },
+        "mass_kg": 90.7,
+        "height_in": 70.0,
+        "standing_reach_in": 93.1,
+        "max_catch_height_in": 126.6,
+        "catch_radius_yd": 1.36
+      }
+    },
+    {
+      "gsis_id": "00-0036360",
+      "pfr_id": "EdwaCl00",
+      "name": "Clyde Edwards-Helaire",
+      "team": "KC",
+      "position": "RB",
+      "games_started": 3,
+      "samples": {
+        "carries": 70,
+        "touches": 87,
+        "routes": 145,
+        "targets": 22
+      },
+      "ratings": {
+        "vision": {
+          "R": -1.084,
+          "ovr": 14,
+          "reliability": 0.251
+        },
+        "elusiveness": {
+          "R": 1.675,
+          "ovr": 94,
+          "reliability": 0.302
+        },
+        "power": {
+          "R": -1.062,
+          "ovr": 14,
+          "reliability": 0.367
+        },
+        "ball_security": {
+          "R": 0.573,
+          "ovr": 71,
+          "reliability": 0.148
+        },
+        "pass_protection": {
+          "R": -0.146,
+          "ovr": 44,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -0.029,
+          "ovr": 48,
+          "reliability": 0.085
+        },
+        "receiving_release": {
+          "R": -0.248,
+          "ovr": 40,
+          "reliability": 0.359
+        },
+        "receiving_hands": {
+          "R": 0.117,
+          "ovr": 54,
+          "reliability": 0.102
+        },
+        "receiving_contested_catch": {
+          "R": -0.56,
+          "ovr": 28,
+          "reliability": 0.317
+        },
+        "receiving_deep_threat": {
+          "R": -0.695,
+          "ovr": 24,
+          "reliability": 0.38
+        },
+        "receiving_yac": {
+          "R": 2.58,
+          "ovr": 99,
+          "reliability": 0.221
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.13,
+        "acceleration_yps2": 15.58,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -1.02,
+          "ovr": 15,
+          "reliability": 1.0
+        },
+        "mass_kg": 94.8,
+        "height_in": 67.0,
+        "standing_reach_in": 89.1,
+        "max_catch_height_in": 128.6,
+        "catch_radius_yd": 1.32
+      }
+    },
+    {
+      "gsis_id": "00-0037197",
+      "pfr_id": "PachIs00",
+      "name": "Isiah Pacheco",
+      "team": "KC",
+      "position": "RB",
+      "games_started": 13,
+      "samples": {
+        "carries": 206,
+        "touches": 250,
+        "routes": 324,
+        "targets": 49
+      },
+      "ratings": {
+        "vision": {
+          "R": 0.702,
+          "ovr": 75,
+          "reliability": 0.566
+        },
+        "elusiveness": {
+          "R": -0.317,
+          "ovr": 37,
+          "reliability": 0.513
+        },
+        "power": {
+          "R": 0.802,
+          "ovr": 78,
+          "reliability": 0.514
+        },
+        "ball_security": {
+          "R": 0.624,
+          "ovr": 73,
+          "reliability": 0.333
+        },
+        "pass_protection": {
+          "R": -0.055,
+          "ovr": 47,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -0.001,
+          "ovr": 49,
+          "reliability": 0.15
+        },
+        "receiving_release": {
+          "R": -0.082,
+          "ovr": 46,
+          "reliability": 0.405
+        },
+        "receiving_hands": {
+          "R": 2.184,
+          "ovr": 98,
+          "reliability": 0.231
+        },
+        "receiving_contested_catch": {
+          "R": 0.645,
+          "ovr": 73,
+          "reliability": 0.349
+        },
+        "receiving_deep_threat": {
+          "R": 0.385,
+          "ovr": 64,
+          "reliability": 0.386
+        },
+        "receiving_yac": {
+          "R": -0.746,
+          "ovr": 23,
+          "reliability": 0.423
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.75,
+        "acceleration_yps2": 16.54,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.157,
+          "ovr": 43,
+          "reliability": 0.6
+        },
+        "mass_kg": 97.5,
+        "height_in": 70.0,
+        "standing_reach_in": 93.1,
+        "max_catch_height_in": 126.1,
+        "catch_radius_yd": 1.36
+      }
+    },
+    {
+      "gsis_id": "00-0037299",
+      "pfr_id": "IngrKe01",
+      "name": "Keaontay Ingram",
+      "team": "KC",
+      "position": "RB",
+      "games_started": 1,
+      "samples": {
+        "carries": 35,
+        "touches": 39,
+        "routes": 65,
+        "targets": 4
+      },
+      "ratings": {
+        "vision": {
+          "R": -0.885,
+          "ovr": 19,
+          "reliability": 0.113
+        },
+        "elusiveness": {
+          "R": -0.053,
+          "ovr": 47,
+          "reliability": 0.16
+        },
+        "power": {
+          "R": -0.945,
+          "ovr": 17,
+          "reliability": 0.297
+        },
+        "ball_security": {
+          "R": 0.218,
+          "ovr": 58,
+          "reliability": 0.072
+        },
+        "pass_protection": {
+          "R": -0.055,
+          "ovr": 47,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -0.765,
+          "ovr": 22,
+          "reliability": 0.043
+        },
+        "receiving_release": {
+          "R": -0.877,
+          "ovr": 19,
+          "reliability": 0.33
+        },
+        "receiving_hands": {
+          "R": 0.319,
+          "ovr": 62,
+          "reliability": 0.026
+        },
+        "receiving_contested_catch": {
+          "R": 0.096,
+          "ovr": 53,
+          "reliability": 0.3
+        },
+        "receiving_deep_threat": {
+          "R": -0.223,
+          "ovr": 41,
+          "reliability": 0.377
+        },
+        "receiving_yac": {
+          "R": -0.242,
+          "ovr": 40,
+          "reliability": 0.062
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.31,
+        "acceleration_yps2": 15.86,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.157,
+          "ovr": 43,
+          "reliability": 0.6
+        },
+        "mass_kg": 97.5,
+        "height_in": 72.0,
+        "standing_reach_in": 95.8,
+        "max_catch_height_in": 130.3,
+        "catch_radius_yd": 1.38
+      }
+    },
+    {
+      "gsis_id": "00-0036269",
+      "pfr_id": "PeriLa00",
+      "name": "La'Mical Perine",
+      "team": "KC",
+      "position": "RB",
+      "games_started": 1,
+      "samples": {
+        "carries": 22,
+        "touches": 25,
+        "routes": 36,
+        "targets": 5
+      },
+      "ratings": {
+        "vision": {
+          "R": -0.32,
+          "ovr": 37,
+          "reliability": 0.122
+        },
+        "elusiveness": {
+          "R": -0.212,
+          "ovr": 41,
+          "reliability": 0.113
+        },
+        "power": {
+          "R": 0.21,
+          "ovr": 58,
+          "reliability": 0.266
+        },
+        "ball_security": {
+          "R": 0.102,
+          "ovr": 54,
+          "reliability": 0.048
+        },
+        "pass_protection": {
+          "R": 0.022,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -0.126,
+          "ovr": 45,
+          "reliability": 0.025
+        },
+        "receiving_release": {
+          "R": -0.098,
+          "ovr": 46,
+          "reliability": 0.318
+        },
+        "receiving_hands": {
+          "R": 0.261,
+          "ovr": 60,
+          "reliability": 0.02
+        },
+        "receiving_contested_catch": {
+          "R": 0.025,
+          "ovr": 50,
+          "reliability": 0.3
+        },
+        "receiving_deep_threat": {
+          "R": -0.67,
+          "ovr": 25,
+          "reliability": 0.376
+        },
+        "receiving_yac": {
+          "R": 0.144,
+          "ovr": 55,
+          "reliability": 0.048
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.07,
+        "acceleration_yps2": 15.5,
+        "speed_source": "combine",
+        "agility": {
+          "R": -0.322,
+          "ovr": 37,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.383,
+          "ovr": 64,
+          "reliability": 1.0
+        },
+        "mass_kg": 99.8,
+        "height_in": 71.0,
+        "standing_reach_in": 94.4,
+        "max_catch_height_in": 129.4,
+        "catch_radius_yd": 1.37
+      }
+    },
+    {
+      "gsis_id": "00-0035664",
+      "pfr_id": "HendDa00",
+      "name": "Darrell Henderson",
+      "team": "LA",
+      "position": "RB",
+      "games_started": 4,
+      "samples": {
+        "carries": 46,
+        "touches": 56,
+        "routes": 74,
+        "targets": 14
+      },
+      "ratings": {
+        "vision": {
+          "R": -1.872,
+          "ovr": 3,
+          "reliability": 0.22
+        },
+        "elusiveness": {
+          "R": -0.415,
+          "ovr": 34,
+          "reliability": 0.222
+        },
+        "power": {
+          "R": -0.418,
+          "ovr": 33,
+          "reliability": 0.323
+        },
+        "ball_security": {
+          "R": 0.35,
+          "ovr": 63,
+          "reliability": 0.101
+        },
+        "pass_protection": {
+          "R": -0.284,
+          "ovr": 38,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": 0.278,
+          "ovr": 60,
+          "reliability": 0.048
+        },
+        "receiving_release": {
+          "R": -0.132,
+          "ovr": 44,
+          "reliability": 0.334
+        },
+        "receiving_hands": {
+          "R": 0.704,
+          "ovr": 75,
+          "reliability": 0.068
+        },
+        "receiving_contested_catch": {
+          "R": -1.901,
+          "ovr": 3,
+          "reliability": 0.333
+        },
+        "receiving_deep_threat": {
+          "R": -0.012,
+          "ovr": 49,
+          "reliability": 0.378
+        },
+        "receiving_yac": {
+          "R": 0.759,
+          "ovr": 77,
+          "reliability": 0.143
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.41,
+        "acceleration_yps2": 16.02,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.494,
+          "ovr": 31,
+          "reliability": 1.0
+        },
+        "mass_kg": 90.7,
+        "height_in": 68.0,
+        "standing_reach_in": 90.4,
+        "max_catch_height_in": 123.9,
+        "catch_radius_yd": 1.33
+      }
+    },
+    {
+      "gsis_id": "00-0037840",
+      "pfr_id": "WillKy02",
+      "name": "Kyren Williams",
+      "team": "LA",
+      "position": "RB",
+      "games_started": 11,
+      "samples": {
+        "carries": 229,
+        "touches": 261,
+        "routes": 412,
+        "targets": 48
+      },
+      "ratings": {
+        "vision": {
+          "R": 2.017,
+          "ovr": 97,
+          "reliability": 0.604
+        },
+        "elusiveness": {
+          "R": 0.195,
+          "ovr": 57,
+          "reliability": 0.495
+        },
+        "power": {
+          "R": 0.428,
+          "ovr": 66,
+          "reliability": 0.534
+        },
+        "ball_security": {
+          "R": -0.925,
+          "ovr": 18,
+          "reliability": 0.343
+        },
+        "pass_protection": {
+          "R": -0.299,
+          "ovr": 38,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -1.088,
+          "ovr": 14,
+          "reliability": 0.173
+        },
+        "receiving_release": {
+          "R": -1.577,
+          "ovr": 6,
+          "reliability": 0.421
+        },
+        "receiving_hands": {
+          "R": -0.559,
+          "ovr": 29,
+          "reliability": 0.194
+        },
+        "receiving_contested_catch": {
+          "R": -0.276,
+          "ovr": 39,
+          "reliability": 0.364
+        },
+        "receiving_deep_threat": {
+          "R": -1.27,
+          "ovr": 10,
+          "reliability": 0.389
+        },
+        "receiving_yac": {
+          "R": -0.483,
+          "ovr": 31,
+          "reliability": 0.348
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.0,
+        "acceleration_yps2": 15.38,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.858,
+          "ovr": 19,
+          "reliability": 0.6
+        },
+        "mass_kg": 90.3,
+        "height_in": 69.0,
+        "standing_reach_in": 91.8,
+        "max_catch_height_in": 123.8,
+        "catch_radius_yd": 1.34
+      }
+    },
+    {
+      "gsis_id": "00-0037557",
+      "pfr_id": "RiveRo01",
+      "name": "Ronnie Rivers",
+      "team": "LA",
+      "position": "RB",
+      "games_started": 1,
+      "samples": {
+        "carries": 32,
+        "touches": 37,
+        "routes": 47,
+        "targets": 5
+      },
+      "ratings": {
+        "vision": {
+          "R": -0.15,
+          "ovr": 44,
+          "reliability": 0.118
+        },
+        "elusiveness": {
+          "R": -0.753,
+          "ovr": 22,
+          "reliability": 0.157
+        },
+        "power": {
+          "R": -0.484,
+          "ovr": 31,
+          "reliability": 0.29
+        },
+        "ball_security": {
+          "R": 0.202,
+          "ovr": 57,
+          "reliability": 0.069
+        },
+        "pass_protection": {
+          "R": -0.436,
+          "ovr": 33,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -0.328,
+          "ovr": 37,
+          "reliability": 0.032
+        },
+        "receiving_release": {
+          "R": -0.99,
+          "ovr": 16,
+          "reliability": 0.322
+        },
+        "receiving_hands": {
+          "R": 0.376,
+          "ovr": 64,
+          "reliability": 0.032
+        },
+        "receiving_contested_catch": {
+          "R": -0.047,
+          "ovr": 48,
+          "reliability": 0.3
+        },
+        "receiving_deep_threat": {
+          "R": -0.578,
+          "ovr": 28,
+          "reliability": 0.377
+        },
+        "receiving_yac": {
+          "R": -0.438,
+          "ovr": 33,
+          "reliability": 0.077
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.13,
+        "acceleration_yps2": 15.58,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -1.252,
+          "ovr": 10,
+          "reliability": 0.6
+        },
+        "mass_kg": 86.2,
+        "height_in": 69.0,
+        "standing_reach_in": 91.8,
+        "max_catch_height_in": 128.3,
+        "catch_radius_yd": 1.34
+      }
+    },
+    {
+      "gsis_id": "00-0033699",
+      "pfr_id": "EkelAu00",
+      "name": "Austin Ekeler",
+      "team": "LAC",
+      "position": "RB",
+      "games_started": 14,
+      "samples": {
+        "carries": 179,
+        "touches": 230,
+        "routes": 397,
+        "targets": 74
+      },
+      "ratings": {
+        "vision": {
+          "R": -0.902,
+          "ovr": 18,
+          "reliability": 0.54
+        },
+        "elusiveness": {
+          "R": 0.331,
+          "ovr": 62,
+          "reliability": 0.514
+        },
+        "power": {
+          "R": -2.404,
+          "ovr": 1,
+          "reliability": 0.506
+        },
+        "ball_security": {
+          "R": -2.832,
+          "ovr": 0,
+          "reliability": 0.315
+        },
+        "pass_protection": {
+          "R": -0.284,
+          "ovr": 38,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": 1.099,
+          "ovr": 86,
+          "reliability": 0.17
+        },
+        "receiving_release": {
+          "R": 0.722,
+          "ovr": 76,
+          "reliability": 0.419
+        },
+        "receiving_hands": {
+          "R": 0.43,
+          "ovr": 66,
+          "reliability": 0.275
+        },
+        "receiving_contested_catch": {
+          "R": -2.046,
+          "ovr": 2,
+          "reliability": 0.199
+        },
+        "receiving_deep_threat": {
+          "R": -0.653,
+          "ovr": 25,
+          "reliability": 0.014
+        },
+        "receiving_yac": {
+          "R": 1.437,
+          "ovr": 92,
+          "reliability": 0.459
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.29,
+        "acceleration_yps2": 15.83,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.814,
+          "ovr": 21,
+          "reliability": 0.6
+        },
+        "mass_kg": 90.7,
+        "height_in": 70.0,
+        "standing_reach_in": 93.1,
+        "max_catch_height_in": 127.7,
+        "catch_radius_yd": 1.36
+      }
+    },
+    {
+      "gsis_id": "00-0036370",
+      "pfr_id": "KellJo01",
+      "name": "Joshua Kelley",
+      "team": "LAC",
+      "position": "RB",
+      "games_started": 3,
+      "samples": {
+        "carries": 107,
+        "touches": 115,
+        "routes": 246,
+        "targets": 12
+      },
+      "ratings": {
+        "vision": {
+          "R": -0.794,
+          "ovr": 21,
+          "reliability": 0.332
+        },
+        "elusiveness": {
+          "R": -0.747,
+          "ovr": 23,
+          "reliability": 0.319
+        },
+        "power": {
+          "R": -0.38,
+          "ovr": 35,
+          "reliability": 0.422
+        },
+        "ball_security": {
+          "R": -0.239,
+          "ovr": 40,
+          "reliability": 0.187
+        },
+        "pass_protection": {
+          "R": 0.007,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -2.361,
+          "ovr": 1,
+          "reliability": 0.125
+        },
+        "receiving_release": {
+          "R": -2.447,
+          "ovr": 1,
+          "reliability": 0.388
+        },
+        "receiving_hands": {
+          "R": -0.221,
+          "ovr": 41,
+          "reliability": 0.068
+        },
+        "receiving_contested_catch": {
+          "R": -1.204,
+          "ovr": 11,
+          "reliability": 0.317
+        },
+        "receiving_deep_threat": {
+          "R": -0.217,
+          "ovr": 41,
+          "reliability": 0.383
+        },
+        "receiving_yac": {
+          "R": -0.689,
+          "ovr": 24,
+          "reliability": 0.118
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.41,
+        "acceleration_yps2": 16.02,
+        "speed_source": "combine",
+        "agility": {
+          "R": 1.011,
+          "ovr": 84,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.47,
+          "ovr": 67,
+          "reliability": 1.0
+        },
+        "mass_kg": 99.3,
+        "height_in": 71.0,
+        "standing_reach_in": 94.4,
+        "max_catch_height_in": 125.4,
+        "catch_radius_yd": 1.37
+      }
+    },
+    {
+      "gsis_id": "00-0035726",
+      "pfr_id": "JohnJa12",
+      "name": "Jakob Johnson",
+      "team": "LV",
+      "position": "FB",
+      "games_started": 5,
+      "samples": {
+        "carries": 0,
+        "touches": 1,
+        "routes": 65,
+        "targets": 2
+      },
+      "ratings": {
+        "vision": {
+          "R": -0.075,
+          "ovr": 47,
+          "reliability": 0.0
+        },
+        "elusiveness": {
+          "R": -0.014,
+          "ovr": 49,
+          "reliability": 0.008
+        },
+        "power": {
+          "R": 0.635,
+          "ovr": 73,
+          "reliability": 0.2
+        },
+        "ball_security": {
+          "R": -0.111,
+          "ovr": 45,
+          "reliability": 0.002
+        },
+        "pass_protection": {
+          "R": 0.556,
+          "ovr": 70,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -1.007,
+          "ovr": 16,
+          "reliability": 0.043
+        },
+        "receiving_release": {
+          "R": -0.221,
+          "ovr": 41,
+          "reliability": 0.33
+        },
+        "receiving_hands": {
+          "R": -0.778,
+          "ovr": 22,
+          "reliability": 0.013
+        },
+        "receiving_contested_catch": {
+          "R": 0.547,
+          "ovr": 70,
+          "reliability": 0.15
+        },
+        "receiving_deep_threat": {
+          "R": -0.261,
+          "ovr": 39,
+          "reliability": 0.002
+        },
+        "receiving_yac": {
+          "R": 0.034,
+          "ovr": 51,
+          "reliability": 0.016
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.29,
+        "acceleration_yps2": 15.83,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 1.597,
+          "ovr": 94,
+          "reliability": 0.6
+        },
+        "mass_kg": 115.7,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 134.4,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0035700",
+      "pfr_id": "JacoJo01",
+      "name": "Josh Jacobs",
+      "team": "LV",
+      "position": "RB",
+      "games_started": 13,
+      "samples": {
+        "carries": 233,
+        "touches": 270,
+        "routes": 314,
+        "targets": 54
+      },
+      "ratings": {
+        "vision": {
+          "R": -1.209,
+          "ovr": 11,
+          "reliability": 0.603
+        },
+        "elusiveness": {
+          "R": -0.813,
+          "ovr": 21,
+          "reliability": 0.51
+        },
+        "power": {
+          "R": -1.875,
+          "ovr": 3,
+          "reliability": 0.531
+        },
+        "ball_security": {
+          "R": -0.861,
+          "ovr": 19,
+          "reliability": 0.351
+        },
+        "pass_protection": {
+          "R": 0.022,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": 0.555,
+          "ovr": 70,
+          "reliability": 0.147
+        },
+        "receiving_release": {
+          "R": 0.61,
+          "ovr": 72,
+          "reliability": 0.403
+        },
+        "receiving_hands": {
+          "R": -1.637,
+          "ovr": 5,
+          "reliability": 0.231
+        },
+        "receiving_contested_catch": {
+          "R": -0.582,
+          "ovr": 28,
+          "reliability": 0.199
+        },
+        "receiving_deep_threat": {
+          "R": -0.556,
+          "ovr": 29,
+          "reliability": 0.011
+        },
+        "receiving_yac": {
+          "R": 0.042,
+          "ovr": 51,
+          "reliability": 0.381
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.29,
+        "acceleration_yps2": 15.83,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.063,
+          "ovr": 52,
+          "reliability": 0.6
+        },
+        "mass_kg": 99.8,
+        "height_in": 70.0,
+        "standing_reach_in": 93.1,
+        "max_catch_height_in": 127.7,
+        "catch_radius_yd": 1.36
+      }
+    },
+    {
+      "gsis_id": "00-0038040",
+      "pfr_id": "WhitZa01",
+      "name": "Zamir White",
+      "team": "LV",
+      "position": "RB",
+      "games_started": 4,
+      "samples": {
+        "carries": 104,
+        "touches": 119,
+        "routes": 109,
+        "targets": 19
+      },
+      "ratings": {
+        "vision": {
+          "R": 0.258,
+          "ovr": 60,
+          "reliability": 0.379
+        },
+        "elusiveness": {
+          "R": 0.035,
+          "ovr": 51,
+          "reliability": 0.343
+        },
+        "power": {
+          "R": 0.816,
+          "ovr": 78,
+          "reliability": 0.413
+        },
+        "ball_security": {
+          "R": -0.208,
+          "ovr": 41,
+          "reliability": 0.192
+        },
+        "pass_protection": {
+          "R": -0.055,
+          "ovr": 47,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": 0.237,
+          "ovr": 59,
+          "reliability": 0.067
+        },
+        "receiving_release": {
+          "R": 0.166,
+          "ovr": 56,
+          "reliability": 0.347
+        },
+        "receiving_hands": {
+          "R": 0.91,
+          "ovr": 81,
+          "reliability": 0.091
+        },
+        "receiving_contested_catch": {
+          "R": 1.669,
+          "ovr": 94,
+          "reliability": 0.333
+        },
+        "receiving_deep_threat": {
+          "R": 0.462,
+          "ovr": 67,
+          "reliability": 0.379
+        },
+        "receiving_yac": {
+          "R": -0.287,
+          "ovr": 38,
+          "reliability": 0.2
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.66,
+        "acceleration_yps2": 16.41,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.157,
+          "ovr": 43,
+          "reliability": 0.6
+        },
+        "mass_kg": 97.5,
+        "height_in": 72.0,
+        "standing_reach_in": 95.8,
+        "max_catch_height_in": 129.3,
+        "catch_radius_yd": 1.38
+      }
+    },
+    {
+      "gsis_id": "00-0035125",
+      "pfr_id": null,
+      "name": "Alec Ingold",
+      "team": "MIA",
+      "position": "FB",
+      "games_started": 13,
+      "samples": {
+        "carries": 2,
+        "touches": 15,
+        "routes": 170,
+        "targets": 16
+      },
+      "ratings": {
+        "vision": {
+          "R": -0.257,
+          "ovr": 39,
+          "reliability": 0.005
+        },
+        "elusiveness": {
+          "R": -0.353,
+          "ovr": 36,
+          "reliability": 0.106
+        },
+        "power": {
+          "R": -0.247,
+          "ovr": 40,
+          "reliability": 0.211
+        },
+        "ball_security": {
+          "R": 0.016,
+          "ovr": 50,
+          "reliability": 0.029
+        },
+        "pass_protection": {
+          "R": 0.358,
+          "ovr": 63,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -1.031,
+          "ovr": 15,
+          "reliability": 0.096
+        },
+        "receiving_release": {
+          "R": -0.541,
+          "ovr": 29,
+          "reliability": 0.367
+        },
+        "receiving_hands": {
+          "R": -0.049,
+          "ovr": 48,
+          "reliability": 0.085
+        },
+        "receiving_contested_catch": {
+          "R": 0.168,
+          "ovr": 56,
+          "reliability": 0.3
+        },
+        "receiving_deep_threat": {
+          "R": -2.155,
+          "ovr": 2,
+          "reliability": 0.381
+        },
+        "receiving_yac": {
+          "R": -0.179,
+          "ovr": 42,
+          "reliability": 0.178
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.43,
+        "acceleration_yps2": 14.51,
+        "speed_source": "combine",
+        "agility": {
+          "R": -1.689,
+          "ovr": 5,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.558,
+          "ovr": 70,
+          "reliability": 1.0
+        },
+        "mass_kg": 109.8,
+        "height_in": 73.0,
+        "standing_reach_in": 97.1,
+        "max_catch_height_in": 131.1,
+        "catch_radius_yd": 1.39
+      }
+    },
+    {
+      "gsis_id": "00-0039040",
+      "pfr_id": "AchaDe00",
+      "name": "De'Von Achane",
+      "team": "MIA",
+      "position": "RB",
+      "games_started": 4,
+      "samples": {
+        "carries": 103,
+        "touches": 130,
+        "routes": 172,
+        "targets": 37
+      },
+      "ratings": {
+        "vision": {
+          "R": 4.169,
+          "ovr": 99,
+          "reliability": 0.354
+        },
+        "elusiveness": {
+          "R": 1.643,
+          "ovr": 94,
+          "reliability": 0.385
+        },
+        "power": {
+          "R": 2.541,
+          "ovr": 98,
+          "reliability": 0.411
+        },
+        "ball_security": {
+          "R": -0.125,
+          "ovr": 45,
+          "reliability": 0.206
+        },
+        "pass_protection": {
+          "R": -0.513,
+          "ovr": 30,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": 1.099,
+          "ovr": 86,
+          "reliability": 0.097
+        },
+        "receiving_release": {
+          "R": 0.381,
+          "ovr": 64,
+          "reliability": 0.368
+        },
+        "receiving_hands": {
+          "R": 1.471,
+          "ovr": 92,
+          "reliability": 0.153
+        },
+        "receiving_contested_catch": {
+          "R": -0.962,
+          "ovr": 17,
+          "reliability": 0.349
+        },
+        "receiving_deep_threat": {
+          "R": 0.866,
+          "ovr": 80,
+          "reliability": 0.381
+        },
+        "receiving_yac": {
+          "R": 0.566,
+          "ovr": 71,
+          "reliability": 0.31
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.9,
+        "acceleration_yps2": 16.76,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -1.472,
+          "ovr": 7,
+          "reliability": 0.6
+        },
+        "mass_kg": 83.9,
+        "height_in": 69.0,
+        "standing_reach_in": 91.8,
+        "max_catch_height_in": 124.8,
+        "catch_radius_yd": 1.34
+      }
+    },
+    {
+      "gsis_id": "00-0031687",
+      "pfr_id": "MostRa00",
+      "name": "Raheem Mostert",
+      "team": "MIA",
+      "position": "RB",
+      "games_started": 15,
+      "samples": {
+        "carries": 209,
+        "touches": 234,
+        "routes": 287,
+        "targets": 32
+      },
+      "ratings": {
+        "vision": {
+          "R": 1.518,
+          "ovr": 93,
+          "reliability": 0.57
+        },
+        "elusiveness": {
+          "R": 0.408,
+          "ovr": 65,
+          "reliability": 0.466
+        },
+        "power": {
+          "R": 0.245,
+          "ovr": 59,
+          "reliability": 0.506
+        },
+        "ball_security": {
+          "R": -1.959,
+          "ovr": 2,
+          "reliability": 0.319
+        },
+        "pass_protection": {
+          "R": -0.329,
+          "ovr": 37,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -1.016,
+          "ovr": 15,
+          "reliability": 0.139
+        },
+        "receiving_release": {
+          "R": -1.547,
+          "ovr": 6,
+          "reliability": 0.397
+        },
+        "receiving_hands": {
+          "R": 0.581,
+          "ovr": 71,
+          "reliability": 0.148
+        },
+        "receiving_contested_catch": {
+          "R": 1.547,
+          "ovr": 93,
+          "reliability": 0.183
+        },
+        "receiving_deep_threat": {
+          "R": 0.503,
+          "ovr": 69,
+          "reliability": 0.01
+        },
+        "receiving_yac": {
+          "R": 0.644,
+          "ovr": 73,
+          "reliability": 0.294
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.29,
+        "acceleration_yps2": 15.83,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.946,
+          "ovr": 17,
+          "reliability": 0.6
+        },
+        "mass_kg": 89.4,
+        "height_in": 70.0,
+        "standing_reach_in": 93.1,
+        "max_catch_height_in": 127.7,
+        "catch_radius_yd": 1.36
+      }
+    },
+    {
+      "gsis_id": "00-0034972",
+      "pfr_id": "MattAl01",
+      "name": "Alexander Mattison",
+      "team": "MIN",
+      "position": "RB",
+      "games_started": 13,
+      "samples": {
+        "carries": 180,
+        "touches": 210,
+        "routes": 355,
+        "targets": 44
+      },
+      "ratings": {
+        "vision": {
+          "R": -0.514,
+          "ovr": 30,
+          "reliability": 0.503
+        },
+        "elusiveness": {
+          "R": -2.019,
+          "ovr": 2,
+          "reliability": 0.462
+        },
+        "power": {
+          "R": -0.149,
+          "ovr": 44,
+          "reliability": 0.479
+        },
+        "ball_security": {
+          "R": -1.319,
+          "ovr": 9,
+          "reliability": 0.296
+        },
+        "pass_protection": {
+          "R": 0.022,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -0.788,
+          "ovr": 21,
+          "reliability": 0.159
+        },
+        "receiving_release": {
+          "R": -0.788,
+          "ovr": 21,
+          "reliability": 0.411
+        },
+        "receiving_hands": {
+          "R": -2.833,
+          "ovr": 0,
+          "reliability": 0.202
+        },
+        "receiving_contested_catch": {
+          "R": -0.632,
+          "ovr": 26,
+          "reliability": 0.317
+        },
+        "receiving_deep_threat": {
+          "R": 0.879,
+          "ovr": 80,
+          "reliability": 0.387
+        },
+        "receiving_yac": {
+          "R": -1.261,
+          "ovr": 10,
+          "reliability": 0.333
+        }
+      },
+      "physical": {
+        "top_speed_yps": 9.95,
+        "acceleration_yps2": 15.31,
+        "speed_source": "combine",
+        "agility": {
+          "R": -0.126,
+          "ovr": 45,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.383,
+          "ovr": 64,
+          "reliability": 1.0
+        },
+        "mass_kg": 99.8,
+        "height_in": 71.0,
+        "standing_reach_in": 94.4,
+        "max_catch_height_in": 129.4,
+        "catch_radius_yd": 1.37
+      }
+    },
+    {
+      "gsis_id": "00-0032918",
+      "pfr_id": "HamxC.00",
+      "name": "C.J. Ham",
+      "team": "MIN",
+      "position": "FB",
+      "games_started": 5,
+      "samples": {
+        "carries": 1,
+        "touches": 8,
+        "routes": 144,
+        "targets": 9
+      },
+      "ratings": {
+        "vision": {
+          "R": 0.005,
+          "ovr": 50,
+          "reliability": 0.003
+        },
+        "elusiveness": {
+          "R": -0.277,
+          "ovr": 39,
+          "reliability": 0.06
+        },
+        "power": {
+          "R": 0.29,
+          "ovr": 61,
+          "reliability": 0.203
+        },
+        "ball_security": {
+          "R": -0.047,
+          "ovr": 48,
+          "reliability": 0.016
+        },
+        "pass_protection": {
+          "R": 0.251,
+          "ovr": 59,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -1.404,
+          "ovr": 8,
+          "reliability": 0.084
+        },
+        "receiving_release": {
+          "R": -1.088,
+          "ovr": 14,
+          "reliability": 0.359
+        },
+        "receiving_hands": {
+          "R": -0.4,
+          "ovr": 34,
+          "reliability": 0.051
+        },
+        "receiving_contested_catch": {
+          "R": -0.026,
+          "ovr": 48,
+          "reliability": 0.15
+        },
+        "receiving_deep_threat": {
+          "R": -0.355,
+          "ovr": 36,
+          "reliability": 0.005
+        },
+        "receiving_yac": {
+          "R": -0.784,
+          "ovr": 21,
+          "reliability": 0.104
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.29,
+        "acceleration_yps2": 15.83,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.72,
+          "ovr": 76,
+          "reliability": 0.6
+        },
+        "mass_kg": 106.6,
+        "height_in": 71.0,
+        "standing_reach_in": 94.4,
+        "max_catch_height_in": 129.1,
+        "catch_radius_yd": 1.37
+      }
+    },
+    {
+      "gsis_id": "00-0036414",
+      "pfr_id": "AkerCa00",
+      "name": "Cam Akers",
+      "team": "MIN",
+      "position": "RB",
+      "games_started": 1,
+      "samples": {
+        "carries": 60,
+        "touches": 71,
+        "routes": 66,
+        "targets": 12
+      },
+      "ratings": {
+        "vision": {
+          "R": -0.624,
+          "ovr": 26,
+          "reliability": 0.22
+        },
+        "elusiveness": {
+          "R": 0.582,
+          "ovr": 71,
+          "reliability": 0.257
+        },
+        "power": {
+          "R": -1.0,
+          "ovr": 16,
+          "reliability": 0.345
+        },
+        "ball_security": {
+          "R": 0.461,
+          "ovr": 67,
+          "reliability": 0.124
+        },
+        "pass_protection": {
+          "R": -0.1,
+          "ovr": 46,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": 0.185,
+          "ovr": 57,
+          "reliability": 0.044
+        },
+        "receiving_release": {
+          "R": 0.043,
+          "ovr": 51,
+          "reliability": 0.331
+        },
+        "receiving_hands": {
+          "R": 0.704,
+          "ovr": 75,
+          "reliability": 0.068
+        },
+        "receiving_contested_catch": {
+          "R": 0.832,
+          "ovr": 79,
+          "reliability": 0.317
+        },
+        "receiving_deep_threat": {
+          "R": 0.11,
+          "ovr": 54,
+          "reliability": 0.377
+        },
+        "receiving_yac": {
+          "R": -0.086,
+          "ovr": 46,
+          "reliability": 0.155
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.47,
+        "acceleration_yps2": 16.11,
+        "speed_source": "combine",
+        "agility": {
+          "R": -1.19,
+          "ovr": 12,
+          "reliability": 0.5
+        },
+        "strength": {
+          "R": -0.231,
+          "ovr": 40,
+          "reliability": 1.0
+        },
+        "mass_kg": 96.2,
+        "height_in": 70.0,
+        "standing_reach_in": 93.1,
+        "max_catch_height_in": 128.6,
+        "catch_radius_yd": 1.36
+      }
+    },
+    {
+      "gsis_id": "00-0037276",
+      "pfr_id": "ChanTy01",
+      "name": "Ty Chandler",
+      "team": "MIN",
+      "position": "RB",
+      "games_started": 4,
+      "samples": {
+        "carries": 102,
+        "touches": 123,
+        "routes": 182,
+        "targets": 25
+      },
+      "ratings": {
+        "vision": {
+          "R": 0.411,
+          "ovr": 65,
+          "reliability": 0.356
+        },
+        "elusiveness": {
+          "R": -0.48,
+          "ovr": 31,
+          "reliability": 0.363
+        },
+        "power": {
+          "R": 0.28,
+          "ovr": 60,
+          "reliability": 0.406
+        },
+        "ball_security": {
+          "R": 0.803,
+          "ovr": 78,
+          "reliability": 0.197
+        },
+        "pass_protection": {
+          "R": -0.131,
+          "ovr": 44,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -0.284,
+          "ovr": 38,
+          "reliability": 0.101
+        },
+        "receiving_release": {
+          "R": -0.49,
+          "ovr": 31,
+          "reliability": 0.371
+        },
+        "receiving_hands": {
+          "R": 1.247,
+          "ovr": 88,
+          "reliability": 0.128
+        },
+        "receiving_contested_catch": {
+          "R": -1.204,
+          "ovr": 11,
+          "reliability": 0.317
+        },
+        "receiving_deep_threat": {
+          "R": 0.493,
+          "ovr": 68,
+          "reliability": 0.381
+        },
+        "receiving_yac": {
+          "R": 0.509,
+          "ovr": 69,
+          "reliability": 0.259
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.72,
+        "acceleration_yps2": 16.49,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.376,
+          "ovr": 35,
+          "reliability": 0.6
+        },
+        "mass_kg": 95.3,
+        "height_in": 71.0,
+        "standing_reach_in": 94.4,
+        "max_catch_height_in": 125.4,
+        "catch_radius_yd": 1.37
+      }
+    },
+    {
+      "gsis_id": "00-0033045",
+      "pfr_id": "ElliEz00",
+      "name": "Ezekiel Elliott",
+      "team": "NE",
+      "position": "RB",
+      "games_started": 5,
+      "samples": {
+        "carries": 184,
+        "touches": 235,
+        "routes": 315,
+        "targets": 65
+      },
+      "ratings": {
+        "vision": {
+          "R": -0.98,
+          "ovr": 16,
+          "reliability": 0.498
+        },
+        "elusiveness": {
+          "R": -1.39,
+          "ovr": 8,
+          "reliability": 0.516
+        },
+        "power": {
+          "R": -0.743,
+          "ovr": 23,
+          "reliability": 0.492
+        },
+        "ball_security": {
+          "R": -0.288,
+          "ovr": 38,
+          "reliability": 0.32
+        },
+        "pass_protection": {
+          "R": 0.144,
+          "ovr": 55,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": 1.483,
+          "ovr": 92,
+          "reliability": 0.147
+        },
+        "receiving_release": {
+          "R": 1.757,
+          "ovr": 95,
+          "reliability": 0.403
+        },
+        "receiving_hands": {
+          "R": 0.302,
+          "ovr": 61,
+          "reliability": 0.265
+        },
+        "receiving_contested_catch": {
+          "R": 0.027,
+          "ovr": 51,
+          "reliability": 0.333
+        },
+        "receiving_deep_threat": {
+          "R": -0.209,
+          "ovr": 41,
+          "reliability": 0.386
+        },
+        "receiving_yac": {
+          "R": -0.73,
+          "ovr": 23,
+          "reliability": 0.459
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.46,
+        "acceleration_yps2": 16.09,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.413,
+          "ovr": 65,
+          "reliability": 0.6
+        },
+        "mass_kg": 103.4,
+        "height_in": 72.0,
+        "standing_reach_in": 95.8,
+        "max_catch_height_in": 128.3,
+        "catch_radius_yd": 1.38
+      }
+    },
+    {
+      "gsis_id": "00-0036875",
+      "pfr_id": "StevRh00",
+      "name": "Rhamondre Stevenson",
+      "team": "NE",
+      "position": "RB",
+      "games_started": 12,
+      "samples": {
+        "carries": 156,
+        "touches": 194,
+        "routes": 300,
+        "targets": 51
+      },
+      "ratings": {
+        "vision": {
+          "R": -0.459,
+          "ovr": 32,
+          "reliability": 0.472
+        },
+        "elusiveness": {
+          "R": -0.426,
+          "ovr": 33,
+          "reliability": 0.467
+        },
+        "power": {
+          "R": 1.288,
+          "ovr": 89,
+          "reliability": 0.477
+        },
+        "ball_security": {
+          "R": 0.306,
+          "ovr": 61,
+          "reliability": 0.28
+        },
+        "pass_protection": {
+          "R": 0.419,
+          "ovr": 66,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": 0.485,
+          "ovr": 68,
+          "reliability": 0.143
+        },
+        "receiving_release": {
+          "R": 1.127,
+          "ovr": 86,
+          "reliability": 0.4
+        },
+        "receiving_hands": {
+          "R": -0.254,
+          "ovr": 40,
+          "reliability": 0.219
+        },
+        "receiving_contested_catch": {
+          "R": -0.747,
+          "ovr": 23,
+          "reliability": 0.349
+        },
+        "receiving_deep_threat": {
+          "R": -1.088,
+          "ovr": 14,
+          "reliability": 0.385
+        },
+        "receiving_yac": {
+          "R": -1.062,
+          "ovr": 14,
+          "reliability": 0.388
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.02,
+        "acceleration_yps2": 15.42,
+        "speed_source": "combine",
+        "agility": {
+          "R": 1.474,
+          "ovr": 92,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 0.602,
+          "ovr": 72,
+          "reliability": 1.0
+        },
+        "mass_kg": 111.6,
+        "height_in": 72.0,
+        "standing_reach_in": 95.8,
+        "max_catch_height_in": 127.3,
+        "catch_radius_yd": 1.38
+      }
+    },
+    {
+      "gsis_id": "00-0036727",
+      "pfr_id": null,
+      "name": "Adam Prentice",
+      "team": "NO",
+      "position": "FB",
+      "games_started": 1,
+      "samples": {
+        "carries": 2,
+        "touches": 4,
+        "routes": 46,
+        "targets": 3
+      },
+      "ratings": {
+        "vision": {
+          "R": -0.052,
+          "ovr": 47,
+          "reliability": 0.005
+        },
+        "elusiveness": {
+          "R": -0.233,
+          "ovr": 40,
+          "reliability": 0.026
+        },
+        "power": {
+          "R": 0.417,
+          "ovr": 65,
+          "reliability": 0.207
+        },
+        "ball_security": {
+          "R": -1.296,
+          "ovr": 10,
+          "reliability": 0.008
+        },
+        "pass_protection": {
+          "R": 0.404,
+          "ovr": 65,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -0.56,
+          "ovr": 28,
+          "reliability": 0.031
+        },
+        "receiving_release": {
+          "R": 0.017,
+          "ovr": 50,
+          "reliability": 0.322
+        },
+        "receiving_hands": {
+          "R": -0.713,
+          "ovr": 24,
+          "reliability": 0.02
+        },
+        "receiving_contested_catch": {
+          "R": 0.118,
+          "ovr": 54,
+          "reliability": 0.15
+        },
+        "receiving_deep_threat": {
+          "R": -0.238,
+          "ovr": 40,
+          "reliability": 0.002
+        },
+        "receiving_yac": {
+          "R": -0.248,
+          "ovr": 40,
+          "reliability": 0.032
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.29,
+        "acceleration_yps2": 15.83,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 1.158,
+          "ovr": 87,
+          "reliability": 0.6
+        },
+        "mass_kg": 111.1,
+        "height_in": 72.0,
+        "standing_reach_in": 95.8,
+        "max_catch_height_in": 130.4,
+        "catch_radius_yd": 1.38
+      }
+    },
+    {
+      "gsis_id": "00-0033906",
+      "pfr_id": "KamaAl00",
+      "name": "Alvin Kamara",
+      "team": "NO",
+      "position": "RB",
+      "games_started": 12,
+      "samples": {
+        "carries": 182,
+        "touches": 257,
+        "routes": 333,
+        "targets": 87
+      },
+      "ratings": {
+        "vision": {
+          "R": -0.601,
+          "ovr": 27,
+          "reliability": 0.522
+        },
+        "elusiveness": {
+          "R": -1.362,
+          "ovr": 9,
+          "reliability": 0.563
+        },
+        "power": {
+          "R": -0.255,
+          "ovr": 40,
+          "reliability": 0.491
+        },
+        "ball_security": {
+          "R": 1.467,
+          "ovr": 92,
+          "reliability": 0.339
+        },
+        "pass_protection": {
+          "R": -0.055,
+          "ovr": 47,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": 3.071,
+          "ovr": 99,
+          "reliability": 0.153
+        },
+        "receiving_release": {
+          "R": 3.114,
+          "ovr": 99,
+          "reliability": 0.407
+        },
+        "receiving_hands": {
+          "R": 1.34,
+          "ovr": 90,
+          "reliability": 0.351
+        },
+        "receiving_contested_catch": {
+          "R": -0.49,
+          "ovr": 31,
+          "reliability": 0.364
+        },
+        "receiving_deep_threat": {
+          "R": -0.725,
+          "ovr": 23,
+          "reliability": 0.386
+        },
+        "receiving_yac": {
+          "R": -1.241,
+          "ovr": 11,
+          "reliability": 0.556
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.22,
+        "acceleration_yps2": 15.72,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.757,
+          "ovr": 22,
+          "reliability": 1.0
+        },
+        "mass_kg": 97.5,
+        "height_in": 70.0,
+        "standing_reach_in": 93.1,
+        "max_catch_height_in": 132.6,
+        "catch_radius_yd": 1.36
+      }
+    },
+    {
+      "gsis_id": "00-0033948",
+      "pfr_id": "WillJa06",
+      "name": "Jamaal Williams",
+      "team": "NO",
+      "position": "RB",
+      "games_started": 4,
+      "samples": {
+        "carries": 106,
+        "touches": 124,
+        "routes": 175,
+        "targets": 20
+      },
+      "ratings": {
+        "vision": {
+          "R": -1.824,
+          "ovr": 3,
+          "reliability": 0.341
+        },
+        "elusiveness": {
+          "R": -2.163,
+          "ovr": 2,
+          "reliability": 0.357
+        },
+        "power": {
+          "R": -1.17,
+          "ovr": 12,
+          "reliability": 0.424
+        },
+        "ball_security": {
+          "R": -0.17,
+          "ovr": 43,
+          "reliability": 0.199
+        },
+        "pass_protection": {
+          "R": -0.085,
+          "ovr": 46,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -0.691,
+          "ovr": 24,
+          "reliability": 0.098
+        },
+        "receiving_release": {
+          "R": -0.846,
+          "ovr": 20,
+          "reliability": 0.369
+        },
+        "receiving_hands": {
+          "R": 0.96,
+          "ovr": 82,
+          "reliability": 0.096
+        },
+        "receiving_contested_catch": {
+          "R": 0.331,
+          "ovr": 62,
+          "reliability": 0.317
+        },
+        "receiving_deep_threat": {
+          "R": -0.765,
+          "ovr": 22,
+          "reliability": 0.381
+        },
+        "receiving_yac": {
+          "R": -1.899,
+          "ovr": 3,
+          "reliability": 0.231
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.11,
+        "acceleration_yps2": 15.55,
+        "speed_source": "combine",
+        "agility": {
+          "R": -3.167,
+          "ovr": 0,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.244,
+          "ovr": 40,
+          "reliability": 0.6
+        },
+        "mass_kg": 96.6,
+        "height_in": 72.0,
+        "standing_reach_in": 95.8,
+        "max_catch_height_in": 125.8,
+        "catch_radius_yd": 1.38
+      }
+    },
+    {
+      "gsis_id": "00-0036493",
+      "pfr_id": "JackDe02",
+      "name": "Deon Jackson",
+      "team": "NYG",
+      "position": "RB",
+      "games_started": 1,
+      "samples": {
+        "carries": 14,
+        "touches": 19,
+        "routes": 32,
+        "targets": 6
+      },
+      "ratings": {
+        "vision": {
+          "R": -0.925,
+          "ovr": 18,
+          "reliability": 0.082
+        },
+        "elusiveness": {
+          "R": -0.152,
+          "ovr": 44,
+          "reliability": 0.098
+        },
+        "power": {
+          "R": -1.132,
+          "ovr": 13,
+          "reliability": 0.249
+        },
+        "ball_security": {
+          "R": -2.304,
+          "ovr": 1,
+          "reliability": 0.037
+        },
+        "pass_protection": {
+          "R": 0.022,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": 0.078,
+          "ovr": 53,
+          "reliability": 0.022
+        },
+        "receiving_release": {
+          "R": 0.113,
+          "ovr": 54,
+          "reliability": 0.316
+        },
+        "receiving_hands": {
+          "R": -0.585,
+          "ovr": 28,
+          "reliability": 0.032
+        },
+        "receiving_contested_catch": {
+          "R": 0.311,
+          "ovr": 62,
+          "reliability": 0.3
+        },
+        "receiving_deep_threat": {
+          "R": 0.496,
+          "ovr": 68,
+          "reliability": 0.376
+        },
+        "receiving_yac": {
+          "R": -0.332,
+          "ovr": 37,
+          "reliability": 0.077
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.64,
+        "acceleration_yps2": 16.36,
+        "speed_source": "combine",
+        "agility": {
+          "R": -1.024,
+          "ovr": 15,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.143,
+          "ovr": 44,
+          "reliability": 1.0
+        },
+        "mass_kg": 99.8,
+        "height_in": 72.0,
+        "standing_reach_in": 95.8,
+        "max_catch_height_in": 131.8,
+        "catch_radius_yd": 1.38
+      }
+    },
+    {
+      "gsis_id": "00-0033308",
+      "pfr_id": "BreiMa00",
+      "name": "Matt Breida",
+      "team": "NYG",
+      "position": "RB",
+      "games_started": 4,
+      "samples": {
+        "carries": 55,
+        "touches": 72,
+        "routes": 194,
+        "targets": 21
+      },
+      "ratings": {
+        "vision": {
+          "R": -0.759,
+          "ovr": 22,
+          "reliability": 0.159
+        },
+        "elusiveness": {
+          "R": -1.604,
+          "ovr": 5,
+          "reliability": 0.275
+        },
+        "power": {
+          "R": -1.65,
+          "ovr": 5,
+          "reliability": 0.342
+        },
+        "ball_security": {
+          "R": -0.6,
+          "ovr": 27,
+          "reliability": 0.126
+        },
+        "pass_protection": {
+          "R": -0.436,
+          "ovr": 33,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -0.857,
+          "ovr": 19,
+          "reliability": 0.106
+        },
+        "receiving_release": {
+          "R": -1.54,
+          "ovr": 6,
+          "reliability": 0.374
+        },
+        "receiving_hands": {
+          "R": 0.171,
+          "ovr": 56,
+          "reliability": 0.107
+        },
+        "receiving_contested_catch": {
+          "R": -0.169,
+          "ovr": 43,
+          "reliability": 0.15
+        },
+        "receiving_deep_threat": {
+          "R": -0.415,
+          "ovr": 34,
+          "reliability": 0.007
+        },
+        "receiving_yac": {
+          "R": -1.427,
+          "ovr": 8,
+          "reliability": 0.221
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.29,
+        "acceleration_yps2": 15.83,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -1.252,
+          "ovr": 10,
+          "reliability": 0.6
+        },
+        "mass_kg": 86.2,
+        "height_in": 70.0,
+        "standing_reach_in": 93.1,
+        "max_catch_height_in": 127.7,
+        "catch_radius_yd": 1.36
+      }
+    },
+    {
+      "gsis_id": "00-0034844",
+      "pfr_id": "BarkSa00",
+      "name": "Saquon Barkley",
+      "team": "NYG",
+      "position": "RB",
+      "games_started": 14,
+      "samples": {
+        "carries": 248,
+        "touches": 289,
+        "routes": 411,
+        "targets": 61
+      },
+      "ratings": {
+        "vision": {
+          "R": -0.106,
+          "ovr": 45,
+          "reliability": 0.617
+        },
+        "elusiveness": {
+          "R": -1.896,
+          "ovr": 3,
+          "reliability": 0.526
+        },
+        "power": {
+          "R": 0.254,
+          "ovr": 59,
+          "reliability": 0.54
+        },
+        "ball_security": {
+          "R": 0.044,
+          "ovr": 51,
+          "reliability": 0.366
+        },
+        "pass_protection": {
+          "R": 0.22,
+          "ovr": 58,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -0.078,
+          "ovr": 46,
+          "reliability": 0.173
+        },
+        "receiving_release": {
+          "R": 0.246,
+          "ovr": 59,
+          "reliability": 0.421
+        },
+        "receiving_hands": {
+          "R": -1.582,
+          "ovr": 6,
+          "reliability": 0.235
+        },
+        "receiving_contested_catch": {
+          "R": 1.905,
+          "ovr": 96,
+          "reliability": 0.317
+        },
+        "receiving_deep_threat": {
+          "R": 4.327,
+          "ovr": 99,
+          "reliability": 0.389
+        },
+        "receiving_yac": {
+          "R": -1.985,
+          "ovr": 2,
+          "reliability": 0.406
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.66,
+        "acceleration_yps2": 16.41,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.571,
+          "ovr": 71,
+          "reliability": 0.5
+        },
+        "strength": {
+          "R": 1.873,
+          "ovr": 96,
+          "reliability": 1.0
+        },
+        "mass_kg": 105.7,
+        "height_in": 72.0,
+        "standing_reach_in": 95.8,
+        "max_catch_height_in": 136.8,
+        "catch_radius_yd": 1.38
+      }
+    },
+    {
+      "gsis_id": "00-0038120",
+      "pfr_id": "HallBr03",
+      "name": "Breece Hall",
+      "team": "NYJ",
+      "position": "RB",
+      "games_started": 16,
+      "samples": {
+        "carries": 224,
+        "touches": 300,
+        "routes": 388,
+        "targets": 95
+      },
+      "ratings": {
+        "vision": {
+          "R": 0.323,
+          "ovr": 62,
+          "reliability": 0.582
+        },
+        "elusiveness": {
+          "R": 1.071,
+          "ovr": 85,
+          "reliability": 0.584
+        },
+        "power": {
+          "R": 0.463,
+          "ovr": 67,
+          "reliability": 0.523
+        },
+        "ball_security": {
+          "R": 0.106,
+          "ovr": 54,
+          "reliability": 0.375
+        },
+        "pass_protection": {
+          "R": 0.022,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": 2.872,
+          "ovr": 99,
+          "reliability": 0.167
+        },
+        "receiving_release": {
+          "R": 3.02,
+          "ovr": 99,
+          "reliability": 0.417
+        },
+        "receiving_hands": {
+          "R": 0.695,
+          "ovr": 75,
+          "reliability": 0.351
+        },
+        "receiving_contested_catch": {
+          "R": 1.441,
+          "ovr": 92,
+          "reliability": 0.364
+        },
+        "receiving_deep_threat": {
+          "R": 0.192,
+          "ovr": 57,
+          "reliability": 0.388
+        },
+        "receiving_yac": {
+          "R": 0.694,
+          "ovr": 75,
+          "reliability": 0.559
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.69,
+        "acceleration_yps2": 16.45,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.063,
+          "ovr": 52,
+          "reliability": 0.6
+        },
+        "mass_kg": 99.8,
+        "height_in": 73.0,
+        "standing_reach_in": 97.1,
+        "max_catch_height_in": 137.1,
+        "catch_radius_yd": 1.39
+      }
+    },
+    {
+      "gsis_id": "00-0034433",
+      "pfr_id": "BawdNi00",
+      "name": "Nick Bawden",
+      "team": "NYJ",
+      "position": "FB",
+      "games_started": 2,
+      "samples": {
+        "carries": 2,
+        "touches": 5,
+        "routes": 57,
+        "targets": 3
+      },
+      "ratings": {
+        "vision": {
+          "R": -0.051,
+          "ovr": 47,
+          "reliability": 0.005
+        },
+        "elusiveness": {
+          "R": -0.216,
+          "ovr": 41,
+          "reliability": 0.034
+        },
+        "power": {
+          "R": 0.43,
+          "ovr": 66,
+          "reliability": 0.207
+        },
+        "ball_security": {
+          "R": -0.074,
+          "ovr": 47,
+          "reliability": 0.01
+        },
+        "pass_protection": {
+          "R": 0.404,
+          "ovr": 65,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -0.751,
+          "ovr": 22,
+          "reliability": 0.038
+        },
+        "receiving_release": {
+          "R": -0.182,
+          "ovr": 42,
+          "reliability": 0.327
+        },
+        "receiving_hands": {
+          "R": 0.261,
+          "ovr": 60,
+          "reliability": 0.02
+        },
+        "receiving_contested_catch": {
+          "R": 0.404,
+          "ovr": 65,
+          "reliability": 0.15
+        },
+        "receiving_deep_threat": {
+          "R": -0.251,
+          "ovr": 40,
+          "reliability": 0.002
+        },
+        "receiving_yac": {
+          "R": -0.184,
+          "ovr": 42,
+          "reliability": 0.048
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.29,
+        "acceleration_yps2": 15.83,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 1.158,
+          "ovr": 87,
+          "reliability": 0.6
+        },
+        "mass_kg": 111.1,
+        "height_in": 74.0,
+        "standing_reach_in": 98.4,
+        "max_catch_height_in": 133.1,
+        "catch_radius_yd": 1.4
+      }
+    },
+    {
+      "gsis_id": "00-0036275",
+      "pfr_id": "SwifDA00",
+      "name": "D'Andre Swift",
+      "team": "PHI",
+      "position": "RB",
+      "games_started": 15,
+      "samples": {
+        "carries": 229,
+        "touches": 268,
+        "routes": 324,
+        "targets": 49
+      },
+      "ratings": {
+        "vision": {
+          "R": -0.144,
+          "ovr": 44,
+          "reliability": 0.6
+        },
+        "elusiveness": {
+          "R": -0.667,
+          "ovr": 25,
+          "reliability": 0.513
+        },
+        "power": {
+          "R": -0.878,
+          "ovr": 19,
+          "reliability": 0.514
+        },
+        "ball_security": {
+          "R": -0.875,
+          "ovr": 19,
+          "reliability": 0.349
+        },
+        "pass_protection": {
+          "R": -0.116,
+          "ovr": 45,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -0.001,
+          "ovr": 49,
+          "reliability": 0.15
+        },
+        "receiving_release": {
+          "R": -0.173,
+          "ovr": 43,
+          "reliability": 0.405
+        },
+        "receiving_hands": {
+          "R": 1.298,
+          "ovr": 89,
+          "reliability": 0.219
+        },
+        "receiving_contested_catch": {
+          "R": -1.471,
+          "ovr": 7,
+          "reliability": 0.333
+        },
+        "receiving_deep_threat": {
+          "R": -0.252,
+          "ovr": 40,
+          "reliability": 0.386
+        },
+        "receiving_yac": {
+          "R": -1.492,
+          "ovr": 7,
+          "reliability": 0.394
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.44,
+        "acceleration_yps2": 16.06,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.332,
+          "ovr": 37,
+          "reliability": 0.6
+        },
+        "mass_kg": 95.7,
+        "height_in": 69.0,
+        "standing_reach_in": 91.8,
+        "max_catch_height_in": 127.3,
+        "catch_radius_yd": 1.34
+      }
+    },
+    {
+      "gsis_id": "00-0036919",
+      "pfr_id": "GainKe00",
+      "name": "Kenny Gainwell",
+      "team": "PHI",
+      "position": "RB",
+      "games_started": 2,
+      "samples": {
+        "carries": 85,
+        "touches": 115,
+        "routes": 289,
+        "targets": 37
+      },
+      "ratings": {
+        "vision": {
+          "R": -0.471,
+          "ovr": 32,
+          "reliability": 0.239
+        },
+        "elusiveness": {
+          "R": -0.664,
+          "ovr": 25,
+          "reliability": 0.374
+        },
+        "power": {
+          "R": -0.473,
+          "ovr": 31,
+          "reliability": 0.387
+        },
+        "ball_security": {
+          "R": -2.226,
+          "ovr": 1,
+          "reliability": 0.187
+        },
+        "pass_protection": {
+          "R": -0.421,
+          "ovr": 33,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -0.599,
+          "ovr": 27,
+          "reliability": 0.14
+        },
+        "receiving_release": {
+          "R": -1.249,
+          "ovr": 10,
+          "reliability": 0.398
+        },
+        "receiving_hands": {
+          "R": 1.642,
+          "ovr": 94,
+          "reliability": 0.171
+        },
+        "receiving_contested_catch": {
+          "R": -2.189,
+          "ovr": 1,
+          "reliability": 0.199
+        },
+        "receiving_deep_threat": {
+          "R": 0.132,
+          "ovr": 55,
+          "reliability": 0.385
+        },
+        "receiving_yac": {
+          "R": -1.162,
+          "ovr": 12,
+          "reliability": 0.333
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.61,
+        "acceleration_yps2": 16.32,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -1.02,
+          "ovr": 15,
+          "reliability": 1.0
+        },
+        "mass_kg": 86.6,
+        "height_in": 69.0,
+        "standing_reach_in": 91.8,
+        "max_catch_height_in": 126.4,
+        "catch_radius_yd": 1.34
+      }
+    },
+    {
+      "gsis_id": "00-0036893",
+      "pfr_id": "HarrNa00",
+      "name": "Najee Harris",
+      "team": "PIT",
+      "position": "RB",
+      "games_started": 17,
+      "samples": {
+        "carries": 256,
+        "touches": 285,
+        "routes": 251,
+        "targets": 38
+      },
+      "ratings": {
+        "vision": {
+          "R": 0.563,
+          "ovr": 71,
+          "reliability": 0.623
+        },
+        "elusiveness": {
+          "R": 1.401,
+          "ovr": 91,
+          "reliability": 0.5
+        },
+        "power": {
+          "R": 1.419,
+          "ovr": 91,
+          "reliability": 0.53
+        },
+        "ball_security": {
+          "R": 0.021,
+          "ovr": 50,
+          "reliability": 0.363
+        },
+        "pass_protection": {
+          "R": 0.174,
+          "ovr": 56,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -0.01,
+          "ovr": 49,
+          "reliability": 0.127
+        },
+        "receiving_release": {
+          "R": 0.249,
+          "ovr": 59,
+          "reliability": 0.389
+        },
+        "receiving_hands": {
+          "R": -0.005,
+          "ovr": 49,
+          "reliability": 0.171
+        },
+        "receiving_contested_catch": {
+          "R": -1.617,
+          "ovr": 5,
+          "reliability": 0.199
+        },
+        "receiving_deep_threat": {
+          "R": -0.482,
+          "ovr": 31,
+          "reliability": 0.009
+        },
+        "receiving_yac": {
+          "R": -0.321,
+          "ovr": 37,
+          "reliability": 0.326
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.29,
+        "acceleration_yps2": 15.83,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.501,
+          "ovr": 68,
+          "reliability": 0.6
+        },
+        "mass_kg": 104.3,
+        "height_in": 73.0,
+        "standing_reach_in": 97.1,
+        "max_catch_height_in": 131.7,
+        "catch_radius_yd": 1.39
+      }
+    },
+    {
+      "gsis_id": "00-0038134",
+      "pfr_id": "WalkKe00",
+      "name": "Kenneth Walker III",
+      "team": "SEA",
+      "position": "RB",
+      "games_started": 15,
+      "samples": {
+        "carries": 219,
+        "touches": 248,
+        "routes": 245,
+        "targets": 37
+      },
+      "ratings": {
+        "vision": {
+          "R": -0.286,
+          "ovr": 38,
+          "reliability": 0.573
+        },
+        "elusiveness": {
+          "R": 2.061,
+          "ovr": 97,
+          "reliability": 0.482
+        },
+        "power": {
+          "R": -0.926,
+          "ovr": 18,
+          "reliability": 0.514
+        },
+        "ball_security": {
+          "R": 0.613,
+          "ovr": 72,
+          "reliability": 0.332
+        },
+        "pass_protection": {
+          "R": -0.131,
+          "ovr": 44,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -0.02,
+          "ovr": 49,
+          "reliability": 0.125
+        },
+        "receiving_release": {
+          "R": -0.215,
+          "ovr": 41,
+          "reliability": 0.387
+        },
+        "receiving_hands": {
+          "R": -0.005,
+          "ovr": 49,
+          "reliability": 0.171
+        },
+        "receiving_contested_catch": {
+          "R": -1.061,
+          "ovr": 14,
+          "reliability": 0.317
+        },
+        "receiving_deep_threat": {
+          "R": 2.103,
+          "ovr": 97,
+          "reliability": 0.383
+        },
+        "receiving_yac": {
+          "R": 2.066,
+          "ovr": 97,
+          "reliability": 0.326
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.72,
+        "acceleration_yps2": 16.49,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.376,
+          "ovr": 35,
+          "reliability": 0.6
+        },
+        "mass_kg": 95.3,
+        "height_in": 69.0,
+        "standing_reach_in": 91.8,
+        "max_catch_height_in": 125.8,
+        "catch_radius_yd": 1.34
+      }
+    },
+    {
+      "gsis_id": "00-0039165",
+      "pfr_id": "CharZa00",
+      "name": "Zach Charbonnet",
+      "team": "SEA",
+      "position": "RB",
+      "games_started": 2,
+      "samples": {
+        "carries": 108,
+        "touches": 141,
+        "routes": 334,
+        "targets": 40
+      },
+      "ratings": {
+        "vision": {
+          "R": -0.69,
+          "ovr": 24,
+          "reliability": 0.313
+        },
+        "elusiveness": {
+          "R": -0.288,
+          "ovr": 38,
+          "reliability": 0.41
+        },
+        "power": {
+          "R": -0.048,
+          "ovr": 48,
+          "reliability": 0.43
+        },
+        "ball_security": {
+          "R": 0.908,
+          "ovr": 81,
+          "reliability": 0.22
+        },
+        "pass_protection": {
+          "R": 0.022,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -0.88,
+          "ovr": 19,
+          "reliability": 0.153
+        },
+        "receiving_release": {
+          "R": -0.883,
+          "ovr": 19,
+          "reliability": 0.407
+        },
+        "receiving_hands": {
+          "R": -0.611,
+          "ovr": 27,
+          "reliability": 0.189
+        },
+        "receiving_contested_catch": {
+          "R": 1.476,
+          "ovr": 92,
+          "reliability": 0.317
+        },
+        "receiving_deep_threat": {
+          "R": -0.541,
+          "ovr": 29,
+          "reliability": 0.386
+        },
+        "receiving_yac": {
+          "R": -0.951,
+          "ovr": 17,
+          "reliability": 0.355
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.31,
+        "acceleration_yps2": 15.86,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.063,
+          "ovr": 52,
+          "reliability": 0.6
+        },
+        "mass_kg": 99.8,
+        "height_in": 73.0,
+        "standing_reach_in": 97.1,
+        "max_catch_height_in": 134.1,
+        "catch_radius_yd": 1.39
+      }
+    },
+    {
+      "gsis_id": "00-0033280",
+      "pfr_id": "McCaCh01",
+      "name": "Christian McCaffrey",
+      "team": "SF",
+      "position": "RB",
+      "games_started": 16,
+      "samples": {
+        "carries": 272,
+        "touches": 339,
+        "routes": 449,
+        "targets": 83
+      },
+      "ratings": {
+        "vision": {
+          "R": 2.612,
+          "ovr": 99,
+          "reliability": 0.645
+        },
+        "elusiveness": {
+          "R": -0.892,
+          "ovr": 18,
+          "reliability": 0.586
+        },
+        "power": {
+          "R": 1.508,
+          "ovr": 92,
+          "reliability": 0.55
+        },
+        "ball_security": {
+          "R": -0.415,
+          "ovr": 34,
+          "reliability": 0.404
+        },
+        "pass_protection": {
+          "R": -0.207,
+          "ovr": 41,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": 1.133,
+          "ovr": 86,
+          "reliability": 0.182
+        },
+        "receiving_release": {
+          "R": 0.87,
+          "ovr": 80,
+          "reliability": 0.427
+        },
+        "receiving_hands": {
+          "R": 1.625,
+          "ovr": 94,
+          "reliability": 0.318
+        },
+        "receiving_contested_catch": {
+          "R": 0.19,
+          "ovr": 57,
+          "reliability": 0.378
+        },
+        "receiving_deep_threat": {
+          "R": 1.5,
+          "ovr": 92,
+          "reliability": 0.39
+        },
+        "receiving_yac": {
+          "R": -0.332,
+          "ovr": 37,
+          "reliability": 0.528
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.44,
+        "acceleration_yps2": 16.06,
+        "speed_source": "combine",
+        "agility": {
+          "R": 3.791,
+          "ovr": 99,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -1.852,
+          "ovr": 3,
+          "reliability": 1.0
+        },
+        "mass_kg": 93.0,
+        "height_in": 71.0,
+        "standing_reach_in": 94.4,
+        "max_catch_height_in": 131.9,
+        "catch_radius_yd": 1.37
+      }
+    },
+    {
+      "gsis_id": "00-0036567",
+      "pfr_id": "MitcEl00",
+      "name": "Elijah Mitchell",
+      "team": "SF",
+      "position": "RB",
+      "games_started": 1,
+      "samples": {
+        "carries": 75,
+        "touches": 81,
+        "routes": 59,
+        "targets": 8
+      },
+      "ratings": {
+        "vision": {
+          "R": 0.17,
+          "ovr": 56,
+          "reliability": 0.265
+        },
+        "elusiveness": {
+          "R": -0.391,
+          "ovr": 34,
+          "reliability": 0.261
+        },
+        "power": {
+          "R": -0.419,
+          "ovr": 33,
+          "reliability": 0.374
+        },
+        "ball_security": {
+          "R": 0.531,
+          "ovr": 70,
+          "reliability": 0.139
+        },
+        "pass_protection": {
+          "R": 0.037,
+          "ovr": 51,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -0.174,
+          "ovr": 43,
+          "reliability": 0.039
+        },
+        "receiving_release": {
+          "R": -0.126,
+          "ovr": 45,
+          "reliability": 0.328
+        },
+        "receiving_hands": {
+          "R": -0.461,
+          "ovr": 32,
+          "reliability": 0.045
+        },
+        "receiving_contested_catch": {
+          "R": 0.239,
+          "ovr": 59,
+          "reliability": 0.3
+        },
+        "receiving_deep_threat": {
+          "R": 0.64,
+          "ovr": 73,
+          "reliability": 0.377
+        },
+        "receiving_yac": {
+          "R": -0.866,
+          "ovr": 19,
+          "reliability": 0.091
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.72,
+        "acceleration_yps2": 16.49,
+        "speed_source": "combine",
+        "agility": {
+          "R": 1.949,
+          "ovr": 96,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": -0.231,
+          "ovr": 40,
+          "reliability": 1.0
+        },
+        "mass_kg": 100.2,
+        "height_in": 70.0,
+        "standing_reach_in": 93.1,
+        "max_catch_height_in": 130.6,
+        "catch_radius_yd": 1.36
+      }
+    },
+    {
+      "gsis_id": "00-0029892",
+      "pfr_id": "JuszKy00",
+      "name": "Kyle Juszczyk",
+      "team": "SF",
+      "position": "FB",
+      "games_started": 16,
+      "samples": {
+        "carries": 5,
+        "touches": 19,
+        "routes": 221,
+        "targets": 17
+      },
+      "ratings": {
+        "vision": {
+          "R": -0.195,
+          "ovr": 42,
+          "reliability": 0.013
+        },
+        "elusiveness": {
+          "R": -0.61,
+          "ovr": 27,
+          "reliability": 0.124
+        },
+        "power": {
+          "R": -0.084,
+          "ovr": 46,
+          "reliability": 0.22
+        },
+        "ball_security": {
+          "R": 0.051,
+          "ovr": 51,
+          "reliability": 0.037
+        },
+        "pass_protection": {
+          "R": 0.327,
+          "ovr": 62,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -1.599,
+          "ovr": 5,
+          "reliability": 0.116
+        },
+        "receiving_release": {
+          "R": -1.177,
+          "ovr": 12,
+          "reliability": 0.381
+        },
+        "receiving_hands": {
+          "R": 0.86,
+          "ovr": 80,
+          "reliability": 0.085
+        },
+        "receiving_contested_catch": {
+          "R": -0.612,
+          "ovr": 27,
+          "reliability": 0.214
+        },
+        "receiving_deep_threat": {
+          "R": 0.584,
+          "ovr": 71,
+          "reliability": 0.008
+        },
+        "receiving_yac": {
+          "R": -0.492,
+          "ovr": 31,
+          "reliability": 0.189
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.29,
+        "acceleration_yps2": 15.83,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.939,
+          "ovr": 82,
+          "reliability": 0.6
+        },
+        "mass_kg": 108.9,
+        "height_in": 74.0,
+        "standing_reach_in": 98.4,
+        "max_catch_height_in": 133.1,
+        "catch_radius_yd": 1.4
+      }
+    },
+    {
+      "gsis_id": "00-0037256",
+      "pfr_id": "WhitRa01",
+      "name": "Rachaad White",
+      "team": "TB",
+      "position": "RB",
+      "games_started": 17,
+      "samples": {
+        "carries": 272,
+        "touches": 336,
+        "routes": 521,
+        "targets": 70
+      },
+      "ratings": {
+        "vision": {
+          "R": -2.389,
+          "ovr": 1,
+          "reliability": 0.631
+        },
+        "elusiveness": {
+          "R": -0.088,
+          "ovr": 46,
+          "reliability": 0.581
+        },
+        "power": {
+          "R": -1.132,
+          "ovr": 13,
+          "reliability": 0.558
+        },
+        "ball_security": {
+          "R": -0.433,
+          "ovr": 33,
+          "reliability": 0.402
+        },
+        "pass_protection": {
+          "R": -0.131,
+          "ovr": 44,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": -0.582,
+          "ovr": 28,
+          "reliability": 0.196
+        },
+        "receiving_release": {
+          "R": -0.8,
+          "ovr": 21,
+          "reliability": 0.438
+        },
+        "receiving_hands": {
+          "R": 0.189,
+          "ovr": 57,
+          "reliability": 0.312
+        },
+        "receiving_contested_catch": {
+          "R": -0.684,
+          "ovr": 24,
+          "reliability": 0.333
+        },
+        "receiving_deep_threat": {
+          "R": -0.48,
+          "ovr": 31,
+          "reliability": 0.393
+        },
+        "receiving_yac": {
+          "R": 1.351,
+          "ovr": 90,
+          "reliability": 0.516
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.44,
+        "acceleration_yps2": 16.06,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.376,
+          "ovr": 35,
+          "reliability": 0.6
+        },
+        "mass_kg": 95.3,
+        "height_in": 72.0,
+        "standing_reach_in": 95.8,
+        "max_catch_height_in": 133.8,
+        "catch_radius_yd": 1.38
+      }
+    },
+    {
+      "gsis_id": "00-0032764",
+      "pfr_id": "HenrDe00",
+      "name": "Derrick Henry",
+      "team": "TEN",
+      "position": "RB",
+      "games_started": 16,
+      "samples": {
+        "carries": 280,
+        "touches": 308,
+        "routes": 221,
+        "targets": 36
+      },
+      "ratings": {
+        "vision": {
+          "R": 0.163,
+          "ovr": 56,
+          "reliability": 0.651
+        },
+        "elusiveness": {
+          "R": 0.311,
+          "ovr": 62,
+          "reliability": 0.507
+        },
+        "power": {
+          "R": 2.098,
+          "ovr": 97,
+          "reliability": 0.548
+        },
+        "ball_security": {
+          "R": 1.662,
+          "ovr": 94,
+          "reliability": 0.381
+        },
+        "pass_protection": {
+          "R": 0.434,
+          "ovr": 66,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": 0.228,
+          "ovr": 58,
+          "reliability": 0.116
+        },
+        "receiving_release": {
+          "R": 0.883,
+          "ovr": 80,
+          "reliability": 0.381
+        },
+        "receiving_hands": {
+          "R": 0.725,
+          "ovr": 76,
+          "reliability": 0.162
+        },
+        "receiving_contested_catch": {
+          "R": 0.883,
+          "ovr": 80,
+          "reliability": 0.3
+        },
+        "receiving_deep_threat": {
+          "R": -0.815,
+          "ovr": 21,
+          "reliability": 0.383
+        },
+        "receiving_yac": {
+          "R": -0.068,
+          "ovr": 47,
+          "reliability": 0.318
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.11,
+        "acceleration_yps2": 15.56,
+        "speed_source": "combine",
+        "agility": {
+          "R": -1.411,
+          "ovr": 8,
+          "reliability": 1.0
+        },
+        "strength": {
+          "R": 1.566,
+          "ovr": 93,
+          "reliability": 1.0
+        },
+        "mass_kg": 112.0,
+        "height_in": 75.0,
+        "standing_reach_in": 99.8,
+        "max_catch_height_in": 136.8,
+        "catch_radius_yd": 1.42
+      }
+    },
+    {
+      "gsis_id": "00-0039032",
+      "pfr_id": "SpeaTy00",
+      "name": "Tyjae Spears",
+      "team": "TEN",
+      "position": "RB",
+      "games_started": 2,
+      "samples": {
+        "carries": 100,
+        "touches": 152,
+        "routes": 379,
+        "targets": 70
+      },
+      "ratings": {
+        "vision": {
+          "R": -0.217,
+          "ovr": 41,
+          "reliability": 0.218
+        },
+        "elusiveness": {
+          "R": 0.354,
+          "ovr": 63,
+          "reliability": 0.456
+        },
+        "power": {
+          "R": 0.616,
+          "ovr": 72,
+          "reliability": 0.419
+        },
+        "ball_security": {
+          "R": 0.033,
+          "ovr": 51,
+          "reliability": 0.233
+        },
+        "pass_protection": {
+          "R": -0.36,
+          "ovr": 36,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": 1.017,
+          "ovr": 84,
+          "reliability": 0.165
+        },
+        "receiving_release": {
+          "R": 0.523,
+          "ovr": 69,
+          "reliability": 0.416
+        },
+        "receiving_hands": {
+          "R": 1.111,
+          "ovr": 86,
+          "reliability": 0.272
+        },
+        "receiving_contested_catch": {
+          "R": 1.049,
+          "ovr": 84,
+          "reliability": 0.391
+        },
+        "receiving_deep_threat": {
+          "R": 0.762,
+          "ovr": 77,
+          "reliability": 0.013
+        },
+        "receiving_yac": {
+          "R": 0.355,
+          "ovr": 63,
+          "reliability": 0.464
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.29,
+        "acceleration_yps2": 15.83,
+        "speed_source": "position_average",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -1.033,
+          "ovr": 15,
+          "reliability": 0.6
+        },
+        "mass_kg": 88.5,
+        "height_in": 70.0,
+        "standing_reach_in": 93.1,
+        "max_catch_height_in": 132.1,
+        "catch_radius_yd": 1.36
+      }
+    },
+    {
+      "gsis_id": "00-0036328",
+      "pfr_id": "GibsAn00",
+      "name": "Antonio Gibson",
+      "team": "WAS",
+      "position": "RB",
+      "games_started": 2,
+      "samples": {
+        "carries": 65,
+        "touches": 113,
+        "routes": 385,
+        "targets": 59
+      },
+      "ratings": {
+        "vision": {
+          "R": -0.167,
+          "ovr": 43,
+          "reliability": 0.158
+        },
+        "elusiveness": {
+          "R": 0.239,
+          "ovr": 59,
+          "reliability": 0.405
+        },
+        "power": {
+          "R": 0.326,
+          "ovr": 62,
+          "reliability": 0.357
+        },
+        "ball_security": {
+          "R": -2.248,
+          "ovr": 1,
+          "reliability": 0.184
+        },
+        "pass_protection": {
+          "R": 0.037,
+          "ovr": 51,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": 0.069,
+          "ovr": 52,
+          "reliability": 0.167
+        },
+        "receiving_release": {
+          "R": 0.127,
+          "ovr": 54,
+          "reliability": 0.417
+        },
+        "receiving_hands": {
+          "R": -0.524,
+          "ovr": 30,
+          "reliability": 0.257
+        },
+        "receiving_contested_catch": {
+          "R": 1.66,
+          "ovr": 94,
+          "reliability": 0.378
+        },
+        "receiving_deep_threat": {
+          "R": 3.586,
+          "ovr": 99,
+          "reliability": 0.388
+        },
+        "receiving_yac": {
+          "R": -0.463,
+          "ovr": 32,
+          "reliability": 0.444
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.69,
+        "acceleration_yps2": 16.45,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": -0.362,
+          "ovr": 35,
+          "reliability": 1.0
+        },
+        "mass_kg": 100.2,
+        "height_in": 74.0,
+        "standing_reach_in": 98.4,
+        "max_catch_height_in": 133.4,
+        "catch_radius_yd": 1.4
+      }
+    },
+    {
+      "gsis_id": "00-0037746",
+      "pfr_id": "RobiBr01",
+      "name": "Brian Robinson",
+      "team": "WAS",
+      "position": "RB",
+      "games_started": 15,
+      "samples": {
+        "carries": 179,
+        "touches": 215,
+        "routes": 283,
+        "targets": 43
+      },
+      "ratings": {
+        "vision": {
+          "R": -0.077,
+          "ovr": 46,
+          "reliability": 0.497
+        },
+        "elusiveness": {
+          "R": 2.372,
+          "ovr": 98,
+          "reliability": 0.477
+        },
+        "power": {
+          "R": -0.567,
+          "ovr": 28,
+          "reliability": 0.492
+        },
+        "ball_security": {
+          "R": -2.132,
+          "ovr": 2,
+          "reliability": 0.301
+        },
+        "pass_protection": {
+          "R": 0.144,
+          "ovr": 55,
+          "reliability": 0.0
+        },
+        "receiving_route_running": {
+          "R": 0.01,
+          "ovr": 50,
+          "reliability": 0.138
+        },
+        "receiving_release": {
+          "R": 0.224,
+          "ovr": 58,
+          "reliability": 0.396
+        },
+        "receiving_hands": {
+          "R": -0.404,
+          "ovr": 34,
+          "reliability": 0.206
+        },
+        "receiving_contested_catch": {
+          "R": -0.405,
+          "ovr": 34,
+          "reliability": 0.3
+        },
+        "receiving_deep_threat": {
+          "R": -0.482,
+          "ovr": 31,
+          "reliability": 0.385
+        },
+        "receiving_yac": {
+          "R": 2.734,
+          "ovr": 99,
+          "reliability": 0.375
+        }
+      },
+      "physical": {
+        "top_speed_yps": 10.31,
+        "acceleration_yps2": 15.86,
+        "speed_source": "combine",
+        "agility": {
+          "R": 0.0,
+          "ovr": 50,
+          "reliability": 0.0
+        },
+        "strength": {
+          "R": 0.413,
+          "ovr": 65,
+          "reliability": 0.6
+        },
+        "mass_kg": 103.4,
+        "height_in": 73.0,
+        "standing_reach_in": 97.1,
+        "max_catch_height_in": 127.1,
+        "catch_radius_yd": 1.39
+      }
+    }
+  ]
+}

@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { posHref, useIndex } from "../lib/data.js";
+import { useCounts, useIndex, usePosHref, useSeason } from "../lib/data.js";
 import Footer from "../components/Footer.jsx";
 import Playbook from "../components/Playbook.jsx";
+import SeasonSelect from "../components/SeasonSelect.jsx";
 
 const readable = (k) => k.replace(/_/g, " ").replace(/^receiving /, "");
 
@@ -23,6 +24,7 @@ function Readout({ pos }) {
 }
 
 function DirectoryColumn({ title, positions, active, setActive }) {
+  const posHref = usePosHref();
   return (
     <div>
       <h2>{title}</h2>
@@ -50,14 +52,24 @@ function DirectoryColumn({ title, positions, active, setActive }) {
 
 export default function Home() {
   const idx = useIndex();
+  const { seasons } = useSeason();
+  const counts = useCounts();
   const [active, setActive] = useState(null);
   useEffect(() => {
-    document.title = `NFL Starter Ratings ${idx.season}`;
-  }, [idx.season]);
+    document.title = "NFL Starter Ratings";
+  }, []);
 
-  const byPos = Object.fromEntries(idx.positions.map((p) => [p.position, p]));
-  const totalPlayers = idx.positions.reduce((a, p) => a + p.n_players, 0);
-  const totalRatings = idx.positions.reduce((a, p) => a + p.ratings.length, 0);
+  // Position info merged with the selected season's player and team counts.
+  const positions = idx.positions.map((p) => ({ ...p, n_players: 0, teams: 0, ...counts[p.position] }));
+  const byPos = Object.fromEntries(positions.map((p) => [p.position, p]));
+  const totalPlayers = positions.reduce((a, p) => a + p.n_players, 0);
+  const totalRatings = positions.reduce((a, p) => a + p.ratings.length, 0);
+  const seasonCounts = Object.fromEntries(
+    seasons.map((s) => [
+      s,
+      `${Object.values(idx.counts[String(s)] || {}).reduce((a, c) => a + c.n_players, 0).toLocaleString()} starters`,
+    ])
+  );
 
   return (
     <>
@@ -68,11 +80,15 @@ export default function Home() {
             Pick a position on the field or from the list to see how its starters compare, skill by skill, on a 0–99 scale
             where 50 is an average starter. <Link to="/method">See how the ratings are calculated.</Link>
           </p>
+          <div className="season-row">
+            <label htmlFor="season">Season</label>
+            <SeasonSelect counts={seasonCounts} />
+          </div>
           <div className="figures">
             <span><b>{totalPlayers.toLocaleString()}</b> starters</span>
-            <span><b>{idx.positions.length}</b> position groups</span>
+            <span><b>{positions.length}</b> position groups</span>
             <span><b>{totalRatings}</b> skill ratings</span>
-            <span><b>{idx.season}</b> regular season</span>
+            <span><b>{seasons.length}</b> seasons</span>
           </div>
         </section>
 
@@ -86,13 +102,13 @@ export default function Home() {
         </figure>
 
         <section className="directory" aria-label="All positions">
-          <DirectoryColumn title="Offense" positions={idx.positions.filter((p) => p.side === "offense")} active={active} setActive={setActive} />
-          <DirectoryColumn title="Defense" positions={idx.positions.filter((p) => p.side !== "offense")} active={active} setActive={setActive} />
+          <DirectoryColumn title="Offense" positions={positions.filter((p) => p.side === "offense")} active={active} setActive={setActive} />
+          <DirectoryColumn title="Defense" positions={positions.filter((p) => p.side !== "offense")} active={active} setActive={setActive} />
         </section>
       </main>
       <Footer
         lines={[
-          `Population: players who started at least one ${idx.season} regular-season game. Ratings are z-scores within each position, shown as 0–99 where 50 is an average starter.`,
+          "Each season includes players who started at least one regular-season game. Ratings are z-scores within each position and season, shown as 0–99 where 50 is an average starter.",
           idx.attribution && `Data: ${idx.attribution}`,
         ]}
       />

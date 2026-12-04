@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { posHref, useIndex } from "../lib/data.js";
+import { useIndex, usePosHref } from "../lib/data.js";
 
 function Logo() {
   return (
@@ -13,6 +13,7 @@ function Logo() {
 
 export default function TopBar({ current }) {
   const idx = useIndex();
+  const posHref = usePosHref();
   const curRef = useRef(null);
   useEffect(() => {
     curRef.current?.scrollIntoView({ block: "nearest", inline: "center" });
@@ -38,7 +39,6 @@ export default function TopBar({ current }) {
         <Link className="wordmark" to="/" aria-label="Home">
           <Logo />
           <span className="full">Starter Ratings</span>
-          <span className="yr">{idx.season}</span>
         </Link>
         <nav className="posnav" aria-label="Positions">
           {off.map(link)}

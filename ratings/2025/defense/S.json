@@ -4,8 +4,9 @@
   "season": 2025,
   "season_type": "REG",
   "population": "players who started at least one game (on field for the team's first offensive or defensive snap)",
-  "generated_at": "2026-12-03T23:42:06+00:00",
+  "generated_at": "2026-12-04T03:02:55+00:00",
   "scale": "R is a z-score within starters at this position (sim input); ovr = round(99·Φ(R)) for display, 50 = average starter",
+  "reliability": "n / (n + k) with the n and k from the shrinkage step: share of the rating from the player's own data (0 = position average, near 1 = fully data-driven). Blended ratings average their components' reliabilities with the blend weights; ridge components use plays on field and the ridge penalty as k; physical inputs are 1 if measured, 0 if position average; fallbacks with no skill data are 0.",
   "attribution": "FTN Data via nflverse (CC-BY-SA 4.0); nflverse, Next Gen Stats, Pro Football Reference",
   "ratings_info": {
     "man_coverage": "0.35·(−Z(targets per cov snap)) + 0.35·(−Z(yards per cov snap)) + 0.3·(−Z(completion % over expected)); n × team man share; target-type split (TE/slot) not available; k=150",
@@ -41,31 +42,38 @@
       "ratings": {
         "range": {
           "R": 0.271,
-          "ovr": 60
+          "ovr": 60,
+          "reliability": 0.408
         },
         "zone_coverage": {
           "R": -1.019,
-          "ovr": 15
+          "ovr": 15,
+          "reliability": 0.558
         },
         "man_coverage": {
           "R": -1.42,
-          "ovr": 8
+          "ovr": 8,
+          "reliability": 0.521
         },
         "run_support": {
           "R": 1.378,
-          "ovr": 91
+          "ovr": 91,
+          "reliability": 0.661
         },
         "ball_skills": {
           "R": -1.145,
-          "ovr": 12
+          "ovr": 12,
+          "reliability": 0.433
         },
         "tackling": {
           "R": 0.037,
-          "ovr": 51
+          "ovr": 51,
+          "reliability": 0.766
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -74,11 +82,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 2.247,
-          "ovr": 98
+          "ovr": 98,
+          "reliability": 1.0
         },
         "strength": {
           "R": -1.214,
-          "ovr": 11
+          "ovr": 11,
+          "reliability": 1.0
         },
         "mass_kg": 88.5,
         "height_in": 70.0,
@@ -103,31 +113,38 @@
       "ratings": {
         "range": {
           "R": 1.46,
-          "ovr": 92
+          "ovr": 92,
+          "reliability": 0.404
         },
         "zone_coverage": {
           "R": 0.542,
-          "ovr": 70
+          "ovr": 70,
+          "reliability": 0.374
         },
         "man_coverage": {
           "R": 0.101,
-          "ovr": 53
+          "ovr": 53,
+          "reliability": 0.345
         },
         "run_support": {
           "R": 1.953,
-          "ovr": 96
+          "ovr": 96,
+          "reliability": 0.394
         },
         "ball_skills": {
           "R": 1.516,
-          "ovr": 93
+          "ovr": 93,
+          "reliability": 0.245
         },
         "tackling": {
           "R": 0.483,
-          "ovr": 68
+          "ovr": 68,
+          "reliability": 0.583
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -136,11 +153,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -0.945,
-          "ovr": 17
+          "ovr": 17,
+          "reliability": 0.6
         },
         "mass_kg": 88.5,
         "height_in": 70.0,
@@ -165,31 +184,38 @@
       "ratings": {
         "range": {
           "R": 0.465,
-          "ovr": 67
+          "ovr": 67,
+          "reliability": 0.401
         },
         "zone_coverage": {
           "R": -1.605,
-          "ovr": 5
+          "ovr": 5,
+          "reliability": 0.17
         },
         "man_coverage": {
           "R": -1.874,
-          "ovr": 3
+          "ovr": 3,
+          "reliability": 0.139
         },
         "run_support": {
           "R": 0.798,
-          "ovr": 78
+          "ovr": 78,
+          "reliability": 0.231
         },
         "ball_skills": {
           "R": -0.898,
-          "ovr": 18
+          "ovr": 18,
+          "reliability": 0.13
         },
         "tackling": {
           "R": -1.071,
-          "ovr": 14
+          "ovr": 14,
+          "reliability": 0.286
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -198,11 +224,13 @@
         "speed_source": "combine",
         "agility": {
           "R": -2.14,
-          "ovr": 2
+          "ovr": 2,
+          "reliability": 1.0
         },
         "strength": {
           "R": -1.593,
-          "ovr": 6
+          "ovr": 6,
+          "reliability": 1.0
         },
         "mass_kg": 86.2,
         "height_in": 72.0,
@@ -227,31 +255,38 @@
       "ratings": {
         "range": {
           "R": -0.808,
-          "ovr": 21
+          "ovr": 21,
+          "reliability": 0.007
         },
         "zone_coverage": {
           "R": -0.645,
-          "ovr": 26
+          "ovr": 26,
+          "reliability": 0.555
         },
         "man_coverage": {
           "R": -0.835,
-          "ovr": 20
+          "ovr": 20,
+          "reliability": 0.519
         },
         "run_support": {
           "R": -1.431,
-          "ovr": 8
+          "ovr": 8,
+          "reliability": 0.64
         },
         "ball_skills": {
           "R": -1.104,
-          "ovr": 13
+          "ovr": 13,
+          "reliability": 0.429
         },
         "tackling": {
           "R": 1.194,
-          "ovr": 87
+          "ovr": 87,
+          "reliability": 0.714
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -260,11 +295,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -1.484,
-          "ovr": 7
+          "ovr": 7,
+          "reliability": 0.6
         },
         "mass_kg": 86.2,
         "height_in": 71.0,
@@ -289,31 +326,38 @@
       "ratings": {
         "range": {
           "R": -0.275,
-          "ovr": 39
+          "ovr": 39,
+          "reliability": 0.001
         },
         "zone_coverage": {
           "R": 0.819,
-          "ovr": 79
+          "ovr": 79,
+          "reliability": 0.129
         },
         "man_coverage": {
           "R": 0.614,
-          "ovr": 72
+          "ovr": 72,
+          "reliability": 0.12
         },
         "run_support": {
           "R": 0.337,
-          "ovr": 63
+          "ovr": 63,
+          "reliability": 0.187
         },
         "ball_skills": {
           "R": 0.085,
-          "ovr": 53
+          "ovr": 53,
+          "reliability": 0.059
         },
         "tackling": {
           "R": -0.0,
-          "ovr": 49
+          "ovr": 49,
+          "reliability": 0.216
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -322,11 +366,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.024,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.6
         },
         "mass_kg": 92.5,
         "height_in": 71.0,
@@ -351,31 +397,38 @@
       "ratings": {
         "range": {
           "R": -0.121,
-          "ovr": 45
+          "ovr": 45,
+          "reliability": 0.408
         },
         "zone_coverage": {
           "R": 0.974,
-          "ovr": 83
+          "ovr": 83,
+          "reliability": 0.528
         },
         "man_coverage": {
           "R": 1.453,
-          "ovr": 92
+          "ovr": 92,
+          "reliability": 0.562
         },
         "run_support": {
           "R": -0.314,
-          "ovr": 37
+          "ovr": 37,
+          "reliability": 0.671
         },
         "ball_skills": {
           "R": 0.476,
-          "ovr": 68
+          "ovr": 68,
+          "reliability": 0.37
         },
         "tackling": {
           "R": 0.47,
-          "ovr": 67
+          "ovr": 67,
+          "reliability": 0.724
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -384,11 +437,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.262,
-          "ovr": 60
+          "ovr": 60,
+          "reliability": 1.0
         },
         "strength": {
           "R": -0.407,
-          "ovr": 34
+          "ovr": 34,
+          "reliability": 0.6
         },
         "mass_kg": 90.7,
         "height_in": 73.0,
@@ -413,31 +468,38 @@
       "ratings": {
         "range": {
           "R": -0.734,
-          "ovr": 23
+          "ovr": 23,
+          "reliability": 0.4
         },
         "zone_coverage": {
           "R": 0.035,
-          "ovr": 51
+          "ovr": 51,
+          "reliability": 0.007
         },
         "man_coverage": {
           "R": 0.008,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.009
         },
         "run_support": {
           "R": 0.279,
-          "ovr": 60
+          "ovr": 60,
+          "reliability": 0.043
         },
         "ball_skills": {
           "R": -0.014,
-          "ovr": 49
+          "ovr": 49,
+          "reliability": 0.0
         },
         "tackling": {
           "R": -0.779,
-          "ovr": 22
+          "ovr": 22,
+          "reliability": 0.048
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -446,11 +508,13 @@
         "speed_source": "combine",
         "agility": {
           "R": -0.833,
-          "ovr": 20
+          "ovr": 20,
+          "reliability": 0.5
         },
         "strength": {
           "R": 0.132,
-          "ovr": 55
+          "ovr": 55,
+          "reliability": 0.6
         },
         "mass_kg": 93.0,
         "height_in": 74.0,
@@ -475,31 +539,38 @@
       "ratings": {
         "range": {
           "R": -0.341,
-          "ovr": 36
+          "ovr": 36,
+          "reliability": 0.008
         },
         "zone_coverage": {
           "R": 0.136,
-          "ovr": 55
+          "ovr": 55,
+          "reliability": 0.551
         },
         "man_coverage": {
           "R": -0.474,
-          "ovr": 31
+          "ovr": 31,
+          "reliability": 0.577
         },
         "run_support": {
           "R": -1.243,
-          "ovr": 11
+          "ovr": 11,
+          "reliability": 0.673
         },
         "ball_skills": {
           "R": 2.172,
-          "ovr": 98
+          "ovr": 98,
+          "reliability": 0.412
         },
         "tackling": {
           "R": 0.201,
-          "ovr": 57
+          "ovr": 57,
+          "reliability": 0.724
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -508,11 +579,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -0.084,
-          "ovr": 46
+          "ovr": 46,
+          "reliability": 0.6
         },
         "mass_kg": 92.1,
         "height_in": 72.0,
@@ -537,31 +610,38 @@
       "ratings": {
         "range": {
           "R": -1.919,
-          "ovr": 3
+          "ovr": 3,
+          "reliability": 0.408
         },
         "zone_coverage": {
           "R": 0.163,
-          "ovr": 56
+          "ovr": 56,
+          "reliability": 0.535
         },
         "man_coverage": {
           "R": 0.843,
-          "ovr": 79
+          "ovr": 79,
+          "reliability": 0.567
         },
         "run_support": {
           "R": 0.146,
-          "ovr": 55
+          "ovr": 55,
+          "reliability": 0.619
         },
         "ball_skills": {
           "R": 0.476,
-          "ovr": 68
+          "ovr": 68,
+          "reliability": 0.37
         },
         "tackling": {
           "R": -1.011,
-          "ovr": 15
+          "ovr": 15,
+          "reliability": 0.677
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -570,11 +650,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 1.868,
-          "ovr": 96
+          "ovr": 96,
+          "reliability": 1.0
         },
         "strength": {
           "R": -0.141,
-          "ovr": 44
+          "ovr": 44,
+          "reliability": 1.0
         },
         "mass_kg": 91.6,
         "height_in": 70.0,
@@ -599,31 +681,38 @@
       "ratings": {
         "range": {
           "R": -1.696,
-          "ovr": 4
+          "ovr": 4,
+          "reliability": 0.408
         },
         "zone_coverage": {
           "R": 2.057,
-          "ovr": 97
+          "ovr": 97,
+          "reliability": 0.532
         },
         "man_coverage": {
           "R": 1.627,
-          "ovr": 94
+          "ovr": 94,
+          "reliability": 0.556
         },
         "run_support": {
           "R": 2.211,
-          "ovr": 98
+          "ovr": 98,
+          "reliability": 0.622
         },
         "ball_skills": {
           "R": 0.254,
-          "ovr": 59
+          "ovr": 59,
+          "reliability": 0.389
         },
         "tackling": {
           "R": 0.492,
-          "ovr": 68
+          "ovr": 68,
+          "reliability": 0.726
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -632,11 +721,13 @@
         "speed_source": "combine",
         "agility": {
           "R": -1.259,
-          "ovr": 10
+          "ovr": 10,
+          "reliability": 1.0
         },
         "strength": {
           "R": 1.747,
-          "ovr": 95
+          "ovr": 95,
+          "reliability": 0.6
         },
         "mass_kg": 99.8,
         "height_in": 76.0,
@@ -661,31 +752,38 @@
       "ratings": {
         "range": {
           "R": -1.272,
-          "ovr": 10
+          "ovr": 10,
+          "reliability": 0.409
         },
         "zone_coverage": {
           "R": -0.252,
-          "ovr": 40
+          "ovr": 40,
+          "reliability": 0.528
         },
         "man_coverage": {
           "R": 0.796,
-          "ovr": 78
+          "ovr": 78,
+          "reliability": 0.566
         },
         "run_support": {
           "R": -0.15,
-          "ovr": 44
+          "ovr": 44,
+          "reliability": 0.63
         },
         "ball_skills": {
           "R": -0.319,
-          "ovr": 37
+          "ovr": 37,
+          "reliability": 0.35
         },
         "tackling": {
           "R": 0.276,
-          "ovr": 60
+          "ovr": 60,
+          "reliability": 0.68
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -694,11 +792,13 @@
         "speed_source": "combine",
         "agility": {
           "R": -5.312,
-          "ovr": 0
+          "ovr": 0,
+          "reliability": 1.0
         },
         "strength": {
           "R": 0.132,
-          "ovr": 55
+          "ovr": 55,
+          "reliability": 0.6
         },
         "mass_kg": 93.0,
         "height_in": 73.0,
@@ -723,31 +823,38 @@
       "ratings": {
         "range": {
           "R": 1.279,
-          "ovr": 89
+          "ovr": 89,
+          "reliability": 0.406
         },
         "zone_coverage": {
           "R": 0.216,
-          "ovr": 58
+          "ovr": 58,
+          "reliability": 0.487
         },
         "man_coverage": {
           "R": 0.012,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.495
         },
         "run_support": {
           "R": -0.758,
-          "ovr": 22
+          "ovr": 22,
+          "reliability": 0.655
         },
         "ball_skills": {
           "R": 1.056,
-          "ovr": 85
+          "ovr": 85,
+          "reliability": 0.35
         },
         "tackling": {
           "R": 0.706,
-          "ovr": 75
+          "ovr": 75,
+          "reliability": 0.692
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -756,11 +863,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.347,
-          "ovr": 63
+          "ovr": 63,
+          "reliability": 0.6
         },
         "mass_kg": 93.9,
         "height_in": 74.0,
@@ -785,31 +894,38 @@
       "ratings": {
         "range": {
           "R": 1.352,
-          "ovr": 90
+          "ovr": 90,
+          "reliability": 0.402
         },
         "zone_coverage": {
           "R": 0.367,
-          "ovr": 64
+          "ovr": 64,
+          "reliability": 0.277
         },
         "man_coverage": {
           "R": -0.691,
-          "ovr": 24
+          "ovr": 24,
+          "reliability": 0.271
         },
         "run_support": {
           "R": -1.044,
-          "ovr": 15
+          "ovr": 15,
+          "reliability": 0.317
         },
         "ball_skills": {
           "R": -0.1,
-          "ovr": 46
+          "ovr": 46,
+          "reliability": 0.2
         },
         "tackling": {
           "R": -1.408,
-          "ovr": 8
+          "ovr": 8,
+          "reliability": 0.333
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -818,11 +934,13 @@
         "speed_source": "combine",
         "agility": {
           "R": -0.411,
-          "ovr": 34
+          "ovr": 34,
+          "reliability": 1.0
         },
         "strength": {
           "R": -1.314,
-          "ovr": 9
+          "ovr": 9,
+          "reliability": 1.0
         },
         "mass_kg": 90.7,
         "height_in": 71.0,
@@ -847,31 +965,38 @@
       "ratings": {
         "range": {
           "R": -1.361,
-          "ovr": 9
+          "ovr": 9,
+          "reliability": 0.402
         },
         "zone_coverage": {
           "R": 0.252,
-          "ovr": 59
+          "ovr": 59,
+          "reliability": 0.285
         },
         "man_coverage": {
           "R": -0.323,
-          "ovr": 37
+          "ovr": 37,
+          "reliability": 0.288
         },
         "run_support": {
           "R": 1.543,
-          "ovr": 93
+          "ovr": 93,
+          "reliability": 0.519
         },
         "ball_skills": {
           "R": 0.468,
-          "ovr": 67
+          "ovr": 67,
+          "reliability": 0.184
         },
         "tackling": {
           "R": 0.047,
-          "ovr": 51
+          "ovr": 51,
+          "reliability": 0.658
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -880,11 +1005,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.394,
-          "ovr": 65
+          "ovr": 65,
+          "reliability": 1.0
         },
         "strength": {
           "R": -2.762,
-          "ovr": 0
+          "ovr": 0,
+          "reliability": 1.0
         },
         "mass_kg": 86.6,
         "height_in": 72.0,
@@ -909,31 +1036,38 @@
       "ratings": {
         "range": {
           "R": -0.197,
-          "ovr": 42
+          "ovr": 42,
+          "reliability": 0.002
         },
         "zone_coverage": {
           "R": 0.273,
-          "ovr": 60
+          "ovr": 60,
+          "reliability": 0.233
         },
         "man_coverage": {
           "R": 1.064,
-          "ovr": 85
+          "ovr": 85,
+          "reliability": 0.251
         },
         "run_support": {
           "R": -1.004,
-          "ovr": 16
+          "ovr": 16,
+          "reliability": 0.42
         },
         "ball_skills": {
           "R": -0.767,
-          "ovr": 22
+          "ovr": 22,
+          "reliability": 0.111
         },
         "tackling": {
           "R": -2.448,
-          "ovr": 1
+          "ovr": 1,
+          "reliability": 0.42
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -942,11 +1076,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 2.709,
-          "ovr": 99
+          "ovr": 99,
+          "reliability": 1.0
         },
         "strength": {
           "R": 0.505,
-          "ovr": 69
+          "ovr": 69,
+          "reliability": 1.0
         },
         "mass_kg": 94.3,
         "height_in": 72.0,
@@ -971,31 +1107,38 @@
       "ratings": {
         "range": {
           "R": 0.575,
-          "ovr": 71
+          "ovr": 71,
+          "reliability": 0.001
         },
         "zone_coverage": {
           "R": 0.193,
-          "ovr": 57
+          "ovr": 57,
+          "reliability": 0.086
         },
         "man_coverage": {
           "R": 0.162,
-          "ovr": 56
+          "ovr": 56,
+          "reliability": 0.058
         },
         "run_support": {
           "R": -0.266,
-          "ovr": 39
+          "ovr": 39,
+          "reliability": 0.156
         },
         "ball_skills": {
           "R": -0.259,
-          "ovr": 39
+          "ovr": 39,
+          "reliability": 0.036
         },
         "tackling": {
           "R": -0.681,
-          "ovr": 25
+          "ovr": 25,
+          "reliability": 0.231
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -1004,11 +1147,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -0.407,
-          "ovr": 34
+          "ovr": 34,
+          "reliability": 0.6
         },
         "mass_kg": 90.7,
         "height_in": 73.0,
@@ -1033,31 +1178,38 @@
       "ratings": {
         "range": {
           "R": -0.238,
-          "ovr": 40
+          "ovr": 40,
+          "reliability": 0.0
         },
         "zone_coverage": {
           "R": 0.148,
-          "ovr": 55
+          "ovr": 55,
+          "reliability": 0.024
         },
         "man_coverage": {
           "R": 0.02,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.015
         },
         "run_support": {
           "R": -0.299,
-          "ovr": 38
+          "ovr": 38,
+          "reliability": 0.074
         },
         "ball_skills": {
           "R": -0.098,
-          "ovr": 46
+          "ovr": 46,
+          "reliability": 0.012
         },
         "tackling": {
           "R": -0.023,
-          "ovr": 49
+          "ovr": 49,
+          "reliability": 0.0
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -1066,11 +1218,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 1.209,
-          "ovr": 88
+          "ovr": 88,
+          "reliability": 0.6
         },
         "mass_kg": 97.5,
         "height_in": 73.0,
@@ -1095,31 +1249,38 @@
       "ratings": {
         "range": {
           "R": -1.178,
-          "ovr": 12
+          "ovr": 12,
+          "reliability": 0.003
         },
         "zone_coverage": {
           "R": 0.277,
-          "ovr": 60
+          "ovr": 60,
+          "reliability": 0.323
         },
         "man_coverage": {
           "R": 0.275,
-          "ovr": 60
+          "ovr": 60,
+          "reliability": 0.234
         },
         "run_support": {
           "R": 0.454,
-          "ovr": 67
+          "ovr": 67,
+          "reliability": 0.329
         },
         "ball_skills": {
           "R": 0.036,
-          "ovr": 51
+          "ovr": 51,
+          "reliability": 0.184
         },
         "tackling": {
           "R": 1.112,
-          "ovr": 86
+          "ovr": 86,
+          "reliability": 0.551
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -1128,11 +1289,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.67,
-          "ovr": 74
+          "ovr": 74,
+          "reliability": 0.6
         },
         "mass_kg": 95.3,
         "height_in": 72.0,
@@ -1157,31 +1320,38 @@
       "ratings": {
         "range": {
           "R": 0.484,
-          "ovr": 68
+          "ovr": 68,
+          "reliability": 0.007
         },
         "zone_coverage": {
           "R": -2.717,
-          "ovr": 0
+          "ovr": 0,
+          "reliability": 0.568
         },
         "man_coverage": {
           "R": -1.827,
-          "ovr": 3
+          "ovr": 3,
+          "reliability": 0.454
         },
         "run_support": {
           "R": -0.685,
-          "ovr": 24
+          "ovr": 24,
+          "reliability": 0.677
         },
         "ball_skills": {
           "R": -1.559,
-          "ovr": 6
+          "ovr": 6,
+          "reliability": 0.412
         },
         "tackling": {
           "R": 0.299,
-          "ovr": 61
+          "ovr": 61,
+          "reliability": 0.752
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -1190,11 +1360,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -0.407,
-          "ovr": 34
+          "ovr": 34,
+          "reliability": 0.6
         },
         "mass_kg": 90.7,
         "height_in": 71.0,
@@ -1219,31 +1391,38 @@
       "ratings": {
         "range": {
           "R": 1.188,
-          "ovr": 87
+          "ovr": 87,
+          "reliability": 0.407
         },
         "zone_coverage": {
           "R": 0.622,
-          "ovr": 73
+          "ovr": 73,
+          "reliability": 0.552
         },
         "man_coverage": {
           "R": -0.794,
-          "ovr": 21
+          "ovr": 21,
+          "reliability": 0.432
         },
         "run_support": {
           "R": 1.389,
-          "ovr": 91
+          "ovr": 91,
+          "reliability": 0.669
         },
         "ball_skills": {
           "R": -1.87,
-          "ovr": 3
+          "ovr": 3,
+          "reliability": 0.412
         },
         "tackling": {
           "R": 1.027,
-          "ovr": 84
+          "ovr": 84,
+          "reliability": 0.726
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -1252,11 +1431,13 @@
         "speed_source": "combine",
         "agility": {
           "R": -0.019,
-          "ovr": 49
+          "ovr": 49,
+          "reliability": 0.5
         },
         "strength": {
           "R": -0.191,
-          "ovr": 42
+          "ovr": 42,
+          "reliability": 0.6
         },
         "mass_kg": 91.6,
         "height_in": 74.0,
@@ -1281,31 +1462,38 @@
       "ratings": {
         "range": {
           "R": -2.031,
-          "ovr": 2
+          "ovr": 2,
+          "reliability": 0.408
         },
         "zone_coverage": {
           "R": 0.029,
-          "ovr": 51
+          "ovr": 51,
+          "reliability": 0.481
         },
         "man_coverage": {
           "R": -0.522,
-          "ovr": 30
+          "ovr": 30,
+          "reliability": 0.603
         },
         "run_support": {
           "R": 0.021,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.68
         },
         "ball_skills": {
           "R": 0.592,
-          "ovr": 72
+          "ovr": 72,
+          "reliability": 0.36
         },
         "tackling": {
           "R": 0.502,
-          "ovr": 69
+          "ovr": 69,
+          "reliability": 0.701
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -1314,11 +1502,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.657,
-          "ovr": 74
+          "ovr": 74,
+          "reliability": 1.0
         },
         "mass_kg": 91.6,
         "height_in": 73.0,
@@ -1343,31 +1533,38 @@
       "ratings": {
         "range": {
           "R": -2.455,
-          "ovr": 1
+          "ovr": 1,
+          "reliability": 0.008
         },
         "zone_coverage": {
           "R": -0.347,
-          "ovr": 36
+          "ovr": 36,
+          "reliability": 0.489
         },
         "man_coverage": {
           "R": -0.227,
-          "ovr": 41
+          "ovr": 41,
+          "reliability": 0.613
         },
         "run_support": {
           "R": -0.857,
-          "ovr": 19
+          "ovr": 19,
+          "reliability": 0.679
         },
         "ball_skills": {
           "R": 2.283,
-          "ovr": 98
+          "ovr": 98,
+          "reliability": 0.36
         },
         "tackling": {
           "R": 0.355,
-          "ovr": 63
+          "ovr": 63,
+          "reliability": 0.688
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -1376,11 +1573,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.886,
-          "ovr": 80
+          "ovr": 80,
+          "reliability": 0.6
         },
         "mass_kg": 96.2,
         "height_in": 71.0,
@@ -1405,31 +1604,38 @@
       "ratings": {
         "range": {
           "R": -2.165,
-          "ovr": 2
+          "ovr": 2,
+          "reliability": 0.407
         },
         "zone_coverage": {
           "R": -0.134,
-          "ovr": 44
+          "ovr": 44,
+          "reliability": 0.493
         },
         "man_coverage": {
           "R": -0.022,
-          "ovr": 49
+          "ovr": 49,
+          "reliability": 0.56
         },
         "run_support": {
           "R": 0.271,
-          "ovr": 60
+          "ovr": 60,
+          "reliability": 0.662
         },
         "ball_skills": {
           "R": -0.319,
-          "ovr": 37
+          "ovr": 37,
+          "reliability": 0.35
         },
         "tackling": {
           "R": -3.471,
-          "ovr": 0
+          "ovr": 0,
+          "reliability": 0.747
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -1438,11 +1644,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -0.077,
-          "ovr": 46
+          "ovr": 46,
+          "reliability": 1.0
         },
         "mass_kg": 95.3,
         "height_in": 71.0,
@@ -1467,31 +1675,38 @@
       "ratings": {
         "range": {
           "R": -2.106,
-          "ovr": 2
+          "ovr": 2,
+          "reliability": 0.407
         },
         "zone_coverage": {
           "R": -0.987,
-          "ovr": 16
+          "ovr": 16,
+          "reliability": 0.509
         },
         "man_coverage": {
           "R": -0.904,
-          "ovr": 18
+          "ovr": 18,
+          "reliability": 0.573
         },
         "run_support": {
           "R": 1.513,
-          "ovr": 93
+          "ovr": 93,
+          "reliability": 0.671
         },
         "ball_skills": {
           "R": 0.809,
-          "ovr": 78
+          "ovr": 78,
+          "reliability": 0.37
         },
         "tackling": {
           "R": -1.442,
-          "ovr": 7
+          "ovr": 7,
+          "reliability": 0.771
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -1500,11 +1715,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 1.259,
-          "ovr": 89
+          "ovr": 89,
+          "reliability": 1.0
         },
         "mass_kg": 97.5,
         "height_in": 73.0,
@@ -1529,31 +1746,38 @@
       "ratings": {
         "range": {
           "R": 0.695,
-          "ovr": 75
+          "ovr": 75,
+          "reliability": 0.007
         },
         "zone_coverage": {
           "R": 0.07,
-          "ovr": 52
+          "ovr": 52,
+          "reliability": 0.501
         },
         "man_coverage": {
           "R": -0.707,
-          "ovr": 24
+          "ovr": 24,
+          "reliability": 0.596
         },
         "run_support": {
           "R": 0.408,
-          "ovr": 65
+          "ovr": 65,
+          "reliability": 0.674
         },
         "ball_skills": {
           "R": -1.289,
-          "ovr": 10
+          "ovr": 10,
+          "reliability": 0.416
         },
         "tackling": {
           "R": 0.478,
-          "ovr": 68
+          "ovr": 68,
+          "reliability": 0.699
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -1562,11 +1786,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.455,
-          "ovr": 67
+          "ovr": 67,
+          "reliability": 0.6
         },
         "mass_kg": 94.3,
         "height_in": 75.0,
@@ -1591,31 +1817,38 @@
       "ratings": {
         "range": {
           "R": -0.384,
-          "ovr": 35
+          "ovr": 35,
+          "reliability": 0.402
         },
         "zone_coverage": {
           "R": 0.248,
-          "ovr": 59
+          "ovr": 59,
+          "reliability": 0.243
         },
         "man_coverage": {
           "R": 0.489,
-          "ovr": 68
+          "ovr": 68,
+          "reliability": 0.333
         },
         "run_support": {
           "R": 1.4,
-          "ovr": 91
+          "ovr": 91,
+          "reliability": 0.245
         },
         "ball_skills": {
           "R": -0.193,
-          "ovr": 42
+          "ovr": 42,
+          "reliability": 0.158
         },
         "tackling": {
           "R": 0.074,
-          "ovr": 52
+          "ovr": 52,
+          "reliability": 0.459
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -1624,11 +1857,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 2.117,
-          "ovr": 97
+          "ovr": 97,
+          "reliability": 1.0
         },
         "mass_kg": 99.8,
         "height_in": 73.0,
@@ -1653,31 +1888,38 @@
       "ratings": {
         "range": {
           "R": 0.129,
-          "ovr": 55
+          "ovr": 55,
+          "reliability": 0.007
         },
         "zone_coverage": {
           "R": 0.607,
-          "ovr": 72
+          "ovr": 72,
+          "reliability": 0.49
         },
         "man_coverage": {
           "R": 0.481,
-          "ovr": 68
+          "ovr": 68,
+          "reliability": 0.597
         },
         "run_support": {
           "R": -0.282,
-          "ovr": 39
+          "ovr": 39,
+          "reliability": 0.681
         },
         "ball_skills": {
           "R": 0.419,
-          "ovr": 66
+          "ovr": 66,
+          "reliability": 0.375
         },
         "tackling": {
           "R": -0.359,
-          "ovr": 36
+          "ovr": 36,
+          "reliability": 0.74
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -1686,11 +1928,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.132,
-          "ovr": 55
+          "ovr": 55,
+          "reliability": 0.6
         },
         "mass_kg": 93.0,
         "height_in": 73.0,
@@ -1715,31 +1959,38 @@
       "ratings": {
         "range": {
           "R": -0.02,
-          "ovr": 49
+          "ovr": 49,
+          "reliability": 0.4
         },
         "zone_coverage": {
           "R": -0.049,
-          "ovr": 48
+          "ovr": 48,
+          "reliability": 0.058
         },
         "man_coverage": {
           "R": -0.149,
-          "ovr": 44
+          "ovr": 44,
+          "reliability": 0.042
         },
         "run_support": {
           "R": 0.214,
-          "ovr": 58
+          "ovr": 58,
+          "reliability": 0.057
         },
         "ball_skills": {
           "R": -0.259,
-          "ovr": 39
+          "ovr": 39,
+          "reliability": 0.036
         },
         "tackling": {
           "R": 0.586,
-          "ovr": 71
+          "ovr": 71,
+          "reliability": 0.167
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -1748,11 +1999,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -1.807,
-          "ovr": 4
+          "ovr": 4,
+          "reliability": 0.6
         },
         "mass_kg": 84.8,
         "height_in": 73.0,
@@ -1777,31 +2030,38 @@
       "ratings": {
         "range": {
           "R": -1.708,
-          "ovr": 4
+          "ovr": 4,
+          "reliability": 0.007
         },
         "zone_coverage": {
           "R": 0.74,
-          "ovr": 76
+          "ovr": 76,
+          "reliability": 0.483
         },
         "man_coverage": {
           "R": 0.49,
-          "ovr": 68
+          "ovr": 68,
+          "reliability": 0.438
         },
         "run_support": {
           "R": -0.159,
-          "ovr": 43
+          "ovr": 43,
+          "reliability": 0.615
         },
         "ball_skills": {
           "R": 0.694,
-          "ovr": 75
+          "ovr": 75,
+          "reliability": 0.286
         },
         "tackling": {
           "R": -2.19,
-          "ovr": 1
+          "ovr": 1,
+          "reliability": 0.664
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -1810,11 +2070,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.234,
-          "ovr": 59
+          "ovr": 59,
+          "reliability": 1.0
         },
         "mass_kg": 92.5,
         "height_in": 72.0,
@@ -1839,31 +2101,38 @@
       "ratings": {
         "range": {
           "R": 0.876,
-          "ovr": 80
+          "ovr": 80,
+          "reliability": 0.402
         },
         "zone_coverage": {
           "R": 0.722,
-          "ovr": 76
+          "ovr": 76,
+          "reliability": 0.163
         },
         "man_coverage": {
           "R": 0.982,
-          "ovr": 83
+          "ovr": 83,
+          "reliability": 0.151
         },
         "run_support": {
           "R": -0.789,
-          "ovr": 21
+          "ovr": 21,
+          "reliability": 0.329
         },
         "ball_skills": {
           "R": -0.259,
-          "ovr": 39
+          "ovr": 39,
+          "reliability": 0.036
         },
         "tackling": {
           "R": -1.621,
-          "ovr": 5
+          "ovr": 5,
+          "reliability": 0.385
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -1872,11 +2141,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 1.475,
-          "ovr": 92
+          "ovr": 92,
+          "reliability": 1.0
         },
         "mass_kg": 98.4,
         "height_in": 75.0,
@@ -1901,31 +2172,38 @@
       "ratings": {
         "range": {
           "R": -1.9,
-          "ovr": 3
+          "ovr": 3,
+          "reliability": 0.004
         },
         "zone_coverage": {
           "R": -1.394,
-          "ovr": 8
+          "ovr": 8,
+          "reliability": 0.405
         },
         "man_coverage": {
           "R": -0.202,
-          "ovr": 42
+          "ovr": 42,
+          "reliability": 0.353
         },
         "run_support": {
           "R": -0.188,
-          "ovr": 42
+          "ovr": 42,
+          "reliability": 0.513
         },
         "ball_skills": {
           "R": -1.224,
-          "ovr": 11
+          "ovr": 11,
+          "reliability": 0.238
         },
         "tackling": {
           "R": 0.739,
-          "ovr": 76
+          "ovr": 76,
+          "reliability": 0.56
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -1934,11 +2212,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.886,
-          "ovr": 80
+          "ovr": 80,
+          "reliability": 0.6
         },
         "mass_kg": 96.2,
         "height_in": 73.0,
@@ -1963,31 +2243,38 @@
       "ratings": {
         "range": {
           "R": -0.126,
-          "ovr": 45
+          "ovr": 45,
+          "reliability": 0.003
         },
         "zone_coverage": {
           "R": -0.348,
-          "ovr": 36
+          "ovr": 36,
+          "reliability": 0.281
         },
         "man_coverage": {
           "R": -0.481,
-          "ovr": 31
+          "ovr": 31,
+          "reliability": 0.237
         },
         "run_support": {
           "R": -0.49,
-          "ovr": 31
+          "ovr": 31,
+          "reliability": 0.381
         },
         "ball_skills": {
           "R": 0.776,
-          "ovr": 77
+          "ovr": 77,
+          "reliability": 0.149
         },
         "tackling": {
           "R": 0.517,
-          "ovr": 69
+          "ovr": 69,
+          "reliability": 0.444
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -1996,11 +2283,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.132,
-          "ovr": 55
+          "ovr": 55,
+          "reliability": 0.6
         },
         "mass_kg": 93.0,
         "height_in": 75.0,
@@ -2025,31 +2314,38 @@
       "ratings": {
         "range": {
           "R": 1.533,
-          "ovr": 93
+          "ovr": 93,
+          "reliability": 0.007
         },
         "zone_coverage": {
           "R": 1.103,
-          "ovr": 86
+          "ovr": 86,
+          "reliability": 0.468
         },
         "man_coverage": {
           "R": 1.473,
-          "ovr": 92
+          "ovr": 92,
+          "reliability": 0.613
         },
         "run_support": {
           "R": -0.109,
-          "ovr": 45
+          "ovr": 45,
+          "reliability": 0.574
         },
         "ball_skills": {
           "R": 0.198,
-          "ovr": 57
+          "ovr": 57,
+          "reliability": 0.365
         },
         "tackling": {
           "R": -0.286,
-          "ovr": 38
+          "ovr": 38,
+          "reliability": 0.685
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -2058,11 +2354,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.132,
-          "ovr": 55
+          "ovr": 55,
+          "reliability": 0.6
         },
         "mass_kg": 93.0,
         "height_in": 73.0,
@@ -2087,31 +2385,38 @@
       "ratings": {
         "range": {
           "R": 0.177,
-          "ovr": 56
+          "ovr": 56,
+          "reliability": 0.001
         },
         "zone_coverage": {
           "R": 1.086,
-          "ovr": 85
+          "ovr": 85,
+          "reliability": 0.178
         },
         "man_coverage": {
           "R": 0.942,
-          "ovr": 82
+          "ovr": 82,
+          "reliability": 0.262
         },
         "run_support": {
           "R": -0.612,
-          "ovr": 27
+          "ovr": 27,
+          "reliability": 0.228
         },
         "ball_skills": {
           "R": 0.327,
-          "ovr": 62
+          "ovr": 62,
+          "reliability": 0.149
         },
         "tackling": {
           "R": -0.522,
-          "ovr": 30
+          "ovr": 30,
+          "reliability": 0.259
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -2120,11 +2425,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -0.191,
-          "ovr": 42
+          "ovr": 42,
+          "reliability": 0.6
         },
         "mass_kg": 91.6,
         "height_in": 70.0,
@@ -2149,31 +2456,38 @@
       "ratings": {
         "range": {
           "R": 1.248,
-          "ovr": 89
+          "ovr": 89,
+          "reliability": 0.408
         },
         "zone_coverage": {
           "R": 0.602,
-          "ovr": 72
+          "ovr": 72,
+          "reliability": 0.523
         },
         "man_coverage": {
           "R": 0.706,
-          "ovr": 75
+          "ovr": 75,
+          "reliability": 0.663
         },
         "run_support": {
           "R": 1.95,
-          "ovr": 96
+          "ovr": 96,
+          "reliability": 0.637
         },
         "ball_skills": {
           "R": 0.51,
-          "ovr": 69
+          "ovr": 69,
+          "reliability": 0.42
         },
         "tackling": {
           "R": 0.148,
-          "ovr": 55
+          "ovr": 55,
+          "reliability": 0.74
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -2182,11 +2496,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 1.209,
-          "ovr": 88
+          "ovr": 88,
+          "reliability": 0.6
         },
         "mass_kg": 97.5,
         "height_in": 72.0,
@@ -2211,31 +2527,38 @@
       "ratings": {
         "range": {
           "R": -2.046,
-          "ovr": 2
+          "ovr": 2,
+          "reliability": 0.405
         },
         "zone_coverage": {
           "R": 0.764,
-          "ovr": 77
+          "ovr": 77,
+          "reliability": 0.414
         },
         "man_coverage": {
           "R": 0.989,
-          "ovr": 83
+          "ovr": 83,
+          "reliability": 0.524
         },
         "run_support": {
           "R": 0.974,
-          "ovr": 83
+          "ovr": 83,
+          "reliability": 0.582
         },
         "ball_skills": {
           "R": 1.234,
-          "ovr": 88
+          "ovr": 88,
+          "reliability": 0.304
         },
         "tackling": {
           "R": 1.536,
-          "ovr": 93
+          "ovr": 93,
+          "reliability": 0.626
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -2244,11 +2567,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -0.512,
-          "ovr": 30
+          "ovr": 30,
+          "reliability": 1.0
         },
         "mass_kg": 92.1,
         "height_in": 72.0,
@@ -2273,31 +2598,38 @@
       "ratings": {
         "range": {
           "R": 0.141,
-          "ovr": 55
+          "ovr": 55,
+          "reliability": 0.401
         },
         "zone_coverage": {
           "R": -0.504,
-          "ovr": 30
+          "ovr": 30,
+          "reliability": 0.101
         },
         "man_coverage": {
           "R": -0.936,
-          "ovr": 17
+          "ovr": 17,
+          "reliability": 0.144
         },
         "run_support": {
           "R": 0.319,
-          "ovr": 62
+          "ovr": 62,
+          "reliability": 0.19
         },
         "ball_skills": {
           "R": 0.005,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.07
         },
         "tackling": {
           "R": 0.545,
-          "ovr": 70
+          "ovr": 70,
+          "reliability": 0.333
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -2306,11 +2638,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 2.376,
-          "ovr": 98
+          "ovr": 98,
+          "reliability": 1.0
         },
         "mass_kg": 97.5,
         "height_in": 70.0,
@@ -2335,31 +2669,38 @@
       "ratings": {
         "range": {
           "R": -0.642,
-          "ovr": 26
+          "ovr": 26,
+          "reliability": 0.401
         },
         "zone_coverage": {
           "R": -0.097,
-          "ovr": 46
+          "ovr": 46,
+          "reliability": 0.129
         },
         "man_coverage": {
           "R": -0.279,
-          "ovr": 39
+          "ovr": 39,
+          "reliability": 0.181
         },
         "run_support": {
           "R": 0.24,
-          "ovr": 59
+          "ovr": 59,
+          "reliability": 0.134
         },
         "ball_skills": {
           "R": -0.149,
-          "ovr": 44
+          "ovr": 44,
+          "reliability": 0.091
         },
         "tackling": {
           "R": -0.149,
-          "ovr": 44
+          "ovr": 44,
+          "reliability": 0.184
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -2368,11 +2709,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 2.304,
-          "ovr": 98
+          "ovr": 98,
+          "reliability": 1.0
         },
         "strength": {
           "R": -1.485,
-          "ovr": 7
+          "ovr": 7,
+          "reliability": 1.0
         },
         "mass_kg": 86.6,
         "height_in": 72.0,
@@ -2397,31 +2740,38 @@
       "ratings": {
         "range": {
           "R": -0.116,
-          "ovr": 45
+          "ovr": 45,
+          "reliability": 0.002
         },
         "zone_coverage": {
           "R": 0.803,
-          "ovr": 78
+          "ovr": 78,
+          "reliability": 0.242
         },
         "man_coverage": {
           "R": 0.07,
-          "ovr": 52
+          "ovr": 52,
+          "reliability": 0.337
         },
         "run_support": {
           "R": -0.517,
-          "ovr": 30
+          "ovr": 30,
+          "reliability": 0.336
         },
         "ball_skills": {
           "R": 2.126,
-          "ovr": 97
+          "ovr": 97,
+          "reliability": 0.149
         },
         "tackling": {
           "R": -1.245,
-          "ovr": 11
+          "ovr": 11,
+          "reliability": 0.355
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -2430,11 +2780,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.88,
-          "ovr": 80
+          "ovr": 80,
+          "reliability": 1.0
         },
         "mass_kg": 95.3,
         "height_in": 72.0,
@@ -2459,31 +2811,38 @@
       "ratings": {
         "range": {
           "R": -0.483,
-          "ovr": 31
+          "ovr": 31,
+          "reliability": 0.003
         },
         "zone_coverage": {
           "R": 0.152,
-          "ovr": 55
+          "ovr": 55,
+          "reliability": 0.294
         },
         "man_coverage": {
           "R": 0.651,
-          "ovr": 74
+          "ovr": 74,
+          "reliability": 0.401
         },
         "run_support": {
           "R": -1.11,
-          "ovr": 13
+          "ovr": 13,
+          "reliability": 0.481
         },
         "ball_skills": {
           "R": 1.331,
-          "ovr": 90
+          "ovr": 90,
+          "reliability": 0.184
         },
         "tackling": {
           "R": 0.167,
-          "ovr": 56
+          "ovr": 56,
+          "reliability": 0.474
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -2492,11 +2851,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -0.945,
-          "ovr": 17
+          "ovr": 17,
+          "reliability": 0.6
         },
         "mass_kg": 88.5,
         "height_in": 70.0,
@@ -2521,31 +2882,38 @@
       "ratings": {
         "range": {
           "R": 1.512,
-          "ovr": 93
+          "ovr": 93,
+          "reliability": 0.407
         },
         "zone_coverage": {
           "R": 0.014,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.512
         },
         "man_coverage": {
           "R": 0.139,
-          "ovr": 55
+          "ovr": 55,
+          "reliability": 0.385
         },
         "run_support": {
           "R": 1.619,
-          "ovr": 94
+          "ovr": 94,
+          "reliability": 0.626
         },
         "ball_skills": {
           "R": 0.735,
-          "ovr": 76
+          "ovr": 76,
+          "reliability": 0.316
         },
         "tackling": {
           "R": 1.065,
-          "ovr": 85
+          "ovr": 85,
+          "reliability": 0.699
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -2554,11 +2922,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -1.053,
-          "ovr": 14
+          "ovr": 14,
+          "reliability": 0.6
         },
         "mass_kg": 88.0,
         "height_in": 71.0,
@@ -2583,31 +2953,38 @@
       "ratings": {
         "range": {
           "R": 0.717,
-          "ovr": 76
+          "ovr": 76,
+          "reliability": 0.407
         },
         "zone_coverage": {
           "R": 1.894,
-          "ovr": 96
+          "ovr": 96,
+          "reliability": 0.532
         },
         "man_coverage": {
           "R": 1.348,
-          "ovr": 90
+          "ovr": 90,
+          "reliability": 0.409
         },
         "run_support": {
           "R": 0.099,
-          "ovr": 53
+          "ovr": 53,
+          "reliability": 0.674
         },
         "ball_skills": {
           "R": 2.03,
-          "ovr": 97
+          "ovr": 97,
+          "reliability": 0.328
         },
         "tackling": {
           "R": 1.176,
-          "ovr": 87
+          "ovr": 87,
+          "reliability": 0.712
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -2616,11 +2993,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -0.36,
-          "ovr": 36
+          "ovr": 36,
+          "reliability": 1.0
         },
         "mass_kg": 89.4,
         "height_in": 72.0,
@@ -2645,31 +3024,38 @@
       "ratings": {
         "range": {
           "R": 0.543,
-          "ovr": 70
+          "ovr": 70,
+          "reliability": 0.407
         },
         "zone_coverage": {
           "R": -0.133,
-          "ovr": 44
+          "ovr": 44,
+          "reliability": 0.56
         },
         "man_coverage": {
           "R": -0.059,
-          "ovr": 47
+          "ovr": 47,
+          "reliability": 0.568
         },
         "run_support": {
           "R": -1.506,
-          "ovr": 7
+          "ovr": 7,
+          "reliability": 0.628
         },
         "ball_skills": {
           "R": 1.254,
-          "ovr": 89
+          "ovr": 89,
+          "reliability": 0.433
         },
         "tackling": {
           "R": 0.174,
-          "ovr": 56
+          "ovr": 56,
+          "reliability": 0.636
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -2678,11 +3064,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -1.484,
-          "ovr": 7
+          "ovr": 7,
+          "reliability": 0.6
         },
         "mass_kg": 86.2,
         "height_in": 75.0,
@@ -2707,31 +3095,38 @@
       "ratings": {
         "range": {
           "R": 0.08,
-          "ovr": 53
+          "ovr": 53,
+          "reliability": 0.401
         },
         "zone_coverage": {
           "R": -0.497,
-          "ovr": 31
+          "ovr": 31,
+          "reliability": 0.11
         },
         "man_coverage": {
           "R": -1.168,
-          "ovr": 12
+          "ovr": 12,
+          "reliability": 0.105
         },
         "run_support": {
           "R": 0.383,
-          "ovr": 64
+          "ovr": 64,
+          "reliability": 0.107
         },
         "ball_skills": {
           "R": -0.559,
-          "ovr": 29
+          "ovr": 29,
+          "reliability": 0.08
         },
         "tackling": {
           "R": 0.264,
-          "ovr": 60
+          "ovr": 60,
+          "reliability": 0.273
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -2740,11 +3135,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 1.255,
-          "ovr": 89
+          "ovr": 89,
+          "reliability": 1.0
         },
         "mass_kg": 96.2,
         "height_in": 72.0,
@@ -2769,31 +3166,38 @@
       "ratings": {
         "range": {
           "R": -0.016,
-          "ovr": 49
+          "ovr": 49,
+          "reliability": 0.401
         },
         "zone_coverage": {
           "R": -1.061,
-          "ovr": 14
+          "ovr": 14,
+          "reliability": 0.145
         },
         "man_coverage": {
           "R": -1.062,
-          "ovr": 14
+          "ovr": 14,
+          "reliability": 0.141
         },
         "run_support": {
           "R": 0.62,
-          "ovr": 72
+          "ovr": 72,
+          "reliability": 0.138
         },
         "ball_skills": {
           "R": -0.699,
-          "ovr": 24
+          "ovr": 24,
+          "reliability": 0.101
         },
         "tackling": {
           "R": 0.648,
-          "ovr": 73
+          "ovr": 73,
+          "reliability": 0.184
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -2802,11 +3206,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 1.534,
-          "ovr": 93
+          "ovr": 93,
+          "reliability": 1.0
         },
         "strength": {
           "R": 0.665,
-          "ovr": 74
+          "ovr": 74,
+          "reliability": 1.0
         },
         "mass_kg": 94.3,
         "height_in": 71.0,
@@ -2831,31 +3237,38 @@
       "ratings": {
         "range": {
           "R": 0.403,
-          "ovr": 65
+          "ovr": 65,
+          "reliability": 0.402
         },
         "zone_coverage": {
           "R": -0.262,
-          "ovr": 39
+          "ovr": 39,
+          "reliability": 0.249
         },
         "man_coverage": {
           "R": -0.526,
-          "ovr": 30
+          "ovr": 30,
+          "reliability": 0.247
         },
         "run_support": {
           "R": 0.553,
-          "ovr": 70
+          "ovr": 70,
+          "reliability": 0.267
         },
         "ball_skills": {
           "R": -0.329,
-          "ovr": 37
+          "ovr": 37,
+          "reliability": 0.175
         },
         "tackling": {
           "R": -0.815,
-          "ovr": 21
+          "ovr": 21,
+          "reliability": 0.412
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -2864,11 +3277,13 @@
         "speed_source": "combine",
         "agility": {
           "R": -0.852,
-          "ovr": 20
+          "ovr": 20,
+          "reliability": 1.0
         },
         "strength": {
           "R": 0.342,
-          "ovr": 63
+          "ovr": 63,
+          "reliability": 1.0
         },
         "mass_kg": 93.0,
         "height_in": 71.0,
@@ -2893,31 +3308,38 @@
       "ratings": {
         "range": {
           "R": -0.846,
-          "ovr": 20
+          "ovr": 20,
+          "reliability": 0.409
         },
         "zone_coverage": {
           "R": 1.026,
-          "ovr": 84
+          "ovr": 84,
+          "reliability": 0.501
         },
         "man_coverage": {
           "R": 1.048,
-          "ovr": 84
+          "ovr": 84,
+          "reliability": 0.584
         },
         "run_support": {
           "R": -2.066,
-          "ovr": 2
+          "ovr": 2,
+          "reliability": 0.66
         },
         "ball_skills": {
           "R": 1.957,
-          "ovr": 97
+          "ovr": 97,
+          "reliability": 0.333
         },
         "tackling": {
           "R": 0.923,
-          "ovr": 81
+          "ovr": 81,
+          "reliability": 0.683
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -2926,11 +3348,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.3,
-          "ovr": 61
+          "ovr": 61,
+          "reliability": 1.0
         },
         "strength": {
           "R": -0.945,
-          "ovr": 17
+          "ovr": 17,
+          "reliability": 0.6
         },
         "mass_kg": 88.5,
         "height_in": 72.0,
@@ -2955,31 +3379,38 @@
       "ratings": {
         "range": {
           "R": 1.064,
-          "ovr": 85
+          "ovr": 85,
+          "reliability": 0.409
         },
         "zone_coverage": {
           "R": -1.207,
-          "ovr": 11
+          "ovr": 11,
+          "reliability": 0.571
         },
         "man_coverage": {
           "R": -1.835,
-          "ovr": 3
+          "ovr": 3,
+          "reliability": 0.622
         },
         "run_support": {
           "R": 2.296,
-          "ovr": 98
+          "ovr": 98,
+          "reliability": 0.662
         },
         "ball_skills": {
           "R": -1.621,
-          "ovr": 5
+          "ovr": 5,
+          "reliability": 0.481
         },
         "tackling": {
           "R": -0.396,
-          "ovr": 34
+          "ovr": 34,
+          "reliability": 0.767
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -2988,11 +3419,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 1.209,
-          "ovr": 88
+          "ovr": 88,
+          "reliability": 0.6
         },
         "mass_kg": 97.5,
         "height_in": 72.0,
@@ -3017,31 +3450,38 @@
       "ratings": {
         "range": {
           "R": 0.026,
-          "ovr": 51
+          "ovr": 51,
+          "reliability": 0.001
         },
         "zone_coverage": {
           "R": -0.066,
-          "ovr": 47
+          "ovr": 47,
+          "reliability": 0.088
         },
         "man_coverage": {
           "R": -0.716,
-          "ovr": 23
+          "ovr": 23,
+          "reliability": 0.1
         },
         "run_support": {
           "R": -0.16,
-          "ovr": 43
+          "ovr": 43,
+          "reliability": 0.134
         },
         "ball_skills": {
           "R": -0.487,
-          "ovr": 31
+          "ovr": 31,
+          "reliability": 0.07
         },
         "tackling": {
           "R": 0.383,
-          "ovr": 64
+          "ovr": 64,
+          "reliability": 0.111
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -3050,11 +3490,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.024,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.6
         },
         "mass_kg": 92.5,
         "height_in": 69.0,
@@ -3079,31 +3521,38 @@
       "ratings": {
         "range": {
           "R": 0.977,
-          "ovr": 83
+          "ovr": 83,
+          "reliability": 0.408
         },
         "zone_coverage": {
           "R": 0.139,
-          "ovr": 55
+          "ovr": 55,
+          "reliability": 0.579
         },
         "man_coverage": {
           "R": 0.039,
-          "ovr": 51
+          "ovr": 51,
+          "reliability": 0.495
         },
         "run_support": {
           "R": 1.673,
-          "ovr": 94
+          "ovr": 94,
+          "reliability": 0.587
         },
         "ball_skills": {
           "R": -0.041,
-          "ovr": 48
+          "ovr": 48,
+          "reliability": 0.441
         },
         "tackling": {
           "R": -0.137,
-          "ovr": 44
+          "ovr": 44,
+          "reliability": 0.697
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -3112,11 +3561,13 @@
         "speed_source": "combine",
         "agility": {
           "R": -1.401,
-          "ovr": 8
+          "ovr": 8,
+          "reliability": 1.0
         },
         "strength": {
           "R": -0.663,
-          "ovr": 25
+          "ovr": 25,
+          "reliability": 1.0
         },
         "mass_kg": 94.8,
         "height_in": 72.0,
@@ -3141,31 +3592,38 @@
       "ratings": {
         "range": {
           "R": 1.682,
-          "ovr": 94
+          "ovr": 94,
+          "reliability": 0.406
         },
         "zone_coverage": {
           "R": 0.684,
-          "ovr": 75
+          "ovr": 75,
+          "reliability": 0.502
         },
         "man_coverage": {
           "R": -0.206,
-          "ovr": 41
+          "ovr": 41,
+          "reliability": 0.416
         },
         "run_support": {
           "R": -1.032,
-          "ovr": 15
+          "ovr": 15,
+          "reliability": 0.468
         },
         "ball_skills": {
           "R": 2.211,
-          "ovr": 98
+          "ovr": 98,
+          "reliability": 0.365
         },
         "tackling": {
           "R": 0.918,
-          "ovr": 81
+          "ovr": 81,
+          "reliability": 0.588
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -3174,11 +3632,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -2.331,
-          "ovr": 1
+          "ovr": 1,
+          "reliability": 1.0
         },
         "mass_kg": 88.5,
         "height_in": 74.0,
@@ -3203,31 +3663,38 @@
       "ratings": {
         "range": {
           "R": 0.317,
-          "ovr": 62
+          "ovr": 62,
+          "reliability": 0.405
         },
         "zone_coverage": {
           "R": 0.264,
-          "ovr": 60
+          "ovr": 60,
+          "reliability": 0.42
         },
         "man_coverage": {
           "R": 0.028,
-          "ovr": 51
+          "ovr": 51,
+          "reliability": 0.353
         },
         "run_support": {
           "R": -0.459,
-          "ovr": 32
+          "ovr": 32,
+          "reliability": 0.49
         },
         "ball_skills": {
           "R": 1.043,
-          "ovr": 84
+          "ovr": 84,
+          "reliability": 0.252
         },
         "tackling": {
           "R": 0.076,
-          "ovr": 52
+          "ovr": 52,
+          "reliability": 0.583
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -3236,11 +3703,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.127,
-          "ovr": 55
+          "ovr": 55,
+          "reliability": 1.0
         },
         "strength": {
           "R": -0.783,
-          "ovr": 21
+          "ovr": 21,
+          "reliability": 1.0
         },
         "mass_kg": 90.3,
         "height_in": 71.0,
@@ -3265,31 +3734,38 @@
       "ratings": {
         "range": {
           "R": 0.491,
-          "ovr": 68
+          "ovr": 68,
+          "reliability": 0.403
         },
         "zone_coverage": {
           "R": -1.415,
-          "ovr": 8
+          "ovr": 8,
+          "reliability": 0.305
         },
         "man_coverage": {
           "R": -0.97,
-          "ovr": 16
+          "ovr": 16,
+          "reliability": 0.242
         },
         "run_support": {
           "R": -0.741,
-          "ovr": 23
+          "ovr": 23,
+          "reliability": 0.32
         },
         "ball_skills": {
           "R": -0.765,
-          "ovr": 22
+          "ovr": 22,
+          "reliability": 0.175
         },
         "tackling": {
           "R": -0.148,
-          "ovr": 44
+          "ovr": 44,
+          "reliability": 0.5
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -3298,11 +3774,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.821,
-          "ovr": 79
+          "ovr": 79,
+          "reliability": 1.0
         },
         "mass_kg": 93.0,
         "height_in": 72.0,
@@ -3327,31 +3805,38 @@
       "ratings": {
         "range": {
           "R": -0.363,
-          "ovr": 35
+          "ovr": 35,
+          "reliability": 0.006
         },
         "zone_coverage": {
           "R": -0.839,
-          "ovr": 20
+          "ovr": 20,
+          "reliability": 0.495
         },
         "man_coverage": {
           "R": -1.284,
-          "ovr": 10
+          "ovr": 10,
+          "reliability": 0.548
         },
         "run_support": {
           "R": -0.637,
-          "ovr": 26
+          "ovr": 26,
+          "reliability": 0.627
         },
         "ball_skills": {
           "R": -0.714,
-          "ovr": 24
+          "ovr": 24,
+          "reliability": 0.389
         },
         "tackling": {
           "R": 1.509,
-          "ovr": 92
+          "ovr": 92,
+          "reliability": 0.677
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -3360,11 +3845,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.67,
-          "ovr": 74
+          "ovr": 74,
+          "reliability": 0.6
         },
         "mass_kg": 95.3,
         "height_in": 73.0,
@@ -3389,31 +3876,38 @@
       "ratings": {
         "range": {
           "R": 0.224,
-          "ovr": 58
+          "ovr": 58,
+          "reliability": 0.407
         },
         "zone_coverage": {
           "R": 0.873,
-          "ovr": 80
+          "ovr": 80,
+          "reliability": 0.519
         },
         "man_coverage": {
           "R": 0.216,
-          "ovr": 58
+          "ovr": 58,
+          "reliability": 0.575
         },
         "run_support": {
           "R": 0.452,
-          "ovr": 67
+          "ovr": 67,
+          "reliability": 0.66
         },
         "ball_skills": {
           "R": -1.833,
-          "ovr": 3
+          "ovr": 3,
+          "reliability": 0.407
         },
         "tackling": {
           "R": 0.247,
-          "ovr": 59
+          "ovr": 59,
+          "reliability": 0.728
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -3422,11 +3916,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.769,
-          "ovr": 77
+          "ovr": 77,
+          "reliability": 1.0
         },
         "mass_kg": 93.4,
         "height_in": 72.0,
@@ -3451,31 +3947,38 @@
       "ratings": {
         "range": {
           "R": 0.887,
-          "ovr": 80
+          "ovr": 80,
+          "reliability": 0.004
         },
         "zone_coverage": {
           "R": 0.961,
-          "ovr": 82
+          "ovr": 82,
+          "reliability": 0.343
         },
         "man_coverage": {
           "R": 0.209,
-          "ovr": 58
+          "ovr": 58,
+          "reliability": 0.407
         },
         "run_support": {
           "R": 0.253,
-          "ovr": 59
+          "ovr": 59,
+          "reliability": 0.357
         },
         "ball_skills": {
           "R": 0.183,
-          "ovr": 57
+          "ovr": 57,
+          "reliability": 0.216
         },
         "tackling": {
           "R": -0.802,
-          "ovr": 21
+          "ovr": 21,
+          "reliability": 0.481
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -3484,11 +3987,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": -1.617,
-          "ovr": 5
+          "ovr": 5,
+          "reliability": 1.0
         },
         "strength": {
           "R": 0.777,
-          "ovr": 77
+          "ovr": 77,
+          "reliability": 1.0
         },
         "mass_kg": 96.2,
         "height_in": 73.0,
@@ -3513,31 +4018,38 @@
       "ratings": {
         "range": {
           "R": -0.188,
-          "ovr": 42
+          "ovr": 42,
+          "reliability": 0.005
         },
         "zone_coverage": {
           "R": 0.27,
-          "ovr": 60
+          "ovr": 60,
+          "reliability": 0.477
         },
         "man_coverage": {
           "R": -0.531,
-          "ovr": 29
+          "ovr": 29,
+          "reliability": 0.405
         },
         "run_support": {
           "R": 0.056,
-          "ovr": 52
+          "ovr": 52,
+          "reliability": 0.385
         },
         "ball_skills": {
           "R": -1.189,
-          "ovr": 12
+          "ovr": 12,
+          "reliability": 0.37
         },
         "tackling": {
           "R": -0.503,
-          "ovr": 30
+          "ovr": 30,
+          "reliability": 0.565
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -3546,11 +4058,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.239,
-          "ovr": 59
+          "ovr": 59,
+          "reliability": 0.6
         },
         "mass_kg": 93.4,
         "height_in": 72.0,
@@ -3575,31 +4089,38 @@
       "ratings": {
         "range": {
           "R": -0.315,
-          "ovr": 37
+          "ovr": 37,
+          "reliability": 0.408
         },
         "zone_coverage": {
           "R": -0.5,
-          "ovr": 31
+          "ovr": 31,
+          "reliability": 0.59
         },
         "man_coverage": {
           "R": -0.975,
-          "ovr": 16
+          "ovr": 16,
+          "reliability": 0.535
         },
         "run_support": {
           "R": 0.364,
-          "ovr": 64
+          "ovr": 64,
+          "reliability": 0.666
         },
         "ball_skills": {
           "R": -0.969,
-          "ovr": 16
+          "ovr": 16,
+          "reliability": 0.444
         },
         "tackling": {
           "R": 1.15,
-          "ovr": 87
+          "ovr": 87,
+          "reliability": 0.763
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -3608,11 +4129,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 1.084,
-          "ovr": 85
+          "ovr": 85,
+          "reliability": 1.0
         },
         "mass_kg": 92.1,
         "height_in": 74.0,
@@ -3637,31 +4160,38 @@
       "ratings": {
         "range": {
           "R": 0.137,
-          "ovr": 55
+          "ovr": 55,
+          "reliability": 0.407
         },
         "zone_coverage": {
           "R": 0.379,
-          "ovr": 64
+          "ovr": 64,
+          "reliability": 0.521
         },
         "man_coverage": {
           "R": -0.119,
-          "ovr": 45
+          "ovr": 45,
+          "reliability": 0.474
         },
         "run_support": {
           "R": 0.255,
-          "ovr": 59
+          "ovr": 59,
+          "reliability": 0.558
         },
         "ball_skills": {
           "R": 0.368,
-          "ovr": 64
+          "ovr": 64,
+          "reliability": 0.35
         },
         "tackling": {
           "R": 0.706,
-          "ovr": 75
+          "ovr": 75,
+          "reliability": 0.692
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -3670,11 +4200,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.132,
-          "ovr": 55
+          "ovr": 55,
+          "reliability": 0.6
         },
         "mass_kg": 93.0,
         "height_in": 71.0,
@@ -3699,31 +4231,38 @@
       "ratings": {
         "range": {
           "R": 1.032,
-          "ovr": 84
+          "ovr": 84,
+          "reliability": 0.407
         },
         "zone_coverage": {
           "R": 1.85,
-          "ovr": 96
+          "ovr": 96,
+          "reliability": 0.529
         },
         "man_coverage": {
           "R": 0.677,
-          "ovr": 74
+          "ovr": 74,
+          "reliability": 0.427
         },
         "run_support": {
           "R": 0.911,
-          "ovr": 81
+          "ovr": 81,
+          "reliability": 0.615
         },
         "ball_skills": {
           "R": 0.75,
-          "ovr": 77
+          "ovr": 77,
+          "reliability": 0.375
         },
         "tackling": {
           "R": 0.236,
-          "ovr": 59
+          "ovr": 59,
+          "reliability": 0.704
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -3732,11 +4271,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 1.898,
-          "ovr": 96
+          "ovr": 96,
+          "reliability": 1.0
         },
         "mass_kg": 97.5,
         "height_in": 74.0,
@@ -3761,31 +4302,38 @@
       "ratings": {
         "range": {
           "R": 0.459,
-          "ovr": 67
+          "ovr": 67,
+          "reliability": 0.404
         },
         "zone_coverage": {
           "R": 0.347,
-          "ovr": 63
+          "ovr": 63,
+          "reliability": 0.387
         },
         "man_coverage": {
           "R": 0.802,
-          "ovr": 78
+          "ovr": 78,
+          "reliability": 0.304
         },
         "run_support": {
           "R": -0.704,
-          "ovr": 24
+          "ovr": 24,
+          "reliability": 0.491
         },
         "ball_skills": {
           "R": -0.646,
-          "ovr": 26
+          "ovr": 26,
+          "reliability": 0.216
         },
         "tackling": {
           "R": -0.079,
-          "ovr": 46
+          "ovr": 46,
+          "reliability": 0.565
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -3794,11 +4342,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -2.072,
-          "ovr": 2
+          "ovr": 2,
+          "reliability": 1.0
         },
         "mass_kg": 86.2,
         "height_in": 70.0,
@@ -3823,31 +4373,38 @@
       "ratings": {
         "range": {
           "R": 1.48,
-          "ovr": 92
+          "ovr": 92,
+          "reliability": 0.403
         },
         "zone_coverage": {
           "R": 1.845,
-          "ovr": 96
+          "ovr": 96,
+          "reliability": 0.273
         },
         "man_coverage": {
           "R": 1.375,
-          "ovr": 91
+          "ovr": 91,
+          "reliability": 0.212
         },
         "run_support": {
           "R": -0.542,
-          "ovr": 29
+          "ovr": 29,
+          "reliability": 0.34
         },
         "ball_skills": {
           "R": 1.026,
-          "ovr": 84
+          "ovr": 84,
+          "reliability": 0.121
         },
         "tackling": {
           "R": -0.881,
-          "ovr": 19
+          "ovr": 19,
+          "reliability": 0.403
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -3856,11 +4413,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.67,
-          "ovr": 74
+          "ovr": 74,
+          "reliability": 0.6
         },
         "mass_kg": 95.3,
         "height_in": 72.0,
@@ -3885,31 +4444,38 @@
       "ratings": {
         "range": {
           "R": -1.921,
-          "ovr": 3
+          "ovr": 3,
+          "reliability": 0.404
         },
         "zone_coverage": {
           "R": 0.856,
-          "ovr": 80
+          "ovr": 80,
+          "reliability": 0.381
         },
         "man_coverage": {
           "R": -0.121,
-          "ovr": 45
+          "ovr": 45,
+          "reliability": 0.298
         },
         "run_support": {
           "R": 0.155,
-          "ovr": 56
+          "ovr": 56,
+          "reliability": 0.443
         },
         "ball_skills": {
           "R": 2.67,
-          "ovr": 99
+          "ovr": 99,
+          "reliability": 0.216
         },
         "tackling": {
           "R": -0.563,
-          "ovr": 28
+          "ovr": 28,
+          "reliability": 0.6
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -3918,11 +4484,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.777,
-          "ovr": 77
+          "ovr": 77,
+          "reliability": 1.0
         },
         "mass_kg": 96.2,
         "height_in": 71.0,
@@ -3947,31 +4515,38 @@
       "ratings": {
         "range": {
           "R": 1.716,
-          "ovr": 95
+          "ovr": 95,
+          "reliability": 0.007
         },
         "zone_coverage": {
           "R": -1.881,
-          "ovr": 3
+          "ovr": 3,
+          "reliability": 0.572
         },
         "man_coverage": {
           "R": -1.315,
-          "ovr": 9
+          "ovr": 9,
+          "reliability": 0.443
         },
         "run_support": {
           "R": -2.277,
-          "ovr": 1
+          "ovr": 1,
+          "reliability": 0.691
         },
         "ball_skills": {
           "R": -0.98,
-          "ovr": 16
+          "ovr": 16,
+          "reliability": 0.416
         },
         "tackling": {
           "R": -1.878,
-          "ovr": 3
+          "ovr": 3,
+          "reliability": 0.728
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -3980,11 +4555,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.132,
-          "ovr": 55
+          "ovr": 55,
+          "reliability": 0.6
         },
         "mass_kg": 93.0,
         "height_in": 76.0,
@@ -4009,31 +4586,38 @@
       "ratings": {
         "range": {
           "R": 2.1,
-          "ovr": 97
+          "ovr": 97,
+          "reliability": 0.407
         },
         "zone_coverage": {
           "R": -0.176,
-          "ovr": 43
+          "ovr": 43,
+          "reliability": 0.547
         },
         "man_coverage": {
           "R": -0.999,
-          "ovr": 16
+          "ovr": 16,
+          "reliability": 0.416
         },
         "run_support": {
           "R": 1.777,
-          "ovr": 95
+          "ovr": 95,
+          "reliability": 0.673
         },
         "ball_skills": {
           "R": -2.041,
-          "ovr": 2
+          "ovr": 2,
+          "reliability": 0.394
         },
         "tackling": {
           "R": 0.34,
-          "ovr": 63
+          "ovr": 63,
+          "reliability": 0.755
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -4042,11 +4626,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 1.415,
-          "ovr": 91
+          "ovr": 91,
+          "reliability": 1.0
         },
         "mass_kg": 96.2,
         "height_in": 75.0,
@@ -4071,31 +4657,38 @@
       "ratings": {
         "range": {
           "R": 0.86,
-          "ovr": 80
+          "ovr": 80,
+          "reliability": 0.403
         },
         "zone_coverage": {
           "R": 0.106,
-          "ovr": 54
+          "ovr": 54,
+          "reliability": 0.31
         },
         "man_coverage": {
           "R": -0.218,
-          "ovr": 41
+          "ovr": 41,
+          "reliability": 0.211
         },
         "run_support": {
           "R": -1.477,
-          "ovr": 7
+          "ovr": 7,
+          "reliability": 0.344
         },
         "ball_skills": {
           "R": -0.329,
-          "ovr": 37
+          "ovr": 37,
+          "reliability": 0.175
         },
         "tackling": {
           "R": -2.361,
-          "ovr": 1
+          "ovr": 1,
+          "reliability": 0.429
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -4104,11 +4697,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.148,
-          "ovr": 55
+          "ovr": 55,
+          "reliability": 1.0
         },
         "strength": {
           "R": 0.725,
-          "ovr": 76
+          "ovr": 76,
+          "reliability": 1.0
         },
         "mass_kg": 96.6,
         "height_in": 74.0,
@@ -4133,31 +4728,38 @@
       "ratings": {
         "range": {
           "R": 0.378,
-          "ovr": 64
+          "ovr": 64,
+          "reliability": 0.005
         },
         "zone_coverage": {
           "R": -0.988,
-          "ovr": 16
+          "ovr": 16,
+          "reliability": 0.458
         },
         "man_coverage": {
           "R": -1.284,
-          "ovr": 10
+          "ovr": 10,
+          "reliability": 0.423
         },
         "run_support": {
           "R": -0.777,
-          "ovr": 22
+          "ovr": 22,
+          "reliability": 0.582
         },
         "ball_skills": {
           "R": -0.349,
-          "ovr": 36
+          "ovr": 36,
+          "reliability": 0.316
         },
         "tackling": {
           "R": -2.518,
-          "ovr": 1
+          "ovr": 1,
+          "reliability": 0.664
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -4166,11 +4768,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -0.835,
-          "ovr": 20
+          "ovr": 20,
+          "reliability": 1.0
         },
         "mass_kg": 90.7,
         "height_in": 73.0,
@@ -4195,31 +4799,38 @@
       "ratings": {
         "range": {
           "R": -0.825,
-          "ovr": 20
+          "ovr": 20,
+          "reliability": 0.003
         },
         "zone_coverage": {
           "R": -0.541,
-          "ovr": 29
+          "ovr": 29,
+          "reliability": 0.327
         },
         "man_coverage": {
           "R": -0.365,
-          "ovr": 35
+          "ovr": 35,
+          "reliability": 0.3
         },
         "run_support": {
           "R": 1.361,
-          "ovr": 90
+          "ovr": 90,
+          "reliability": 0.425
         },
         "ball_skills": {
           "R": -0.887,
-          "ovr": 19
+          "ovr": 19,
+          "reliability": 0.192
         },
         "tackling": {
           "R": -0.039,
-          "ovr": 48
+          "ovr": 48,
+          "reliability": 0.57
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -4228,11 +4839,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": -2.699,
-          "ovr": 0
+          "ovr": 0,
+          "reliability": 1.0
         },
         "strength": {
           "R": -1.585,
-          "ovr": 6
+          "ovr": 6,
+          "reliability": 1.0
         },
         "mass_kg": 88.9,
         "height_in": 71.0,
@@ -4257,31 +4870,38 @@
       "ratings": {
         "range": {
           "R": 0.247,
-          "ovr": 59
+          "ovr": 59,
+          "reliability": 0.404
         },
         "zone_coverage": {
           "R": -0.558,
-          "ovr": 29
+          "ovr": 29,
+          "reliability": 0.388
         },
         "man_coverage": {
           "R": -0.841,
-          "ovr": 20
+          "ovr": 20,
+          "reliability": 0.358
         },
         "run_support": {
           "R": -0.957,
-          "ovr": 17
+          "ovr": 17,
+          "reliability": 0.494
         },
         "ball_skills": {
           "R": -0.877,
-          "ovr": 19
+          "ovr": 19,
+          "reliability": 0.245
         },
         "tackling": {
           "R": -0.211,
-          "ovr": 41
+          "ovr": 41,
+          "reliability": 0.596
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -4290,11 +4910,13 @@
         "speed_source": "combine",
         "agility": {
           "R": -2.296,
-          "ovr": 1
+          "ovr": 1,
+          "reliability": 1.0
         },
         "strength": {
           "R": 0.884,
-          "ovr": 80
+          "ovr": 80,
+          "reliability": 1.0
         },
         "mass_kg": 96.6,
         "height_in": 75.0,
@@ -4319,31 +4941,38 @@
       "ratings": {
         "range": {
           "R": 0.411,
-          "ovr": 65
+          "ovr": 65,
+          "reliability": 0.406
         },
         "zone_coverage": {
           "R": 0.854,
-          "ovr": 80
+          "ovr": 80,
+          "reliability": 0.491
         },
         "man_coverage": {
           "R": 0.119,
-          "ovr": 54
+          "ovr": 54,
+          "reliability": 0.454
         },
         "run_support": {
           "R": -1.038,
-          "ovr": 15
+          "ovr": 15,
+          "reliability": 0.633
         },
         "ball_skills": {
           "R": 0.025,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.35
         },
         "tackling": {
           "R": -0.036,
-          "ovr": 48
+          "ovr": 48,
+          "reliability": 0.68
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -4352,11 +4981,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -0.081,
-          "ovr": 46
+          "ovr": 46,
+          "reliability": 1.0
         },
         "mass_kg": 93.9,
         "height_in": 73.0,
@@ -4381,31 +5012,38 @@
       "ratings": {
         "range": {
           "R": -1.668,
-          "ovr": 5
+          "ovr": 5,
+          "reliability": 0.405
         },
         "zone_coverage": {
           "R": -0.051,
-          "ovr": 47
+          "ovr": 47,
+          "reliability": 0.466
         },
         "man_coverage": {
           "R": -0.953,
-          "ovr": 17
+          "ovr": 17,
+          "reliability": 0.315
         },
         "run_support": {
           "R": -1.901,
-          "ovr": 3
+          "ovr": 3,
+          "reliability": 0.635
         },
         "ball_skills": {
           "R": 2.417,
-          "ovr": 98
+          "ovr": 98,
+          "reliability": 0.298
         },
         "tackling": {
           "R": -1.199,
-          "ovr": 11
+          "ovr": 11,
+          "reliability": 0.612
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -4414,11 +5052,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 2.824,
-          "ovr": 99
+          "ovr": 99,
+          "reliability": 1.0
         },
         "strength": {
           "R": 1.471,
-          "ovr": 92
+          "ovr": 92,
+          "reliability": 1.0
         },
         "mass_kg": 97.1,
         "height_in": 74.0,
@@ -4443,31 +5083,38 @@
       "ratings": {
         "range": {
           "R": 0.6,
-          "ovr": 72
+          "ovr": 72,
+          "reliability": 0.401
         },
         "zone_coverage": {
           "R": -0.332,
-          "ovr": 37
+          "ovr": 37,
+          "reliability": 0.169
         },
         "man_coverage": {
           "R": -0.022,
-          "ovr": 49
+          "ovr": 49,
+          "reliability": 0.097
         },
         "run_support": {
           "R": 0.434,
-          "ovr": 66
+          "ovr": 66,
+          "reliability": 0.408
         },
         "ball_skills": {
           "R": -0.559,
-          "ovr": 29
+          "ovr": 29,
+          "reliability": 0.08
         },
         "tackling": {
           "R": 0.181,
-          "ovr": 57
+          "ovr": 57,
+          "reliability": 0.385
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -4476,11 +5123,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -1.808,
-          "ovr": 3
+          "ovr": 3,
+          "reliability": 1.0
         },
         "mass_kg": 85.3,
         "height_in": 73.0,
@@ -4505,31 +5154,38 @@
       "ratings": {
         "range": {
           "R": 1.251,
-          "ovr": 89
+          "ovr": 89,
+          "reliability": 0.406
         },
         "zone_coverage": {
           "R": -0.186,
-          "ovr": 42
+          "ovr": 42,
+          "reliability": 0.523
         },
         "man_coverage": {
           "R": -0.244,
-          "ovr": 40
+          "ovr": 40,
+          "reliability": 0.359
         },
         "run_support": {
           "R": -1.551,
-          "ovr": 6
+          "ovr": 6,
+          "reliability": 0.655
         },
         "ball_skills": {
           "R": 0.143,
-          "ovr": 55
+          "ovr": 55,
+          "reliability": 0.37
         },
         "tackling": {
           "R": 0.478,
-          "ovr": 68
+          "ovr": 68,
+          "reliability": 0.699
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -4538,11 +5194,13 @@
         "speed_source": "combine",
         "agility": {
           "R": -2.377,
-          "ovr": 1
+          "ovr": 1,
+          "reliability": 1.0
         },
         "strength": {
           "R": 1.199,
-          "ovr": 88
+          "ovr": 88,
+          "reliability": 1.0
         },
         "mass_kg": 95.3,
         "height_in": 71.0,
@@ -4567,31 +5225,38 @@
       "ratings": {
         "range": {
           "R": 1.025,
-          "ovr": 84
+          "ovr": 84,
+          "reliability": 0.407
         },
         "zone_coverage": {
           "R": -0.495,
-          "ovr": 31
+          "ovr": 31,
+          "reliability": 0.508
         },
         "man_coverage": {
           "R": 0.032,
-          "ovr": 51
+          "ovr": 51,
+          "reliability": 0.519
         },
         "run_support": {
           "R": -0.043,
-          "ovr": 48
+          "ovr": 48,
+          "reliability": 0.635
         },
         "ball_skills": {
           "R": -1.394,
-          "ovr": 8
+          "ovr": 8,
+          "reliability": 0.355
         },
         "tackling": {
           "R": 0.564,
-          "ovr": 71
+          "ovr": 71,
+          "reliability": 0.677
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -4600,11 +5265,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.083,
-          "ovr": 53
+          "ovr": 53,
+          "reliability": 1.0
         },
         "mass_kg": 95.3,
         "height_in": 72.0,
@@ -4629,31 +5296,38 @@
       "ratings": {
         "range": {
           "R": 0.515,
-          "ovr": 69
+          "ovr": 69,
+          "reliability": 0.006
         },
         "zone_coverage": {
           "R": 1.22,
-          "ovr": 88
+          "ovr": 88,
+          "reliability": 0.463
         },
         "man_coverage": {
           "R": 0.948,
-          "ovr": 82
+          "ovr": 82,
+          "reliability": 0.476
         },
         "run_support": {
           "R": -0.652,
-          "ovr": 25
+          "ovr": 25,
+          "reliability": 0.61
         },
         "ball_skills": {
           "R": 1.601,
-          "ovr": 94
+          "ovr": 94,
+          "reliability": 0.304
         },
         "tackling": {
           "R": 0.107,
-          "ovr": 54
+          "ovr": 54,
+          "reliability": 0.664
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -4662,11 +5336,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.67,
-          "ovr": 74
+          "ovr": 74,
+          "reliability": 0.6
         },
         "mass_kg": 95.3,
         "height_in": 73.0,
@@ -4691,31 +5367,38 @@
       "ratings": {
         "range": {
           "R": 0.285,
-          "ovr": 61
+          "ovr": 61,
+          "reliability": 0.406
         },
         "zone_coverage": {
           "R": 0.074,
-          "ovr": 52
+          "ovr": 52,
+          "reliability": 0.493
         },
         "man_coverage": {
           "R": 0.32,
-          "ovr": 62
+          "ovr": 62,
+          "reliability": 0.403
         },
         "run_support": {
           "R": -0.984,
-          "ovr": 16
+          "ovr": 16,
+          "reliability": 0.677
         },
         "ball_skills": {
           "R": 0.933,
-          "ovr": 82
+          "ovr": 82,
+          "reliability": 0.298
         },
         "tackling": {
           "R": -0.731,
-          "ovr": 23
+          "ovr": 23,
+          "reliability": 0.675
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -4724,11 +5407,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -0.077,
-          "ovr": 46
+          "ovr": 46,
+          "reliability": 1.0
         },
         "mass_kg": 95.3,
         "height_in": 73.0,
@@ -4753,31 +5438,38 @@
       "ratings": {
         "range": {
           "R": 0.809,
-          "ovr": 78
+          "ovr": 78,
+          "reliability": 0.402
         },
         "zone_coverage": {
           "R": 0.732,
-          "ovr": 76
+          "ovr": 76,
+          "reliability": 0.236
         },
         "man_coverage": {
           "R": 0.403,
-          "ovr": 65
+          "ovr": 65,
+          "reliability": 0.169
         },
         "run_support": {
           "R": 1.965,
-          "ovr": 97
+          "ovr": 97,
+          "reliability": 0.333
         },
         "ball_skills": {
           "R": -0.833,
-          "ovr": 20
+          "ovr": 20,
+          "reliability": 0.121
         },
         "tackling": {
           "R": -0.615,
-          "ovr": 27
+          "ovr": 27,
+          "reliability": 0.355
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -4786,11 +5478,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.242,
-          "ovr": 59
+          "ovr": 59,
+          "reliability": 1.0
         },
         "mass_kg": 95.3,
         "height_in": 72.0,
@@ -4815,31 +5509,38 @@
       "ratings": {
         "range": {
           "R": 0.121,
-          "ovr": 54
+          "ovr": 54,
+          "reliability": 0.0
         },
         "zone_coverage": {
           "R": 0.693,
-          "ovr": 75
+          "ovr": 75,
+          "reliability": 0.086
         },
         "man_coverage": {
           "R": 0.23,
-          "ovr": 59
+          "ovr": 59,
+          "reliability": 0.055
         },
         "run_support": {
           "R": -0.03,
-          "ovr": 48
+          "ovr": 48,
+          "reliability": 0.107
         },
         "ball_skills": {
           "R": 0.167,
-          "ovr": 56
+          "ovr": 56,
+          "reliability": 0.048
         },
         "tackling": {
           "R": 0.521,
-          "ovr": 69
+          "ovr": 69,
+          "reliability": 0.149
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -4848,11 +5549,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.024,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.6
         },
         "mass_kg": 92.5,
         "height_in": 72.0,
@@ -4877,31 +5580,38 @@
       "ratings": {
         "range": {
           "R": 0.623,
-          "ovr": 73
+          "ovr": 73,
+          "reliability": 0.405
         },
         "zone_coverage": {
           "R": 1.322,
-          "ovr": 90
+          "ovr": 90,
+          "reliability": 0.493
         },
         "man_coverage": {
           "R": -0.04,
-          "ovr": 48
+          "ovr": 48,
+          "reliability": 0.387
         },
         "run_support": {
           "R": 0.295,
-          "ovr": 61
+          "ovr": 61,
+          "reliability": 0.635
         },
         "ball_skills": {
           "R": 0.137,
-          "ovr": 55
+          "ovr": 55,
+          "reliability": 0.339
         },
         "tackling": {
           "R": 0.077,
-          "ovr": 53
+          "ovr": 53,
+          "reliability": 0.661
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -4910,11 +5620,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 2.367,
-          "ovr": 98
+          "ovr": 98,
+          "reliability": 1.0
         },
         "strength": {
           "R": -0.085,
-          "ovr": 46
+          "ovr": 46,
+          "reliability": 1.0
         },
         "mass_kg": 92.5,
         "height_in": 73.0,
@@ -4939,31 +5651,38 @@
       "ratings": {
         "range": {
           "R": 0.693,
-          "ovr": 75
+          "ovr": 75,
+          "reliability": 0.401
         },
         "zone_coverage": {
           "R": 0.358,
-          "ovr": 63
+          "ovr": 63,
+          "reliability": 0.153
         },
         "man_coverage": {
           "R": -0.084,
-          "ovr": 46
+          "ovr": 46,
+          "reliability": 0.094
         },
         "run_support": {
           "R": -0.158,
-          "ovr": 43
+          "ovr": 43,
+          "reliability": 0.209
         },
         "ball_skills": {
           "R": 0.643,
-          "ovr": 73
+          "ovr": 73,
+          "reliability": 0.111
         },
         "tackling": {
           "R": 1.021,
-          "ovr": 84
+          "ovr": 84,
+          "reliability": 0.286
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -4972,11 +5691,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -0.093,
-          "ovr": 46
+          "ovr": 46,
+          "reliability": 1.0
         },
         "mass_kg": 89.8,
         "height_in": 71.0,
@@ -5001,31 +5722,38 @@
       "ratings": {
         "range": {
           "R": 0.274,
-          "ovr": 60
+          "ovr": 60,
+          "reliability": 0.405
         },
         "zone_coverage": {
           "R": -0.02,
-          "ovr": 49
+          "ovr": 49,
+          "reliability": 0.438
         },
         "man_coverage": {
           "R": -0.592,
-          "ovr": 27
+          "ovr": 27,
+          "reliability": 0.534
         },
         "run_support": {
           "R": 1.553,
-          "ovr": 93
+          "ovr": 93,
+          "reliability": 0.536
         },
         "ball_skills": {
           "R": -0.157,
-          "ovr": 43
+          "ovr": 43,
+          "reliability": 0.333
         },
         "tackling": {
           "R": 2.231,
-          "ovr": 98
+          "ovr": 98,
+          "reliability": 0.75
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -5034,11 +5762,13 @@
         "speed_source": "combine",
         "agility": {
           "R": -1.278,
-          "ovr": 10
+          "ovr": 10,
+          "reliability": 1.0
         },
         "strength": {
           "R": 0.132,
-          "ovr": 55
+          "ovr": 55,
+          "reliability": 0.6
         },
         "mass_kg": 93.0,
         "height_in": 73.0,
@@ -5063,31 +5793,38 @@
       "ratings": {
         "range": {
           "R": 0.992,
-          "ovr": 83
+          "ovr": 83,
+          "reliability": 0.406
         },
         "zone_coverage": {
           "R": 1.058,
-          "ovr": 85
+          "ovr": 85,
+          "reliability": 0.436
         },
         "man_coverage": {
           "R": 1.975,
-          "ovr": 97
+          "ovr": 97,
+          "reliability": 0.544
         },
         "run_support": {
           "R": -1.634,
-          "ovr": 5
+          "ovr": 5,
+          "reliability": 0.595
         },
         "ball_skills": {
           "R": 0.131,
-          "ovr": 55
+          "ovr": 55,
+          "reliability": 0.304
         },
         "tackling": {
           "R": 1.455,
-          "ovr": 92
+          "ovr": 92,
+          "reliability": 0.612
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -5096,11 +5833,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.491,
-          "ovr": 68
+          "ovr": 68,
+          "reliability": 0.5
         },
         "strength": {
           "R": -0.468,
-          "ovr": 32
+          "ovr": 32,
+          "reliability": 1.0
         },
         "mass_kg": 88.9,
         "height_in": 73.0,
@@ -5125,31 +5864,38 @@
       "ratings": {
         "range": {
           "R": 0.291,
-          "ovr": 61
+          "ovr": 61,
+          "reliability": 0.001
         },
         "zone_coverage": {
           "R": -0.529,
-          "ovr": 30
+          "ovr": 30,
+          "reliability": 0.093
         },
         "man_coverage": {
           "R": -0.682,
-          "ovr": 25
+          "ovr": 25,
+          "reliability": 0.131
         },
         "run_support": {
           "R": 0.032,
-          "ovr": 51
+          "ovr": 51,
+          "reliability": 0.174
         },
         "ball_skills": {
           "R": -0.413,
-          "ovr": 34
+          "ovr": 34,
+          "reliability": 0.059
         },
         "tackling": {
           "R": -0.149,
-          "ovr": 44
+          "ovr": 44,
+          "reliability": 0.184
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -5158,11 +5904,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -0.407,
-          "ovr": 34
+          "ovr": 34,
+          "reliability": 0.6
         },
         "mass_kg": 90.7,
         "height_in": 71.0,
@@ -5187,31 +5935,38 @@
       "ratings": {
         "range": {
           "R": 0.039,
-          "ovr": 51
+          "ovr": 51,
+          "reliability": 0.006
         },
         "zone_coverage": {
           "R": 0.494,
-          "ovr": 68
+          "ovr": 68,
+          "reliability": 0.435
         },
         "man_coverage": {
           "R": 0.404,
-          "ovr": 65
+          "ovr": 65,
+          "reliability": 0.537
         },
         "run_support": {
           "R": 0.296,
-          "ovr": 61
+          "ovr": 61,
+          "reliability": 0.59
         },
         "ball_skills": {
           "R": -1.433,
-          "ovr": 8
+          "ovr": 8,
+          "reliability": 0.316
         },
         "tackling": {
           "R": 0.022,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.685
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -5220,11 +5975,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.67,
-          "ovr": 74
+          "ovr": 74,
+          "reliability": 0.6
         },
         "mass_kg": 95.3,
         "height_in": 74.0,
@@ -5249,31 +6006,38 @@
       "ratings": {
         "range": {
           "R": -0.46,
-          "ovr": 32
+          "ovr": 32,
+          "reliability": 0.003
         },
         "zone_coverage": {
           "R": 0.336,
-          "ovr": 63
+          "ovr": 63,
+          "reliability": 0.278
         },
         "man_coverage": {
           "R": 0.68,
-          "ovr": 74
+          "ovr": 74,
+          "reliability": 0.374
         },
         "run_support": {
           "R": -0.167,
-          "ovr": 43
+          "ovr": 43,
+          "reliability": 0.511
         },
         "ball_skills": {
           "R": -0.702,
-          "ovr": 24
+          "ovr": 24,
+          "reliability": 0.167
         },
         "tackling": {
           "R": -0.338,
-          "ovr": 36
+          "ovr": 36,
+          "reliability": 0.535
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -5282,11 +6046,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.721,
-          "ovr": 76
+          "ovr": 76,
+          "reliability": 1.0
         },
         "mass_kg": 95.3,
         "height_in": 72.0,
@@ -5311,31 +6077,38 @@
       "ratings": {
         "range": {
           "R": -1.149,
-          "ovr": 12
+          "ovr": 12,
+          "reliability": 0.001
         },
         "zone_coverage": {
           "R": 0.093,
-          "ovr": 53
+          "ovr": 53,
+          "reliability": 0.158
         },
         "man_coverage": {
           "R": 0.554,
-          "ovr": 70
+          "ovr": 70,
+          "reliability": 0.217
         },
         "run_support": {
           "R": -0.683,
-          "ovr": 24
+          "ovr": 24,
+          "reliability": 0.242
         },
         "ball_skills": {
           "R": -0.699,
-          "ovr": 24
+          "ovr": 24,
+          "reliability": 0.101
         },
         "tackling": {
           "R": -0.073,
-          "ovr": 47
+          "ovr": 47,
+          "reliability": 0.2
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -5344,11 +6117,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.239,
-          "ovr": 59
+          "ovr": 59,
+          "reliability": 0.6
         },
         "mass_kg": 93.4,
         "height_in": 72.0,
@@ -5373,31 +6148,38 @@
       "ratings": {
         "range": {
           "R": -0.166,
-          "ovr": 43
+          "ovr": 43,
+          "reliability": 0.402
         },
         "zone_coverage": {
           "R": -1.044,
-          "ovr": 15
+          "ovr": 15,
+          "reliability": 0.276
         },
         "man_coverage": {
           "R": -2.443,
-          "ovr": 1
+          "ovr": 1,
+          "reliability": 0.336
         },
         "run_support": {
           "R": 0.664,
-          "ovr": 74
+          "ovr": 74,
+          "reliability": 0.413
         },
         "ball_skills": {
           "R": -0.419,
-          "ovr": 33
+          "ovr": 33,
+          "reliability": 0.238
         },
         "tackling": {
           "R": 0.801,
-          "ovr": 78
+          "ovr": 78,
+          "reliability": 0.57
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -5406,11 +6188,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -0.191,
-          "ovr": 42
+          "ovr": 42,
+          "reliability": 0.6
         },
         "mass_kg": 91.6,
         "height_in": 72.0,
@@ -5435,31 +6219,38 @@
       "ratings": {
         "range": {
           "R": -1.454,
-          "ovr": 7
+          "ovr": 7,
+          "reliability": 0.006
         },
         "zone_coverage": {
           "R": -1.274,
-          "ovr": 10
+          "ovr": 10,
+          "reliability": 0.469
         },
         "man_coverage": {
           "R": -0.95,
-          "ovr": 17
+          "ovr": 17,
+          "reliability": 0.566
         },
         "run_support": {
           "R": 0.436,
-          "ovr": 66
+          "ovr": 66,
+          "reliability": 0.661
         },
         "ball_skills": {
           "R": -1.437,
-          "ovr": 7
+          "ovr": 7,
+          "reliability": 0.36
         },
         "tackling": {
           "R": 0.315,
-          "ovr": 62
+          "ovr": 62,
+          "reliability": 0.733
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -5468,11 +6259,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -0.838,
-          "ovr": 20
+          "ovr": 20,
+          "reliability": 0.6
         },
         "mass_kg": 88.9,
         "height_in": 71.0,
@@ -5497,31 +6290,38 @@
       "ratings": {
         "range": {
           "R": -0.525,
-          "ovr": 30
+          "ovr": 30,
+          "reliability": 0.003
         },
         "zone_coverage": {
           "R": 0.695,
-          "ovr": 75
+          "ovr": 75,
+          "reliability": 0.315
         },
         "man_coverage": {
           "R": 0.531,
-          "ovr": 70
+          "ovr": 70,
+          "reliability": 0.4
         },
         "run_support": {
           "R": 0.07,
-          "ovr": 52
+          "ovr": 52,
+          "reliability": 0.483
         },
         "ball_skills": {
           "R": 0.456,
-          "ovr": 67
+          "ovr": 67,
+          "reliability": 0.231
         },
         "tackling": {
           "R": -1.446,
-          "ovr": 7
+          "ovr": 7,
+          "reliability": 0.592
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -5530,11 +6330,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.132,
-          "ovr": 55
+          "ovr": 55,
+          "reliability": 0.6
         },
         "mass_kg": 93.0,
         "height_in": 71.0,
@@ -5559,31 +6361,38 @@
       "ratings": {
         "range": {
           "R": 0.252,
-          "ovr": 59
+          "ovr": 59,
+          "reliability": 0.405
         },
         "zone_coverage": {
           "R": 0.25,
-          "ovr": 59
+          "ovr": 59,
+          "reliability": 0.367
         },
         "man_coverage": {
           "R": 0.85,
-          "ovr": 79
+          "ovr": 79,
+          "reliability": 0.513
         },
         "run_support": {
           "R": 0.435,
-          "ovr": 66
+          "ovr": 66,
+          "reliability": 0.54
         },
         "ball_skills": {
           "R": 0.387,
-          "ovr": 64
+          "ovr": 64,
+          "reliability": 0.238
         },
         "tackling": {
           "R": -0.595,
-          "ovr": 27
+          "ovr": 27,
+          "reliability": 0.556
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -5592,11 +6401,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -1.915,
-          "ovr": 3
+          "ovr": 3,
+          "reliability": 0.6
         },
         "mass_kg": 84.4,
         "height_in": 71.0,
@@ -5621,31 +6432,38 @@
       "ratings": {
         "range": {
           "R": 0.494,
-          "ovr": 68
+          "ovr": 68,
+          "reliability": 0.002
         },
         "zone_coverage": {
           "R": -0.338,
-          "ovr": 36
+          "ovr": 36,
+          "reliability": 0.162
         },
         "man_coverage": {
           "R": -0.107,
-          "ovr": 45
+          "ovr": 45,
+          "reliability": 0.263
         },
         "run_support": {
           "R": 0.189,
-          "ovr": 57
+          "ovr": 57,
+          "reliability": 0.322
         },
         "ball_skills": {
           "R": -0.559,
-          "ovr": 29
+          "ovr": 29,
+          "reliability": 0.08
         },
         "tackling": {
           "R": 1.111,
-          "ovr": 86
+          "ovr": 86,
+          "reliability": 0.31
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -5654,11 +6472,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -1.376,
-          "ovr": 8
+          "ovr": 8,
+          "reliability": 0.6
         },
         "mass_kg": 86.6,
         "height_in": 72.0,
@@ -5683,31 +6503,38 @@
       "ratings": {
         "range": {
           "R": 0.682,
-          "ovr": 74
+          "ovr": 74,
+          "reliability": 0.007
         },
         "zone_coverage": {
           "R": 0.969,
-          "ovr": 83
+          "ovr": 83,
+          "reliability": 0.432
         },
         "man_coverage": {
           "R": 2.05,
-          "ovr": 97
+          "ovr": 97,
+          "reliability": 0.588
         },
         "run_support": {
           "R": -0.321,
-          "ovr": 37
+          "ovr": 37,
+          "reliability": 0.659
         },
         "ball_skills": {
           "R": 0.061,
-          "ovr": 52
+          "ovr": 52,
+          "reliability": 0.273
         },
         "tackling": {
           "R": -0.585,
-          "ovr": 28
+          "ovr": 28,
+          "reliability": 0.661
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -5716,11 +6543,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -0.407,
-          "ovr": 34
+          "ovr": 34,
+          "reliability": 0.6
         },
         "mass_kg": 90.7,
         "height_in": 73.0,
@@ -5745,31 +6574,38 @@
       "ratings": {
         "range": {
           "R": 0.861,
-          "ovr": 80
+          "ovr": 80,
+          "reliability": 0.401
         },
         "zone_coverage": {
           "R": 0.01,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.135
         },
         "man_coverage": {
           "R": 0.323,
-          "ovr": 62
+          "ovr": 62,
+          "reliability": 0.221
         },
         "run_support": {
           "R": -0.709,
-          "ovr": 24
+          "ovr": 24,
+          "reliability": 0.369
         },
         "ball_skills": {
           "R": -0.487,
-          "ovr": 31
+          "ovr": 31,
+          "reliability": 0.07
         },
         "tackling": {
           "R": -0.303,
-          "ovr": 38
+          "ovr": 38,
+          "reliability": 0.298
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -5778,11 +6614,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 1.786,
-          "ovr": 95
+          "ovr": 95,
+          "reliability": 1.0
         },
         "mass_kg": 95.7,
         "height_in": 70.0,
@@ -5807,31 +6645,38 @@
       "ratings": {
         "range": {
           "R": -1.32,
-          "ovr": 9
+          "ovr": 9,
+          "reliability": 0.404
         },
         "zone_coverage": {
           "R": -2.008,
-          "ovr": 2
+          "ovr": 2,
+          "reliability": 0.365
         },
         "man_coverage": {
           "R": -2.315,
-          "ovr": 1
+          "ovr": 1,
+          "reliability": 0.402
         },
         "run_support": {
           "R": -1.051,
-          "ovr": 15
+          "ovr": 15,
+          "reliability": 0.429
         },
         "ball_skills": {
           "R": -0.763,
-          "ovr": 22
+          "ovr": 22,
+          "reliability": 0.279
         },
         "tackling": {
           "R": 0.346,
-          "ovr": 63
+          "ovr": 63,
+          "reliability": 0.565
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -5840,11 +6685,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 1.666,
-          "ovr": 94
+          "ovr": 94,
+          "reliability": 1.0
         },
         "strength": {
           "R": 0.023,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 1.0
         },
         "mass_kg": 93.0,
         "height_in": 72.0,
@@ -5869,31 +6716,38 @@
       "ratings": {
         "range": {
           "R": 0.036,
-          "ovr": 51
+          "ovr": 51,
+          "reliability": 0.402
         },
         "zone_coverage": {
           "R": 0.503,
-          "ovr": 69
+          "ovr": 69,
+          "reliability": 0.268
         },
         "man_coverage": {
           "R": 0.533,
-          "ovr": 70
+          "ovr": 70,
+          "reliability": 0.301
         },
         "run_support": {
           "R": 1.092,
-          "ovr": 85
+          "ovr": 85,
+          "reliability": 0.286
         },
         "ball_skills": {
           "R": -0.033,
-          "ovr": 48
+          "ovr": 48,
+          "reliability": 0.192
         },
         "tackling": {
           "R": 0.381,
-          "ovr": 64
+          "ovr": 64,
+          "reliability": 0.506
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -5902,11 +6756,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.402,
-          "ovr": 65
+          "ovr": 65,
+          "reliability": 1.0
         },
         "mass_kg": 95.3,
         "height_in": 73.0,
@@ -5931,31 +6787,38 @@
       "ratings": {
         "range": {
           "R": -0.345,
-          "ovr": 36
+          "ovr": 36,
+          "reliability": 0.401
         },
         "zone_coverage": {
           "R": -0.379,
-          "ovr": 35
+          "ovr": 35,
+          "reliability": 0.142
         },
         "man_coverage": {
           "R": -0.53,
-          "ovr": 30
+          "ovr": 30,
+          "reliability": 0.16
         },
         "run_support": {
           "R": -0.666,
-          "ovr": 25
+          "ovr": 25,
+          "reliability": 0.306
         },
         "ball_skills": {
           "R": -0.699,
-          "ovr": 24
+          "ovr": 24,
+          "reliability": 0.101
         },
         "tackling": {
           "R": -0.6,
-          "ovr": 27
+          "ovr": 27,
+          "reliability": 0.245
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -5964,11 +6827,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 1.363,
-          "ovr": 90
+          "ovr": 90,
+          "reliability": 1.0
         },
         "mass_kg": 96.6,
         "height_in": 71.0,
@@ -5993,31 +6858,38 @@
       "ratings": {
         "range": {
           "R": 0.267,
-          "ovr": 60
+          "ovr": 60,
+          "reliability": 0.406
         },
         "zone_coverage": {
           "R": 0.381,
-          "ovr": 64
+          "ovr": 64,
+          "reliability": 0.444
         },
         "man_coverage": {
           "R": 0.839,
-          "ovr": 79
+          "ovr": 79,
+          "reliability": 0.5
         },
         "run_support": {
           "R": -0.403,
-          "ovr": 34
+          "ovr": 34,
+          "reliability": 0.562
         },
         "ball_skills": {
           "R": 0.436,
-          "ovr": 66
+          "ovr": 66,
+          "reliability": 0.31
         },
         "tackling": {
           "R": 0.918,
-          "ovr": 81
+          "ovr": 81,
+          "reliability": 0.588
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -6026,11 +6898,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 1.367,
-          "ovr": 91
+          "ovr": 91,
+          "reliability": 1.0
         },
         "mass_kg": 98.0,
         "height_in": 73.0,
@@ -6055,31 +6929,38 @@
       "ratings": {
         "range": {
           "R": -0.016,
-          "ovr": 49
+          "ovr": 49,
+          "reliability": 0.401
         },
         "zone_coverage": {
           "R": -0.032,
-          "ovr": 48
+          "ovr": 48,
+          "reliability": 0.054
         },
         "man_coverage": {
           "R": -0.112,
-          "ovr": 45
+          "ovr": 45,
+          "reliability": 0.081
         },
         "run_support": {
           "R": -0.318,
-          "ovr": 37
+          "ovr": 37,
+          "reliability": 0.078
         },
         "ball_skills": {
           "R": -0.014,
-          "ovr": 49
+          "ovr": 49,
+          "reliability": 0.0
         },
         "tackling": {
           "R": -0.023,
-          "ovr": 49
+          "ovr": 49,
+          "reliability": 0.0
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -6088,11 +6969,13 @@
         "speed_source": "combine",
         "agility": {
           "R": -1.546,
-          "ovr": 6
+          "ovr": 6,
+          "reliability": 0.5
         },
         "strength": {
           "R": -0.945,
-          "ovr": 17
+          "ovr": 17,
+          "reliability": 0.6
         },
         "mass_kg": 88.5,
         "height_in": 71.0,
@@ -6117,31 +7000,38 @@
       "ratings": {
         "range": {
           "R": 1.25,
-          "ovr": 89
+          "ovr": 89,
+          "reliability": 0.408
         },
         "zone_coverage": {
           "R": 1.508,
-          "ovr": 92
+          "ovr": 92,
+          "reliability": 0.514
         },
         "man_coverage": {
           "R": 1.616,
-          "ovr": 94
+          "ovr": 94,
+          "reliability": 0.506
         },
         "run_support": {
           "R": -0.545,
-          "ovr": 29
+          "ovr": 29,
+          "reliability": 0.618
         },
         "ball_skills": {
           "R": 1.675,
-          "ovr": 94
+          "ovr": 94,
+          "reliability": 0.328
         },
         "tackling": {
           "R": -3.443,
-          "ovr": 0
+          "ovr": 0,
+          "reliability": 0.667
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -6150,11 +7040,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -0.572,
-          "ovr": 28
+          "ovr": 28,
+          "reliability": 1.0
         },
         "mass_kg": 89.8,
         "height_in": 73.0,
@@ -6179,31 +7071,38 @@
       "ratings": {
         "range": {
           "R": 0.962,
-          "ovr": 82
+          "ovr": 82,
+          "reliability": 0.404
         },
         "zone_coverage": {
           "R": 1.694,
-          "ovr": 95
+          "ovr": 95,
+          "reliability": 0.337
         },
         "man_coverage": {
           "R": 1.521,
-          "ovr": 93
+          "ovr": 93,
+          "reliability": 0.321
         },
         "run_support": {
           "R": -0.639,
-          "ovr": 26
+          "ovr": 26,
+          "reliability": 0.446
         },
         "ball_skills": {
           "R": 1.676,
-          "ovr": 94
+          "ovr": 94,
+          "reliability": 0.192
         },
         "tackling": {
           "R": 0.681,
-          "ovr": 74
+          "ovr": 74,
+          "reliability": 0.474
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -6212,11 +7111,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 2.346,
-          "ovr": 98
+          "ovr": 98,
+          "reliability": 1.0
         },
         "strength": {
           "R": -1.589,
-          "ovr": 6
+          "ovr": 6,
+          "reliability": 1.0
         },
         "mass_kg": 87.5,
         "height_in": 71.0,
@@ -6241,31 +7142,38 @@
       "ratings": {
         "range": {
           "R": -2.44,
-          "ovr": 1
+          "ovr": 1,
+          "reliability": 0.402
         },
         "zone_coverage": {
           "R": -0.709,
-          "ovr": 24
+          "ovr": 24,
+          "reliability": 0.26
         },
         "man_coverage": {
           "R": 0.042,
-          "ovr": 51
+          "ovr": 51,
+          "reliability": 0.245
         },
         "run_support": {
           "R": 0.152,
-          "ovr": 55
+          "ovr": 55,
+          "reliability": 0.371
         },
         "ball_skills": {
           "R": -0.506,
-          "ovr": 30
+          "ovr": 30,
+          "reliability": 0.14
         },
         "tackling": {
           "R": -0.298,
-          "ovr": 38
+          "ovr": 38,
+          "reliability": 0.403
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -6274,11 +7182,13 @@
         "speed_source": "combine",
         "agility": {
           "R": -1.953,
-          "ovr": 3
+          "ovr": 3,
+          "reliability": 1.0
         },
         "strength": {
           "R": -0.679,
-          "ovr": 25
+          "ovr": 25,
+          "reliability": 1.0
         },
         "mass_kg": 89.4,
         "height_in": 69.0,
@@ -6303,31 +7213,38 @@
       "ratings": {
         "range": {
           "R": 0.818,
-          "ovr": 79
+          "ovr": 79,
+          "reliability": 0.006
         },
         "zone_coverage": {
           "R": 0.139,
-          "ovr": 55
+          "ovr": 55,
+          "reliability": 0.502
         },
         "man_coverage": {
           "R": -0.081,
-          "ovr": 46
+          "ovr": 46,
+          "reliability": 0.475
         },
         "run_support": {
           "R": 0.351,
-          "ovr": 63
+          "ovr": 63,
+          "reliability": 0.527
         },
         "ball_skills": {
           "R": -0.084,
-          "ovr": 46
+          "ovr": 46,
+          "reliability": 0.36
         },
         "tackling": {
           "R": 1.148,
-          "ovr": 87
+          "ovr": 87,
+          "reliability": 0.623
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -6336,11 +7253,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -0.407,
-          "ovr": 34
+          "ovr": 34,
+          "reliability": 0.6
         },
         "mass_kg": 90.7,
         "height_in": 71.0,
@@ -6365,31 +7284,38 @@
       "ratings": {
         "range": {
           "R": 0.675,
-          "ovr": 74
+          "ovr": 74,
+          "reliability": 0.004
         },
         "zone_coverage": {
           "R": 0.188,
-          "ovr": 57
+          "ovr": 57,
+          "reliability": 0.37
         },
         "man_coverage": {
           "R": -0.215,
-          "ovr": 41
+          "ovr": 41,
+          "reliability": 0.309
         },
         "run_support": {
           "R": 0.104,
-          "ovr": 54
+          "ovr": 54,
+          "reliability": 0.479
         },
         "ball_skills": {
           "R": -1.577,
-          "ovr": 6
+          "ovr": 6,
+          "reliability": 0.231
         },
         "tackling": {
           "R": 0.381,
-          "ovr": 64
+          "ovr": 64,
+          "reliability": 0.506
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -6398,11 +7324,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -0.407,
-          "ovr": 34
+          "ovr": 34,
+          "reliability": 0.6
         },
         "mass_kg": 90.7,
         "height_in": 72.0,
@@ -6427,31 +7355,38 @@
       "ratings": {
         "range": {
           "R": 0.264,
-          "ovr": 60
+          "ovr": 60,
+          "reliability": 0.406
         },
         "zone_coverage": {
           "R": 0.248,
-          "ovr": 59
+          "ovr": 59,
+          "reliability": 0.503
         },
         "man_coverage": {
           "R": -0.156,
-          "ovr": 43
+          "ovr": 43,
+          "reliability": 0.435
         },
         "run_support": {
           "R": -0.265,
-          "ovr": 39
+          "ovr": 39,
+          "reliability": 0.589
         },
         "ball_skills": {
           "R": 0.368,
-          "ovr": 64
+          "ovr": 64,
+          "reliability": 0.35
         },
         "tackling": {
           "R": 0.811,
-          "ovr": 78
+          "ovr": 78,
+          "reliability": 0.669
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -6460,11 +7395,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.019,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 1.0
         },
         "mass_kg": 91.6,
         "height_in": 71.0,
@@ -6489,31 +7426,38 @@
       "ratings": {
         "range": {
           "R": 0.72,
-          "ovr": 76
+          "ovr": 76,
+          "reliability": 0.006
         },
         "zone_coverage": {
           "R": -0.58,
-          "ovr": 28
+          "ovr": 28,
+          "reliability": 0.461
         },
         "man_coverage": {
           "R": -0.205,
-          "ovr": 41
+          "ovr": 41,
+          "reliability": 0.398
         },
         "run_support": {
           "R": 2.17,
-          "ovr": 98
+          "ovr": 98,
+          "reliability": 0.553
         },
         "ball_skills": {
           "R": -0.55,
-          "ovr": 29
+          "ovr": 29,
+          "reliability": 0.298
         },
         "tackling": {
           "R": -0.317,
-          "ovr": 37
+          "ovr": 37,
+          "reliability": 0.683
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -6522,11 +7466,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.118,
-          "ovr": 54
+          "ovr": 54,
+          "reliability": 1.0
         },
         "mass_kg": 89.4,
         "height_in": 70.0,
@@ -6551,31 +7497,38 @@
       "ratings": {
         "range": {
           "R": 0.588,
-          "ovr": 71
+          "ovr": 71,
+          "reliability": 0.003
         },
         "zone_coverage": {
           "R": -3.476,
-          "ovr": 0
+          "ovr": 0,
+          "reliability": 0.371
         },
         "man_coverage": {
           "R": -2.979,
-          "ovr": 0
+          "ovr": 0,
+          "reliability": 0.294
         },
         "run_support": {
           "R": 1.24,
-          "ovr": 88
+          "ovr": 88,
+          "reliability": 0.41
         },
         "ball_skills": {
           "R": -1.092,
-          "ovr": 14
+          "ovr": 14,
+          "reliability": 0.273
         },
         "tackling": {
           "R": 0.273,
-          "ovr": 60
+          "ovr": 60,
+          "reliability": 0.556
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -6584,11 +7537,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -0.73,
-          "ovr": 23
+          "ovr": 23,
+          "reliability": 0.6
         },
         "mass_kg": 89.4,
         "height_in": 71.0,
@@ -6613,31 +7568,38 @@
       "ratings": {
         "range": {
           "R": -0.092,
-          "ovr": 46
+          "ovr": 46,
+          "reliability": 0.408
         },
         "zone_coverage": {
           "R": -0.794,
-          "ovr": 21
+          "ovr": 21,
+          "reliability": 0.554
         },
         "man_coverage": {
           "R": -0.286,
-          "ovr": 38
+          "ovr": 38,
+          "reliability": 0.542
         },
         "run_support": {
           "R": -0.158,
-          "ovr": 43
+          "ovr": 43,
+          "reliability": 0.63
         },
         "ball_skills": {
           "R": 0.306,
-          "ovr": 61
+          "ovr": 61,
+          "reliability": 0.412
         },
         "tackling": {
           "R": 1.425,
-          "ovr": 91
+          "ovr": 91,
+          "reliability": 0.708
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -6646,11 +7608,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.132,
-          "ovr": 55
+          "ovr": 55,
+          "reliability": 0.6
         },
         "mass_kg": 93.0,
         "height_in": 69.0,
@@ -6675,31 +7639,38 @@
       "ratings": {
         "range": {
           "R": 0.207,
-          "ovr": 58
+          "ovr": 58,
+          "reliability": 0.001
         },
         "zone_coverage": {
           "R": -1.034,
-          "ovr": 15
+          "ovr": 15,
+          "reliability": 0.202
         },
         "man_coverage": {
           "R": -1.475,
-          "ovr": 7
+          "ovr": 7,
+          "reliability": 0.179
         },
         "run_support": {
           "R": 1.487,
-          "ovr": 92
+          "ovr": 92,
+          "reliability": 0.234
         },
         "ball_skills": {
           "R": -1.023,
-          "ovr": 15
+          "ovr": 15,
+          "reliability": 0.149
         },
         "tackling": {
           "R": 0.014,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.355
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -6708,11 +7679,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -0.407,
-          "ovr": 34
+          "ovr": 34,
+          "reliability": 0.6
         },
         "mass_kg": 90.7,
         "height_in": 70.0,
@@ -6737,31 +7710,38 @@
       "ratings": {
         "range": {
           "R": -0.248,
-          "ovr": 40
+          "ovr": 40,
+          "reliability": 0.407
         },
         "zone_coverage": {
           "R": 0.248,
-          "ovr": 59
+          "ovr": 59,
+          "reliability": 0.54
         },
         "man_coverage": {
           "R": -0.558,
-          "ovr": 29
+          "ovr": 29,
+          "reliability": 0.528
         },
         "run_support": {
           "R": 2.654,
-          "ovr": 99
+          "ovr": 99,
+          "reliability": 0.574
         },
         "ball_skills": {
           "R": 1.738,
-          "ovr": 95
+          "ovr": 95,
+          "reliability": 0.398
         },
         "tackling": {
           "R": 0.293,
-          "ovr": 61
+          "ovr": 61,
+          "reliability": 0.732
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -6770,11 +7750,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.132,
-          "ovr": 55
+          "ovr": 55,
+          "reliability": 0.6
         },
         "mass_kg": 93.0,
         "height_in": 70.0,
@@ -6799,31 +7781,38 @@
       "ratings": {
         "range": {
           "R": -1.084,
-          "ovr": 14
+          "ovr": 14,
+          "reliability": 0.406
         },
         "zone_coverage": {
           "R": -2.942,
-          "ovr": 0
+          "ovr": 0,
+          "reliability": 0.553
         },
         "man_coverage": {
           "R": -2.784,
-          "ovr": 0
+          "ovr": 0,
+          "reliability": 0.495
         },
         "run_support": {
           "R": -0.542,
-          "ovr": 29
+          "ovr": 29,
+          "reliability": 0.634
         },
         "ball_skills": {
           "R": -0.545,
-          "ovr": 29
+          "ovr": 29,
+          "reliability": 0.433
         },
         "tackling": {
           "R": 0.022,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.685
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -6832,11 +7821,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 1.664,
-          "ovr": 94
+          "ovr": 94,
+          "reliability": 1.0
         },
         "strength": {
           "R": 0.242,
-          "ovr": 59
+          "ovr": 59,
+          "reliability": 1.0
         },
         "mass_kg": 95.3,
         "height_in": 71.0,
@@ -6861,31 +7852,38 @@
       "ratings": {
         "range": {
           "R": -0.156,
-          "ovr": 43
+          "ovr": 43,
+          "reliability": 0.001
         },
         "zone_coverage": {
           "R": -0.569,
-          "ovr": 28
+          "ovr": 28,
+          "reliability": 0.209
         },
         "man_coverage": {
           "R": -1.18,
-          "ovr": 12
+          "ovr": 12,
+          "reliability": 0.166
         },
         "run_support": {
           "R": 0.862,
-          "ovr": 80
+          "ovr": 80,
+          "reliability": 0.163
         },
         "ball_skills": {
           "R": -0.573,
-          "ovr": 28
+          "ovr": 28,
+          "reliability": 0.149
         },
         "tackling": {
           "R": -0.95,
-          "ovr": 17
+          "ovr": 17,
+          "reliability": 0.394
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -6894,11 +7892,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -1.484,
-          "ovr": 7
+          "ovr": 7,
+          "reliability": 0.6
         },
         "mass_kg": 86.2,
         "height_in": 71.0,
@@ -6923,31 +7923,38 @@
       "ratings": {
         "range": {
           "R": -0.148,
-          "ovr": 44
+          "ovr": 44,
+          "reliability": 0.001
         },
         "zone_coverage": {
           "R": -0.088,
-          "ovr": 46
+          "ovr": 46,
+          "reliability": 0.075
         },
         "man_coverage": {
           "R": -0.228,
-          "ovr": 41
+          "ovr": 41,
+          "reliability": 0.063
         },
         "run_support": {
           "R": -0.106,
-          "ovr": 45
+          "ovr": 45,
+          "reliability": 0.123
         },
         "ball_skills": {
           "R": -0.259,
-          "ovr": 39
+          "ovr": 39,
+          "reliability": 0.036
         },
         "tackling": {
           "R": 0.383,
-          "ovr": 64
+          "ovr": 64,
+          "reliability": 0.111
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -6956,11 +7963,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -1.268,
-          "ovr": 10
+          "ovr": 10,
+          "reliability": 0.6
         },
         "mass_kg": 87.1,
         "height_in": 69.0,
@@ -6985,31 +7994,38 @@
       "ratings": {
         "range": {
           "R": -1.076,
-          "ovr": 14
+          "ovr": 14,
+          "reliability": 0.001
         },
         "zone_coverage": {
           "R": -0.579,
-          "ovr": 28
+          "ovr": 28,
+          "reliability": 0.138
         },
         "man_coverage": {
           "R": -0.338,
-          "ovr": 36
+          "ovr": 36,
+          "reliability": 0.122
         },
         "run_support": {
           "R": 0.498,
-          "ovr": 68
+          "ovr": 68,
+          "reliability": 0.222
         },
         "ball_skills": {
           "R": -0.413,
-          "ovr": 34
+          "ovr": 34,
+          "reliability": 0.059
         },
         "tackling": {
           "R": -1.875,
-          "ovr": 3
+          "ovr": 3,
+          "reliability": 0.355
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -7018,11 +8034,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 1.209,
-          "ovr": 88
+          "ovr": 88,
+          "reliability": 0.6
         },
         "mass_kg": 97.5,
         "height_in": 72.0,
@@ -7047,31 +8065,38 @@
       "ratings": {
         "range": {
           "R": -0.652,
-          "ovr": 25
+          "ovr": 25,
+          "reliability": 0.003
         },
         "zone_coverage": {
           "R": -2.585,
-          "ovr": 0
+          "ovr": 0,
+          "reliability": 0.321
         },
         "man_coverage": {
           "R": -2.744,
-          "ovr": 0
+          "ovr": 0,
+          "reliability": 0.268
         },
         "run_support": {
           "R": 1.057,
-          "ovr": 85
+          "ovr": 85,
+          "reliability": 0.331
         },
         "ball_skills": {
           "R": -0.764,
-          "ovr": 22
+          "ovr": 22,
+          "reliability": 0.231
         },
         "tackling": {
           "R": 1.657,
-          "ovr": 94
+          "ovr": 94,
+          "reliability": 0.459
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -7080,11 +8105,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.455,
-          "ovr": 67
+          "ovr": 67,
+          "reliability": 0.6
         },
         "mass_kg": 94.3,
         "height_in": 74.0,
@@ -7109,31 +8136,38 @@
       "ratings": {
         "range": {
           "R": -0.312,
-          "ovr": 37
+          "ovr": 37,
+          "reliability": 0.001
         },
         "zone_coverage": {
           "R": -0.255,
-          "ovr": 40
+          "ovr": 40,
+          "reliability": 0.086
         },
         "man_coverage": {
           "R": -0.341,
-          "ovr": 36
+          "ovr": 36,
+          "reliability": 0.07
         },
         "run_support": {
           "R": -0.461,
-          "ovr": 32
+          "ovr": 32,
+          "reliability": 0.111
         },
         "ball_skills": {
           "R": -0.337,
-          "ovr": 36
+          "ovr": 36,
+          "reliability": 0.048
         },
         "tackling": {
           "R": 0.521,
-          "ovr": 69
+          "ovr": 69,
+          "reliability": 0.149
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -7142,11 +8176,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 1.209,
-          "ovr": 88
+          "ovr": 88,
+          "reliability": 0.6
         },
         "mass_kg": 97.5,
         "height_in": 71.0,
@@ -7171,31 +8207,38 @@
       "ratings": {
         "range": {
           "R": -1.209,
-          "ovr": 11
+          "ovr": 11,
+          "reliability": 0.404
         },
         "zone_coverage": {
           "R": -0.388,
-          "ovr": 35
+          "ovr": 35,
+          "reliability": 0.407
         },
         "man_coverage": {
           "R": -1.116,
-          "ovr": 13
+          "ovr": 13,
+          "reliability": 0.354
         },
         "run_support": {
           "R": -1.418,
-          "ovr": 8
+          "ovr": 8,
+          "reliability": 0.492
         },
         "ball_skills": {
           "R": -0.061,
-          "ovr": 47
+          "ovr": 47,
+          "reliability": 0.286
         },
         "tackling": {
           "R": -2.088,
-          "ovr": 2
+          "ovr": 2,
+          "reliability": 0.54
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -7204,11 +8247,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 2.04,
-          "ovr": 97
+          "ovr": 97,
+          "reliability": 1.0
         },
         "strength": {
           "R": 0.178,
-          "ovr": 57
+          "ovr": 57,
+          "reliability": 1.0
         },
         "mass_kg": 91.6,
         "height_in": 71.0,
@@ -7233,31 +8278,38 @@
       "ratings": {
         "range": {
           "R": -1.229,
-          "ovr": 11
+          "ovr": 11,
+          "reliability": 0.005
         },
         "zone_coverage": {
           "R": 0.293,
-          "ovr": 61
+          "ovr": 61,
+          "reliability": 0.455
         },
         "man_coverage": {
           "R": -0.912,
-          "ovr": 18
+          "ovr": 18,
+          "reliability": 0.458
         },
         "run_support": {
           "R": 0.566,
-          "ovr": 71
+          "ovr": 71,
+          "reliability": 0.583
         },
         "ball_skills": {
           "R": 0.487,
-          "ovr": 68
+          "ovr": 68,
+          "reliability": 0.339
         },
         "tackling": {
           "R": -1.211,
-          "ovr": 11
+          "ovr": 11,
+          "reliability": 0.704
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -7266,11 +8318,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": 0.132,
-          "ovr": 55
+          "ovr": 55,
+          "reliability": 0.6
         },
         "mass_kg": 93.0,
         "height_in": 71.0,
@@ -7295,31 +8349,38 @@
       "ratings": {
         "range": {
           "R": 0.97,
-          "ovr": 83
+          "ovr": 83,
+          "reliability": 0.4
         },
         "zone_coverage": {
           "R": -0.629,
-          "ovr": 26
+          "ovr": 26,
+          "reliability": 0.029
         },
         "man_coverage": {
           "R": -0.809,
-          "ovr": 21
+          "ovr": 21,
+          "reliability": 0.025
         },
         "run_support": {
           "R": -0.144,
-          "ovr": 44
+          "ovr": 44,
+          "reliability": 0.038
         },
         "ball_skills": {
           "R": -0.179,
-          "ovr": 42
+          "ovr": 42,
+          "reliability": 0.024
         },
         "tackling": {
           "R": 0.309,
-          "ovr": 62
+          "ovr": 62,
+          "reliability": 0.091
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -7328,11 +8389,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -1.376,
-          "ovr": 8
+          "ovr": 8,
+          "reliability": 0.6
         },
         "mass_kg": 86.6,
         "height_in": 72.0,
@@ -7357,31 +8420,38 @@
       "ratings": {
         "range": {
           "R": -0.569,
-          "ovr": 28
+          "ovr": 28,
+          "reliability": 0.407
         },
         "zone_coverage": {
           "R": -3.379,
-          "ovr": 0
+          "ovr": 0,
+          "reliability": 0.516
         },
         "man_coverage": {
           "R": -2.587,
-          "ovr": 0
+          "ovr": 0,
+          "reliability": 0.525
         },
         "run_support": {
           "R": -0.395,
-          "ovr": 34
+          "ovr": 34,
+          "reliability": 0.636
         },
         "ball_skills": {
           "R": -1.603,
-          "ovr": 5
+          "ovr": 5,
+          "reliability": 0.38
         },
         "tackling": {
           "R": 0.031,
-          "ovr": 51
+          "ovr": 51,
+          "reliability": 0.732
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -7390,11 +8460,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -1.214,
-          "ovr": 11
+          "ovr": 11,
+          "reliability": 1.0
         },
         "mass_kg": 88.5,
         "height_in": 72.0,
@@ -7419,31 +8491,38 @@
       "ratings": {
         "range": {
           "R": -0.572,
-          "ovr": 28
+          "ovr": 28,
+          "reliability": 0.001
         },
         "zone_coverage": {
           "R": -1.541,
-          "ovr": 6
+          "ovr": 6,
+          "reliability": 0.083
         },
         "man_coverage": {
           "R": -1.606,
-          "ovr": 5
+          "ovr": 5,
+          "reliability": 0.079
         },
         "run_support": {
           "R": 0.729,
-          "ovr": 76
+          "ovr": 76,
+          "reliability": 0.119
         },
         "ball_skills": {
           "R": -0.413,
-          "ovr": 34
+          "ovr": 34,
+          "reliability": 0.059
         },
         "tackling": {
           "R": -0.31,
-          "ovr": 37
+          "ovr": 37,
+          "reliability": 0.149
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -7452,11 +8531,13 @@
         "speed_source": "position_average",
         "agility": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         },
         "strength": {
           "R": -0.407,
-          "ovr": 34
+          "ovr": 34,
+          "reliability": 0.6
         },
         "mass_kg": 90.7,
         "height_in": 74.0,
@@ -7481,31 +8562,38 @@
       "ratings": {
         "range": {
           "R": 1.504,
-          "ovr": 92
+          "ovr": 92,
+          "reliability": 0.404
         },
         "zone_coverage": {
           "R": 0.653,
-          "ovr": 74
+          "ovr": 74,
+          "reliability": 0.353
         },
         "man_coverage": {
           "R": 1.273,
-          "ovr": 89
+          "ovr": 89,
+          "reliability": 0.376
         },
         "run_support": {
           "R": -1.72,
-          "ovr": 4
+          "ovr": 4,
+          "reliability": 0.505
         },
         "ball_skills": {
           "R": -0.1,
-          "ovr": 46
+          "ovr": 46,
+          "reliability": 0.2
         },
         "tackling": {
           "R": -0.481,
-          "ovr": 31
+          "ovr": 31,
+          "reliability": 0.518
         },
         "play_recognition": {
           "R": 0.0,
-          "ovr": 50
+          "ovr": 50,
+          "reliability": 0.0
         }
       },
       "physical": {
@@ -7514,11 +8602,13 @@
         "speed_source": "combine",
         "agility": {
           "R": 0.702,
-          "ovr": 75
+          "ovr": 75,
+          "reliability": 1.0
         },
         "strength": {
           "R": 0.876,
-          "ovr": 80
+          "ovr": 80,
+          "reliability": 1.0
         },
         "mass_kg": 93.9,
         "height_in": 73.0,

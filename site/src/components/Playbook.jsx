@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { posHref } from "../lib/data.js";
+import { usePosHref } from "../lib/data.js";
 
 // Offense (O) left of the line of scrimmage, defense (X) right. viewBox 1000 x 540.
 const FORMATION = [
@@ -75,6 +75,7 @@ function Route({ pts, i }) {
 }
 
 function Group({ f, info, on, setActive }) {
+  const posHref = usePosHref();
   return (
     <Link
       className={`grp ${f.side === "o" ? "off" : "def"}${on ? " on" : ""}`}
