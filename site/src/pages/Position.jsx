@@ -8,6 +8,7 @@ import BarChart from "../components/BarChart.jsx";
 import Tooltip from "../components/Tooltip.jsx";
 import Toc from "../components/Toc.jsx";
 import Pager from "../components/Pager.jsx";
+import PlayerSearch, { playerLabel } from "../components/PlayerSearch.jsx";
 
 const TOP_OPTIONS = [10, 20, 0];
 const DEFAULT_TOP = 20;
@@ -53,6 +54,13 @@ function PositionView({ D, meta }) {
   const skillCharts = charts.filter((c) => c.group === "skill");
   const physCharts = charts.filter((c) => c.group === "physical");
   const teams = useMemo(() => [...new Set(players.map((p) => p.t))].sort(), [players]);
+  const tocGroups = useMemo(() => {
+    const items = (group) => charts.filter((c) => c.group === group).map((c) => ({ id: slug(c.key), label: c.label }));
+    return [
+      { title: "Skills", items: items("skill") },
+      { title: "Physical", items: items("physical") },
+    ];
+  }, [charts]);
 
   // ---- state, seeded from (and mirrored to) the URL query ----
   const [params, setParams] = useSearchParams();
@@ -67,7 +75,7 @@ function PositionView({ D, meta }) {
   const hi = useMemo(() => {
     const q = playerInput.trim().toLowerCase();
     if (!q) return -1;
-    return players.findIndex((p) => `${p.n} (${p.t})`.toLowerCase() === q || p.n.toLowerCase() === q);
+    return players.findIndex((p) => playerLabel(p).toLowerCase() === q || p.n.toLowerCase() === q);
   }, [playerInput, players]);
 
   useEffect(() => {
@@ -164,7 +172,8 @@ function PositionView({ D, meta }) {
           </div>
           <p className="pos-sub">
             {players.length} players who started at least one {D.season} regular-season game, compared on{" "}
-            {skillCharts.length} skill ratings and {physCharts.length} physical measures. Hover any bar for details.
+            {skillCharts.length} skill ratings and {physCharts.length} physical measures. Hover any bar for details,
+            or read <Link to="/method">how the ratings are calculated</Link>.
           </p>
           <div className="controls">
             <div className="ctl">
@@ -188,19 +197,7 @@ function PositionView({ D, meta }) {
             </div>
             <div className="ctl search">
               <label htmlFor="find">Highlight a player</label>
-              <input
-                id="find"
-                list="plist"
-                placeholder="Type a name"
-                autoComplete="off"
-                value={playerInput}
-                onChange={(e) => setPlayerInput(e.target.value)}
-              />
-              <datalist id="plist">
-                {players.map((p, i) => (
-                  <option key={i} value={`${p.n} (${p.t})`} />
-                ))}
-              </datalist>
+              <PlayerSearch players={players} value={playerInput} onChange={setPlayerInput} />
             </div>
             <button type="button" className="clear-btn" hidden={!team && !playerInput} onClick={clearFilters}>
               Clear filters
@@ -209,7 +206,7 @@ function PositionView({ D, meta }) {
         </section>
 
         <div className="layout">
-          <Toc skill={skillCharts} physical={physCharts} />
+          <Toc groups={tocGroups} selector=".chart" label="Ratings on this page" />
           <div id="charts" onMouseMove={onMouseMove} onMouseLeave={hideTip}>
             {skillCharts.map((c) => (
               <BarChart key={c.key} {...chartProps(c)} />

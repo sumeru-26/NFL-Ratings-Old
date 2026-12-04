@@ -66,7 +66,7 @@ export default function Home() {
           <h1>Every NFL starter, rated by position.</h1>
           <p>
             Pick a position on the field or from the list to see how its starters compare, skill by skill, on a 0–99 scale
-            where 50 is an average starter.
+            where 50 is an average starter. <Link to="/method">See how the ratings are calculated.</Link>
           </p>
           <div className="figures">
             <span><b>{totalPlayers.toLocaleString()}</b> starters</span>

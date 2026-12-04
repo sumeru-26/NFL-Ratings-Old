@@ -44,6 +44,15 @@ export default function TopBar({ current }) {
           {off.map(link)}
           <span className="sep" aria-hidden="true" />
           {def.map(link)}
+          <span className="sep" aria-hidden="true" />
+          <Link
+            className="doc-link"
+            to="/method"
+            aria-current={current === "method" ? "page" : undefined}
+            ref={current === "method" ? curRef : undefined}
+          >
+            How it works
+          </Link>
         </nav>
       </div>
     </header>

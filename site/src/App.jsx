@@ -4,6 +4,7 @@ import { IndexContext, useRatingsFile } from "./lib/data.js";
 import TopBar from "./components/TopBar.jsx";
 import Home from "./pages/Home.jsx";
 import Position from "./pages/Position.jsx";
+import Method from "./pages/Method.jsx";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -39,6 +40,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<><TopBar current={null} /><Home /></>} />
         <Route path="/position/:pos" element={<PositionRoute />} />
+        <Route path="/method" element={<Method />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </IndexContext.Provider>
