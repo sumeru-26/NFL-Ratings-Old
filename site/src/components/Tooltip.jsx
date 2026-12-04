@@ -13,9 +13,13 @@ const Tooltip = forwardRef(function Tooltip({ chart: c, player: p, index: i }, r
     const z = c.z ? c.z(p) : null;
     const rows = [
       ["Games started", `${p.gs}/${GAMES_PER_SEASON}`],
-      [c.label, c.fmt(v)],
-      ["Rank", `${c.rank.get(i)} of ${c.sorted.length}`],
     ];
+    const rel = c.rel && !c.noRel ? c.rel(p) : null;
+    if (rel != null) rows.push(["Reliability", rel.toFixed(2)]);
+    rows.push(
+      [c.label, c.fmt(v)],
+      ["Rank", `${c.rank.get(i)} of ${c.sorted.length}`]
+    );
     if (z != null) rows.push(["z-score", `${z >= 0 ? "+" : ""}${z.toFixed(2)}`]);
     if (c.group === "skill") Object.entries(p.s || {}).forEach(([k, val]) => rows.push([prettySample(k), val]));
 
@@ -33,7 +37,8 @@ const Tooltip = forwardRef(function Tooltip({ chart: c, player: p, index: i }, r
             </div>
           ))}
         </dl>
-        {c.est && c.est(p) && <div className="t-note">No recorded 40-yard dash; position average used.</div>}
+        {c.flagNote && c.flag(p) && <div className="t-note">{c.flagNote}</div>}
+        {!c.flagNote && c.flag && c.flag(p) && <div className="t-note">Low reliability: small sample.</div>}
       </>
     );
   }

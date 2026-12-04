@@ -268,7 +268,6 @@ a { color: inherit; }
   position: absolute; left: 0; top: 6px; bottom: 6px; min-width: 2px;
   background: var(--accent); border-radius: 0 4px 4px 0;
 }
-.bar-row.est .bar { background: repeating-linear-gradient(135deg, var(--accent-dim) 0 4px, rgba(42, 91, 191, 0.45) 4px 8px); }
 .bar-row .val { font-family: var(--mono); font-size: 0.82rem; color: var(--ink); text-align: right; white-space: nowrap; }
 .bar-row.hl { background: rgba(156, 195, 255, 0.08); }
 .bar-row.hl .who { color: #fff; font-weight: 500; }
@@ -292,8 +291,6 @@ a { color: inherit; }
 }
 .more { margin-top: 10px; }
 .more button { background: none; border: 0; color: var(--accent); font: inherit; font-size: 0.85rem; cursor: pointer; padding: 4px 0; }
-.legend-est { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; color: var(--muted); }
-.legend-est i { width: 18px; height: 10px; border-radius: 2px; background: repeating-linear-gradient(135deg, var(--accent-dim) 0 4px, rgba(42, 91, 191, 0.45) 4px 8px); }
 
 /* Tooltip */
 .tip {
@@ -389,7 +386,7 @@ a { color: inherit; }
 .fx-body p { margin: 0 0 8px; }
 .fx-body .formula { margin: 14px 0; }
 .fx-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; font-size: 0.82rem; }
-.fx-k { font-family: var(--mono); color: var(--muted); white-space: nowrap; }
+.fx-k { font-family: var(--mono); color: var(--muted); }
 .fx-note { color: var(--muted); }
 .fx-note::before { content: "Note: "; color: var(--ink-2); }
 
@@ -428,3 +425,8 @@ a { color: inherit; }
   .ctl input { width: 100%; }
   .controls .ctl.search { flex: 1 1 100%; }
 }
+
+.bar-row .flag { color: var(--hi); margin-left: 1px; }
+.method.no-rel { margin-top: -12px; color: var(--muted); }
+.fx-ks { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 16px; }
+.fx-k-label { color: var(--muted); opacity: 0.8; }

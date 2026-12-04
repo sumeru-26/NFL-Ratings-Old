@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useIndex } from "../lib/data.js";
 import { POSITION_FORMULAS } from "../lib/methodFormulas.js";
+import { LOW_RELIABILITY } from "../lib/charts.js";
 import TopBar from "../components/TopBar.jsx";
 import Footer from "../components/Footer.jsx";
 import Tex from "../components/Tex.jsx";
@@ -19,6 +20,8 @@ const TOC = [
       { id: "m-who", label: "Who gets rated" },
       { id: "m-pipeline", label: "From stats to a rating" },
       { id: "m-adjust", label: "Separating teammates" },
+      { id: "m-k", label: "Measuring k" },
+      { id: "m-reliability", label: "Reliability" },
     ],
   },
   { title: "Formulas", items: POSITION_FORMULAS.map((p) => ({ id: posId(p.pos), label: p.pos })) },
@@ -31,6 +34,21 @@ const TOC = [
     ],
   },
 ];
+
+/** In-page link. Hash routing owns the URL hash, so scroll instead of navigating. */
+function JumpLink({ to, children }) {
+  return (
+    <a
+      href={`#${to}`}
+      onClick={(e) => {
+        e.preventDefault();
+        document.getElementById(to)?.scrollIntoView();
+      }}
+    >
+      {children}
+    </a>
+  );
+}
 
 function Section({ id, title, children }) {
   return (
@@ -56,16 +74,44 @@ function Step({ n, title, children }) {
   );
 }
 
-function RatingFormula({ r }) {
+/** One shrunk stat's k for the given positions, e.g. "WR 36, TE 59 targets" or "∞ (no repeatable skill)". */
+function kText(part, positions, kByPos) {
+  const vals = positions
+    .map((pos) => ({ pos, e: kByPos[pos]?.[part.stat] }))
+    .filter((v) => v.e !== undefined);
+  if (!vals.length) return null;
+  const num = (e) => (e.k == null ? "∞" : Math.round(e.k).toLocaleString());
+  if (vals.length === 1) {
+    const { e } = vals[0];
+    if (e.k == null) return "∞ (no repeatable skill)";
+    return `${num(e)} ${part.unit}${e.source === "spec" ? " (spec)" : ""}`;
+  }
+  const body = vals.map(({ pos, e }) => `${pos} ${num(e)}${e.source === "spec" ? " (spec)" : ""}`).join(", ");
+  return `${body} ${part.unit}`;
+}
+
+function RatingFormula({ r, positions, kByPos }) {
+  const ks = (r.k || [])
+    .map((part) => ({ part, text: kText(part, positions, kByPos) }))
+    .filter((x) => x.text);
   return (
     <div className="fx">
       <div className="fx-name">{r.name}</div>
       <div className="fx-body">
         <p>{r.text}</p>
         <Tex block>{r.tex}</Tex>
-        {(r.k || r.note) && (
+        {(ks.length > 0 || r.note) && (
           <div className="fx-meta">
-            {r.k && <span className="fx-k">k = {r.k}</span>}
+            {ks.length > 0 && (
+              <ul className="fx-ks" aria-label="Stabilization points">
+                {ks.map(({ part, text }) => (
+                  <li key={part.stat} className="fx-k">
+                    k = {text}
+                    {ks.length > 1 && <span className="fx-k-label"> · {part.label}</span>}
+                  </li>
+                ))}
+              </ul>
+            )}
             {r.note && <span className="fx-note">{r.note}</span>}
           </div>
         )}
@@ -76,6 +122,7 @@ function RatingFormula({ r }) {
 
 export default function Method() {
   const idx = useIndex();
+  const kByPos = Object.fromEntries(idx.positions.map((p) => [p.position, p.k || {}]));
   // Starters per season, as a range across the seasons on the site
   const perSeason = Object.values(idx.counts).map((c) => Object.values(c).reduce((a, p) => a + p.n_players, 0));
   const fmt = (n) => n.toLocaleString();
@@ -243,12 +290,12 @@ export default function Method() {
                   <Tex>x</Tex> is his observed rate, <Tex>n</Tex> his sample size, <Tex>{t`\mu`}</Tex> the position average and{" "}
                   <Tex>k</Tex> the stat's <strong>shrink strength</strong>. With <Tex>n = k</Tex>, he's pulled halfway to
                   average. Noisy stats (interceptions, fumbles) get a large <Tex>k</Tex>; stable ones (pressure rate) get a
-                  small one.
+                  small one. <JumpLink to="m-k">How k is measured</JumpLink> is explained below.
                 </p>
                 <div className="example">
                   <div className="example-h">Example (made-up numbers)</div>
-                  Deep accuracy uses <Tex>k = 80</Tex> attempts. Say the average starter's deep CPOE is 0 and a QB's is +15.
-                  <Tex block>{t`\text{20 attempts: } \frac{20(15) + 80(0)}{20 + 80} = 3.0 \qquad \text{200 attempts: } \frac{200(15) + 80(0)}{200 + 80} = 10.7`}</Tex>
+                  Deep CPOE uses <Tex>k = 147</Tex> attempts. Say the average starter's deep CPOE is 0 and a QB's is +15.
+                  <Tex block>{t`\text{20 attempts: } \frac{20(15) + 147(0)}{20 + 147} = 1.8 \qquad \text{200 attempts: } \frac{200(15) + 147(0)}{200 + 147} = 8.6`}</Tex>
                   Same observed number, very different confidence.
                 </div>
               </Step>
@@ -336,11 +383,106 @@ export default function Method() {
               </p>
             </Section>
 
+            <Section id="m-k" title="Measuring k">
+              <p>
+                <Tex>k</Tex> is a stat's <strong>stabilization point</strong>: the sample size where a player's own numbers and the
+                position average count equally. A stat that mostly reflects skill settles quickly and gets a small{" "}
+                <Tex>k</Tex>. A stat that mostly reflects luck needs a big sample and gets a large one.
+              </p>
+              <p>
+                To measure it, all four seasons (2022–2025) are pooled. Each player-season is one sample, and a player's
+                talent is assumed not to change within a season. Stats are measured within each position, and each player is
+                compared with his position's average that season, so differences between roles don't count as skill.
+              </p>
+              <p>The spread of players' observed rates comes from two things: real differences in talent, plus luck.</p>
+              <Tex block>{t`\operatorname{Var}(x_i) \approx \tau^2 + \frac{\sigma^2}{n_i}`}</Tex>
+              <p>
+                <Tex>{t`\sigma^2`}</Tex> is the <strong>play-to-play noise</strong>: how much single plays vary for the same
+                player, measured within each player's own plays. <Tex>{t`\tau^2`}</Tex> is the <strong>true-talent spread</strong>:
+                how much players really differ. It's what's left of the spread between players after removing the noise
+                expected from each one's sample size. Then:
+              </p>
+              <Tex block>{t`k = \frac{\sigma^2}{\tau^2}`}</Tex>
+              <p>
+                This is the <Tex>k</Tex> that makes the shrink formula in step 3 exact. Resampling players 200 times gives a 90%
+                range for each estimate. As a check, each player's plays are also split randomly in half 50 times, and the
+                correlation <Tex>r</Tex> between halves gives a second estimate:
+              </p>
+              <Tex block>{t`k_{\text{split}} = \frac{n_{\text{half}}\,(1 - r)}{r}`}</Tex>
+              <div className="example">
+                <div className="example-h">Example</div>
+                Deep CPOE for QBs measured <Tex>k \approx 147</Tex> attempts. A starter with 50 deep attempts keeps about
+                a quarter of his own number, <Tex>{t`50 / (50 + 147) \approx 0.25`}</Tex>, and the rest comes from the
+                position average.
+              </div>
+              <p>
+                If the talent spread comes out at zero or below, the stat shows <strong>no repeatable skill</strong>:{" "}
+                <Tex>k</Tex> is infinite and everyone is set to the position average. QB completion percentage under pressure
+                is one example.
+              </p>
+              <p className="small">
+                Some inputs aren't measured this way and keep the spec's starting <Tex>k</Tex>: stats that aren't averages of
+                plays (90th-percentile air yards, longest completion). The teammate regressions use their ridge penalty as{" "}
+                <Tex>k</Tex>, per play: <Tex>{t`\lambda`}</Tex> for the run model, and{" "}
+                <Tex>{t`1 / \big(C\,\bar{p}(1-\bar{p})\big)`}</Tex> for the pressure and explosive-pass models, where{" "}
+                <Tex>C</Tex> is the inverse penalty and <Tex>{t`\bar{p}`}</Tex> the average outcome rate.
+              </p>
+            </Section>
+
+            <Section id="m-reliability" title="Reliability">
+              <p>
+                Every rating has a <strong>reliability score</strong> from 0 to 1: how much of the rating comes from the
+                player's own data rather than the position average. It uses the same <Tex>n</Tex> and <Tex>k</Tex> as the
+                shrink step:
+              </p>
+              <Tex block>{t`\text{reliability} = \frac{n}{n + k}`}</Tex>
+              <p>
+                That's exactly the weight the shrink formula puts on his own numbers, since{" "}
+                <Tex>{t`\hat{x} = \text{reliability}\cdot x + (1 - \text{reliability})\cdot\mu`}</Tex>. A score of 0 means the
+                rating is just the position average; near 1 means it's almost all his own data.
+              </p>
+              <ul className="doc-list">
+                <li>
+                  <strong>Blended ratings</strong> average their parts' reliabilities with the same weights:{" "}
+                  <Tex>{t`\sum_j w_j\,\text{reliability}_j`}</Tex>.
+                </li>
+                <li>
+                  <strong>Teammate regressions</strong> use <Tex>n</Tex> = plays he was on the field for, and <Tex>k</Tex> = the
+                  ridge penalty per play.
+                </li>
+                <li>
+                  <strong>Physical inputs</strong> are 1 if measured and 0 if filled with the position average. Strength with no
+                  bench press is <Tex>{t`0.6(1) + 0.4(0) = 0.6`}</Tex>.
+                </li>
+                <li>
+                  <strong>Fallback ratings</strong> that measure nothing about the skill (play recognition, RB pass protection) and
+                  stats with no repeatable skill are 0. Those charts say a reliability score can't be calculated.
+                </li>
+              </ul>
+              <div className="example">
+                <div className="example-h">Example</div>
+                With <Tex>k = 147</Tex>: 40 attempts gives <Tex>{t`40/187 \approx 0.21`}</Tex>; 150 attempts gives{" "}
+                <Tex>{t`150/297 \approx 0.51`}</Tex>.
+              </div>
+              <p>
+                <strong>The current cutoff is {LOW_RELIABILITY}.</strong> On the position pages, a player whose reliability for
+                a rating is below {LOW_RELIABILITY} has an asterisk (*) after his name on that chart. Hover any bar to see the
+                exact score. On physical charts, the asterisk instead means some of his combine data was missing and the
+                position average was used.
+              </p>
+              <p className="small">
+                Reliability depends on how noisy a stat is, not only on playing time. Even full-time starters can score low on
+                stats that take many seasons to stabilize, like interceptions or contested catches.
+              </p>
+            </Section>
+
             <div className="doc-intro-formulas">
               <h2>Formulas by position</h2>
               <p>
                 <Tex>{t`Z(\cdot)`}</Tex> means shrink toward average, then standardize (steps 3–4). A minus sign in front of{" "}
-                <Tex>Z</Tex> means lower is better. <Tex>k</Tex> is the shrink strength. <Tex>{t`v_{\max}`}</Tex> and{" "}
+                <Tex>Z</Tex> means lower is better. <Tex>k</Tex> is each stat's <JumpLink to="m-k">measured</JumpLink> stabilization
+                point, listed by stat when a rating has several. ∞ means no repeatable skill was found, so everyone gets the
+                position average for that stat; "spec" marks the spec's starting value where nothing could be measured. <Tex>{t`v_{\max}`}</Tex> and{" "}
                 <Tex>{t`a_0`}</Tex> are top speed and acceleration from the physical ratings.
               </p>
             </div>
@@ -350,7 +492,7 @@ export default function Method() {
                 <p>{p.intro}</p>
                 <div className="fx-list">
                   {p.ratings.map((r) => (
-                    <RatingFormula key={r.name} r={r} />
+                    <RatingFormula key={r.name} r={r} positions={p.kPos || [p.pos]} kByPos={kByPos} />
                   ))}
                 </div>
               </Section>
@@ -382,7 +524,7 @@ export default function Method() {
                 and <Tex>{t`a_0 \approx 16.4`}</Tex> yd/s². At age 31 that becomes 10.34 yd/s (21.2 mph).
               </div>
               <p>
-                Players with no recorded 40 get their position's average speed. Those bars are hatched on the charts.
+                Players with no recorded 40 get their position's average speed. They are marked (*) on the charts.
               </p>
 
               <h3>Agility, strength and reach</h3>
@@ -422,8 +564,8 @@ export default function Method() {
                   to his stats and has his man rating pulled toward average.
                 </li>
                 <li>
-                  <strong>Shrink strengths are starting guesses.</strong> The <Tex>k</Tex> values come from the spec, not yet from
-                  measuring how quickly each stat stabilizes.
+                  <strong>Some shrink strengths are still guesses.</strong> Most <Tex>k</Tex> values are measured from
+                  2022–2025, but a few inputs still use the spec's starting values (see <JumpLink to="m-k">Measuring k</JumpLink>).
                 </li>
                 <li>
                   <strong>Not yet validated.</strong> The real test is whether one season's ratings predict the next
@@ -456,6 +598,10 @@ export default function Method() {
                 <dd>A tackle on a run that didn't gain positive EPA.</dd>
                 <dt>Coverage snap</dt>
                 <dd>A dropback where the defender was on the field and didn't blitz.</dd>
+                <dt>k (stabilization point)</dt>
+                <dd>The sample size where a player's own data and the position average count equally.</dd>
+                <dt>Reliability</dt>
+                <dd>n / (n + k): the share of a rating that comes from the player's own data. Below {LOW_RELIABILITY} is marked (*).</dd>
                 <dt>Starter</dt>
                 <dd>On the field for his team's first offensive or defensive snap of a game.</dd>
               </dl>

@@ -31,6 +31,9 @@ function niceScale(max) {
 
 const fmtHeight = (inches) => `${Math.floor(inches / 12)}′${Math.round(inches % 12)}″`;
 
+// Ratings below this reliability are marked with an asterisk.
+export const LOW_RELIABILITY = 0.3;
+
 export function buildCharts(D) {
   const players = D.players;
   const charts = [];
@@ -48,7 +51,13 @@ export function buildCharts(D) {
       info: D.ratings_info[key],
       get,
       z: isRate ? null : (p) => (Array.isArray(p.r[key]) ? p.r[key][1] : null),
+      rel: isRate
+        ? (p) => (p.r[key] && p.r[key].rel != null ? p.r[key].rel : null)
+        : (p) => (Array.isArray(p.r[key]) && p.r[key][2] != null ? p.r[key][2] : null),
     };
+    // Fallback ratings carry reliability 0 for everyone: no score to show or flag.
+    def.noRel = !players.some((p) => def.rel(p) > 0);
+    def.flag = def.noRel ? null : (p) => def.rel(p) != null && def.rel(p) < LOW_RELIABILITY;
     if (isRate) {
       const max = Math.max(...players.map(get).filter((v) => v != null));
       const dp = max < 0.02 ? 2 : 1;
@@ -65,16 +74,22 @@ export function buildCharts(D) {
   });
 
   const PI = D.physical_info || {};
-  const estSpeed = (p) => p.ph.src && p.ph.src !== "combine";
+  const estSpeed = (p) => Boolean(p.ph.src && p.ph.src !== "combine");
+  // Physical reliability is 1 when every input was measured; below 1 means part is the position average.
+  const missing = (k) => (p) => p.ph[k] != null && p.ph[k] < 1;
   const physical = [
     { key: "spd", label: "Top speed", info: PI.top_speed_yps, get: (p) => (p.ph.spd != null ? p.ph.spd * 2.04545 : null),
-      fmt: (v) => v.toFixed(1) + " mph", tickFmt: (v) => v, scaleNote: "mph, from the 40-yard dash", est: estSpeed },
+      fmt: (v) => v.toFixed(1) + " mph", tickFmt: (v) => v, scaleNote: "mph, from the 40-yard dash", flag: estSpeed,
+      flagNote: "No recorded 40-yard dash; position average used." },
     { key: "acc", label: "Acceleration", info: PI.acceleration_yps2, get: (p) => p.ph.acc,
-      fmt: (v) => v.toFixed(1), tickFmt: (v) => v, scaleNote: "yd/s²", est: estSpeed },
+      fmt: (v) => v.toFixed(1), tickFmt: (v) => v, scaleNote: "yd/s²", flag: estSpeed,
+      flagNote: "No recorded 40-yard dash; position average used." },
     { key: "agi", label: "Agility", info: PI.agility, get: (p) => p.ph.agi, kind: "ovr",
-      fmt: String, scaleNote: "0–99, 50 = position average" },
+      fmt: String, scaleNote: "0–99, 50 = position average", rel: (p) => p.ph.agiRel, flag: missing("agiRel"),
+      flagNote: "Missing 3-cone or shuttle time; position average used." },
     { key: "str", label: "Strength", info: PI.strength, get: (p) => p.ph.str, kind: "ovr",
-      fmt: String, scaleNote: "0–99, 50 = position average" },
+      fmt: String, scaleNote: "0–99, 50 = position average", rel: (p) => p.ph.strRel, flag: missing("strRel"),
+      flagNote: "No recorded bench press; position average used for that part." },
     { key: "wt", label: "Weight", get: (p) => (p.ph.kg != null ? p.ph.kg * 2.20462 : null),
       fmt: (v) => Math.round(v) + " lb", tickFmt: (v) => v, scaleNote: "pounds" },
     { key: "ht", label: "Height", get: (p) => p.ph.ht, fmt: fmtHeight, tickFmt: (v) => v + "″", scaleNote: "feet and inches" },

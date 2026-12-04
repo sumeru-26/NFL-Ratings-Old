@@ -183,7 +183,8 @@ function PositionView({ D, meta, loading }) {
           <p className="pos-sub">
             {players.length} players who started at least one regular-season game that season, compared on{" "}
             {skillCharts.length} skill ratings and {physCharts.length} physical measures. Hover any bar for details,
-            or read <Link to="/method">how the ratings are calculated</Link>.
+            or read <Link to="/method">how the ratings are calculated</Link>. Ratings with a low reliability score due
+            to sample size are marked (*).
           </p>
           <div className="controls">
             <div className="ctl">
@@ -228,8 +229,8 @@ function PositionView({ D, meta, loading }) {
             <div className="section-break">
               <h2>Physical</h2>
               <p>
-                Based on combine testing, height and weight. Players without a recorded 40-yard dash get the position
-                average for speed and acceleration; those bars are hatched.
+                Based on combine testing, height and weight. Players with missing data get the position average
+                statistics and are marked (*).
               </p>
             </div>
             {physCharts.map((c) => (

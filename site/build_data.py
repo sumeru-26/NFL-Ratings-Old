@@ -29,9 +29,9 @@ def slim_player(p):
         if v is None:
             ratings[k] = None
         elif "ovr" in v:
-            ratings[k] = [v["ovr"], v.get("R")]
+            ratings[k] = [v["ovr"], v.get("R"), v.get("reliability")]
         else:
-            ratings[k] = {"v": v.get("value")}
+            ratings[k] = {"v": v.get("value"), "rel": v.get("reliability")}
     ph = p["physical"]
     return {
         "n": p["name"], "t": p["team"], "p": p["position"], "gs": p["games_started"],
@@ -41,7 +41,9 @@ def slim_player(p):
             "spd": ph.get("top_speed_yps"), "acc": ph.get("acceleration_yps2"),
             "src": ph.get("speed_source"),
             "agi": (ph.get("agility") or {}).get("ovr"),
+            "agiRel": (ph.get("agility") or {}).get("reliability"),
             "str": (ph.get("strength") or {}).get("ovr"),
+            "strRel": (ph.get("strength") or {}).get("reliability"),
             "kg": ph.get("mass_kg"), "ht": ph.get("height_in"),
             "reach": ph.get("standing_reach_in"), "catch": ph.get("max_catch_height_in"),
             "rad": ph.get("catch_radius_yd"),
@@ -86,6 +88,8 @@ def main():
             positions.setdefault(pos, {
                 "position": pos, "name": NAMES.get(pos, pos), "side": d["side"],
                 "ratings": list(d.get("ratings_info", {}).keys()),
+                # stabilization point (k) per shrunk stat, newest season
+                "k": d.get("k_used", {}),
             })
             counts[season][pos] = {
                 "n_players": len(d["players"]),

@@ -14,20 +14,22 @@ function ChartHead({ c }) {
           Method: <code>{c.info}</code>
         </p>
       )}
+      {c.noRel && <p className="method no-rel">Reliability score cannot be calculated for this rating.</p>}
     </>
   );
 }
 
 function Row({ c, d, players, hi, pinned }) {
   const p = players[d.i];
-  const est = c.est && c.est(p);
+  const flagged = c.flag && c.flag(p);
   const pct = Math.max(0, Math.min(100, (d.v / c.scale.max) * 100));
-  const cls = ["bar-row", d.i === hi && "hl", est && "est", pinned && "pinned"].filter(Boolean).join(" ");
+  const cls = ["bar-row", d.i === hi && "hl", pinned && "pinned"].filter(Boolean).join(" ");
   return (
     <div className={cls} data-i={d.i} data-k={c.key}>
       <span className="rk">{c.rank.get(d.i)}</span>
       <span className="who">
         {p.n}
+        {flagged && <span className="flag">*</span>}
         <span className="tm" style={{ color: teamColor(p.t) }}>
           {p.t}
         </span>
@@ -37,7 +39,6 @@ function Row({ c, d, players, hi, pinned }) {
       </span>
       <span className="val">
         {c.fmt(d.v)}
-        {est ? "*" : ""}
       </span>
     </div>
   );
@@ -75,7 +76,6 @@ function BarChart({ c, players, pos, hi, team, top, expanded, onExpand, onCollap
 
   const pct = (v) => Math.max(0, Math.min(100, (v / c.scale.max) * 100));
   const tf = c.tickFmt || ((v) => v);
-  const hasEst = c.est && (pinned ? [...rows, pinned] : rows).some((d) => c.est(players[d.i]));
 
   return (
     <section className="chart" id={slug(c.key)}>
@@ -127,13 +127,6 @@ function BarChart({ c, players, pos, hi, team, top, expanded, onExpand, onCollap
           <button type="button" onClick={() => onCollapse(c.key)}>
             Show top {top} only
           </button>
-        </div>
-      )}
-      {hasEst && (
-        <div className="more">
-          <span className="legend-est">
-            <i />* speed estimated from position average (no recorded 40)
-          </span>
         </div>
       )}
     </section>
