@@ -12,7 +12,7 @@ import PlayerSearch, { playerLabel } from "../components/PlayerSearch.jsx";
 import SeasonSelect from "../components/SeasonSelect.jsx";
 
 const TOP_OPTIONS = [10, 20, 0];
-const DEFAULT_TOP = 20;
+const DEFAULT_TOP = 10;
 
 export default function Position({ pos }) {
   const idx = useIndex();

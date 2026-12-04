@@ -23,6 +23,24 @@
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+/* Scrollbars: thin, dark track, line-colored thumb that turns blue on hover */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border: 2px solid var(--bg);
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--accent-dim); }
+::-webkit-scrollbar-thumb:active { background: var(--accent); }
+::-webkit-scrollbar-corner { background: var(--bg); }
+.suggest::-webkit-scrollbar-track, .table-wrap::-webkit-scrollbar-track { background: var(--surface); }
+.suggest::-webkit-scrollbar-thumb, .table-wrap::-webkit-scrollbar-thumb { border-color: var(--surface); }
+/* Firefox (Chromium ignores the rules above when scrollbar-color is set, so scope it to Firefox) */
+@supports (-moz-appearance: none) {
+  * { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+}
+
 body {
   margin: 0;
   overflow-x: hidden;
