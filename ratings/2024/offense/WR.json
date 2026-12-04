@@ -4,9 +4,9 @@
   "season": 2024,
   "season_type": "REG",
   "population": "players who started at least one game (on field for the team's first offensive or defensive snap)",
-  "generated_at": "2026-12-04T03:22:29+00:00",
+  "generated_at": "2026-12-04T05:11:05+00:00",
   "scale": "R is a z-score within starters at this position (sim input); ovr = round(99·Φ(R)) for display, 50 = average starter",
-  "reliability": "n / (n + k) with the n and k from the shrinkage step (k measured in 03_k_values.ipynb where available, see k_used; null k = no repeatable skill, reliability 0): share of the rating from the player's own data (0 = position average, near 1 = fully data-driven). Blended ratings average their components' reliabilities with the blend weights; ridge components use plays on field and the ridge penalty as k; physical inputs are 1 if measured, 0 if position average; fallbacks with no skill data are 0.",
+  "reliability": "n / (n + k) with the n and k from the shrinkage step (k measured in 02_k_values.ipynb where available, see k_used; null k = no repeatable skill, reliability 0): share of the rating from the player's own data (0 = position average, near 1 = fully data-driven). Blended ratings average their components' reliabilities with the blend weights; ridge components use plays on field and the ridge penalty as k; physical inputs are 1 if measured, 0 if position average; fallbacks with no skill data are 0.",
   "attribution": "FTN Data via nflverse (CC-BY-SA 4.0); nflverse, Next Gen Stats, Pro Football Reference",
   "ratings_info": {
     "route_running": "0.6·Z(NGS separation residual on cushion + depth) + 0.4·Z(targets per route run)",
@@ -101,8 +101,8 @@
           "reliability": 0.364
         },
         "run_blocking": {
-          "R": 0.841,
-          "ovr": 79,
+          "R": 0.894,
+          "ovr": 81,
           "reliability": 0.038
         }
       },
@@ -172,8 +172,8 @@
           "reliability": 0.479
         },
         "run_blocking": {
-          "R": 1.067,
-          "ovr": 85,
+          "R": 1.117,
+          "ovr": 86,
           "reliability": 0.085
         }
       },
@@ -243,8 +243,8 @@
           "reliability": 0.417
         },
         "run_blocking": {
-          "R": 1.532,
-          "ovr": 93,
+          "R": 1.664,
+          "ovr": 94,
           "reliability": 0.084
         }
       },
@@ -314,8 +314,8 @@
           "reliability": 0.118
         },
         "run_blocking": {
-          "R": 1.34,
-          "ovr": 90,
+          "R": 1.424,
+          "ovr": 91,
           "reliability": 0.023
         }
       },
@@ -385,8 +385,8 @@
           "reliability": 0.486
         },
         "run_blocking": {
-          "R": 1.001,
-          "ovr": 83,
+          "R": 1.035,
+          "ovr": 84,
           "reliability": 0.117
         }
       },
@@ -456,8 +456,8 @@
           "reliability": 0.586
         },
         "run_blocking": {
-          "R": 2.036,
-          "ovr": 97,
+          "R": 1.881,
+          "ovr": 96,
           "reliability": 0.124
         }
       },
@@ -527,8 +527,8 @@
           "reliability": 0.105
         },
         "run_blocking": {
-          "R": 0.135,
-          "ovr": 55,
+          "R": 0.223,
+          "ovr": 58,
           "reliability": 0.033
         }
       },
@@ -598,7 +598,7 @@
           "reliability": 0.479
         },
         "run_blocking": {
-          "R": 1.298,
+          "R": 1.292,
           "ovr": 89,
           "reliability": 0.109
         }
@@ -669,7 +669,7 @@
           "reliability": 0.187
         },
         "run_blocking": {
-          "R": 0.014,
+          "R": 0.012,
           "ovr": 50,
           "reliability": 0.056
         }
@@ -740,7 +740,7 @@
           "reliability": 0.407
         },
         "run_blocking": {
-          "R": 2.521,
+          "R": 2.528,
           "ovr": 98,
           "reliability": 0.083
         }
@@ -811,7 +811,7 @@
           "reliability": 0.519
         },
         "run_blocking": {
-          "R": 3.051,
+          "R": 3.102,
           "ovr": 99,
           "reliability": 0.096
         }
@@ -882,8 +882,8 @@
           "reliability": 0.402
         },
         "run_blocking": {
-          "R": 0.759,
-          "ovr": 77,
+          "R": 0.697,
+          "ovr": 75,
           "reliability": 0.054
         }
       },
@@ -953,8 +953,8 @@
           "reliability": 0.327
         },
         "run_blocking": {
-          "R": -0.904,
-          "ovr": 18,
+          "R": -0.951,
+          "ovr": 17,
           "reliability": 0.042
         }
       },
@@ -1024,7 +1024,7 @@
           "reliability": 0.314
         },
         "run_blocking": {
-          "R": -0.212,
+          "R": -0.207,
           "ovr": 41,
           "reliability": 0.073
         }
@@ -1095,8 +1095,8 @@
           "reliability": 0.525
         },
         "run_blocking": {
-          "R": 0.541,
-          "ovr": 70,
+          "R": 0.521,
+          "ovr": 69,
           "reliability": 0.049
         }
       },
@@ -1166,7 +1166,7 @@
           "reliability": 0.327
         },
         "run_blocking": {
-          "R": 0.758,
+          "R": 0.754,
           "ovr": 77,
           "reliability": 0.084
         }
@@ -1237,8 +1237,8 @@
           "reliability": 0.421
         },
         "run_blocking": {
-          "R": -0.614,
-          "ovr": 27,
+          "R": -0.489,
+          "ovr": 31,
           "reliability": 0.035
         }
       },
@@ -1308,8 +1308,8 @@
           "reliability": 0.334
         },
         "run_blocking": {
-          "R": 1.31,
-          "ovr": 90,
+          "R": 1.304,
+          "ovr": 89,
           "reliability": 0.064
         }
       },
@@ -1379,8 +1379,8 @@
           "reliability": 0.334
         },
         "run_blocking": {
-          "R": -0.336,
-          "ovr": 36,
+          "R": -0.184,
+          "ovr": 42,
           "reliability": 0.042
         }
       },
@@ -1450,8 +1450,8 @@
           "reliability": 0.048
         },
         "run_blocking": {
-          "R": -0.94,
-          "ovr": 17,
+          "R": -0.979,
+          "ovr": 16,
           "reliability": 0.015
         }
       },
@@ -1521,8 +1521,8 @@
           "reliability": 0.426
         },
         "run_blocking": {
-          "R": 0.147,
-          "ovr": 55,
+          "R": 0.061,
+          "ovr": 52,
           "reliability": 0.073
         }
       },
@@ -1592,8 +1592,8 @@
           "reliability": 0.581
         },
         "run_blocking": {
-          "R": -0.942,
-          "ovr": 17,
+          "R": -0.892,
+          "ovr": 18,
           "reliability": 0.1
         }
       },
@@ -1663,8 +1663,8 @@
           "reliability": 0.506
         },
         "run_blocking": {
-          "R": -0.054,
-          "ovr": 47,
+          "R": -0.035,
+          "ovr": 48,
           "reliability": 0.077
         }
       },
@@ -1734,8 +1734,8 @@
           "reliability": 0.448
         },
         "run_blocking": {
-          "R": -1.202,
-          "ovr": 11,
+          "R": -1.125,
+          "ovr": 13,
           "reliability": 0.081
         }
       },
@@ -1805,8 +1805,8 @@
           "reliability": 0.359
         },
         "run_blocking": {
-          "R": 0.183,
-          "ovr": 57,
+          "R": 0.349,
+          "ovr": 63,
           "reliability": 0.082
         }
       },
@@ -1876,8 +1876,8 @@
           "reliability": 0.636
         },
         "run_blocking": {
-          "R": 0.47,
-          "ovr": 67,
+          "R": 0.478,
+          "ovr": 68,
           "reliability": 0.089
         }
       },
@@ -1947,8 +1947,8 @@
           "reliability": 0.063
         },
         "run_blocking": {
-          "R": -0.726,
-          "ovr": 23,
+          "R": -0.71,
+          "ovr": 24,
           "reliability": 0.009
         }
       },
@@ -2018,8 +2018,8 @@
           "reliability": 0.516
         },
         "run_blocking": {
-          "R": 0.455,
-          "ovr": 67,
+          "R": 0.403,
+          "ovr": 65,
           "reliability": 0.051
         }
       },
@@ -2089,7 +2089,7 @@
           "reliability": 0.314
         },
         "run_blocking": {
-          "R": -0.422,
+          "R": -0.431,
           "ovr": 33,
           "reliability": 0.04
         }
@@ -2160,8 +2160,8 @@
           "reliability": 0.475
         },
         "run_blocking": {
-          "R": -0.282,
-          "ovr": 38,
+          "R": -0.272,
+          "ovr": 39,
           "reliability": 0.079
         }
       },
@@ -2231,8 +2231,8 @@
           "reliability": 0.563
         },
         "run_blocking": {
-          "R": -1.335,
-          "ovr": 9,
+          "R": -1.372,
+          "ovr": 8,
           "reliability": 0.089
         }
       },
@@ -2302,8 +2302,8 @@
           "reliability": 0.105
         },
         "run_blocking": {
-          "R": 0.808,
-          "ovr": 78,
+          "R": 0.822,
+          "ovr": 79,
           "reliability": 0.029
         }
       },
@@ -2373,8 +2373,8 @@
           "reliability": 0.292
         },
         "run_blocking": {
-          "R": -0.916,
-          "ovr": 18,
+          "R": -0.88,
+          "ovr": 19,
           "reliability": 0.048
         }
       },
@@ -2444,8 +2444,8 @@
           "reliability": 0.588
         },
         "run_blocking": {
-          "R": -0.347,
-          "ovr": 36,
+          "R": -0.263,
+          "ovr": 39,
           "reliability": 0.076
         }
       },
@@ -2515,8 +2515,8 @@
           "reliability": 0.165
         },
         "run_blocking": {
-          "R": -0.56,
-          "ovr": 28,
+          "R": -0.766,
+          "ovr": 22,
           "reliability": 0.041
         }
       },
@@ -2586,7 +2586,7 @@
           "reliability": 0.426
         },
         "run_blocking": {
-          "R": -1.114,
+          "R": -1.118,
           "ovr": 13,
           "reliability": 0.089
         }
@@ -2657,7 +2657,7 @@
           "reliability": 0.216
         },
         "run_blocking": {
-          "R": -0.242,
+          "R": -0.254,
           "ovr": 40,
           "reliability": 0.055
         }
@@ -2728,8 +2728,8 @@
           "reliability": 0.327
         },
         "run_blocking": {
-          "R": -0.888,
-          "ovr": 19,
+          "R": -0.723,
+          "ovr": 23,
           "reliability": 0.032
         }
       },
@@ -2799,8 +2799,8 @@
           "reliability": 0.142
         },
         "run_blocking": {
-          "R": 0.589,
-          "ovr": 71,
+          "R": 0.545,
+          "ovr": 70,
           "reliability": 0.016
         }
       },
@@ -2870,8 +2870,8 @@
           "reliability": 0.539
         },
         "run_blocking": {
-          "R": -0.875,
-          "ovr": 19,
+          "R": -0.842,
+          "ovr": 20,
           "reliability": 0.091
         }
       },
@@ -2941,8 +2941,8 @@
           "reliability": 0.387
         },
         "run_blocking": {
-          "R": 0.747,
-          "ovr": 76,
+          "R": 0.806,
+          "ovr": 78,
           "reliability": 0.037
         }
       },
@@ -3012,8 +3012,8 @@
           "reliability": 0.327
         },
         "run_blocking": {
-          "R": 0.91,
-          "ovr": 81,
+          "R": 0.769,
+          "ovr": 77,
           "reliability": 0.069
         }
       },
@@ -3083,8 +3083,8 @@
           "reliability": 0.376
         },
         "run_blocking": {
-          "R": -0.479,
-          "ovr": 31,
+          "R": -0.555,
+          "ovr": 29,
           "reliability": 0.029
         }
       },
@@ -3154,8 +3154,8 @@
           "reliability": 0.307
         },
         "run_blocking": {
-          "R": -0.595,
-          "ovr": 27,
+          "R": -0.457,
+          "ovr": 32,
           "reliability": 0.032
         }
       },
@@ -3225,7 +3225,7 @@
           "reliability": 0.616
         },
         "run_blocking": {
-          "R": 2.061,
+          "R": 2.012,
           "ovr": 97,
           "reliability": 0.125
         }
@@ -3296,7 +3296,7 @@
           "reliability": 0.464
         },
         "run_blocking": {
-          "R": 1.412,
+          "R": 1.406,
           "ovr": 91,
           "reliability": 0.098
         }
@@ -3367,8 +3367,8 @@
           "reliability": 0.216
         },
         "run_blocking": {
-          "R": 0.303,
-          "ovr": 61,
+          "R": 0.206,
+          "ovr": 58,
           "reliability": 0.024
         }
       },
@@ -3438,8 +3438,8 @@
           "reliability": 0.34
         },
         "run_blocking": {
-          "R": 1.087,
-          "ovr": 85,
+          "R": 1.037,
+          "ovr": 84,
           "reliability": 0.085
         }
       },
@@ -3509,7 +3509,7 @@
           "reliability": 0.314
         },
         "run_blocking": {
-          "R": 1.005,
+          "R": 1.0,
           "ovr": 83,
           "reliability": 0.077
         }
@@ -3580,8 +3580,8 @@
           "reliability": 0.376
         },
         "run_blocking": {
-          "R": 1.22,
-          "ovr": 88,
+          "R": 1.138,
+          "ovr": 86,
           "reliability": 0.081
         }
       },
@@ -3651,7 +3651,7 @@
           "reliability": 0.452
         },
         "run_blocking": {
-          "R": 3.569,
+          "R": 3.671,
           "ovr": 99,
           "reliability": 0.08
         }
@@ -3722,8 +3722,8 @@
           "reliability": 0.142
         },
         "run_blocking": {
-          "R": -0.069,
-          "ovr": 47,
+          "R": -0.001,
+          "ovr": 49,
           "reliability": 0.028
         }
       },
@@ -3793,8 +3793,8 @@
           "reliability": 0.412
         },
         "run_blocking": {
-          "R": 1.292,
-          "ovr": 89,
+          "R": 1.362,
+          "ovr": 90,
           "reliability": 0.081
         }
       },
@@ -3864,8 +3864,8 @@
           "reliability": 0.34
         },
         "run_blocking": {
-          "R": 0.995,
-          "ovr": 83,
+          "R": 0.943,
+          "ovr": 82,
           "reliability": 0.042
         }
       },
@@ -3935,7 +3935,7 @@
           "reliability": 0.277
         },
         "run_blocking": {
-          "R": -2.927,
+          "R": -2.782,
           "ovr": 0,
           "reliability": 0.039
         }
@@ -4006,8 +4006,8 @@
           "reliability": 0.5
         },
         "run_blocking": {
-          "R": -0.683,
-          "ovr": 24,
+          "R": -0.682,
+          "ovr": 25,
           "reliability": 0.042
         }
       },
@@ -4077,7 +4077,7 @@
           "reliability": 0.244
         },
         "run_blocking": {
-          "R": -1.283,
+          "R": -1.3,
           "ovr": 10,
           "reliability": 0.047
         }
@@ -4148,8 +4148,8 @@
           "reliability": 0.417
         },
         "run_blocking": {
-          "R": 0.713,
-          "ovr": 75,
+          "R": 0.743,
+          "ovr": 76,
           "reliability": 0.044
         }
       },
@@ -4219,8 +4219,8 @@
           "reliability": 0.435
         },
         "run_blocking": {
-          "R": 1.125,
-          "ovr": 86,
+          "R": 1.205,
+          "ovr": 88,
           "reliability": 0.051
         }
       },
@@ -4290,8 +4290,8 @@
           "reliability": 0.165
         },
         "run_blocking": {
-          "R": -0.344,
-          "ovr": 36,
+          "R": -0.421,
+          "ovr": 33,
           "reliability": 0.062
         }
       },
@@ -4361,8 +4361,8 @@
           "reliability": 0.269
         },
         "run_blocking": {
-          "R": 0.192,
-          "ovr": 57,
+          "R": 0.276,
+          "ovr": 60,
           "reliability": 0.05
         }
       },
@@ -4432,8 +4432,8 @@
           "reliability": 0.364
         },
         "run_blocking": {
-          "R": 0.808,
-          "ovr": 78,
+          "R": 0.818,
+          "ovr": 79,
           "reliability": 0.099
         }
       },
@@ -4503,8 +4503,8 @@
           "reliability": 0.033
         },
         "run_blocking": {
-          "R": 0.68,
-          "ovr": 74,
+          "R": 0.744,
+          "ovr": 76,
           "reliability": 0.034
         }
       },
@@ -4574,8 +4574,8 @@
           "reliability": 0.513
         },
         "run_blocking": {
-          "R": 0.202,
-          "ovr": 57,
+          "R": 0.214,
+          "ovr": 58,
           "reliability": 0.067
         }
       },
@@ -4645,8 +4645,8 @@
           "reliability": 0.503
         },
         "run_blocking": {
-          "R": 1.141,
-          "ovr": 86,
+          "R": 1.209,
+          "ovr": 88,
           "reliability": 0.115
         }
       },
@@ -4716,7 +4716,7 @@
           "reliability": 0.555
         },
         "run_blocking": {
-          "R": -1.938,
+          "R": -1.835,
           "ovr": 3,
           "reliability": 0.082
         }
@@ -4787,7 +4787,7 @@
           "reliability": 0.3
         },
         "run_blocking": {
-          "R": 1.131,
+          "R": 1.098,
           "ovr": 86,
           "reliability": 0.034
         }
@@ -4858,7 +4858,7 @@
           "reliability": 0.154
         },
         "run_blocking": {
-          "R": -0.666,
+          "R": -0.682,
           "ovr": 25,
           "reliability": 0.015
         }
@@ -4929,8 +4929,8 @@
           "reliability": 0.244
         },
         "run_blocking": {
-          "R": 0.649,
-          "ovr": 73,
+          "R": 0.662,
+          "ovr": 74,
           "reliability": 0.046
         }
       },
@@ -5000,8 +5000,8 @@
           "reliability": 0.176
         },
         "run_blocking": {
-          "R": -0.854,
-          "ovr": 19,
+          "R": -0.826,
+          "ovr": 20,
           "reliability": 0.029
         }
       },
@@ -5071,8 +5071,8 @@
           "reliability": 0.334
         },
         "run_blocking": {
-          "R": -0.459,
-          "ovr": 32,
+          "R": -0.341,
+          "ovr": 36,
           "reliability": 0.054
         }
       },
@@ -5142,8 +5142,8 @@
           "reliability": 0.456
         },
         "run_blocking": {
-          "R": -0.294,
-          "ovr": 38,
+          "R": -0.313,
+          "ovr": 37,
           "reliability": 0.042
         }
       },
@@ -5213,8 +5213,8 @@
           "reliability": 0.226
         },
         "run_blocking": {
-          "R": -0.208,
-          "ovr": 41,
+          "R": -0.178,
+          "ovr": 43,
           "reliability": 0.045
         }
       },
@@ -5284,8 +5284,8 @@
           "reliability": 0.261
         },
         "run_blocking": {
-          "R": -2.009,
-          "ovr": 2,
+          "R": -2.229,
+          "ovr": 1,
           "reliability": 0.079
         }
       },
@@ -5355,8 +5355,8 @@
           "reliability": 0.13
         },
         "run_blocking": {
-          "R": -0.382,
-          "ovr": 35,
+          "R": -0.343,
+          "ovr": 36,
           "reliability": 0.003
         }
       },
@@ -5497,7 +5497,7 @@
           "reliability": 0.277
         },
         "run_blocking": {
-          "R": 0.025,
+          "R": 0.039,
           "ovr": 51,
           "reliability": 0.017
         }
@@ -5568,7 +5568,7 @@
           "reliability": 0.063
         },
         "run_blocking": {
-          "R": -0.835,
+          "R": -0.85,
           "ovr": 20,
           "reliability": 0.014
         }
@@ -5639,8 +5639,8 @@
           "reliability": 0.468
         },
         "run_blocking": {
-          "R": -1.225,
-          "ovr": 11,
+          "R": -1.341,
+          "ovr": 9,
           "reliability": 0.065
         }
       },
@@ -5710,7 +5710,7 @@
           "reliability": 0.497
         },
         "run_blocking": {
-          "R": -0.087,
+          "R": -0.093,
           "ovr": 46,
           "reliability": 0.075
         }
@@ -5781,8 +5781,8 @@
           "reliability": 0.327
         },
         "run_blocking": {
-          "R": 0.229,
-          "ovr": 58,
+          "R": 0.256,
+          "ovr": 60,
           "reliability": 0.102
         }
       },
@@ -5852,7 +5852,7 @@
           "reliability": 0.261
         },
         "run_blocking": {
-          "R": 0.889,
+          "R": 0.871,
           "ovr": 80,
           "reliability": 0.044
         }
@@ -5923,8 +5923,8 @@
           "reliability": 0.534
         },
         "run_blocking": {
-          "R": -0.461,
-          "ovr": 32,
+          "R": -0.288,
+          "ovr": 38,
           "reliability": 0.058
         }
       },
@@ -6065,7 +6065,7 @@
           "reliability": 0.292
         },
         "run_blocking": {
-          "R": -1.616,
+          "R": -1.672,
           "ovr": 5,
           "reliability": 0.044
         }
@@ -6136,8 +6136,8 @@
           "reliability": 0.176
         },
         "run_blocking": {
-          "R": -1.193,
-          "ovr": 12,
+          "R": -1.097,
+          "ovr": 13,
           "reliability": 0.022
         }
       },
@@ -6207,8 +6207,8 @@
           "reliability": 0.105
         },
         "run_blocking": {
-          "R": 0.068,
-          "ovr": 52,
+          "R": 0.128,
+          "ovr": 55,
           "reliability": 0.013
         }
       },
@@ -6278,8 +6278,8 @@
           "reliability": 0.376
         },
         "run_blocking": {
-          "R": -0.585,
-          "ovr": 28,
+          "R": -0.705,
+          "ovr": 24,
           "reliability": 0.058
         }
       },
@@ -6349,8 +6349,8 @@
           "reliability": 0.542
         },
         "run_blocking": {
-          "R": -1.561,
-          "ovr": 6,
+          "R": -1.485,
+          "ovr": 7,
           "reliability": 0.067
         }
       },
@@ -6420,8 +6420,8 @@
           "reliability": 0.078
         },
         "run_blocking": {
-          "R": -0.565,
-          "ovr": 28,
+          "R": -0.55,
+          "ovr": 29,
           "reliability": 0.009
         }
       },
@@ -6491,7 +6491,7 @@
           "reliability": 0.452
         },
         "run_blocking": {
-          "R": -1.402,
+          "R": -1.425,
           "ovr": 8,
           "reliability": 0.07
         }
@@ -6562,8 +6562,8 @@
           "reliability": 0.091
         },
         "run_blocking": {
-          "R": -0.845,
-          "ovr": 20,
+          "R": -0.794,
+          "ovr": 21,
           "reliability": 0.033
         }
       },
@@ -6633,7 +6633,7 @@
           "reliability": 0.048
         },
         "run_blocking": {
-          "R": -0.103,
+          "R": -0.124,
           "ovr": 45,
           "reliability": 0.006
         }
@@ -6704,8 +6704,8 @@
           "reliability": 0.207
         },
         "run_blocking": {
-          "R": 0.18,
-          "ovr": 57,
+          "R": 0.125,
+          "ovr": 54,
           "reliability": 0.034
         }
       },
@@ -6775,8 +6775,8 @@
           "reliability": 0.555
         },
         "run_blocking": {
-          "R": -0.719,
-          "ovr": 23,
+          "R": -0.775,
+          "ovr": 22,
           "reliability": 0.08
         }
       },
@@ -6846,8 +6846,8 @@
           "reliability": 0.048
         },
         "run_blocking": {
-          "R": -0.32,
-          "ovr": 37,
+          "R": -0.375,
+          "ovr": 35,
           "reliability": 0.015
         }
       },
@@ -6917,8 +6917,8 @@
           "reliability": 0.417
         },
         "run_blocking": {
-          "R": -1.903,
-          "ovr": 3,
+          "R": -2.023,
+          "ovr": 2,
           "reliability": 0.089
         }
       },
@@ -6988,8 +6988,8 @@
           "reliability": 0.464
         },
         "run_blocking": {
-          "R": -0.224,
-          "ovr": 41,
+          "R": -0.342,
+          "ovr": 36,
           "reliability": 0.084
         }
       },
@@ -7059,8 +7059,8 @@
           "reliability": 0.292
         },
         "run_blocking": {
-          "R": -0.907,
-          "ovr": 18,
+          "R": -0.956,
+          "ovr": 17,
           "reliability": 0.045
         }
       },
@@ -7130,7 +7130,7 @@
           "reliability": 0.048
         },
         "run_blocking": {
-          "R": -0.158,
+          "R": -0.169,
           "ovr": 43,
           "reliability": 0.002
         }
@@ -7201,8 +7201,8 @@
           "reliability": 0.539
         },
         "run_blocking": {
-          "R": -0.942,
-          "ovr": 17,
+          "R": -1.034,
+          "ovr": 15,
           "reliability": 0.097
         }
       },
@@ -7272,8 +7272,8 @@
           "reliability": 0.105
         },
         "run_blocking": {
-          "R": -0.463,
-          "ovr": 32,
+          "R": -0.488,
+          "ovr": 31,
           "reliability": 0.022
         }
       },
@@ -7343,8 +7343,8 @@
           "reliability": 0.307
         },
         "run_blocking": {
-          "R": -0.738,
-          "ovr": 23,
+          "R": -0.846,
+          "ovr": 20,
           "reliability": 0.047
         }
       },
@@ -7414,8 +7414,8 @@
           "reliability": 0.483
         },
         "run_blocking": {
-          "R": 0.202,
-          "ovr": 57,
+          "R": 0.174,
+          "ovr": 56,
           "reliability": 0.078
         }
       },
@@ -7485,8 +7485,8 @@
           "reliability": 0.592
         },
         "run_blocking": {
-          "R": 0.215,
-          "ovr": 58,
+          "R": 0.035,
+          "ovr": 51,
           "reliability": 0.107
         }
       },
@@ -7556,7 +7556,7 @@
           "reliability": 0.118
         },
         "run_blocking": {
-          "R": -1.419,
+          "R": -1.412,
           "ovr": 8,
           "reliability": 0.031
         }
@@ -7627,8 +7627,8 @@
           "reliability": 0.493
         },
         "run_blocking": {
-          "R": -0.282,
-          "ovr": 38,
+          "R": -0.314,
+          "ovr": 37,
           "reliability": 0.06
         }
       },
@@ -7698,8 +7698,8 @@
           "reliability": 0.165
         },
         "run_blocking": {
-          "R": 0.954,
-          "ovr": 82,
+          "R": 0.849,
+          "ovr": 79,
           "reliability": 0.05
         }
       },
@@ -7769,8 +7769,8 @@
           "reliability": 0.017
         },
         "run_blocking": {
-          "R": 0.42,
-          "ovr": 66,
+          "R": 0.345,
+          "ovr": 63,
           "reliability": 0.013
         }
       },
@@ -7840,8 +7840,8 @@
           "reliability": 0.397
         },
         "run_blocking": {
-          "R": -1.724,
-          "ovr": 4,
+          "R": -1.667,
+          "ovr": 5,
           "reliability": 0.076
         }
       },
@@ -7911,7 +7911,7 @@
           "reliability": 0.307
         },
         "run_blocking": {
-          "R": -2.424,
+          "R": -2.418,
           "ovr": 1,
           "reliability": 0.044
         }
@@ -7982,8 +7982,8 @@
           "reliability": 0.13
         },
         "run_blocking": {
-          "R": -0.34,
-          "ovr": 36,
+          "R": -0.324,
+          "ovr": 37,
           "reliability": 0.013
         }
       },
@@ -8053,8 +8053,8 @@
           "reliability": 0.244
         },
         "run_blocking": {
-          "R": -0.809,
-          "ovr": 21,
+          "R": -0.755,
+          "ovr": 22,
           "reliability": 0.049
         }
       },
@@ -8124,8 +8124,8 @@
           "reliability": 0.334
         },
         "run_blocking": {
-          "R": 0.793,
-          "ovr": 78,
+          "R": 0.747,
+          "ovr": 76,
           "reliability": 0.036
         }
       },
@@ -8195,8 +8195,8 @@
           "reliability": 0.154
         },
         "run_blocking": {
-          "R": -0.456,
-          "ovr": 32,
+          "R": -0.365,
+          "ovr": 35,
           "reliability": 0.034
         }
       },
@@ -8266,7 +8266,7 @@
           "reliability": 0.235
         },
         "run_blocking": {
-          "R": 0.445,
+          "R": 0.46,
           "ovr": 67,
           "reliability": 0.05
         }
@@ -8337,8 +8337,8 @@
           "reliability": 0.187
         },
         "run_blocking": {
-          "R": 0.573,
-          "ovr": 71,
+          "R": 0.535,
+          "ovr": 70,
           "reliability": 0.032
         }
       },
@@ -8408,8 +8408,8 @@
           "reliability": 0.244
         },
         "run_blocking": {
-          "R": -0.229,
-          "ovr": 41,
+          "R": -0.254,
+          "ovr": 40,
           "reliability": 0.033
         }
       },
@@ -8479,8 +8479,8 @@
           "reliability": 0.376
         },
         "run_blocking": {
-          "R": -1.17,
-          "ovr": 12,
+          "R": -1.072,
+          "ovr": 14,
           "reliability": 0.088
         }
       },
@@ -8550,8 +8550,8 @@
           "reliability": 0.118
         },
         "run_blocking": {
-          "R": 0.136,
-          "ovr": 55,
+          "R": 0.267,
+          "ovr": 60,
           "reliability": 0.035
         }
       },
@@ -8621,7 +8621,7 @@
           "reliability": 0.604
         },
         "run_blocking": {
-          "R": -1.89,
+          "R": -1.955,
           "ovr": 3,
           "reliability": 0.085
         }
@@ -8692,8 +8692,8 @@
           "reliability": 0.57
         },
         "run_blocking": {
-          "R": 0.911,
-          "ovr": 81,
+          "R": 0.968,
+          "ovr": 83,
           "reliability": 0.071
         }
       },
@@ -8763,7 +8763,7 @@
           "reliability": 0.364
         },
         "run_blocking": {
-          "R": -0.511,
+          "R": -0.504,
           "ovr": 30,
           "reliability": 0.06
         }
@@ -8834,8 +8834,8 @@
           "reliability": 0.55
         },
         "run_blocking": {
-          "R": -0.179,
-          "ovr": 42,
+          "R": -0.27,
+          "ovr": 39,
           "reliability": 0.07
         }
       },
@@ -8905,8 +8905,8 @@
           "reliability": 0.588
         },
         "run_blocking": {
-          "R": 0.161,
-          "ovr": 56,
+          "R": 0.122,
+          "ovr": 54,
           "reliability": 0.097
         }
       },
@@ -8976,8 +8976,8 @@
           "reliability": 0.048
         },
         "run_blocking": {
-          "R": 0.213,
-          "ovr": 58,
+          "R": 0.2,
+          "ovr": 57,
           "reliability": 0.01
         }
       },
@@ -9047,8 +9047,8 @@
           "reliability": 0.497
         },
         "run_blocking": {
-          "R": 0.894,
-          "ovr": 81,
+          "R": 1.009,
+          "ovr": 84,
           "reliability": 0.113
         }
       },
@@ -9118,8 +9118,8 @@
           "reliability": 0.105
         },
         "run_blocking": {
-          "R": -0.777,
-          "ovr": 22,
+          "R": -0.857,
+          "ovr": 19,
           "reliability": 0.015
         }
       },
@@ -9189,7 +9189,7 @@
           "reliability": 0.105
         },
         "run_blocking": {
-          "R": 0.416,
+          "R": 0.406,
           "ovr": 65,
           "reliability": 0.005
         }
@@ -9260,8 +9260,8 @@
           "reliability": 0.5
         },
         "run_blocking": {
-          "R": 0.699,
-          "ovr": 75,
+          "R": 0.782,
+          "ovr": 78,
           "reliability": 0.111
         }
       },
@@ -9331,8 +9331,8 @@
           "reliability": 0.235
         },
         "run_blocking": {
-          "R": 1.268,
-          "ovr": 89,
+          "R": 1.347,
+          "ovr": 90,
           "reliability": 0.076
         }
       },
@@ -9402,8 +9402,8 @@
           "reliability": 0.078
         },
         "run_blocking": {
-          "R": -0.661,
-          "ovr": 25,
+          "R": -0.62,
+          "ovr": 26,
           "reliability": 0.062
         }
       },
@@ -9473,8 +9473,8 @@
           "reliability": 0.078
         },
         "run_blocking": {
-          "R": -0.338,
-          "ovr": 36,
+          "R": -0.488,
+          "ovr": 31,
           "reliability": 0.017
         }
       },
@@ -9544,8 +9544,8 @@
           "reliability": 0.359
         },
         "run_blocking": {
-          "R": -1.55,
-          "ovr": 6,
+          "R": -1.435,
+          "ovr": 7,
           "reliability": 0.061
         }
       },
@@ -9615,8 +9615,8 @@
           "reliability": 0.468
         },
         "run_blocking": {
-          "R": -0.115,
-          "ovr": 45,
+          "R": 0.114,
+          "ovr": 54,
           "reliability": 0.091
         }
       },
@@ -9686,8 +9686,8 @@
           "reliability": 0.252
         },
         "run_blocking": {
-          "R": 0.865,
-          "ovr": 80,
+          "R": 0.803,
+          "ovr": 78,
           "reliability": 0.036
         }
       },
@@ -9757,8 +9757,8 @@
           "reliability": 0.078
         },
         "run_blocking": {
-          "R": 0.074,
-          "ovr": 52,
+          "R": -0.008,
+          "ovr": 49,
           "reliability": 0.038
         }
       },
@@ -9828,8 +9828,8 @@
           "reliability": 0.277
         },
         "run_blocking": {
-          "R": 0.296,
-          "ovr": 61,
+          "R": 0.324,
+          "ovr": 62,
           "reliability": 0.091
         }
       },
@@ -9899,7 +9899,7 @@
           "reliability": 0.493
         },
         "run_blocking": {
-          "R": 1.392,
+          "R": 1.379,
           "ovr": 91,
           "reliability": 0.07
         }
@@ -9970,8 +9970,8 @@
           "reliability": 0.017
         },
         "run_blocking": {
-          "R": -0.137,
-          "ovr": 44,
+          "R": -0.125,
+          "ovr": 45,
           "reliability": 0.002
         }
       },
@@ -10041,8 +10041,8 @@
           "reliability": 0.176
         },
         "run_blocking": {
-          "R": -1.499,
-          "ovr": 7,
+          "R": -1.616,
+          "ovr": 5,
           "reliability": 0.044
         }
       },
@@ -10112,8 +10112,8 @@
           "reliability": 0.586
         },
         "run_blocking": {
-          "R": 0.014,
-          "ovr": 50,
+          "R": -0.066,
+          "ovr": 47,
           "reliability": 0.08
         }
       },
@@ -10183,8 +10183,8 @@
           "reliability": 0.426
         },
         "run_blocking": {
-          "R": -0.174,
-          "ovr": 43,
+          "R": -0.245,
+          "ovr": 40,
           "reliability": 0.053
         }
       },
@@ -10254,8 +10254,8 @@
           "reliability": 0.285
         },
         "run_blocking": {
-          "R": 0.219,
-          "ovr": 58,
+          "R": 0.373,
+          "ovr": 64,
           "reliability": 0.04
         }
       },
@@ -10325,8 +10325,8 @@
           "reliability": 0.091
         },
         "run_blocking": {
-          "R": 0.443,
-          "ovr": 66,
+          "R": 0.25,
+          "ovr": 59,
           "reliability": 0.035
         }
       },
@@ -10396,8 +10396,8 @@
           "reliability": 0.435
         },
         "run_blocking": {
-          "R": -0.568,
-          "ovr": 28,
+          "R": -0.541,
+          "ovr": 29,
           "reliability": 0.074
         }
       },
@@ -10467,8 +10467,8 @@
           "reliability": 0.528
         },
         "run_blocking": {
-          "R": 0.729,
-          "ovr": 76,
+          "R": 0.663,
+          "ovr": 74,
           "reliability": 0.07
         }
       },
@@ -10538,8 +10538,8 @@
           "reliability": 0.327
         },
         "run_blocking": {
-          "R": 1.498,
-          "ovr": 92,
+          "R": 1.307,
+          "ovr": 90,
           "reliability": 0.04
         }
       },
@@ -10609,8 +10609,8 @@
           "reliability": 0.431
         },
         "run_blocking": {
-          "R": 1.723,
-          "ovr": 95,
+          "R": 1.61,
+          "ovr": 94,
           "reliability": 0.042
         }
       },
@@ -10680,7 +10680,7 @@
           "reliability": 0.364
         },
         "run_blocking": {
-          "R": 0.747,
+          "R": 0.724,
           "ovr": 76,
           "reliability": 0.067
         }
@@ -10751,8 +10751,8 @@
           "reliability": 0.519
         },
         "run_blocking": {
-          "R": 1.726,
-          "ovr": 95,
+          "R": 1.59,
+          "ovr": 93,
           "reliability": 0.07
         }
       },
@@ -10822,8 +10822,8 @@
           "reliability": 0.13
         },
         "run_blocking": {
-          "R": 0.001,
-          "ovr": 50,
+          "R": 0.034,
+          "ovr": 51,
           "reliability": 0.03
         }
       },
@@ -10893,8 +10893,8 @@
           "reliability": 0.165
         },
         "run_blocking": {
-          "R": 0.632,
-          "ovr": 73,
+          "R": 0.588,
+          "ovr": 71,
           "reliability": 0.04
         }
       },
@@ -10964,8 +10964,8 @@
           "reliability": 0.334
         },
         "run_blocking": {
-          "R": 0.433,
-          "ovr": 66,
+          "R": 0.37,
+          "ovr": 64,
           "reliability": 0.043
         }
       },
@@ -11035,7 +11035,7 @@
           "reliability": 0.165
         },
         "run_blocking": {
-          "R": -0.897,
+          "R": -0.908,
           "ovr": 18,
           "reliability": 0.033
         }
@@ -11106,8 +11106,8 @@
           "reliability": 0.091
         },
         "run_blocking": {
-          "R": -0.859,
-          "ovr": 19,
+          "R": -0.852,
+          "ovr": 20,
           "reliability": 0.01
         }
       },
@@ -11177,7 +11177,7 @@
           "reliability": 0.486
         },
         "run_blocking": {
-          "R": -0.239,
+          "R": -0.251,
           "ovr": 40,
           "reliability": 0.089
         }
@@ -11319,8 +11319,8 @@
           "reliability": 0.063
         },
         "run_blocking": {
-          "R": -0.168,
-          "ovr": 43,
+          "R": -0.109,
+          "ovr": 45,
           "reliability": 0.021
         }
       },
@@ -11390,8 +11390,8 @@
           "reliability": 0.376
         },
         "run_blocking": {
-          "R": -0.252,
-          "ovr": 40,
+          "R": -0.2,
+          "ovr": 42,
           "reliability": 0.053
         }
       },
@@ -11461,7 +11461,7 @@
           "reliability": 0.321
         },
         "run_blocking": {
-          "R": 0.29,
+          "R": 0.306,
           "ovr": 61,
           "reliability": 0.057
         }
@@ -11532,7 +11532,7 @@
           "reliability": 0.13
         },
         "run_blocking": {
-          "R": -0.023,
+          "R": -0.007,
           "ovr": 49,
           "reliability": 0.009
         }
@@ -11603,8 +11603,8 @@
           "reliability": 0.105
         },
         "run_blocking": {
-          "R": 0.619,
-          "ovr": 72,
+          "R": 0.706,
+          "ovr": 75,
           "reliability": 0.033
         }
       },
@@ -11674,8 +11674,8 @@
           "reliability": 0.226
         },
         "run_blocking": {
-          "R": -0.632,
-          "ovr": 26,
+          "R": -0.573,
+          "ovr": 28,
           "reliability": 0.046
         }
       },
@@ -11745,8 +11745,8 @@
           "reliability": 0.353
         },
         "run_blocking": {
-          "R": 0.597,
-          "ovr": 72,
+          "R": 0.578,
+          "ovr": 71,
           "reliability": 0.054
         }
       },
@@ -11816,8 +11816,8 @@
           "reliability": 0.407
         },
         "run_blocking": {
-          "R": 0.532,
-          "ovr": 70,
+          "R": 0.579,
+          "ovr": 71,
           "reliability": 0.053
         }
       },
@@ -11887,8 +11887,8 @@
           "reliability": 0.542
         },
         "run_blocking": {
-          "R": 0.296,
-          "ovr": 61,
+          "R": 0.331,
+          "ovr": 62,
           "reliability": 0.1
         }
       },

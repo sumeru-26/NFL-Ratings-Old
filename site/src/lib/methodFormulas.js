@@ -1,4 +1,4 @@
-// Formulas as implemented in 02_ratings.ipynb (they match the `ratings_info` notes in each
+// Formulas as implemented in 03_ratings.ipynb (they match the `ratings_info` notes in each
 // position's JSON). Z(·) means: shrink toward the position average with strength k, then
 // convert to a z-score. Every blend is re-standardized afterwards (see the Blend step).
 //

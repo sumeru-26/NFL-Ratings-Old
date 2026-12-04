@@ -4,9 +4,9 @@
   "season": 2024,
   "season_type": "REG",
   "population": "players who started at least one game (on field for the team's first offensive or defensive snap)",
-  "generated_at": "2026-12-04T03:22:29+00:00",
+  "generated_at": "2026-12-04T05:11:05+00:00",
   "scale": "R is a z-score within starters at this position (sim input); ovr = round(99·Φ(R)) for display, 50 = average starter",
-  "reliability": "n / (n + k) with the n and k from the shrinkage step (k measured in 03_k_values.ipynb where available, see k_used; null k = no repeatable skill, reliability 0): share of the rating from the player's own data (0 = position average, near 1 = fully data-driven). Blended ratings average their components' reliabilities with the blend weights; ridge components use plays on field and the ridge penalty as k; physical inputs are 1 if measured, 0 if position average; fallbacks with no skill data are 0.",
+  "reliability": "n / (n + k) with the n and k from the shrinkage step (k measured in 02_k_values.ipynb where available, see k_used; null k = no repeatable skill, reliability 0): share of the rating from the player's own data (0 = position average, near 1 = fully data-driven). Blended ratings average their components' reliabilities with the blend weights; ridge components use plays on field and the ridge penalty as k; physical inputs are 1 if measured, 0 if position average; fallbacks with no skill data are 0.",
   "attribution": "FTN Data via nflverse (CC-BY-SA 4.0); nflverse, Next Gen Stats, Pro Football Reference",
   "ratings_info": {
     "pass_blocking": "Z(−b_j), pressure ridge logistic on every dropback (OL + DL on field, TTT, play action, rushers)",
@@ -49,8 +49,8 @@
           "reliability": 0.08
         },
         "run_blocking": {
-          "R": -0.07,
-          "ovr": 47,
+          "R": -0.019,
+          "ovr": 49,
           "reliability": 0.009
         },
         "anchor": {
@@ -108,8 +108,8 @@
           "reliability": 0.563
         },
         "run_blocking": {
-          "R": 1.765,
-          "ovr": 95,
+          "R": 1.829,
+          "ovr": 96,
           "reliability": 0.119
         },
         "anchor": {
@@ -167,8 +167,8 @@
           "reliability": 0.568
         },
         "run_blocking": {
-          "R": 0.553,
-          "ovr": 70,
+          "R": 0.619,
+          "ovr": 72,
           "reliability": 0.118
         },
         "anchor": {
@@ -226,8 +226,8 @@
           "reliability": 0.365
         },
         "run_blocking": {
-          "R": 1.256,
-          "ovr": 89,
+          "R": 1.31,
+          "ovr": 90,
           "reliability": 0.05
         },
         "anchor": {
@@ -285,7 +285,7 @@
           "reliability": 0.174
         },
         "run_blocking": {
-          "R": 0.214,
+          "R": 0.211,
           "ovr": 58,
           "reliability": 0.015
         },
@@ -344,8 +344,8 @@
           "reliability": 0.303
         },
         "run_blocking": {
-          "R": 0.305,
-          "ovr": 61,
+          "R": 0.324,
+          "ovr": 62,
           "reliability": 0.036
         },
         "anchor": {
@@ -403,7 +403,7 @@
           "reliability": 0.459
         },
         "run_blocking": {
-          "R": 2.502,
+          "R": 2.572,
           "ovr": 98,
           "reliability": 0.093
         },
@@ -462,8 +462,8 @@
           "reliability": 0.133
         },
         "run_blocking": {
-          "R": 1.257,
-          "ovr": 89,
+          "R": 1.241,
+          "ovr": 88,
           "reliability": 0.014
         },
         "anchor": {
@@ -521,7 +521,7 @@
           "reliability": 0.508
         },
         "run_blocking": {
-          "R": 1.308,
+          "R": 1.349,
           "ovr": 90,
           "reliability": 0.1
         },
@@ -580,8 +580,8 @@
           "reliability": 0.303
         },
         "run_blocking": {
-          "R": 1.219,
-          "ovr": 88,
+          "R": 1.193,
+          "ovr": 87,
           "reliability": 0.052
         },
         "anchor": {
@@ -639,8 +639,8 @@
           "reliability": 0.25
         },
         "run_blocking": {
-          "R": 1.129,
-          "ovr": 86,
+          "R": 1.202,
+          "ovr": 88,
           "reliability": 0.036
         },
         "anchor": {
@@ -698,7 +698,7 @@
           "reliability": 0.555
         },
         "run_blocking": {
-          "R": 1.664,
+          "R": 1.636,
           "ovr": 94,
           "reliability": 0.131
         },
@@ -757,8 +757,8 @@
           "reliability": 0.37
         },
         "run_blocking": {
-          "R": 0.922,
-          "ovr": 81,
+          "R": 0.836,
+          "ovr": 79,
           "reliability": 0.078
         },
         "anchor": {
@@ -816,8 +816,8 @@
           "reliability": 0.559
         },
         "run_blocking": {
-          "R": 1.48,
-          "ovr": 92,
+          "R": 1.532,
+          "ovr": 93,
           "reliability": 0.133
         },
         "anchor": {
@@ -875,7 +875,7 @@
           "reliability": 0.536
         },
         "run_blocking": {
-          "R": 1.598,
+          "R": 1.607,
           "ovr": 94,
           "reliability": 0.129
         },
@@ -934,7 +934,7 @@
           "reliability": 0.552
         },
         "run_blocking": {
-          "R": 0.717,
+          "R": 0.733,
           "ovr": 76,
           "reliability": 0.134
         },
@@ -993,8 +993,8 @@
           "reliability": 0.409
         },
         "run_blocking": {
-          "R": -0.241,
-          "ovr": 40,
+          "R": -0.122,
+          "ovr": 45,
           "reliability": 0.067
         },
         "anchor": {
@@ -1052,8 +1052,8 @@
           "reliability": 0.125
         },
         "run_blocking": {
-          "R": -0.588,
-          "ovr": 28,
+          "R": -0.597,
+          "ovr": 27,
           "reliability": 0.016
         },
         "anchor": {
@@ -1111,7 +1111,7 @@
           "reliability": 0.216
         },
         "run_blocking": {
-          "R": 1.068,
+          "R": 1.071,
           "ovr": 85,
           "reliability": 0.04
         },
@@ -1170,8 +1170,8 @@
           "reliability": 0.541
         },
         "run_blocking": {
-          "R": 0.653,
-          "ovr": 74,
+          "R": 0.485,
+          "ovr": 68,
           "reliability": 0.141
         },
         "anchor": {
@@ -1229,7 +1229,7 @@
           "reliability": 0.512
         },
         "run_blocking": {
-          "R": 1.966,
+          "R": 1.986,
           "ovr": 97,
           "reliability": 0.13
         },
@@ -1288,8 +1288,8 @@
           "reliability": 0.5
         },
         "run_blocking": {
-          "R": 1.956,
-          "ovr": 97,
+          "R": 1.898,
+          "ovr": 96,
           "reliability": 0.121
         },
         "anchor": {
@@ -1347,7 +1347,7 @@
           "reliability": 0.539
         },
         "run_blocking": {
-          "R": 5.451,
+          "R": 5.466,
           "ovr": 99,
           "reliability": 0.138
         },
@@ -1406,8 +1406,8 @@
           "reliability": 0.541
         },
         "run_blocking": {
-          "R": 1.183,
-          "ovr": 87,
+          "R": 1.089,
+          "ovr": 85,
           "reliability": 0.138
         },
         "anchor": {
@@ -1465,8 +1465,8 @@
           "reliability": 0.15
         },
         "run_blocking": {
-          "R": -0.075,
-          "ovr": 47,
+          "R": -0.112,
+          "ovr": 45,
           "reliability": 0.055
         },
         "anchor": {
@@ -1524,8 +1524,8 @@
           "reliability": 0.535
         },
         "run_blocking": {
-          "R": 0.262,
-          "ovr": 60,
+          "R": 0.211,
+          "ovr": 58,
           "reliability": 0.107
         },
         "anchor": {
@@ -1583,7 +1583,7 @@
           "reliability": 0.537
         },
         "run_blocking": {
-          "R": 1.397,
+          "R": 1.405,
           "ovr": 91,
           "reliability": 0.11
         },
@@ -1642,8 +1642,8 @@
           "reliability": 0.536
         },
         "run_blocking": {
-          "R": 1.138,
-          "ovr": 86,
+          "R": 1.154,
+          "ovr": 87,
           "reliability": 0.107
         },
         "anchor": {
@@ -1701,8 +1701,8 @@
           "reliability": 0.539
         },
         "run_blocking": {
-          "R": 0.549,
-          "ovr": 70,
+          "R": 0.441,
+          "ovr": 66,
           "reliability": 0.115
         },
         "anchor": {
@@ -1760,8 +1760,8 @@
           "reliability": 0.161
         },
         "run_blocking": {
-          "R": -0.639,
-          "ovr": 26,
+          "R": -0.72,
+          "ovr": 23,
           "reliability": 0.028
         },
         "anchor": {
@@ -1819,8 +1819,8 @@
           "reliability": 0.075
         },
         "run_blocking": {
-          "R": -0.124,
-          "ovr": 45,
+          "R": -0.151,
+          "ovr": 44,
           "reliability": 0.022
         },
         "anchor": {
@@ -1878,8 +1878,8 @@
           "reliability": 0.515
         },
         "run_blocking": {
-          "R": 0.871,
-          "ovr": 80,
+          "R": 0.803,
+          "ovr": 78,
           "reliability": 0.109
         },
         "anchor": {
@@ -1937,8 +1937,8 @@
           "reliability": 0.068
         },
         "run_blocking": {
-          "R": 0.217,
-          "ovr": 58,
+          "R": 0.199,
+          "ovr": 57,
           "reliability": 0.012
         },
         "anchor": {
@@ -1996,7 +1996,7 @@
           "reliability": 0.066
         },
         "run_blocking": {
-          "R": 0.119,
+          "R": 0.109,
           "ovr": 54,
           "reliability": 0.011
         },
@@ -2055,8 +2055,8 @@
           "reliability": 0.274
         },
         "run_blocking": {
-          "R": 0.409,
-          "ovr": 65,
+          "R": 0.326,
+          "ovr": 62,
           "reliability": 0.033
         },
         "anchor": {
@@ -2114,8 +2114,8 @@
           "reliability": 0.312
         },
         "run_blocking": {
-          "R": 0.591,
-          "ovr": 72,
+          "R": 0.576,
+          "ovr": 71,
           "reliability": 0.053
         },
         "anchor": {
@@ -2173,8 +2173,8 @@
           "reliability": 0.397
         },
         "run_blocking": {
-          "R": -0.357,
-          "ovr": 36,
+          "R": -0.229,
+          "ovr": 41,
           "reliability": 0.052
         },
         "anchor": {
@@ -2232,8 +2232,8 @@
           "reliability": 0.158
         },
         "run_blocking": {
-          "R": 1.235,
-          "ovr": 88,
+          "R": 1.162,
+          "ovr": 87,
           "reliability": 0.032
         },
         "anchor": {
@@ -2291,7 +2291,7 @@
           "reliability": 0.553
         },
         "run_blocking": {
-          "R": 0.174,
+          "R": 0.161,
           "ovr": 56,
           "reliability": 0.096
         },
@@ -2350,8 +2350,8 @@
           "reliability": 0.544
         },
         "run_blocking": {
-          "R": 0.52,
-          "ovr": 69,
+          "R": 0.481,
+          "ovr": 68,
           "reliability": 0.093
         },
         "anchor": {
@@ -2409,8 +2409,8 @@
           "reliability": 0.556
         },
         "run_blocking": {
-          "R": 0.261,
-          "ovr": 60,
+          "R": 0.222,
+          "ovr": 58,
           "reliability": 0.1
         },
         "anchor": {
@@ -2468,8 +2468,8 @@
           "reliability": 0.521
         },
         "run_blocking": {
-          "R": 1.119,
-          "ovr": 86,
+          "R": 1.162,
+          "ovr": 87,
           "reliability": 0.09
         },
         "anchor": {
@@ -2527,7 +2527,7 @@
           "reliability": 0.201
         },
         "run_blocking": {
-          "R": -0.254,
+          "R": -0.248,
           "ovr": 40,
           "reliability": 0.02
         },
@@ -2586,8 +2586,8 @@
           "reliability": 0.485
         },
         "run_blocking": {
-          "R": -0.905,
-          "ovr": 18,
+          "R": -0.886,
+          "ovr": 19,
           "reliability": 0.073
         },
         "anchor": {
@@ -2645,8 +2645,8 @@
           "reliability": 0.597
         },
         "run_blocking": {
-          "R": -1.265,
-          "ovr": 10,
+          "R": -1.164,
+          "ovr": 12,
           "reliability": 0.108
         },
         "anchor": {
@@ -2704,8 +2704,8 @@
           "reliability": 0.569
         },
         "run_blocking": {
-          "R": -1.705,
-          "ovr": 4,
+          "R": -1.613,
+          "ovr": 5,
           "reliability": 0.102
         },
         "anchor": {
@@ -2763,7 +2763,7 @@
           "reliability": 0.251
         },
         "run_blocking": {
-          "R": -0.445,
+          "R": -0.469,
           "ovr": 32,
           "reliability": 0.029
         },
@@ -2822,7 +2822,7 @@
           "reliability": 0.118
         },
         "run_blocking": {
-          "R": 0.671,
+          "R": 0.672,
           "ovr": 74,
           "reliability": 0.017
         },
@@ -2881,7 +2881,7 @@
           "reliability": 0.317
         },
         "run_blocking": {
-          "R": -1.287,
+          "R": -1.276,
           "ovr": 10,
           "reliability": 0.03
         },
@@ -2940,8 +2940,8 @@
           "reliability": 0.567
         },
         "run_blocking": {
-          "R": -1.383,
-          "ovr": 8,
+          "R": -1.273,
+          "ovr": 10,
           "reliability": 0.1
         },
         "anchor": {
@@ -2999,8 +2999,8 @@
           "reliability": 0.152
         },
         "run_blocking": {
-          "R": -0.529,
-          "ovr": 30,
+          "R": -0.453,
+          "ovr": 32,
           "reliability": 0.014
         },
         "anchor": {
@@ -3058,8 +3058,8 @@
           "reliability": 0.125
         },
         "run_blocking": {
-          "R": -0.819,
-          "ovr": 20,
+          "R": -0.789,
+          "ovr": 21,
           "reliability": 0.011
         },
         "anchor": {
@@ -3117,7 +3117,7 @@
           "reliability": 0.5
         },
         "run_blocking": {
-          "R": -1.045,
+          "R": -1.025,
           "ovr": 15,
           "reliability": 0.071
         },
@@ -3176,8 +3176,8 @@
           "reliability": 0.608
         },
         "run_blocking": {
-          "R": 0.095,
-          "ovr": 53,
+          "R": 0.052,
+          "ovr": 52,
           "reliability": 0.103
         },
         "anchor": {
@@ -3235,8 +3235,8 @@
           "reliability": 0.527
         },
         "run_blocking": {
-          "R": -0.342,
-          "ovr": 36,
+          "R": -0.329,
+          "ovr": 37,
           "reliability": 0.081
         },
         "anchor": {
@@ -3294,7 +3294,7 @@
           "reliability": 0.48
         },
         "run_blocking": {
-          "R": -0.957,
+          "R": -0.963,
           "ovr": 17,
           "reliability": 0.065
         },
@@ -3353,8 +3353,8 @@
           "reliability": 0.571
         },
         "run_blocking": {
-          "R": -0.664,
-          "ovr": 25,
+          "R": -0.606,
+          "ovr": 27,
           "reliability": 0.093
         },
         "anchor": {
@@ -3412,8 +3412,8 @@
           "reliability": 0.164
         },
         "run_blocking": {
-          "R": 0.15,
-          "ovr": 55,
+          "R": 0.105,
+          "ovr": 54,
           "reliability": 0.016
         },
         "anchor": {
@@ -3471,8 +3471,8 @@
           "reliability": 0.471
         },
         "run_blocking": {
-          "R": 0.458,
-          "ovr": 67,
+          "R": 0.568,
+          "ovr": 71,
           "reliability": 0.06
         },
         "anchor": {
@@ -3530,7 +3530,7 @@
           "reliability": 0.608
         },
         "run_blocking": {
-          "R": -0.385,
+          "R": -0.367,
           "ovr": 35,
           "reliability": 0.103
         },
@@ -3648,8 +3648,8 @@
           "reliability": 0.425
         },
         "run_blocking": {
-          "R": -1.006,
-          "ovr": 16,
+          "R": -1.038,
+          "ovr": 15,
           "reliability": 0.045
         },
         "anchor": {
@@ -3707,7 +3707,7 @@
           "reliability": 0.603
         },
         "run_blocking": {
-          "R": -1.606,
+          "R": -1.63,
           "ovr": 5,
           "reliability": 0.095
         },
@@ -3766,8 +3766,8 @@
           "reliability": 0.429
         },
         "run_blocking": {
-          "R": 0.149,
-          "ovr": 55,
+          "R": 0.28,
+          "ovr": 60,
           "reliability": 0.053
         },
         "anchor": {
@@ -3825,8 +3825,8 @@
           "reliability": 0.529
         },
         "run_blocking": {
-          "R": -0.492,
-          "ovr": 31,
+          "R": -0.335,
+          "ovr": 37,
           "reliability": 0.079
         },
         "anchor": {
@@ -3884,8 +3884,8 @@
           "reliability": 0.244
         },
         "run_blocking": {
-          "R": -0.002,
-          "ovr": 49,
+          "R": -0.028,
+          "ovr": 48,
           "reliability": 0.019
         },
         "anchor": {
@@ -3943,7 +3943,7 @@
           "reliability": 0.252
         },
         "run_blocking": {
-          "R": 0.139,
+          "R": 0.145,
           "ovr": 55,
           "reliability": 0.023
         },
@@ -4002,8 +4002,8 @@
           "reliability": 0.623
         },
         "run_blocking": {
-          "R": -1.077,
-          "ovr": 14,
+          "R": -1.097,
+          "ovr": 13,
           "reliability": 0.104
         },
         "anchor": {
@@ -4061,8 +4061,8 @@
           "reliability": 0.176
         },
         "run_blocking": {
-          "R": -0.639,
-          "ovr": 26,
+          "R": -0.565,
+          "ovr": 28,
           "reliability": 0.02
         },
         "anchor": {
@@ -4120,8 +4120,8 @@
           "reliability": 0.11
         },
         "run_blocking": {
-          "R": 0.174,
-          "ovr": 56,
+          "R": 0.137,
+          "ovr": 55,
           "reliability": 0.01
         },
         "anchor": {
@@ -4179,8 +4179,8 @@
           "reliability": 0.553
         },
         "run_blocking": {
-          "R": -1.022,
-          "ovr": 15,
+          "R": -0.918,
+          "ovr": 18,
           "reliability": 0.081
         },
         "anchor": {
@@ -4238,8 +4238,8 @@
           "reliability": 0.236
         },
         "run_blocking": {
-          "R": -0.454,
-          "ovr": 32,
+          "R": -0.513,
+          "ovr": 30,
           "reliability": 0.025
         },
         "anchor": {
@@ -4297,8 +4297,8 @@
           "reliability": 0.177
         },
         "run_blocking": {
-          "R": 0.266,
-          "ovr": 60,
+          "R": 0.155,
+          "ovr": 56,
           "reliability": 0.023
         },
         "anchor": {
@@ -4356,8 +4356,8 @@
           "reliability": 0.362
         },
         "run_blocking": {
-          "R": 0.723,
-          "ovr": 76,
+          "R": 0.684,
+          "ovr": 75,
           "reliability": 0.068
         },
         "anchor": {
@@ -4415,8 +4415,8 @@
           "reliability": 0.202
         },
         "run_blocking": {
-          "R": 0.098,
-          "ovr": 53,
+          "R": 0.103,
+          "ovr": 54,
           "reliability": 0.029
         },
         "anchor": {
@@ -4474,8 +4474,8 @@
           "reliability": 0.576
         },
         "run_blocking": {
-          "R": -1.448,
-          "ovr": 7,
+          "R": -1.397,
+          "ovr": 8,
           "reliability": 0.106
         },
         "anchor": {
@@ -4533,8 +4533,8 @@
           "reliability": 0.287
         },
         "run_blocking": {
-          "R": 0.283,
-          "ovr": 61,
+          "R": 0.355,
+          "ovr": 63,
           "reliability": 0.036
         },
         "anchor": {
@@ -4592,8 +4592,8 @@
           "reliability": 0.595
         },
         "run_blocking": {
-          "R": -0.72,
-          "ovr": 23,
+          "R": -0.871,
+          "ovr": 19,
           "reliability": 0.12
         },
         "anchor": {
@@ -4651,8 +4651,8 @@
           "reliability": 0.463
         },
         "run_blocking": {
-          "R": -0.855,
-          "ovr": 19,
+          "R": -0.843,
+          "ovr": 20,
           "reliability": 0.069
         },
         "anchor": {
@@ -4710,8 +4710,8 @@
           "reliability": 0.573
         },
         "run_blocking": {
-          "R": 0.238,
-          "ovr": 59,
+          "R": 0.278,
+          "ovr": 60,
           "reliability": 0.107
         },
         "anchor": {
@@ -4769,8 +4769,8 @@
           "reliability": 0.467
         },
         "run_blocking": {
-          "R": -1.212,
-          "ovr": 11,
+          "R": -1.167,
+          "ovr": 12,
           "reliability": 0.059
         },
         "anchor": {
@@ -4828,8 +4828,8 @@
           "reliability": 0.259
         },
         "run_blocking": {
-          "R": 0.436,
-          "ovr": 66,
+          "R": 0.297,
+          "ovr": 61,
           "reliability": 0.034
         },
         "anchor": {
@@ -4887,8 +4887,8 @@
           "reliability": 0.166
         },
         "run_blocking": {
-          "R": 0.115,
-          "ovr": 54,
+          "R": -0.005,
+          "ovr": 49,
           "reliability": 0.023
         },
         "anchor": {
@@ -4946,8 +4946,8 @@
           "reliability": 0.581
         },
         "run_blocking": {
-          "R": -0.371,
-          "ovr": 35,
+          "R": -0.403,
+          "ovr": 34,
           "reliability": 0.114
         },
         "anchor": {
@@ -5005,7 +5005,7 @@
           "reliability": 0.575
         },
         "run_blocking": {
-          "R": 0.438,
+          "R": 0.431,
           "ovr": 66,
           "reliability": 0.113
         },
@@ -5064,8 +5064,8 @@
           "reliability": 0.51
         },
         "run_blocking": {
-          "R": -1.125,
-          "ovr": 13,
+          "R": -1.025,
+          "ovr": 15,
           "reliability": 0.089
         },
         "anchor": {
@@ -5123,8 +5123,8 @@
           "reliability": 0.173
         },
         "run_blocking": {
-          "R": -0.995,
-          "ovr": 16,
+          "R": -1.05,
+          "ovr": 15,
           "reliability": 0.027
         },
         "anchor": {
@@ -5182,7 +5182,7 @@
           "reliability": 0.52
         },
         "run_blocking": {
-          "R": -1.332,
+          "R": -1.364,
           "ovr": 9,
           "reliability": 0.092
         },
@@ -5241,8 +5241,8 @@
           "reliability": 0.579
         },
         "run_blocking": {
-          "R": -1.013,
-          "ovr": 15,
+          "R": -0.878,
+          "ovr": 19,
           "reliability": 0.114
         },
         "anchor": {
@@ -5300,8 +5300,8 @@
           "reliability": 0.068
         },
         "run_blocking": {
-          "R": -0.368,
-          "ovr": 35,
+          "R": -0.297,
+          "ovr": 38,
           "reliability": 0.013
         },
         "anchor": {
@@ -5359,8 +5359,8 @@
           "reliability": 0.23
         },
         "run_blocking": {
-          "R": -0.88,
-          "ovr": 19,
+          "R": -0.903,
+          "ovr": 18,
           "reliability": 0.052
         },
         "anchor": {
@@ -5418,7 +5418,7 @@
           "reliability": 0.547
         },
         "run_blocking": {
-          "R": 1.828,
+          "R": 1.903,
           "ovr": 96,
           "reliability": 0.132
         },
@@ -5477,7 +5477,7 @@
           "reliability": 0.547
         },
         "run_blocking": {
-          "R": 2.439,
+          "R": 2.349,
           "ovr": 98,
           "reliability": 0.135
         },
@@ -5536,8 +5536,8 @@
           "reliability": 0.118
         },
         "run_blocking": {
-          "R": 0.633,
-          "ovr": 73,
+          "R": 0.569,
+          "ovr": 71,
           "reliability": 0.023
         },
         "anchor": {
@@ -5595,7 +5595,7 @@
           "reliability": 0.543
         },
         "run_blocking": {
-          "R": 2.256,
+          "R": 2.203,
           "ovr": 98,
           "reliability": 0.131
         },
@@ -5654,8 +5654,8 @@
           "reliability": 0.561
         },
         "run_blocking": {
-          "R": 1.808,
-          "ovr": 96,
+          "R": 1.643,
+          "ovr": 94,
           "reliability": 0.143
         },
         "anchor": {
@@ -5713,8 +5713,8 @@
           "reliability": 0.503
         },
         "run_blocking": {
-          "R": 1.601,
-          "ovr": 94,
+          "R": 1.543,
+          "ovr": 93,
           "reliability": 0.114
         },
         "anchor": {
@@ -5772,8 +5772,8 @@
           "reliability": 0.528
         },
         "run_blocking": {
-          "R": 1.017,
-          "ovr": 84,
+          "R": 1.17,
+          "ovr": 87,
           "reliability": 0.14
         },
         "anchor": {
@@ -5831,8 +5831,8 @@
           "reliability": 0.168
         },
         "run_blocking": {
-          "R": 0.182,
-          "ovr": 57,
+          "R": 0.277,
+          "ovr": 60,
           "reliability": 0.026
         },
         "anchor": {
@@ -5890,8 +5890,8 @@
           "reliability": 0.507
         },
         "run_blocking": {
-          "R": 0.274,
-          "ovr": 60,
+          "R": 0.4,
+          "ovr": 65,
           "reliability": 0.135
         },
         "anchor": {
@@ -5949,7 +5949,7 @@
           "reliability": 0.466
         },
         "run_blocking": {
-          "R": -1.582,
+          "R": -1.543,
           "ovr": 6,
           "reliability": 0.072
         },
@@ -6008,8 +6008,8 @@
           "reliability": 0.528
         },
         "run_blocking": {
-          "R": 1.39,
-          "ovr": 91,
+          "R": 1.503,
+          "ovr": 92,
           "reliability": 0.141
         },
         "anchor": {
@@ -6067,8 +6067,8 @@
           "reliability": 0.502
         },
         "run_blocking": {
-          "R": 0.822,
-          "ovr": 79,
+          "R": 0.879,
+          "ovr": 80,
           "reliability": 0.128
         },
         "anchor": {
@@ -6126,8 +6126,8 @@
           "reliability": 0.528
         },
         "run_blocking": {
-          "R": 2.026,
-          "ovr": 97,
+          "R": 2.278,
+          "ovr": 98,
           "reliability": 0.14
         },
         "anchor": {
@@ -6185,8 +6185,8 @@
           "reliability": 0.309
         },
         "run_blocking": {
-          "R": -0.343,
-          "ovr": 36,
+          "R": -0.286,
+          "ovr": 38,
           "reliability": 0.036
         },
         "anchor": {
@@ -6244,8 +6244,8 @@
           "reliability": 0.423
         },
         "run_blocking": {
-          "R": -1.108,
-          "ovr": 13,
+          "R": -1.223,
+          "ovr": 11,
           "reliability": 0.057
         },
         "anchor": {
@@ -6303,8 +6303,8 @@
           "reliability": 0.522
         },
         "run_blocking": {
-          "R": 0.099,
-          "ovr": 53,
+          "R": 0.066,
+          "ovr": 52,
           "reliability": 0.094
         },
         "anchor": {
@@ -6362,8 +6362,8 @@
           "reliability": 0.194
         },
         "run_blocking": {
-          "R": -0.202,
-          "ovr": 42,
+          "R": -0.222,
+          "ovr": 41,
           "reliability": 0.019
         },
         "anchor": {
@@ -6421,8 +6421,8 @@
           "reliability": 0.413
         },
         "run_blocking": {
-          "R": 0.1,
-          "ovr": 53,
+          "R": 0.236,
+          "ovr": 59,
           "reliability": 0.069
         },
         "anchor": {
@@ -6480,7 +6480,7 @@
           "reliability": 0.573
         },
         "run_blocking": {
-          "R": -0.958,
+          "R": -0.95,
           "ovr": 17,
           "reliability": 0.103
         },
@@ -6539,8 +6539,8 @@
           "reliability": 0.543
         },
         "run_blocking": {
-          "R": -0.418,
-          "ovr": 33,
+          "R": -0.399,
+          "ovr": 34,
           "reliability": 0.097
         },
         "anchor": {
@@ -6598,8 +6598,8 @@
           "reliability": 0.569
         },
         "run_blocking": {
-          "R": 0.007,
-          "ovr": 50,
+          "R": -0.028,
+          "ovr": 48,
           "reliability": 0.102
         },
         "anchor": {
@@ -6657,8 +6657,8 @@
           "reliability": 0.488
         },
         "run_blocking": {
-          "R": 2.461,
-          "ovr": 98,
+          "R": 2.584,
+          "ovr": 99,
           "reliability": 0.112
         },
         "anchor": {
@@ -6716,8 +6716,8 @@
           "reliability": 0.464
         },
         "run_blocking": {
-          "R": 0.646,
-          "ovr": 73,
+          "R": 0.551,
+          "ovr": 70,
           "reliability": 0.088
         },
         "anchor": {
@@ -6775,7 +6775,7 @@
           "reliability": 0.357
         },
         "run_blocking": {
-          "R": -1.101,
+          "R": -1.142,
           "ovr": 13,
           "reliability": 0.057
         },
@@ -6834,8 +6834,8 @@
           "reliability": 0.128
         },
         "run_blocking": {
-          "R": -0.415,
-          "ovr": 34,
+          "R": -0.286,
+          "ovr": 38,
           "reliability": 0.02
         },
         "anchor": {
@@ -6893,8 +6893,8 @@
           "reliability": 0.263
         },
         "run_blocking": {
-          "R": -0.035,
-          "ovr": 48,
+          "R": 0.142,
+          "ovr": 55,
           "reliability": 0.056
         },
         "anchor": {
@@ -6952,8 +6952,8 @@
           "reliability": 0.376
         },
         "run_blocking": {
-          "R": -0.344,
-          "ovr": 36,
+          "R": -0.169,
+          "ovr": 43,
           "reliability": 0.078
         },
         "anchor": {
@@ -7011,8 +7011,8 @@
           "reliability": 0.55
         },
         "run_blocking": {
-          "R": 1.182,
-          "ovr": 87,
+          "R": 1.348,
+          "ovr": 90,
           "reliability": 0.134
         },
         "anchor": {
@@ -7070,8 +7070,8 @@
           "reliability": 0.396
         },
         "run_blocking": {
-          "R": 1.64,
-          "ovr": 94,
+          "R": 1.591,
+          "ovr": 93,
           "reliability": 0.082
         },
         "anchor": {
@@ -7129,7 +7129,7 @@
           "reliability": 0.297
         },
         "run_blocking": {
-          "R": -0.821,
+          "R": -0.83,
           "ovr": 20,
           "reliability": 0.043
         },
@@ -7188,8 +7188,8 @@
           "reliability": 0.237
         },
         "run_blocking": {
-          "R": 0.532,
-          "ovr": 70,
+          "R": 0.386,
+          "ovr": 64,
           "reliability": 0.035
         },
         "anchor": {
@@ -7247,8 +7247,8 @@
           "reliability": 0.542
         },
         "run_blocking": {
-          "R": 0.247,
-          "ovr": 59,
+          "R": 0.198,
+          "ovr": 57,
           "reliability": 0.104
         },
         "anchor": {
@@ -7306,8 +7306,8 @@
           "reliability": 0.103
         },
         "run_blocking": {
-          "R": -0.411,
-          "ovr": 34,
+          "R": -0.427,
+          "ovr": 33,
           "reliability": 0.013
         },
         "anchor": {
@@ -7365,7 +7365,7 @@
           "reliability": 0.56
         },
         "run_blocking": {
-          "R": 0.476,
+          "R": 0.48,
           "ovr": 68,
           "reliability": 0.111
         },
@@ -7424,8 +7424,8 @@
           "reliability": 0.226
         },
         "run_blocking": {
-          "R": -0.878,
-          "ovr": 19,
+          "R": -0.842,
+          "ovr": 20,
           "reliability": 0.033
         },
         "anchor": {
@@ -7483,8 +7483,8 @@
           "reliability": 0.084
         },
         "run_blocking": {
-          "R": -0.091,
-          "ovr": 46,
+          "R": -0.049,
+          "ovr": 48,
           "reliability": 0.006
         },
         "anchor": {
@@ -7542,8 +7542,8 @@
           "reliability": 0.531
         },
         "run_blocking": {
-          "R": -0.866,
-          "ovr": 19,
+          "R": -0.763,
+          "ovr": 22,
           "reliability": 0.102
         },
         "anchor": {
@@ -7601,8 +7601,8 @@
           "reliability": 0.564
         },
         "run_blocking": {
-          "R": -0.183,
-          "ovr": 42,
+          "R": -0.116,
+          "ovr": 45,
           "reliability": 0.111
         },
         "anchor": {
@@ -7660,8 +7660,8 @@
           "reliability": 0.392
         },
         "run_blocking": {
-          "R": -0.605,
-          "ovr": 27,
+          "R": -0.561,
+          "ovr": 28,
           "reliability": 0.06
         },
         "anchor": {
@@ -7719,8 +7719,8 @@
           "reliability": 0.588
         },
         "run_blocking": {
-          "R": -0.48,
-          "ovr": 31,
+          "R": -0.602,
+          "ovr": 27,
           "reliability": 0.112
         },
         "anchor": {
@@ -7778,8 +7778,8 @@
           "reliability": 0.118
         },
         "run_blocking": {
-          "R": -0.23,
-          "ovr": 40,
+          "R": -0.225,
+          "ovr": 41,
           "reliability": 0.008
         },
         "anchor": {
@@ -7837,8 +7837,8 @@
           "reliability": 0.584
         },
         "run_blocking": {
-          "R": -0.421,
-          "ovr": 33,
+          "R": -0.546,
+          "ovr": 29,
           "reliability": 0.11
         },
         "anchor": {
@@ -7896,8 +7896,8 @@
           "reliability": 0.588
         },
         "run_blocking": {
-          "R": -0.244,
-          "ovr": 40,
+          "R": -0.439,
+          "ovr": 33,
           "reliability": 0.112
         },
         "anchor": {
@@ -7955,8 +7955,8 @@
           "reliability": 0.208
         },
         "run_blocking": {
-          "R": -0.172,
-          "ovr": 43,
+          "R": -0.13,
+          "ovr": 44,
           "reliability": 0.02
         },
         "anchor": {
@@ -8014,8 +8014,8 @@
           "reliability": 0.221
         },
         "run_blocking": {
-          "R": -1.082,
-          "ovr": 14,
+          "R": -1.136,
+          "ovr": 13,
           "reliability": 0.03
         },
         "anchor": {
@@ -8073,8 +8073,8 @@
           "reliability": 0.588
         },
         "run_blocking": {
-          "R": -0.707,
-          "ovr": 24,
+          "R": -0.812,
+          "ovr": 21,
           "reliability": 0.112
         },
         "anchor": {
@@ -8132,8 +8132,8 @@
           "reliability": 0.478
         },
         "run_blocking": {
-          "R": -0.454,
-          "ovr": 32,
+          "R": -0.597,
+          "ovr": 27,
           "reliability": 0.079
         },
         "anchor": {
@@ -8191,8 +8191,8 @@
           "reliability": 0.5
         },
         "run_blocking": {
-          "R": 0.113,
-          "ovr": 54,
+          "R": 0.293,
+          "ovr": 61,
           "reliability": 0.109
         },
         "anchor": {
@@ -8250,8 +8250,8 @@
           "reliability": 0.503
         },
         "run_blocking": {
-          "R": -0.234,
-          "ovr": 40,
+          "R": -0.082,
+          "ovr": 46,
           "reliability": 0.113
         },
         "anchor": {
@@ -8309,8 +8309,8 @@
           "reliability": 0.089
         },
         "run_blocking": {
-          "R": 0.118,
-          "ovr": 54,
+          "R": 0.086,
+          "ovr": 53,
           "reliability": 0.007
         },
         "anchor": {
@@ -8368,7 +8368,7 @@
           "reliability": 0.241
         },
         "run_blocking": {
-          "R": -0.162,
+          "R": -0.174,
           "ovr": 43,
           "reliability": 0.021
         },
@@ -8427,8 +8427,8 @@
           "reliability": 0.276
         },
         "run_blocking": {
-          "R": -0.527,
-          "ovr": 30,
+          "R": -0.619,
+          "ovr": 27,
           "reliability": 0.026
         },
         "anchor": {
@@ -8486,8 +8486,8 @@
           "reliability": 0.182
         },
         "run_blocking": {
-          "R": -0.564,
-          "ovr": 28,
+          "R": -0.513,
+          "ovr": 30,
           "reliability": 0.026
         },
         "anchor": {
@@ -8545,8 +8545,8 @@
           "reliability": 0.541
         },
         "run_blocking": {
-          "R": -0.675,
-          "ovr": 25,
+          "R": -0.62,
+          "ovr": 26,
           "reliability": 0.12
         },
         "anchor": {
@@ -8604,8 +8604,8 @@
           "reliability": 0.418
         },
         "run_blocking": {
-          "R": 0.636,
-          "ovr": 73,
+          "R": 0.542,
+          "ovr": 70,
           "reliability": 0.093
         },
         "anchor": {
@@ -8663,8 +8663,8 @@
           "reliability": 0.413
         },
         "run_blocking": {
-          "R": 0.371,
-          "ovr": 64,
+          "R": 0.493,
+          "ovr": 68,
           "reliability": 0.074
         },
         "anchor": {
@@ -8722,8 +8722,8 @@
           "reliability": 0.309
         },
         "run_blocking": {
-          "R": -0.664,
-          "ovr": 25,
+          "R": -0.683,
+          "ovr": 24,
           "reliability": 0.034
         },
         "anchor": {
@@ -8781,7 +8781,7 @@
           "reliability": 0.557
         },
         "run_blocking": {
-          "R": -1.581,
+          "R": -1.541,
           "ovr": 6,
           "reliability": 0.118
         },
@@ -8840,7 +8840,7 @@
           "reliability": 0.26
         },
         "run_blocking": {
-          "R": -1.978,
+          "R": -2.063,
           "ovr": 2,
           "reliability": 0.049
         },
@@ -8899,8 +8899,8 @@
           "reliability": 0.546
         },
         "run_blocking": {
-          "R": -0.967,
-          "ovr": 17,
+          "R": -0.992,
+          "ovr": 16,
           "reliability": 0.114
         },
         "anchor": {
@@ -8958,8 +8958,8 @@
           "reliability": 0.521
         },
         "run_blocking": {
-          "R": 0.561,
-          "ovr": 71,
+          "R": 0.646,
+          "ovr": 73,
           "reliability": 0.1
         },
         "anchor": {
@@ -9017,8 +9017,8 @@
           "reliability": 0.088
         },
         "run_blocking": {
-          "R": -0.532,
-          "ovr": 29,
+          "R": -0.656,
+          "ovr": 25,
           "reliability": 0.018
         },
         "anchor": {
@@ -9076,8 +9076,8 @@
           "reliability": 0.51
         },
         "run_blocking": {
-          "R": -0.653,
-          "ovr": 25,
+          "R": -0.629,
+          "ovr": 26,
           "reliability": 0.091
         },
         "anchor": {
@@ -9135,8 +9135,8 @@
           "reliability": 0.553
         },
         "run_blocking": {
-          "R": -0.911,
-          "ovr": 18,
+          "R": -0.949,
+          "ovr": 17,
           "reliability": 0.118
         },
         "anchor": {
@@ -9194,8 +9194,8 @@
           "reliability": 0.474
         },
         "run_blocking": {
-          "R": -1.068,
-          "ovr": 14,
+          "R": -1.156,
+          "ovr": 12,
           "reliability": 0.073
         },
         "anchor": {
@@ -9253,8 +9253,8 @@
           "reliability": 0.069
         },
         "run_blocking": {
-          "R": -0.381,
-          "ovr": 35,
+          "R": -0.362,
+          "ovr": 36,
           "reliability": 0.006
         },
         "anchor": {
@@ -9312,8 +9312,8 @@
           "reliability": 0.241
         },
         "run_blocking": {
-          "R": -0.94,
-          "ovr": 17,
+          "R": -0.968,
+          "ovr": 16,
           "reliability": 0.02
         },
         "anchor": {
@@ -9371,8 +9371,8 @@
           "reliability": 0.572
         },
         "run_blocking": {
-          "R": -0.834,
-          "ovr": 20,
+          "R": -0.878,
+          "ovr": 19,
           "reliability": 0.095
         },
         "anchor": {
@@ -9430,8 +9430,8 @@
           "reliability": 0.542
         },
         "run_blocking": {
-          "R": -1.201,
-          "ovr": 11,
+          "R": -1.109,
+          "ovr": 13,
           "reliability": 0.084
         },
         "anchor": {
@@ -9489,8 +9489,8 @@
           "reliability": 0.56
         },
         "run_blocking": {
-          "R": -0.439,
-          "ovr": 33,
+          "R": -0.461,
+          "ovr": 32,
           "reliability": 0.092
         },
         "anchor": {
@@ -9548,7 +9548,7 @@
           "reliability": 0.447
         },
         "run_blocking": {
-          "R": -1.037,
+          "R": -1.031,
           "ovr": 15,
           "reliability": 0.054
         },
@@ -9607,7 +9607,7 @@
           "reliability": 0.59
         },
         "run_blocking": {
-          "R": -0.583,
+          "R": -0.562,
           "ovr": 28,
           "reliability": 0.102
         },
@@ -9666,7 +9666,7 @@
           "reliability": 0.204
         },
         "run_blocking": {
-          "R": -1.385,
+          "R": -1.412,
           "ovr": 8,
           "reliability": 0.024
         },
@@ -9725,7 +9725,7 @@
           "reliability": 0.587
         },
         "run_blocking": {
-          "R": -1.305,
+          "R": -1.355,
           "ovr": 9,
           "reliability": 0.122
         },
@@ -9784,8 +9784,8 @@
           "reliability": 0.384
         },
         "run_blocking": {
-          "R": 0.449,
-          "ovr": 67,
+          "R": 0.352,
+          "ovr": 63,
           "reliability": 0.07
         },
         "anchor": {
@@ -9843,8 +9843,8 @@
           "reliability": 0.117
         },
         "run_blocking": {
-          "R": -0.15,
-          "ovr": 44,
+          "R": -0.175,
+          "ovr": 43,
           "reliability": 0.011
         },
         "anchor": {
@@ -9902,7 +9902,7 @@
           "reliability": 0.086
         },
         "run_blocking": {
-          "R": -0.278,
+          "R": -0.277,
           "ovr": 39,
           "reliability": 0.006
         },
@@ -9961,7 +9961,7 @@
           "reliability": 0.403
         },
         "run_blocking": {
-          "R": -1.804,
+          "R": -1.807,
           "ovr": 4,
           "reliability": 0.052
         },
@@ -10020,8 +10020,8 @@
           "reliability": 0.563
         },
         "run_blocking": {
-          "R": -0.946,
-          "ovr": 17,
+          "R": -0.976,
+          "ovr": 16,
           "reliability": 0.113
         },
         "anchor": {
@@ -10079,7 +10079,7 @@
           "reliability": 0.31
         },
         "run_blocking": {
-          "R": -1.818,
+          "R": -1.808,
           "ovr": 3,
           "reliability": 0.034
         },
@@ -10138,8 +10138,8 @@
           "reliability": 0.573
         },
         "run_blocking": {
-          "R": -0.94,
-          "ovr": 17,
+          "R": -0.968,
+          "ovr": 16,
           "reliability": 0.116
         },
         "anchor": {
@@ -10197,8 +10197,8 @@
           "reliability": 0.501
         },
         "run_blocking": {
-          "R": 1.244,
-          "ovr": 88,
+          "R": 1.148,
+          "ovr": 87,
           "reliability": 0.095
         },
         "anchor": {
@@ -10256,8 +10256,8 @@
           "reliability": 0.573
         },
         "run_blocking": {
-          "R": 0.078,
-          "ovr": 53,
+          "R": -0.03,
+          "ovr": 48,
           "reliability": 0.118
         },
         "anchor": {
@@ -10315,8 +10315,8 @@
           "reliability": 0.568
         },
         "run_blocking": {
-          "R": 0.129,
-          "ovr": 55,
+          "R": 0.062,
+          "ovr": 52,
           "reliability": 0.118
         },
         "anchor": {
@@ -10374,8 +10374,8 @@
           "reliability": 0.56
         },
         "run_blocking": {
-          "R": 0.432,
-          "ovr": 66,
+          "R": 0.457,
+          "ovr": 67,
           "reliability": 0.102
         },
         "anchor": {
@@ -10433,8 +10433,8 @@
           "reliability": 0.311
         },
         "run_blocking": {
-          "R": 0.533,
-          "ovr": 70,
+          "R": 0.462,
+          "ovr": 67,
           "reliability": 0.047
         },
         "anchor": {
@@ -10492,7 +10492,7 @@
           "reliability": 0.406
         },
         "run_blocking": {
-          "R": -0.842,
+          "R": -0.825,
           "ovr": 20,
           "reliability": 0.055
         },
@@ -10551,8 +10551,8 @@
           "reliability": 0.397
         },
         "run_blocking": {
-          "R": -0.28,
-          "ovr": 39,
+          "R": -0.297,
+          "ovr": 38,
           "reliability": 0.071
         },
         "anchor": {
@@ -10610,8 +10610,8 @@
           "reliability": 0.573
         },
         "run_blocking": {
-          "R": -0.808,
-          "ovr": 21,
+          "R": -0.895,
+          "ovr": 18,
           "reliability": 0.118
         },
         "anchor": {
@@ -10669,8 +10669,8 @@
           "reliability": 0.163
         },
         "run_blocking": {
-          "R": 0.764,
-          "ovr": 77,
+          "R": 0.676,
+          "ovr": 74,
           "reliability": 0.028
         },
         "anchor": {
@@ -10728,7 +10728,7 @@
           "reliability": 0.463
         },
         "run_blocking": {
-          "R": -1.637,
+          "R": -1.611,
           "ovr": 5,
           "reliability": 0.069
         },
@@ -10787,8 +10787,8 @@
           "reliability": 0.107
         },
         "run_blocking": {
-          "R": 0.646,
-          "ovr": 73,
+          "R": 0.606,
+          "ovr": 72,
           "reliability": 0.019
         },
         "anchor": {
@@ -10846,7 +10846,7 @@
           "reliability": 0.013
         },
         "run_blocking": {
-          "R": 0.152,
+          "R": 0.138,
           "ovr": 55,
           "reliability": 0.002
         },
@@ -10905,8 +10905,8 @@
           "reliability": 0.123
         },
         "run_blocking": {
-          "R": -0.531,
-          "ovr": 29,
+          "R": -0.569,
+          "ovr": 28,
           "reliability": 0.013
         },
         "anchor": {
@@ -10964,7 +10964,7 @@
           "reliability": 0.176
         },
         "run_blocking": {
-          "R": 0.473,
+          "R": 0.489,
           "ovr": 68,
           "reliability": 0.027
         },
@@ -11023,7 +11023,7 @@
           "reliability": 0.525
         },
         "run_blocking": {
-          "R": -0.992,
+          "R": -0.98,
           "ovr": 16,
           "reliability": 0.088
         },
@@ -11082,8 +11082,8 @@
           "reliability": 0.418
         },
         "run_blocking": {
-          "R": 0.294,
-          "ovr": 61,
+          "R": 0.273,
+          "ovr": 60,
           "reliability": 0.07
         },
         "anchor": {
@@ -11141,8 +11141,8 @@
           "reliability": 0.0
         },
         "run_blocking": {
-          "R": 0.125,
-          "ovr": 54,
+          "R": 0.134,
+          "ovr": 55,
           "reliability": 0.002
         },
         "anchor": {
@@ -11200,8 +11200,8 @@
           "reliability": 0.564
         },
         "run_blocking": {
-          "R": -1.15,
-          "ovr": 12,
+          "R": -1.108,
+          "ovr": 13,
           "reliability": 0.104
         },
         "anchor": {
@@ -11259,8 +11259,8 @@
           "reliability": 0.17
         },
         "run_blocking": {
-          "R": -1.208,
-          "ovr": 11,
+          "R": -1.281,
+          "ovr": 10,
           "reliability": 0.017
         },
         "anchor": {
@@ -11318,8 +11318,8 @@
           "reliability": 0.496
         },
         "run_blocking": {
-          "R": 0.352,
-          "ovr": 63,
+          "R": 0.379,
+          "ovr": 64,
           "reliability": 0.089
         },
         "anchor": {
@@ -11377,8 +11377,8 @@
           "reliability": 0.487
         },
         "run_blocking": {
-          "R": 0.086,
-          "ovr": 53,
+          "R": 0.202,
+          "ovr": 57,
           "reliability": 0.097
         },
         "anchor": {
@@ -11436,8 +11436,8 @@
           "reliability": 0.231
         },
         "run_blocking": {
-          "R": -0.556,
-          "ovr": 29,
+          "R": -0.462,
+          "ovr": 32,
           "reliability": 0.043
         },
         "anchor": {
@@ -11495,8 +11495,8 @@
           "reliability": 0.336
         },
         "run_blocking": {
-          "R": -0.804,
-          "ovr": 21,
+          "R": -0.755,
+          "ovr": 22,
           "reliability": 0.043
         },
         "anchor": {
@@ -11554,8 +11554,8 @@
           "reliability": 0.395
         },
         "run_blocking": {
-          "R": -0.106,
-          "ovr": 45,
+          "R": -0.201,
+          "ovr": 42,
           "reliability": 0.07
         },
         "anchor": {
@@ -11613,8 +11613,8 @@
           "reliability": 0.293
         },
         "run_blocking": {
-          "R": -0.484,
-          "ovr": 31,
+          "R": -0.384,
+          "ovr": 35,
           "reliability": 0.042
         },
         "anchor": {
@@ -11672,8 +11672,8 @@
           "reliability": 0.141
         },
         "run_blocking": {
-          "R": -0.032,
-          "ovr": 48,
+          "R": -0.071,
+          "ovr": 47,
           "reliability": 0.02
         },
         "anchor": {
@@ -11731,8 +11731,8 @@
           "reliability": 0.306
         },
         "run_blocking": {
-          "R": 0.961,
-          "ovr": 82,
+          "R": 0.991,
+          "ovr": 83,
           "reliability": 0.036
         },
         "anchor": {
@@ -11790,8 +11790,8 @@
           "reliability": 0.567
         },
         "run_blocking": {
-          "R": 0.935,
-          "ovr": 82,
+          "R": 1.013,
+          "ovr": 84,
           "reliability": 0.117
         },
         "anchor": {
@@ -11849,8 +11849,8 @@
           "reliability": 0.569
         },
         "run_blocking": {
-          "R": -0.754,
-          "ovr": 22,
+          "R": -0.718,
+          "ovr": 23,
           "reliability": 0.118
         },
         "anchor": {
@@ -11908,7 +11908,7 @@
           "reliability": 0.196
         },
         "run_blocking": {
-          "R": -0.667,
+          "R": -0.674,
           "ovr": 25,
           "reliability": 0.02
         },
@@ -11967,8 +11967,8 @@
           "reliability": 0.343
         },
         "run_blocking": {
-          "R": -0.253,
-          "ovr": 40,
+          "R": -0.177,
+          "ovr": 43,
           "reliability": 0.047
         },
         "anchor": {
@@ -12026,8 +12026,8 @@
           "reliability": 0.248
         },
         "run_blocking": {
-          "R": 0.322,
-          "ovr": 62,
+          "R": 0.307,
+          "ovr": 61,
           "reliability": 0.028
         },
         "anchor": {
@@ -12085,7 +12085,7 @@
           "reliability": 0.381
         },
         "run_blocking": {
-          "R": -0.996,
+          "R": -0.999,
           "ovr": 16,
           "reliability": 0.044
         },
@@ -12144,8 +12144,8 @@
           "reliability": 0.59
         },
         "run_blocking": {
-          "R": -2.012,
-          "ovr": 2,
+          "R": -1.949,
+          "ovr": 3,
           "reliability": 0.113
         },
         "anchor": {
@@ -12203,7 +12203,7 @@
           "reliability": 0.205
         },
         "run_blocking": {
-          "R": -0.977,
+          "R": -0.975,
           "ovr": 16,
           "reliability": 0.022
         },
@@ -12262,8 +12262,8 @@
           "reliability": 0.534
         },
         "run_blocking": {
-          "R": -0.013,
-          "ovr": 49,
+          "R": 0.048,
+          "ovr": 51,
           "reliability": 0.1
         },
         "anchor": {
@@ -12321,8 +12321,8 @@
           "reliability": 0.56
         },
         "run_blocking": {
-          "R": 0.105,
-          "ovr": 54,
+          "R": 0.157,
+          "ovr": 56,
           "reliability": 0.099
         },
         "anchor": {
@@ -12439,8 +12439,8 @@
           "reliability": 0.194
         },
         "run_blocking": {
-          "R": -0.81,
-          "ovr": 21,
+          "R": -0.82,
+          "ovr": 20,
           "reliability": 0.019
         },
         "anchor": {
@@ -12498,8 +12498,8 @@
           "reliability": 0.058
         },
         "run_blocking": {
-          "R": -0.03,
-          "ovr": 48,
+          "R": 0.001,
+          "ovr": 50,
           "reliability": 0.008
         },
         "anchor": {
@@ -12557,7 +12557,7 @@
           "reliability": 0.555
         },
         "run_blocking": {
-          "R": -0.849,
+          "R": -0.818,
           "ovr": 20,
           "reliability": 0.087
         },
@@ -12616,8 +12616,8 @@
           "reliability": 0.166
         },
         "run_blocking": {
-          "R": 0.361,
-          "ovr": 63,
+          "R": 0.323,
+          "ovr": 62,
           "reliability": 0.014
         },
         "anchor": {
@@ -12675,8 +12675,8 @@
           "reliability": 0.327
         },
         "run_blocking": {
-          "R": -0.268,
-          "ovr": 39,
+          "R": -0.325,
+          "ovr": 37,
           "reliability": 0.038
         },
         "anchor": {
@@ -12734,8 +12734,8 @@
           "reliability": 0.11
         },
         "run_blocking": {
-          "R": 0.465,
-          "ovr": 67,
+          "R": 0.403,
+          "ovr": 65,
           "reliability": 0.013
         },
         "anchor": {
@@ -12793,8 +12793,8 @@
           "reliability": 0.589
         },
         "run_blocking": {
-          "R": -0.956,
-          "ovr": 17,
+          "R": -1.032,
+          "ovr": 15,
           "reliability": 0.102
         },
         "anchor": {
@@ -12852,7 +12852,7 @@
           "reliability": 0.578
         },
         "run_blocking": {
-          "R": -0.75,
+          "R": -0.761,
           "ovr": 22,
           "reliability": 0.098
         },
@@ -12911,8 +12911,8 @@
           "reliability": 0.235
         },
         "run_blocking": {
-          "R": 0.818,
-          "ovr": 79,
+          "R": 0.805,
+          "ovr": 78,
           "reliability": 0.023
         },
         "anchor": {
@@ -12970,7 +12970,7 @@
           "reliability": 0.482
         },
         "run_blocking": {
-          "R": 0.622,
+          "R": 0.646,
           "ovr": 73,
           "reliability": 0.076
         },
@@ -13029,8 +13029,8 @@
           "reliability": 0.427
         },
         "run_blocking": {
-          "R": -0.625,
-          "ovr": 26,
+          "R": -0.557,
+          "ovr": 29,
           "reliability": 0.049
         },
         "anchor": {
@@ -13088,7 +13088,7 @@
           "reliability": 0.44
         },
         "run_blocking": {
-          "R": 0.058,
+          "R": 0.075,
           "ovr": 52,
           "reliability": 0.062
         },
@@ -13147,8 +13147,8 @@
           "reliability": 0.51
         },
         "run_blocking": {
-          "R": 0.212,
-          "ovr": 58,
+          "R": 0.293,
+          "ovr": 61,
           "reliability": 0.148
         },
         "anchor": {
@@ -13206,7 +13206,7 @@
           "reliability": 0.084
         },
         "run_blocking": {
-          "R": -0.884,
+          "R": -0.861,
           "ovr": 19,
           "reliability": 0.009
         },
@@ -13265,8 +13265,8 @@
           "reliability": 0.328
         },
         "run_blocking": {
-          "R": -0.263,
-          "ovr": 39,
+          "R": -0.36,
+          "ovr": 36,
           "reliability": 0.069
         },
         "anchor": {
@@ -13324,7 +13324,7 @@
           "reliability": 0.093
         },
         "run_blocking": {
-          "R": -1.738,
+          "R": -1.707,
           "ovr": 4,
           "reliability": 0.019
         },
@@ -13383,7 +13383,7 @@
           "reliability": 0.449
         },
         "run_blocking": {
-          "R": 1.373,
+          "R": 1.406,
           "ovr": 91,
           "reliability": 0.112
         },
@@ -13442,7 +13442,7 @@
           "reliability": 0.5
         },
         "run_blocking": {
-          "R": 2.294,
+          "R": 2.28,
           "ovr": 98,
           "reliability": 0.138
         },
@@ -13501,7 +13501,7 @@
           "reliability": 0.473
         },
         "run_blocking": {
-          "R": 1.284,
+          "R": 1.296,
           "ovr": 89,
           "reliability": 0.135
         },
@@ -13560,8 +13560,8 @@
           "reliability": 0.473
         },
         "run_blocking": {
-          "R": -1.065,
-          "ovr": 14,
+          "R": -0.968,
+          "ovr": 16,
           "reliability": 0.127
         },
         "anchor": {
@@ -13619,8 +13619,8 @@
           "reliability": 0.091
         },
         "run_blocking": {
-          "R": -1.875,
-          "ovr": 3,
+          "R": -1.799,
+          "ovr": 4,
           "reliability": 0.016
         },
         "anchor": {
@@ -13678,7 +13678,7 @@
           "reliability": 0.224
         },
         "run_blocking": {
-          "R": 0.475,
+          "R": 0.488,
           "ovr": 68,
           "reliability": 0.05
         },
@@ -13737,8 +13737,8 @@
           "reliability": 0.547
         },
         "run_blocking": {
-          "R": -0.664,
-          "ovr": 25,
+          "R": -0.73,
+          "ovr": 23,
           "reliability": 0.131
         },
         "anchor": {
@@ -13796,8 +13796,8 @@
           "reliability": 0.554
         },
         "run_blocking": {
-          "R": -0.475,
-          "ovr": 31,
+          "R": -0.46,
+          "ovr": 32,
           "reliability": 0.136
         },
         "anchor": {
@@ -13855,8 +13855,8 @@
           "reliability": 0.488
         },
         "run_blocking": {
-          "R": 0.584,
-          "ovr": 71,
+          "R": 0.559,
+          "ovr": 70,
           "reliability": 0.104
         },
         "anchor": {
@@ -13914,8 +13914,8 @@
           "reliability": 0.167
         },
         "run_blocking": {
-          "R": -0.557,
-          "ovr": 29,
+          "R": -0.484,
+          "ovr": 31,
           "reliability": 0.032
         },
         "anchor": {
@@ -13973,8 +13973,8 @@
           "reliability": 0.517
         },
         "run_blocking": {
-          "R": -0.114,
-          "ovr": 45,
+          "R": -0.237,
+          "ovr": 40,
           "reliability": 0.116
         },
         "anchor": {
@@ -14032,8 +14032,8 @@
           "reliability": 0.132
         },
         "run_blocking": {
-          "R": 0.766,
-          "ovr": 77,
+          "R": 0.696,
+          "ovr": 75,
           "reliability": 0.024
         },
         "anchor": {
@@ -14091,8 +14091,8 @@
           "reliability": 0.24
         },
         "run_blocking": {
-          "R": -0.819,
-          "ovr": 20,
+          "R": -0.783,
+          "ovr": 21,
           "reliability": 0.044
         },
         "anchor": {
@@ -14150,8 +14150,8 @@
           "reliability": 0.047
         },
         "run_blocking": {
-          "R": -0.474,
-          "ovr": 31,
+          "R": -0.463,
+          "ovr": 32,
           "reliability": 0.009
         },
         "anchor": {
@@ -14209,7 +14209,7 @@
           "reliability": 0.525
         },
         "run_blocking": {
-          "R": -0.528,
+          "R": -0.503,
           "ovr": 30,
           "reliability": 0.119
         },
@@ -14268,8 +14268,8 @@
           "reliability": 0.344
         },
         "run_blocking": {
-          "R": -0.362,
-          "ovr": 36,
+          "R": -0.319,
+          "ovr": 37,
           "reliability": 0.043
         },
         "anchor": {
@@ -14327,8 +14327,8 @@
           "reliability": 0.436
         },
         "run_blocking": {
-          "R": -1.55,
-          "ovr": 6,
+          "R": -1.704,
+          "ovr": 4,
           "reliability": 0.055
         },
         "anchor": {
@@ -14386,8 +14386,8 @@
           "reliability": 0.59
         },
         "run_blocking": {
-          "R": 0.237,
-          "ovr": 59,
+          "R": 0.101,
+          "ovr": 53,
           "reliability": 0.102
         },
         "anchor": {
@@ -14445,8 +14445,8 @@
           "reliability": 0.454
         },
         "run_blocking": {
-          "R": -1.334,
-          "ovr": 9,
+          "R": -1.577,
+          "ovr": 6,
           "reliability": 0.056
         },
         "anchor": {
@@ -14504,8 +14504,8 @@
           "reliability": 0.029
         },
         "run_blocking": {
-          "R": -0.27,
-          "ovr": 39,
+          "R": -0.289,
+          "ovr": 38,
           "reliability": 0.005
         },
         "anchor": {
@@ -14563,8 +14563,8 @@
           "reliability": 0.59
         },
         "run_blocking": {
-          "R": -0.731,
-          "ovr": 23,
+          "R": -0.898,
+          "ovr": 18,
           "reliability": 0.102
         },
         "anchor": {
@@ -14622,8 +14622,8 @@
           "reliability": 0.232
         },
         "run_blocking": {
-          "R": -0.016,
-          "ovr": 49,
+          "R": -0.159,
+          "ovr": 43,
           "reliability": 0.029
         },
         "anchor": {
@@ -14681,8 +14681,8 @@
           "reliability": 0.349
         },
         "run_blocking": {
-          "R": -0.387,
-          "ovr": 35,
+          "R": -0.262,
+          "ovr": 39,
           "reliability": 0.051
         },
         "anchor": {
@@ -14740,8 +14740,8 @@
           "reliability": 0.31
         },
         "run_blocking": {
-          "R": 1.589,
-          "ovr": 93,
+          "R": 1.616,
+          "ovr": 94,
           "reliability": 0.04
         },
         "anchor": {
@@ -14799,8 +14799,8 @@
           "reliability": 0.369
         },
         "run_blocking": {
-          "R": 0.669,
-          "ovr": 74,
+          "R": 0.649,
+          "ovr": 73,
           "reliability": 0.034
         },
         "anchor": {
@@ -14858,8 +14858,8 @@
           "reliability": 0.488
         },
         "run_blocking": {
-          "R": 0.599,
-          "ovr": 72,
+          "R": 0.627,
+          "ovr": 73,
           "reliability": 0.087
         },
         "anchor": {
@@ -14917,8 +14917,8 @@
           "reliability": 0.064
         },
         "run_blocking": {
-          "R": 0.527,
-          "ovr": 69,
+          "R": 0.483,
+          "ovr": 68,
           "reliability": 0.011
         },
         "anchor": {
@@ -14976,7 +14976,7 @@
           "reliability": 0.125
         },
         "run_blocking": {
-          "R": 0.025,
+          "R": 0.011,
           "ovr": 50,
           "reliability": 0.014
         },
@@ -15035,7 +15035,7 @@
           "reliability": 0.565
         },
         "run_blocking": {
-          "R": 1.521,
+          "R": 1.519,
           "ovr": 93,
           "reliability": 0.117
         },
@@ -15094,8 +15094,8 @@
           "reliability": 0.569
         },
         "run_blocking": {
-          "R": 0.602,
-          "ovr": 72,
+          "R": 0.434,
+          "ovr": 66,
           "reliability": 0.118
         },
         "anchor": {
@@ -15153,8 +15153,8 @@
           "reliability": 0.569
         },
         "run_blocking": {
-          "R": 1.077,
-          "ovr": 85,
+          "R": 0.939,
+          "ovr": 82,
           "reliability": 0.117
         },
         "anchor": {
@@ -15212,8 +15212,8 @@
           "reliability": 0.247
         },
         "run_blocking": {
-          "R": -0.275,
-          "ovr": 39,
+          "R": -0.376,
+          "ovr": 35,
           "reliability": 0.035
         },
         "anchor": {
@@ -15271,8 +15271,8 @@
           "reliability": 0.187
         },
         "run_blocking": {
-          "R": -0.005,
-          "ovr": 49,
+          "R": -0.048,
+          "ovr": 48,
           "reliability": 0.015
         },
         "anchor": {
@@ -15330,8 +15330,8 @@
           "reliability": 0.432
         },
         "run_blocking": {
-          "R": 0.66,
-          "ovr": 74,
+          "R": 0.723,
+          "ovr": 76,
           "reliability": 0.078
         },
         "anchor": {
@@ -15389,7 +15389,7 @@
           "reliability": 0.585
         },
         "run_blocking": {
-          "R": 0.364,
+          "R": 0.371,
           "ovr": 64,
           "reliability": 0.122
         },
@@ -15448,7 +15448,7 @@
           "reliability": 0.585
         },
         "run_blocking": {
-          "R": 2.639,
+          "R": 2.588,
           "ovr": 99,
           "reliability": 0.123
         },
@@ -15507,8 +15507,8 @@
           "reliability": 0.569
         },
         "run_blocking": {
-          "R": 0.797,
-          "ovr": 78,
+          "R": 0.711,
+          "ovr": 75,
           "reliability": 0.117
         },
         "anchor": {
@@ -15566,8 +15566,8 @@
           "reliability": 0.3
         },
         "run_blocking": {
-          "R": 0.082,
-          "ovr": 53,
+          "R": 0.001,
+          "ovr": 50,
           "reliability": 0.045
         },
         "anchor": {
@@ -15625,7 +15625,7 @@
           "reliability": 0.522
         },
         "run_blocking": {
-          "R": 2.443,
+          "R": 2.435,
           "ovr": 98,
           "reliability": 0.104
         },
@@ -15684,8 +15684,8 @@
           "reliability": 0.08
         },
         "run_blocking": {
-          "R": 1.258,
-          "ovr": 89,
+          "R": 1.239,
+          "ovr": 88,
           "reliability": 0.015
         },
         "anchor": {
@@ -15743,7 +15743,7 @@
           "reliability": 0.564
         },
         "run_blocking": {
-          "R": 1.888,
+          "R": 1.841,
           "ovr": 96,
           "reliability": 0.108
         },
@@ -15802,8 +15802,8 @@
           "reliability": 0.13
         },
         "run_blocking": {
-          "R": 0.096,
-          "ovr": 53,
+          "R": -0.002,
+          "ovr": 49,
           "reliability": 0.018
         },
         "anchor": {
@@ -15861,8 +15861,8 @@
           "reliability": 0.44
         },
         "run_blocking": {
-          "R": -1.889,
-          "ovr": 3,
+          "R": -1.988,
+          "ovr": 2,
           "reliability": 0.085
         },
         "anchor": {
@@ -15920,8 +15920,8 @@
           "reliability": 0.522
         },
         "run_blocking": {
-          "R": -1.404,
-          "ovr": 8,
+          "R": -1.25,
+          "ovr": 10,
           "reliability": 0.102
         },
         "anchor": {
@@ -15979,8 +15979,8 @@
           "reliability": 0.569
         },
         "run_blocking": {
-          "R": -0.414,
-          "ovr": 34,
+          "R": -0.301,
+          "ovr": 38,
           "reliability": 0.122
         },
         "anchor": {
@@ -16038,8 +16038,8 @@
           "reliability": 0.062
         },
         "run_blocking": {
-          "R": 0.399,
-          "ovr": 65,
+          "R": 0.388,
+          "ovr": 64,
           "reliability": 0.002
         },
         "anchor": {
@@ -16097,8 +16097,8 @@
           "reliability": 0.226
         },
         "run_blocking": {
-          "R": 0.228,
-          "ovr": 58,
+          "R": 0.29,
+          "ovr": 61,
           "reliability": 0.038
         },
         "anchor": {
@@ -16156,8 +16156,8 @@
           "reliability": 0.374
         },
         "run_blocking": {
-          "R": -0.051,
-          "ovr": 47,
+          "R": 0.028,
+          "ovr": 51,
           "reliability": 0.059
         },
         "anchor": {
@@ -16215,8 +16215,8 @@
           "reliability": 0.187
         },
         "run_blocking": {
-          "R": 0.345,
-          "ovr": 63,
+          "R": 0.391,
+          "ovr": 65,
           "reliability": 0.026
         },
         "anchor": {
@@ -16274,8 +16274,8 @@
           "reliability": 0.429
         },
         "run_blocking": {
-          "R": -1.251,
-          "ovr": 10,
+          "R": -1.097,
+          "ovr": 13,
           "reliability": 0.072
         },
         "anchor": {
@@ -16333,8 +16333,8 @@
           "reliability": 0.569
         },
         "run_blocking": {
-          "R": -1.018,
-          "ovr": 15,
+          "R": -0.934,
+          "ovr": 17,
           "reliability": 0.122
         },
         "anchor": {
@@ -16392,8 +16392,8 @@
           "reliability": 0.519
         },
         "run_blocking": {
-          "R": -0.351,
-          "ovr": 36,
+          "R": -0.246,
+          "ovr": 40,
           "reliability": 0.102
         },
         "anchor": {
@@ -16451,7 +16451,7 @@
           "reliability": 0.488
         },
         "run_blocking": {
-          "R": 1.639,
+          "R": 1.65,
           "ovr": 94,
           "reliability": 0.09
         },
@@ -16510,8 +16510,8 @@
           "reliability": 0.351
         },
         "run_blocking": {
-          "R": 1.372,
-          "ovr": 91,
+          "R": 1.363,
+          "ovr": 90,
           "reliability": 0.057
         },
         "anchor": {
@@ -16569,8 +16569,8 @@
           "reliability": 0.224
         },
         "run_blocking": {
-          "R": -0.394,
-          "ovr": 34,
+          "R": -0.247,
+          "ovr": 40,
           "reliability": 0.027
         },
         "anchor": {
@@ -16628,8 +16628,8 @@
           "reliability": 0.582
         },
         "run_blocking": {
-          "R": 0.157,
-          "ovr": 56,
+          "R": 0.049,
+          "ovr": 51,
           "reliability": 0.126
         },
         "anchor": {
@@ -16687,8 +16687,8 @@
           "reliability": 0.584
         },
         "run_blocking": {
-          "R": 0.759,
-          "ovr": 77,
+          "R": 0.85,
+          "ovr": 79,
           "reliability": 0.127
         },
         "anchor": {
@@ -16746,8 +16746,8 @@
           "reliability": 0.196
         },
         "run_blocking": {
-          "R": -0.454,
-          "ovr": 32,
+          "R": -0.515,
+          "ovr": 30,
           "reliability": 0.022
         },
         "anchor": {
@@ -16805,8 +16805,8 @@
           "reliability": 0.53
         },
         "run_blocking": {
-          "R": 0.885,
-          "ovr": 80,
+          "R": 0.828,
+          "ovr": 79,
           "reliability": 0.108
         },
         "anchor": {

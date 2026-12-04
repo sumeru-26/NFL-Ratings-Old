@@ -4,9 +4,9 @@
   "season": 2024,
   "season_type": "REG",
   "population": "players who started at least one game (on field for the team's first offensive or defensive snap)",
-  "generated_at": "2026-12-04T03:22:29+00:00",
+  "generated_at": "2026-12-04T05:11:05+00:00",
   "scale": "R is a z-score within starters at this position (sim input); ovr = round(99·Φ(R)) for display, 50 = average starter",
-  "reliability": "n / (n + k) with the n and k from the shrinkage step (k measured in 03_k_values.ipynb where available, see k_used; null k = no repeatable skill, reliability 0): share of the rating from the player's own data (0 = position average, near 1 = fully data-driven). Blended ratings average their components' reliabilities with the blend weights; ridge components use plays on field and the ridge penalty as k; physical inputs are 1 if measured, 0 if position average; fallbacks with no skill data are 0.",
+  "reliability": "n / (n + k) with the n and k from the shrinkage step (k measured in 02_k_values.ipynb where available, see k_used; null k = no repeatable skill, reliability 0): share of the rating from the player's own data (0 = position average, near 1 = fully data-driven). Blended ratings average their components' reliabilities with the blend weights; ridge components use plays on field and the ridge penalty as k; physical inputs are 1 if measured, 0 if position average; fallbacks with no skill data are 0.",
   "attribution": "FTN Data via nflverse (CC-BY-SA 4.0); nflverse, Next Gen Stats, Pro Football Reference",
   "ratings_info": {
     "run_fit": "0.5·Z(run stops per run snap) + 0.5·Z(run-defense coefficient)",
@@ -76,7 +76,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -1.341,
+          "R": -1.335,
           "ovr": 9,
           "reliability": 0.197
         },
@@ -148,8 +148,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.763,
-          "ovr": 22,
+          "R": -0.679,
+          "ovr": 25,
           "reliability": 0.362
         },
         "pursuit": {
@@ -220,8 +220,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.537,
-          "ovr": 29,
+          "R": -0.474,
+          "ovr": 31,
           "reliability": 0.332
         },
         "pursuit": {
@@ -292,8 +292,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.873,
-          "ovr": 19,
+          "R": -0.785,
+          "ovr": 21,
           "reliability": 0.071
         },
         "pursuit": {
@@ -364,7 +364,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.415,
+          "R": -0.397,
           "ovr": 34,
           "reliability": 0.371
         },
@@ -436,7 +436,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -1.817,
+          "R": -1.823,
           "ovr": 3,
           "reliability": 0.242
         },
@@ -508,8 +508,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.346,
-          "ovr": 63,
+          "R": 0.307,
+          "ovr": 61,
           "reliability": 0.271
         },
         "pursuit": {
@@ -580,8 +580,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.344,
-          "ovr": 36,
+          "R": -0.295,
+          "ovr": 38,
           "reliability": 0.168
         },
         "pursuit": {
@@ -652,8 +652,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.502,
-          "ovr": 69,
+          "R": 0.476,
+          "ovr": 68,
           "reliability": 0.093
         },
         "pursuit": {
@@ -724,8 +724,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.141,
-          "ovr": 55,
+          "R": 0.114,
+          "ovr": 54,
           "reliability": 0.07
         },
         "pursuit": {
@@ -796,7 +796,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.844,
+          "R": 0.85,
           "ovr": 79,
           "reliability": 0.236
         },
@@ -868,7 +868,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 3.401,
+          "R": 3.338,
           "ovr": 99,
           "reliability": 0.324
         },
@@ -940,7 +940,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.33,
+          "R": 0.321,
           "ovr": 62,
           "reliability": 0.289
         },
@@ -1012,8 +1012,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.982,
-          "ovr": 16,
+          "R": -1.078,
+          "ovr": 14,
           "reliability": 0.166
         },
         "pursuit": {
@@ -1084,8 +1084,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.275,
-          "ovr": 60,
+          "R": 0.225,
+          "ovr": 58,
           "reliability": 0.308
         },
         "pursuit": {
@@ -1156,8 +1156,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.133,
-          "ovr": 44,
+          "R": -0.108,
+          "ovr": 45,
           "reliability": 0.053
         },
         "pursuit": {
@@ -1228,8 +1228,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.518,
-          "ovr": 30,
+          "R": -0.494,
+          "ovr": 31,
           "reliability": 0.078
         },
         "pursuit": {
@@ -1300,8 +1300,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.094,
-          "ovr": 46,
+          "R": -0.137,
+          "ovr": 44,
           "reliability": 0.151
         },
         "pursuit": {
@@ -1372,8 +1372,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.662,
-          "ovr": 74,
+          "R": 0.637,
+          "ovr": 73,
           "reliability": 0.313
         },
         "pursuit": {
@@ -1444,7 +1444,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -1.925,
+          "R": -1.89,
           "ovr": 3,
           "reliability": 0.171
         },
@@ -1516,8 +1516,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -1.066,
-          "ovr": 14,
+          "R": -1.032,
+          "ovr": 15,
           "reliability": 0.136
         },
         "pursuit": {
@@ -1588,8 +1588,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -1.095,
-          "ovr": 14,
+          "R": -1.118,
+          "ovr": 13,
           "reliability": 0.104
         },
         "pursuit": {
@@ -1660,7 +1660,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -2.026,
+          "R": -2.005,
           "ovr": 2,
           "reliability": 0.348
         },
@@ -1732,7 +1732,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.91,
+          "R": -0.898,
           "ovr": 18,
           "reliability": 0.034
         },
@@ -1804,8 +1804,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.383,
-          "ovr": 64,
+          "R": 0.277,
+          "ovr": 60,
           "reliability": 0.17
         },
         "pursuit": {
@@ -1876,7 +1876,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -2.919,
+          "R": -2.826,
           "ovr": 0,
           "reliability": 0.304
         },
@@ -1948,8 +1948,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.211,
-          "ovr": 41,
+          "R": -0.366,
+          "ovr": 35,
           "reliability": 0.21
         },
         "pursuit": {
@@ -2020,8 +2020,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -1.768,
-          "ovr": 4,
+          "R": -1.972,
+          "ovr": 2,
           "reliability": 0.392
         },
         "pursuit": {
@@ -2092,7 +2092,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -2.287,
+          "R": -2.493,
           "ovr": 1,
           "reliability": 0.392
         },
@@ -2236,8 +2236,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.952,
-          "ovr": 17,
+          "R": -0.922,
+          "ovr": 18,
           "reliability": 0.381
         },
         "pursuit": {
@@ -2308,7 +2308,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.098,
+          "R": -0.083,
           "ovr": 46,
           "reliability": 0.028
         },
@@ -2380,8 +2380,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.008,
-          "ovr": 49,
+          "R": 0.024,
+          "ovr": 50,
           "reliability": 0.317
         },
         "pursuit": {
@@ -2452,7 +2452,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.258,
+          "R": -0.26,
           "ovr": 39,
           "reliability": 0.03
         },
@@ -2524,8 +2524,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.171,
-          "ovr": 56,
+          "R": 0.238,
+          "ovr": 59,
           "reliability": 0.294
         },
         "pursuit": {
@@ -2596,8 +2596,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.736,
-          "ovr": 76,
+          "R": 0.779,
+          "ovr": 77,
           "reliability": 0.246
         },
         "pursuit": {
@@ -2668,7 +2668,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.519,
+          "R": 0.515,
           "ovr": 69,
           "reliability": 0.289
         },
@@ -2740,7 +2740,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.573,
+          "R": 0.585,
           "ovr": 71,
           "reliability": 0.297
         },
@@ -2812,8 +2812,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.751,
-          "ovr": 77,
+          "R": 0.787,
+          "ovr": 78,
           "reliability": 0.063
         },
         "pursuit": {
@@ -2884,7 +2884,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.261,
+          "R": 0.266,
           "ovr": 60,
           "reliability": 0.13
         },
@@ -2956,7 +2956,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -1.332,
+          "R": -1.367,
           "ovr": 9,
           "reliability": 0.154
         },
@@ -3028,8 +3028,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -1.044,
-          "ovr": 15,
+          "R": -1.0,
+          "ovr": 16,
           "reliability": 0.308
         },
         "pursuit": {
@@ -3100,7 +3100,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.654,
+          "R": 0.662,
           "ovr": 74,
           "reliability": 0.356
         },
@@ -3172,8 +3172,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -1.144,
-          "ovr": 13,
+          "R": -1.057,
+          "ovr": 14,
           "reliability": 0.286
         },
         "pursuit": {
@@ -3244,8 +3244,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.393,
-          "ovr": 34,
+          "R": -0.354,
+          "ovr": 36,
           "reliability": 0.085
         },
         "pursuit": {
@@ -3316,8 +3316,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.99,
-          "ovr": 83,
+          "R": 1.039,
+          "ovr": 84,
           "reliability": 0.134
         },
         "pursuit": {
@@ -3388,8 +3388,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.577,
-          "ovr": 71,
+          "R": 0.636,
+          "ovr": 73,
           "reliability": 0.342
         },
         "pursuit": {
@@ -3460,8 +3460,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.648,
-          "ovr": 73,
+          "R": 0.579,
+          "ovr": 71,
           "reliability": 0.258
         },
         "pursuit": {
@@ -3532,8 +3532,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.964,
-          "ovr": 17,
+          "R": -0.913,
+          "ovr": 18,
           "reliability": 0.242
         },
         "pursuit": {
@@ -3604,8 +3604,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.723,
-          "ovr": 76,
+          "R": 0.701,
+          "ovr": 75,
           "reliability": 0.129
         },
         "pursuit": {
@@ -3676,8 +3676,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.614,
-          "ovr": 72,
+          "R": 0.585,
+          "ovr": 71,
           "reliability": 0.077
         },
         "pursuit": {
@@ -3748,8 +3748,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 1.915,
-          "ovr": 96,
+          "R": 1.981,
+          "ovr": 97,
           "reliability": 0.327
         },
         "pursuit": {
@@ -3820,8 +3820,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.193,
-          "ovr": 42,
+          "R": -0.119,
+          "ovr": 45,
           "reliability": 0.106
         },
         "pursuit": {
@@ -3892,8 +3892,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.676,
-          "ovr": 74,
+          "R": 0.635,
+          "ovr": 73,
           "reliability": 0.155
         },
         "pursuit": {
@@ -3964,8 +3964,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 1.331,
-          "ovr": 90,
+          "R": 1.412,
+          "ovr": 91,
           "reliability": 0.24
         },
         "pursuit": {
@@ -4036,8 +4036,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.604,
-          "ovr": 72,
+          "R": 0.694,
+          "ovr": 75,
           "reliability": 0.28
         },
         "pursuit": {
@@ -4108,8 +4108,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.915,
-          "ovr": 81,
+          "R": 0.939,
+          "ovr": 82,
           "reliability": 0.31
         },
         "pursuit": {
@@ -4180,8 +4180,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.118,
-          "ovr": 54,
+          "R": 0.184,
+          "ovr": 57,
           "reliability": 0.301
         },
         "pursuit": {
@@ -4252,7 +4252,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 1.911,
+          "R": 1.897,
           "ovr": 96,
           "reliability": 0.27
         },
@@ -4324,8 +4324,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.731,
-          "ovr": 23,
+          "R": -0.714,
+          "ovr": 24,
           "reliability": 0.119
         },
         "pursuit": {
@@ -4396,8 +4396,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.554,
-          "ovr": 70,
+          "R": 0.521,
+          "ovr": 69,
           "reliability": 0.12
         },
         "pursuit": {
@@ -4468,8 +4468,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.586,
-          "ovr": 71,
+          "R": 0.528,
+          "ovr": 69,
           "reliability": 0.341
         },
         "pursuit": {
@@ -4540,7 +4540,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.708,
+          "R": 0.699,
           "ovr": 75,
           "reliability": 0.101
         },
@@ -4612,8 +4612,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.374,
-          "ovr": 35,
+          "R": -0.335,
+          "ovr": 37,
           "reliability": 0.206
         },
         "pursuit": {
@@ -4684,8 +4684,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.329,
-          "ovr": 62,
+          "R": 0.4,
+          "ovr": 65,
           "reliability": 0.382
         },
         "pursuit": {
@@ -4756,8 +4756,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.792,
-          "ovr": 78,
+          "R": 0.85,
+          "ovr": 79,
           "reliability": 0.181
         },
         "pursuit": {
@@ -4828,8 +4828,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.573,
-          "ovr": 71,
+          "R": 0.522,
+          "ovr": 69,
           "reliability": 0.202
         },
         "pursuit": {
@@ -4900,8 +4900,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.19,
-          "ovr": 57,
+          "R": 0.252,
+          "ovr": 59,
           "reliability": 0.405
         },
         "pursuit": {
@@ -4972,7 +4972,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.735,
+          "R": -0.736,
           "ovr": 23,
           "reliability": 0.168
         },
@@ -5044,7 +5044,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.538,
+          "R": -0.559,
           "ovr": 29,
           "reliability": 0.355
         },
@@ -5116,8 +5116,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.742,
-          "ovr": 23,
+          "R": -0.713,
+          "ovr": 24,
           "reliability": 0.337
         },
         "pursuit": {
@@ -5188,8 +5188,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.632,
-          "ovr": 73,
+          "R": 0.613,
+          "ovr": 72,
           "reliability": 0.267
         },
         "pursuit": {
@@ -5260,8 +5260,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.424,
-          "ovr": 33,
+          "R": -0.386,
+          "ovr": 35,
           "reliability": 0.078
         },
         "pursuit": {
@@ -5332,8 +5332,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 1.268,
-          "ovr": 89,
+          "R": 1.318,
+          "ovr": 90,
           "reliability": 0.327
         },
         "pursuit": {
@@ -5404,8 +5404,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.094,
-          "ovr": 53,
+          "R": 0.179,
+          "ovr": 57,
           "reliability": 0.115
         },
         "pursuit": {
@@ -5476,8 +5476,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.844,
-          "ovr": 79,
+          "R": 0.88,
+          "ovr": 80,
           "reliability": 0.25
         },
         "pursuit": {
@@ -5548,7 +5548,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 1.446,
+          "R": 1.49,
           "ovr": 92,
           "reliability": 0.332
         },
@@ -5620,8 +5620,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 1.35,
-          "ovr": 90,
+          "R": 1.218,
+          "ovr": 88,
           "reliability": 0.346
         },
         "pursuit": {
@@ -5692,7 +5692,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.671,
+          "R": -0.655,
           "ovr": 25,
           "reliability": 0.059
         },
@@ -5764,8 +5764,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.628,
-          "ovr": 26,
+          "R": -0.601,
+          "ovr": 27,
           "reliability": 0.04
         },
         "pursuit": {
@@ -5836,8 +5836,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.583,
-          "ovr": 71,
+          "R": 0.604,
+          "ovr": 72,
           "reliability": 0.256
         },
         "pursuit": {
@@ -5908,8 +5908,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -1.076,
-          "ovr": 14,
+          "R": -1.273,
+          "ovr": 10,
           "reliability": 0.238
         },
         "pursuit": {
@@ -5980,8 +5980,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.764,
-          "ovr": 77,
+          "R": 0.739,
+          "ovr": 76,
           "reliability": 0.348
         },
         "pursuit": {
@@ -6052,8 +6052,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.802,
-          "ovr": 21,
+          "R": -0.862,
+          "ovr": 19,
           "reliability": 0.209
         },
         "pursuit": {
@@ -6124,8 +6124,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.427,
-          "ovr": 33,
+          "R": -0.373,
+          "ovr": 35,
           "reliability": 0.138
         },
         "pursuit": {
@@ -6196,8 +6196,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 1.277,
-          "ovr": 89,
+          "R": 1.309,
+          "ovr": 90,
           "reliability": 0.196
         },
         "pursuit": {
@@ -6268,8 +6268,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.604,
-          "ovr": 72,
+          "R": 0.668,
+          "ovr": 74,
           "reliability": 0.239
         },
         "pursuit": {
@@ -6340,7 +6340,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -1.55,
+          "R": -1.53,
           "ovr": 6,
           "reliability": 0.318
         },
@@ -6412,8 +6412,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.576,
-          "ovr": 71,
+          "R": 0.615,
+          "ovr": 72,
           "reliability": 0.075
         },
         "pursuit": {
@@ -6484,8 +6484,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.342,
-          "ovr": 63,
+          "R": 0.473,
+          "ovr": 68,
           "reliability": 0.371
         },
         "pursuit": {
@@ -6556,7 +6556,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.317,
+          "R": -0.311,
           "ovr": 37,
           "reliability": 0.071
         },
@@ -6628,7 +6628,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.205,
+          "R": 0.214,
           "ovr": 58,
           "reliability": 0.237
         },
@@ -6700,7 +6700,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.163,
+          "R": -0.157,
           "ovr": 43,
           "reliability": 0.022
         },
@@ -6772,7 +6772,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.143,
+          "R": -0.144,
           "ovr": 44,
           "reliability": 0.092
         },
@@ -6844,8 +6844,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.092,
-          "ovr": 46,
+          "R": -0.04,
+          "ovr": 48,
           "reliability": 0.359
         },
         "pursuit": {
@@ -6916,7 +6916,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -1.794,
+          "R": -1.718,
           "ovr": 4,
           "reliability": 0.337
         },
@@ -6988,8 +6988,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.971,
-          "ovr": 83,
+          "R": 0.959,
+          "ovr": 82,
           "reliability": 0.307
         },
         "pursuit": {
@@ -7060,7 +7060,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 2.01,
+          "R": 1.995,
           "ovr": 97,
           "reliability": 0.229
         },
@@ -7132,8 +7132,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.02,
-          "ovr": 49,
+          "R": -0.047,
+          "ovr": 48,
           "reliability": 0.096
         },
         "pursuit": {
@@ -7204,8 +7204,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.622,
-          "ovr": 26,
+          "R": -0.583,
+          "ovr": 28,
           "reliability": 0.257
         },
         "pursuit": {
@@ -7276,7 +7276,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.248,
+          "R": -0.254,
           "ovr": 40,
           "reliability": 0.024
         },
@@ -7348,7 +7348,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.093,
+          "R": -0.087,
           "ovr": 46,
           "reliability": 0.032
         },
@@ -7420,7 +7420,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.58,
+          "R": -0.585,
           "ovr": 28,
           "reliability": 0.385
         },
@@ -7492,8 +7492,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -1.749,
-          "ovr": 4,
+          "R": -1.627,
+          "ovr": 5,
           "reliability": 0.272
         },
         "pursuit": {
@@ -7564,8 +7564,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.099,
-          "ovr": 46,
+          "R": -0.109,
+          "ovr": 45,
           "reliability": 0.007
         },
         "pursuit": {
@@ -7636,7 +7636,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -1.401,
+          "R": -1.405,
           "ovr": 8,
           "reliability": 0.172
         },
@@ -7708,7 +7708,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.484,
+          "R": -0.485,
           "ovr": 31,
           "reliability": 0.125
         },
@@ -7780,8 +7780,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -1.036,
-          "ovr": 15,
+          "R": -1.107,
+          "ovr": 13,
           "reliability": 0.374
         },
         "pursuit": {
@@ -7852,7 +7852,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.026,
+          "R": 0.037,
           "ovr": 51,
           "reliability": 0.048
         },
@@ -7924,8 +7924,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.102,
-          "ovr": 54,
+          "R": 0.042,
+          "ovr": 51,
           "reliability": 0.32
         },
         "pursuit": {
@@ -7996,8 +7996,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -1.502,
-          "ovr": 7,
+          "R": -1.552,
+          "ovr": 6,
           "reliability": 0.19
         },
         "pursuit": {
@@ -8068,7 +8068,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -1.282,
+          "R": -1.278,
           "ovr": 10,
           "reliability": 0.319
         },
@@ -8140,7 +8140,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 2.138,
+          "R": 2.063,
           "ovr": 97,
           "reliability": 0.265
         },
@@ -8212,8 +8212,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -1.003,
-          "ovr": 16,
+          "R": -1.066,
+          "ovr": 14,
           "reliability": 0.071
         },
         "pursuit": {
@@ -8284,8 +8284,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.536,
-          "ovr": 70,
+          "R": 0.467,
+          "ovr": 67,
           "reliability": 0.336
         },
         "pursuit": {
@@ -8356,8 +8356,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 1.376,
-          "ovr": 91,
+          "R": 1.354,
+          "ovr": 90,
           "reliability": 0.104
         },
         "pursuit": {
@@ -8428,7 +8428,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.073,
+          "R": -0.056,
           "ovr": 47,
           "reliability": 0.11
         },
@@ -8500,8 +8500,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.432,
-          "ovr": 66,
+          "R": 0.413,
+          "ovr": 65,
           "reliability": 0.118
         },
         "pursuit": {
@@ -8572,8 +8572,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.605,
-          "ovr": 72,
+          "R": 0.573,
+          "ovr": 71,
           "reliability": 0.387
         },
         "pursuit": {
@@ -8644,8 +8644,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.716,
-          "ovr": 76,
+          "R": 0.688,
+          "ovr": 75,
           "reliability": 0.393
         },
         "pursuit": {
@@ -8716,8 +8716,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.07,
-          "ovr": 52,
+          "R": 0.122,
+          "ovr": 54,
           "reliability": 0.093
         },
         "pursuit": {
@@ -8788,7 +8788,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.031,
+          "R": -0.032,
           "ovr": 48,
           "reliability": 0.0
         },
@@ -8860,8 +8860,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.026,
-          "ovr": 48,
+          "R": -0.062,
+          "ovr": 47,
           "reliability": 0.088
         },
         "pursuit": {
@@ -8932,7 +8932,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 1.804,
+          "R": 1.783,
           "ovr": 95,
           "reliability": 0.325
         },
@@ -9004,8 +9004,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.537,
-          "ovr": 70,
+          "R": 0.502,
+          "ovr": 69,
           "reliability": 0.115
         },
         "pursuit": {
@@ -9076,7 +9076,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 1.685,
+          "R": 1.614,
           "ovr": 94,
           "reliability": 0.337
         },
@@ -9148,8 +9148,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.52,
-          "ovr": 30,
+          "R": -0.544,
+          "ovr": 29,
           "reliability": 0.063
         },
         "pursuit": {
@@ -9220,8 +9220,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.636,
-          "ovr": 73,
+          "R": 0.679,
+          "ovr": 74,
           "reliability": 0.287
         },
         "pursuit": {
@@ -9292,8 +9292,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.373,
-          "ovr": 35,
+          "R": -0.425,
+          "ovr": 33,
           "reliability": 0.367
         },
         "pursuit": {
@@ -9364,8 +9364,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.359,
-          "ovr": 36,
+          "R": -0.394,
+          "ovr": 34,
           "reliability": 0.212
         },
         "pursuit": {
@@ -9436,7 +9436,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 2.131,
+          "R": 2.066,
           "ovr": 97,
           "reliability": 0.353
         },
@@ -9508,8 +9508,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.485,
-          "ovr": 68,
+          "R": 0.436,
+          "ovr": 66,
           "reliability": 0.276
         },
         "pursuit": {
@@ -9580,8 +9580,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.168,
-          "ovr": 56,
+          "R": 0.217,
+          "ovr": 58,
           "reliability": 0.317
         },
         "pursuit": {
@@ -9652,8 +9652,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -1.705,
-          "ovr": 4,
+          "R": -1.688,
+          "ovr": 5,
           "reliability": 0.253
         },
         "pursuit": {
@@ -9724,8 +9724,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -1.375,
-          "ovr": 8,
+          "R": -1.318,
+          "ovr": 9,
           "reliability": 0.136
         },
         "pursuit": {
@@ -9796,8 +9796,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.584,
-          "ovr": 71,
+          "R": 0.597,
+          "ovr": 72,
           "reliability": 0.04
         },
         "pursuit": {
@@ -9868,8 +9868,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.44,
-          "ovr": 66,
+          "R": 0.451,
+          "ovr": 67,
           "reliability": 0.379
         },
         "pursuit": {
@@ -9940,7 +9940,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.154,
+          "R": -0.156,
           "ovr": 43,
           "reliability": 0.05
         },
@@ -10012,7 +10012,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.629,
+          "R": 0.633,
           "ovr": 73,
           "reliability": 0.113
         },
@@ -10084,8 +10084,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.008,
-          "ovr": 49,
+          "R": 0.07,
+          "ovr": 52,
           "reliability": 0.278
         },
         "pursuit": {
@@ -10156,7 +10156,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 1.692,
+          "R": 1.704,
           "ovr": 95,
           "reliability": 0.344
         },
@@ -10228,7 +10228,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.357,
+          "R": -0.34,
           "ovr": 36,
           "reliability": 0.208
         },
@@ -10300,7 +10300,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.214,
+          "R": -0.208,
           "ovr": 41,
           "reliability": 0.15
         },
@@ -10372,8 +10372,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.673,
-          "ovr": 25,
+          "R": -0.757,
+          "ovr": 22,
           "reliability": 0.115
         },
         "pursuit": {
@@ -10444,7 +10444,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -1.26,
+          "R": -1.288,
           "ovr": 10,
           "reliability": 0.28
         },
@@ -10516,7 +10516,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -1.128,
+          "R": -1.105,
           "ovr": 13,
           "reliability": 0.34
         },
@@ -10588,8 +10588,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.128,
-          "ovr": 55,
+          "R": 0.04,
+          "ovr": 51,
           "reliability": 0.146
         },
         "pursuit": {
@@ -10660,8 +10660,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.677,
-          "ovr": 25,
+          "R": -0.762,
+          "ovr": 22,
           "reliability": 0.082
         },
         "pursuit": {
@@ -10732,8 +10732,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.263,
-          "ovr": 39,
+          "R": -0.329,
+          "ovr": 37,
           "reliability": 0.201
         },
         "pursuit": {
@@ -10804,7 +10804,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.57,
+          "R": -0.574,
           "ovr": 28,
           "reliability": 0.388
         },
@@ -10876,7 +10876,7 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -2.458,
+          "R": -2.481,
           "ovr": 1,
           "reliability": 0.39
         },
@@ -10948,8 +10948,8 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.757,
-          "ovr": 22,
+          "R": -0.742,
+          "ovr": 23,
           "reliability": 0.018
         },
         "pursuit": {

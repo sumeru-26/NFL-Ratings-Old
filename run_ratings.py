@@ -1,7 +1,14 @@
-"""Run the data setup and ratings notebooks for one season or for every season.
+"""Build the ratings for every available season (2022-2025).
 
 Usage (from the project folder, with the project's virtual environment):
     .venv/Scripts/python run_ratings.py
+
+Steps:
+  1. If data/processed/k_values.json is missing: run 01_data_setup.ipynb for every season
+     (downloads each season into data/raw), then 02_k_values.ipynb once to measure k.
+  2. For each season: run 01_data_setup.ipynb, then 03_ratings.ipynb.
+
+To re-measure k (for example after a new season is added), delete data/processed/k_values.json.
 
 The notebooks are executed in memory: the `year` cell in 01_data_setup.ipynb is set
 for each run, and the .ipynb files on disk are left unchanged.
@@ -16,27 +23,11 @@ from nbclient.exceptions import CellExecutionError
 
 ROOT = Path(__file__).resolve().parent
 SETUP_NB = ROOT / "01_data_setup.ipynb"
-RATINGS_NB = ROOT / "02_ratings.ipynb"
+K_NB = ROOT / "02_k_values.ipynb"
+RATINGS_NB = ROOT / "03_ratings.ipynb"
+K_FILE = ROOT / "data" / "processed" / "k_values.json"
 YEARS = list(range(2022, 2026))
 YEAR_CELL = re.compile(r"^\s*year\s*=\s*\d+\s*$", re.MULTILINE)
-
-
-def ask_yes_no(prompt):
-    while True:
-        answer = input(prompt).strip().lower()
-        if answer in ("y", "yes"):
-            return True
-        if answer in ("n", "no"):
-            return False
-        print("Please enter y or n.")
-
-
-def ask_year():
-    while True:
-        answer = input(f"Which year? ({YEARS[0]}-{YEARS[-1]}): ").strip()
-        if answer.isdigit() and int(answer) in YEARS:
-            return int(answer)
-        print(f"Please enter a year from {YEARS[0]} to {YEARS[-1]}.")
 
 
 def run_notebook(path, year=None):
@@ -51,17 +42,27 @@ def run_notebook(path, year=None):
 
 
 def main():
-    years = YEARS if ask_yes_no(f"Run all years ({YEARS[0]}-{YEARS[-1]})? [y/n]: ") else [ask_year()]
+    step = "starting"
+    try:
+        if not K_FILE.exists():
+            for year in YEARS:
+                step = f"[{year}] data setup"
+                print(f"[{year}] Running data setup notebook...")
+                run_notebook(SETUP_NB, year)
+            step = "k values"
+            print(f"Running k values notebook ({YEARS[0]}-{YEARS[-1]})...")
+            run_notebook(K_NB)
 
-    for year in years:
-        try:
+        for year in YEARS:
+            step = f"[{year}] data setup"
             print(f"[{year}] Running data setup notebook...")
             run_notebook(SETUP_NB, year)
+            step = f"[{year}] rating generation"
             print(f"[{year}] Running rating generation notebook...")
             run_notebook(RATINGS_NB)
-        except CellExecutionError as e:
-            print(f"[{year}] Failed. Error from the notebook:\n{e}")
-            sys.exit(1)
+    except CellExecutionError as e:
+        print(f"{step} failed. Error from the notebook:\n{e}")
+        sys.exit(1)
 
     print(f"Finished. Ratings written to {ROOT / 'ratings'}")
 

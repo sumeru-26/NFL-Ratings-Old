@@ -4,9 +4,9 @@
   "season": 2022,
   "season_type": "REG",
   "population": "players who started at least one game (on field for the team's first offensive or defensive snap)",
-  "generated_at": "2026-12-04T03:22:01+00:00",
+  "generated_at": "2026-12-04T05:10:30+00:00",
   "scale": "R is a z-score within starters at this position (sim input); ovr = round(99·Φ(R)) for display, 50 = average starter",
-  "reliability": "n / (n + k) with the n and k from the shrinkage step (k measured in 03_k_values.ipynb where available, see k_used; null k = no repeatable skill, reliability 0): share of the rating from the player's own data (0 = position average, near 1 = fully data-driven). Blended ratings average their components' reliabilities with the blend weights; ridge components use plays on field and the ridge penalty as k; physical inputs are 1 if measured, 0 if position average; fallbacks with no skill data are 0.",
+  "reliability": "n / (n + k) with the n and k from the shrinkage step (k measured in 02_k_values.ipynb where available, see k_used; null k = no repeatable skill, reliability 0): share of the rating from the player's own data (0 = position average, near 1 = fully data-driven). Blended ratings average their components' reliabilities with the blend weights; ridge components use plays on field and the ridge penalty as k; physical inputs are 1 if measured, 0 if position average; fallbacks with no skill data are 0.",
   "attribution": "FTN Data via nflverse (CC-BY-SA 4.0); nflverse, Next Gen Stats, Pro Football Reference",
   "ratings_info": {
     "vision": "0.6·Z(NGS RYOE per carry) + 0.4·Z(rush success rate over expected)",
@@ -27,7 +27,7 @@
       "source": "measured"
     },
     "success_oe": {
-      "k": 195.0,
+      "k": 198.7,
       "source": "measured"
     },
     "bt_per_touch": {
@@ -99,9 +99,9 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.075,
-          "ovr": 52,
-          "reliability": 0.029
+          "R": 0.04,
+          "ovr": 51,
+          "reliability": 0.028
         },
         "elusiveness": {
           "R": -0.119,
@@ -190,9 +190,9 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.35,
-          "ovr": 36,
-          "reliability": 0.312
+          "R": -0.311,
+          "ovr": 37,
+          "reliability": 0.31
         },
         "elusiveness": {
           "R": -1.243,
@@ -281,9 +281,9 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.101,
+          "R": 0.084,
           "ovr": 53,
-          "reliability": 0.041
+          "reliability": 0.04
         },
         "elusiveness": {
           "R": -1.124,
@@ -372,9 +372,9 @@
       },
       "ratings": {
         "vision": {
-          "R": 2.304,
+          "R": 2.32,
           "ovr": 98,
-          "reliability": 0.255
+          "reliability": 0.253
         },
         "elusiveness": {
           "R": -2.459,
@@ -463,7 +463,7 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.233,
+          "R": -0.238,
           "ovr": 40,
           "reliability": 0.004
         },
@@ -554,7 +554,7 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.043,
+          "R": -0.05,
           "ovr": 48,
           "reliability": 0.002
         },
@@ -645,9 +645,9 @@
       },
       "ratings": {
         "vision": {
-          "R": 1.514,
+          "R": 1.56,
           "ovr": 93,
-          "reliability": 0.342
+          "reliability": 0.34
         },
         "elusiveness": {
           "R": -1.144,
@@ -736,9 +736,9 @@
       },
       "ratings": {
         "vision": {
-          "R": 1.018,
+          "R": 1.019,
           "ovr": 84,
-          "reliability": 0.179
+          "reliability": 0.178
         },
         "elusiveness": {
           "R": -0.366,
@@ -827,9 +827,9 @@
       },
       "ratings": {
         "vision": {
-          "R": 2.635,
+          "R": 2.575,
           "ovr": 99,
-          "reliability": 0.186
+          "reliability": 0.185
         },
         "elusiveness": {
           "R": 0.1,
@@ -918,9 +918,9 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.975,
-          "ovr": 16,
-          "reliability": 0.21
+          "R": -1.05,
+          "ovr": 15,
+          "reliability": 0.208
         },
         "elusiveness": {
           "R": -1.814,
@@ -1009,7 +1009,7 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.046,
+          "R": -0.041,
           "ovr": 48,
           "reliability": 0.014
         },
@@ -1100,9 +1100,9 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.021,
+          "R": 0.019,
           "ovr": 50,
-          "reliability": 0.287
+          "reliability": 0.285
         },
         "elusiveness": {
           "R": -0.75,
@@ -1191,9 +1191,9 @@
       },
       "ratings": {
         "vision": {
-          "R": -1.437,
-          "ovr": 7,
-          "reliability": 0.044
+          "R": -1.386,
+          "ovr": 8,
+          "reliability": 0.043
         },
         "elusiveness": {
           "R": -0.637,
@@ -1373,9 +1373,9 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.277,
-          "ovr": 60,
-          "reliability": 0.184
+          "R": 0.238,
+          "ovr": 59,
+          "reliability": 0.183
         },
         "elusiveness": {
           "R": 0.051,
@@ -1464,9 +1464,9 @@
       },
       "ratings": {
         "vision": {
-          "R": 1.419,
-          "ovr": 91,
-          "reliability": 0.336
+          "R": 1.494,
+          "ovr": 92,
+          "reliability": 0.334
         },
         "elusiveness": {
           "R": -0.831,
@@ -1555,9 +1555,9 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.038,
-          "ovr": 48,
-          "reliability": 0.042
+          "R": -0.024,
+          "ovr": 49,
+          "reliability": 0.041
         },
         "elusiveness": {
           "R": 0.088,
@@ -1646,9 +1646,9 @@
       },
       "ratings": {
         "vision": {
-          "R": -1.716,
+          "R": -1.717,
           "ovr": 4,
-          "reliability": 0.33
+          "reliability": 0.328
         },
         "elusiveness": {
           "R": 1.762,
@@ -1737,9 +1737,9 @@
       },
       "ratings": {
         "vision": {
-          "R": 1.007,
-          "ovr": 83,
-          "reliability": 0.23
+          "R": 1.021,
+          "ovr": 84,
+          "reliability": 0.228
         },
         "elusiveness": {
           "R": -0.462,
@@ -1919,9 +1919,9 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.148,
-          "ovr": 44,
-          "reliability": 0.341
+          "R": -0.189,
+          "ovr": 42,
+          "reliability": 0.339
         },
         "elusiveness": {
           "R": -0.697,
@@ -2010,9 +2010,9 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.156,
-          "ovr": 43,
-          "reliability": 0.174
+          "R": -0.134,
+          "ovr": 44,
+          "reliability": 0.172
         },
         "elusiveness": {
           "R": 0.284,
@@ -2101,8 +2101,8 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.178,
-          "ovr": 43,
+          "R": -0.179,
+          "ovr": 42,
           "reliability": 0.002
         },
         "elusiveness": {
@@ -2192,9 +2192,9 @@
       },
       "ratings": {
         "vision": {
-          "R": 2.67,
+          "R": 2.648,
           "ovr": 99,
-          "reliability": 0.433
+          "reliability": 0.431
         },
         "elusiveness": {
           "R": 1.955,
@@ -2283,9 +2283,9 @@
       },
       "ratings": {
         "vision": {
-          "R": -1.443,
-          "ovr": 7,
-          "reliability": 0.369
+          "R": -1.535,
+          "ovr": 6,
+          "reliability": 0.368
         },
         "elusiveness": {
           "R": -1.945,
@@ -2374,9 +2374,9 @@
       },
       "ratings": {
         "vision": {
-          "R": 2.098,
+          "R": 2.113,
           "ovr": 97,
-          "reliability": 0.308
+          "reliability": 0.307
         },
         "elusiveness": {
           "R": 0.584,
@@ -2465,9 +2465,9 @@
       },
       "ratings": {
         "vision": {
-          "R": -1.809,
+          "R": -1.816,
           "ovr": 3,
-          "reliability": 0.114
+          "reliability": 0.113
         },
         "elusiveness": {
           "R": -0.271,
@@ -2556,9 +2556,9 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.553,
+          "R": -0.542,
           "ovr": 29,
-          "reliability": 0.112
+          "reliability": 0.111
         },
         "elusiveness": {
           "R": -0.265,
@@ -2647,9 +2647,9 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.293,
-          "ovr": 61,
-          "reliability": 0.292
+          "R": 0.26,
+          "ovr": 60,
+          "reliability": 0.29
         },
         "elusiveness": {
           "R": -2.677,
@@ -2738,9 +2738,9 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.561,
-          "ovr": 71,
-          "reliability": 0.17
+          "R": 0.625,
+          "ovr": 73,
+          "reliability": 0.168
         },
         "elusiveness": {
           "R": 0.202,
@@ -2829,9 +2829,9 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.578,
+          "R": -0.563,
           "ovr": 28,
-          "reliability": 0.398
+          "reliability": 0.396
         },
         "elusiveness": {
           "R": -1.108,
@@ -2920,7 +2920,7 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.037,
+          "R": -0.039,
           "ovr": 48,
           "reliability": 0.002
         },
@@ -3011,9 +3011,9 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.268,
-          "ovr": 39,
-          "reliability": 0.309
+          "R": -0.241,
+          "ovr": 40,
+          "reliability": 0.307
         },
         "elusiveness": {
           "R": -1.072,
@@ -3102,9 +3102,9 @@
       },
       "ratings": {
         "vision": {
-          "R": 1.815,
-          "ovr": 96,
-          "reliability": 0.331
+          "R": 1.788,
+          "ovr": 95,
+          "reliability": 0.329
         },
         "elusiveness": {
           "R": -1.067,
@@ -3193,9 +3193,9 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.409,
-          "ovr": 34,
-          "reliability": 0.36
+          "R": -0.425,
+          "ovr": 33,
+          "reliability": 0.359
         },
         "elusiveness": {
           "R": 1.576,
@@ -3284,9 +3284,9 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.757,
-          "ovr": 22,
-          "reliability": 0.082
+          "R": -0.784,
+          "ovr": 21,
+          "reliability": 0.081
         },
         "elusiveness": {
           "R": -1.541,
@@ -3375,9 +3375,9 @@
       },
       "ratings": {
         "vision": {
-          "R": -1.244,
-          "ovr": 11,
-          "reliability": 0.093
+          "R": -1.267,
+          "ovr": 10,
+          "reliability": 0.092
         },
         "elusiveness": {
           "R": -0.647,
@@ -3557,9 +3557,9 @@
       },
       "ratings": {
         "vision": {
-          "R": -1.29,
+          "R": -1.283,
           "ovr": 10,
-          "reliability": 0.145
+          "reliability": 0.144
         },
         "elusiveness": {
           "R": -0.821,
@@ -3648,9 +3648,9 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.119,
-          "ovr": 54,
-          "reliability": 0.33
+          "R": 0.136,
+          "ovr": 55,
+          "reliability": 0.328
         },
         "elusiveness": {
           "R": 0.682,
@@ -3739,9 +3739,9 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.169,
-          "ovr": 43,
-          "reliability": 0.186
+          "R": -0.212,
+          "ovr": 41,
+          "reliability": 0.185
         },
         "elusiveness": {
           "R": -0.667,
@@ -3830,9 +3830,9 @@
       },
       "ratings": {
         "vision": {
-          "R": -1.196,
-          "ovr": 11,
-          "reliability": 0.146
+          "R": -1.162,
+          "ovr": 12,
+          "reliability": 0.144
         },
         "elusiveness": {
           "R": -1.445,
@@ -3921,9 +3921,9 @@
       },
       "ratings": {
         "vision": {
-          "R": 1.411,
-          "ovr": 91,
-          "reliability": 0.342
+          "R": 1.455,
+          "ovr": 92,
+          "reliability": 0.341
         },
         "elusiveness": {
           "R": 0.42,
@@ -4012,9 +4012,9 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.377,
+          "R": -0.386,
           "ovr": 35,
-          "reliability": 0.124
+          "reliability": 0.122
         },
         "elusiveness": {
           "R": 0.528,
@@ -4103,9 +4103,9 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.811,
+          "R": 0.813,
           "ovr": 78,
-          "reliability": 0.287
+          "reliability": 0.285
         },
         "elusiveness": {
           "R": -0.626,
@@ -4194,9 +4194,9 @@
       },
       "ratings": {
         "vision": {
-          "R": -1.997,
+          "R": -2.002,
           "ovr": 2,
-          "reliability": 0.177
+          "reliability": 0.175
         },
         "elusiveness": {
           "R": 0.002,
@@ -4285,9 +4285,9 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.251,
+          "R": -0.248,
           "ovr": 40,
-          "reliability": 0.313
+          "reliability": 0.311
         },
         "elusiveness": {
           "R": 0.944,
@@ -4376,9 +4376,9 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.45,
+          "R": -0.448,
           "ovr": 32,
-          "reliability": 0.018
+          "reliability": 0.017
         },
         "elusiveness": {
           "R": -0.238,
@@ -4467,9 +4467,9 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.379,
-          "ovr": 64,
-          "reliability": 0.334
+          "R": 0.338,
+          "ovr": 63,
+          "reliability": 0.332
         },
         "elusiveness": {
           "R": -0.795,
@@ -4558,9 +4558,9 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.037,
-          "ovr": 48,
-          "reliability": 0.122
+          "R": 0.007,
+          "ovr": 50,
+          "reliability": 0.121
         },
         "elusiveness": {
           "R": -0.78,
@@ -4649,7 +4649,7 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.004,
+          "R": -0.008,
           "ovr": 49,
           "reliability": 0.008
         },
@@ -4831,9 +4831,9 @@
       },
       "ratings": {
         "vision": {
-          "R": 1.039,
-          "ovr": 84,
-          "reliability": 0.46
+          "R": 0.972,
+          "ovr": 83,
+          "reliability": 0.458
         },
         "elusiveness": {
           "R": 0.45,
@@ -4922,8 +4922,8 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.078,
-          "ovr": 53,
+          "R": 0.068,
+          "ovr": 52,
           "reliability": 0.012
         },
         "elusiveness": {
@@ -5013,9 +5013,9 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.086,
-          "ovr": 53,
-          "reliability": 0.287
+          "R": 0.136,
+          "ovr": 55,
+          "reliability": 0.285
         },
         "elusiveness": {
           "R": -0.815,
@@ -5104,9 +5104,9 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.439,
+          "R": 0.427,
           "ovr": 66,
-          "reliability": 0.29
+          "reliability": 0.288
         },
         "elusiveness": {
           "R": 0.766,
@@ -5195,8 +5195,8 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.002,
-          "ovr": 50,
+          "R": -0.013,
+          "ovr": 49,
           "reliability": 0.008
         },
         "elusiveness": {
@@ -5286,9 +5286,9 @@
       },
       "ratings": {
         "vision": {
-          "R": -1.879,
+          "R": -1.821,
           "ovr": 3,
-          "reliability": 0.395
+          "reliability": 0.394
         },
         "elusiveness": {
           "R": -0.347,
@@ -5377,9 +5377,9 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.566,
-          "ovr": 28,
-          "reliability": 0.197
+          "R": -0.517,
+          "ovr": 30,
+          "reliability": 0.196
         },
         "elusiveness": {
           "R": -0.865,
@@ -5468,9 +5468,9 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.258,
-          "ovr": 39,
-          "reliability": 0.034
+          "R": -0.235,
+          "ovr": 40,
+          "reliability": 0.033
         },
         "elusiveness": {
           "R": -0.105,
@@ -5559,9 +5559,9 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.583,
-          "ovr": 71,
-          "reliability": 0.331
+          "R": 0.703,
+          "ovr": 75,
+          "reliability": 0.329
         },
         "elusiveness": {
           "R": 1.025,
@@ -5650,7 +5650,7 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.166,
+          "R": 0.156,
           "ovr": 56,
           "reliability": 0.008
         },
@@ -5741,9 +5741,9 @@
       },
       "ratings": {
         "vision": {
-          "R": -1.039,
+          "R": -1.044,
           "ovr": 15,
-          "reliability": 0.348
+          "reliability": 0.347
         },
         "elusiveness": {
           "R": -0.227,
@@ -5832,9 +5832,9 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.061,
-          "ovr": 52,
-          "reliability": 0.138
+          "R": 0.004,
+          "ovr": 50,
+          "reliability": 0.137
         },
         "elusiveness": {
           "R": 0.594,
@@ -5923,9 +5923,9 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.562,
-          "ovr": 28,
-          "reliability": 0.117
+          "R": -0.626,
+          "ovr": 26,
+          "reliability": 0.115
         },
         "elusiveness": {
           "R": -1.242,
@@ -6014,9 +6014,9 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.516,
-          "ovr": 69,
-          "reliability": 0.087
+          "R": 0.545,
+          "ovr": 70,
+          "reliability": 0.085
         },
         "elusiveness": {
           "R": -1.513,
@@ -6105,9 +6105,9 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.475,
+          "R": -0.497,
           "ovr": 31,
-          "reliability": 0.423
+          "reliability": 0.421
         },
         "elusiveness": {
           "R": -2.339,
@@ -6196,9 +6196,9 @@
       },
       "ratings": {
         "vision": {
-          "R": -1.28,
+          "R": -1.302,
           "ovr": 10,
-          "reliability": 0.18
+          "reliability": 0.179
         },
         "elusiveness": {
           "R": -0.255,
@@ -6287,9 +6287,9 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.346,
-          "ovr": 63,
-          "reliability": 0.163
+          "R": 0.298,
+          "ovr": 61,
+          "reliability": 0.161
         },
         "elusiveness": {
           "R": 0.481,
@@ -6378,9 +6378,9 @@
       },
       "ratings": {
         "vision": {
-          "R": -1.647,
+          "R": -1.621,
           "ovr": 5,
-          "reliability": 0.214
+          "reliability": 0.212
         },
         "elusiveness": {
           "R": -1.125,
@@ -6469,9 +6469,9 @@
       },
       "ratings": {
         "vision": {
-          "R": -1.37,
-          "ovr": 8,
-          "reliability": 0.195
+          "R": -1.358,
+          "ovr": 9,
+          "reliability": 0.193
         },
         "elusiveness": {
           "R": -0.869,
@@ -6560,9 +6560,9 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.145,
+          "R": -0.147,
           "ovr": 44,
-          "reliability": 0.053
+          "reliability": 0.052
         },
         "elusiveness": {
           "R": 0.398,
@@ -6651,9 +6651,9 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.187,
-          "ovr": 42,
-          "reliability": 0.087
+          "R": -0.154,
+          "ovr": 43,
+          "reliability": 0.085
         },
         "elusiveness": {
           "R": -1.208,
@@ -6742,9 +6742,9 @@
       },
       "ratings": {
         "vision": {
-          "R": 1.077,
+          "R": 1.065,
           "ovr": 85,
-          "reliability": 0.394
+          "reliability": 0.393
         },
         "elusiveness": {
           "R": -1.918,
@@ -6833,9 +6833,9 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.283,
-          "ovr": 61,
-          "reliability": 0.018
+          "R": 0.276,
+          "ovr": 60,
+          "reliability": 0.017
         },
         "elusiveness": {
           "R": -1.032,
@@ -6924,9 +6924,9 @@
       },
       "ratings": {
         "vision": {
-          "R": -2.025,
+          "R": -2.016,
           "ovr": 2,
-          "reliability": 0.405
+          "reliability": 0.404
         },
         "elusiveness": {
           "R": -1.026,
@@ -7015,9 +7015,9 @@
       },
       "ratings": {
         "vision": {
-          "R": -1.464,
+          "R": -1.504,
           "ovr": 7,
-          "reliability": 0.357
+          "reliability": 0.355
         },
         "elusiveness": {
           "R": -0.969,
@@ -7106,9 +7106,9 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.22,
-          "ovr": 58,
-          "reliability": 0.127
+          "R": 0.283,
+          "ovr": 61,
+          "reliability": 0.126
         },
         "elusiveness": {
           "R": -0.961,
@@ -7197,9 +7197,9 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.272,
+          "R": -0.28,
           "ovr": 39,
-          "reliability": 0.036
+          "reliability": 0.035
         },
         "elusiveness": {
           "R": -0.358,
@@ -7288,9 +7288,9 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.154,
-          "ovr": 56,
-          "reliability": 0.375
+          "R": 0.136,
+          "ovr": 55,
+          "reliability": 0.373
         },
         "elusiveness": {
           "R": 0.496,
@@ -7379,9 +7379,9 @@
       },
       "ratings": {
         "vision": {
-          "R": 1.411,
+          "R": 1.367,
           "ovr": 91,
-          "reliability": 0.091
+          "reliability": 0.09
         },
         "elusiveness": {
           "R": -0.812,
@@ -7470,8 +7470,8 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.043,
-          "ovr": 51,
+          "R": 0.017,
+          "ovr": 50,
           "reliability": 0.014
         },
         "elusiveness": {
@@ -7561,9 +7561,9 @@
       },
       "ratings": {
         "vision": {
-          "R": -2.313,
+          "R": -2.31,
           "ovr": 1,
-          "reliability": 0.312
+          "reliability": 0.31
         },
         "elusiveness": {
           "R": -0.025,
@@ -7652,9 +7652,9 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.742,
+          "R": -0.734,
           "ovr": 23,
-          "reliability": 0.219
+          "reliability": 0.217
         },
         "elusiveness": {
           "R": -2.296,
@@ -7743,9 +7743,9 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.451,
+          "R": -0.468,
           "ovr": 32,
-          "reliability": 0.465
+          "reliability": 0.464
         },
         "elusiveness": {
           "R": 4.361,
@@ -7834,9 +7834,9 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.139,
-          "ovr": 44,
-          "reliability": 0.041
+          "R": -0.085,
+          "ovr": 46,
+          "reliability": 0.04
         },
         "elusiveness": {
           "R": -0.646,
@@ -7925,7 +7925,7 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.654,
+          "R": -0.678,
           "ovr": 25,
           "reliability": 0.056
         },
@@ -8107,9 +8107,9 @@
       },
       "ratings": {
         "vision": {
-          "R": -1.255,
-          "ovr": 10,
-          "reliability": 0.257
+          "R": -1.179,
+          "ovr": 12,
+          "reliability": 0.255
         },
         "elusiveness": {
           "R": -1.042,
@@ -8198,9 +8198,9 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.045,
-          "ovr": 48,
-          "reliability": 0.339
+          "R": -0.065,
+          "ovr": 47,
+          "reliability": 0.337
         },
         "elusiveness": {
           "R": -1.003,
@@ -8289,9 +8289,9 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.967,
-          "ovr": 17,
-          "reliability": 0.076
+          "R": -0.968,
+          "ovr": 16,
+          "reliability": 0.075
         },
         "elusiveness": {
           "R": -1.015,

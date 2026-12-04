@@ -4,9 +4,9 @@
   "season": 2024,
   "season_type": "REG",
   "population": "players who started at least one game (on field for the team's first offensive or defensive snap)",
-  "generated_at": "2026-12-04T03:22:29+00:00",
+  "generated_at": "2026-12-04T05:11:05+00:00",
   "scale": "R is a z-score within starters at this position (sim input); ovr = round(99·Φ(R)) for display, 50 = average starter",
-  "reliability": "n / (n + k) with the n and k from the shrinkage step (k measured in 03_k_values.ipynb where available, see k_used; null k = no repeatable skill, reliability 0): share of the rating from the player's own data (0 = position average, near 1 = fully data-driven). Blended ratings average their components' reliabilities with the blend weights; ridge components use plays on field and the ridge penalty as k; physical inputs are 1 if measured, 0 if position average; fallbacks with no skill data are 0.",
+  "reliability": "n / (n + k) with the n and k from the shrinkage step (k measured in 02_k_values.ipynb where available, see k_used; null k = no repeatable skill, reliability 0): share of the rating from the player's own data (0 = position average, near 1 = fully data-driven). Blended ratings average their components' reliabilities with the blend weights; ridge components use plays on field and the ridge penalty as k; physical inputs are 1 if measured, 0 if position average; fallbacks with no skill data are 0.",
   "attribution": "FTN Data via nflverse (CC-BY-SA 4.0); nflverse, Next Gen Stats, Pro Football Reference",
   "ratings_info": {
     "pass_rush": "0.5·Z(pressures per pass-rush snap) + 0.3·Z(d_k from pressure ridge) + 0.2·Z(QB hits + sacks per pass-rush snap)",
@@ -72,8 +72,8 @@
           "reliability": 0.125
         },
         "run_defense": {
-          "R": -0.247,
-          "ovr": 40,
+          "R": -0.21,
+          "ovr": 41,
           "reliability": 0.15
         },
         "block_shedding": {
@@ -143,8 +143,8 @@
           "reliability": 0.338
         },
         "run_defense": {
-          "R": -0.339,
-          "ovr": 36,
+          "R": -0.284,
+          "ovr": 38,
           "reliability": 0.275
         },
         "block_shedding": {
@@ -214,8 +214,8 @@
           "reliability": 0.092
         },
         "run_defense": {
-          "R": -0.766,
-          "ovr": 22,
+          "R": -0.741,
+          "ovr": 23,
           "reliability": 0.081
         },
         "block_shedding": {
@@ -285,8 +285,8 @@
           "reliability": 0.143
         },
         "run_defense": {
-          "R": 0.401,
-          "ovr": 65,
+          "R": 0.386,
+          "ovr": 64,
           "reliability": 0.201
         },
         "block_shedding": {
@@ -356,8 +356,8 @@
           "reliability": 0.345
         },
         "run_defense": {
-          "R": -0.301,
-          "ovr": 38,
+          "R": -0.256,
+          "ovr": 39,
           "reliability": 0.301
         },
         "block_shedding": {
@@ -427,8 +427,8 @@
           "reliability": 0.277
         },
         "run_defense": {
-          "R": -0.006,
-          "ovr": 49,
+          "R": 0.137,
+          "ovr": 55,
           "reliability": 0.278
         },
         "block_shedding": {
@@ -498,7 +498,7 @@
           "reliability": 0.34
         },
         "run_defense": {
-          "R": -0.197,
+          "R": -0.192,
           "ovr": 42,
           "reliability": 0.297
         },
@@ -569,8 +569,8 @@
           "reliability": 0.19
         },
         "run_defense": {
-          "R": -0.214,
-          "ovr": 41,
+          "R": -0.264,
+          "ovr": 39,
           "reliability": 0.246
         },
         "block_shedding": {
@@ -640,8 +640,8 @@
           "reliability": 0.429
         },
         "run_defense": {
-          "R": 1.009,
-          "ovr": 84,
+          "R": 0.991,
+          "ovr": 83,
           "reliability": 0.311
         },
         "block_shedding": {
@@ -711,7 +711,7 @@
           "reliability": 0.2
         },
         "run_defense": {
-          "R": 0.749,
+          "R": 0.753,
           "ovr": 77,
           "reliability": 0.185
         },
@@ -782,8 +782,8 @@
           "reliability": 0.306
         },
         "run_defense": {
-          "R": 0.979,
-          "ovr": 83,
+          "R": 0.932,
+          "ovr": 82,
           "reliability": 0.237
         },
         "block_shedding": {
@@ -853,8 +853,8 @@
           "reliability": 0.197
         },
         "run_defense": {
-          "R": -0.108,
-          "ovr": 45,
+          "R": -0.181,
+          "ovr": 42,
           "reliability": 0.137
         },
         "block_shedding": {
@@ -924,7 +924,7 @@
           "reliability": 0.475
         },
         "run_defense": {
-          "R": 1.573,
+          "R": 1.577,
           "ovr": 93,
           "reliability": 0.289
         },
@@ -995,8 +995,8 @@
           "reliability": 0.205
         },
         "run_defense": {
-          "R": -0.991,
-          "ovr": 16,
+          "R": -0.93,
+          "ovr": 17,
           "reliability": 0.211
         },
         "block_shedding": {
@@ -1066,8 +1066,8 @@
           "reliability": 0.342
         },
         "run_defense": {
-          "R": -0.655,
-          "ovr": 25,
+          "R": -0.752,
+          "ovr": 22,
           "reliability": 0.285
         },
         "block_shedding": {
@@ -1137,8 +1137,8 @@
           "reliability": 0.206
         },
         "run_defense": {
-          "R": -0.966,
-          "ovr": 17,
+          "R": -1.039,
+          "ovr": 15,
           "reliability": 0.219
         },
         "block_shedding": {
@@ -1208,8 +1208,8 @@
           "reliability": 0.39
         },
         "run_defense": {
-          "R": 0.028,
-          "ovr": 51,
+          "R": -0.041,
+          "ovr": 48,
           "reliability": 0.269
         },
         "block_shedding": {
@@ -1279,8 +1279,8 @@
           "reliability": 0.126
         },
         "run_defense": {
-          "R": -0.99,
-          "ovr": 16,
+          "R": -1.037,
+          "ovr": 15,
           "reliability": 0.213
         },
         "block_shedding": {
@@ -1350,7 +1350,7 @@
           "reliability": 0.273
         },
         "run_defense": {
-          "R": -3.4,
+          "R": -3.22,
           "ovr": 0,
           "reliability": 0.358
         },
@@ -1421,8 +1421,8 @@
           "reliability": 0.191
         },
         "run_defense": {
-          "R": -1.366,
-          "ovr": 9,
+          "R": -1.414,
+          "ovr": 8,
           "reliability": 0.221
         },
         "block_shedding": {
@@ -1492,8 +1492,8 @@
           "reliability": 0.206
         },
         "run_defense": {
-          "R": -0.116,
-          "ovr": 45,
+          "R": -0.177,
+          "ovr": 43,
           "reliability": 0.247
         },
         "block_shedding": {
@@ -1563,7 +1563,7 @@
           "reliability": 0.251
         },
         "run_defense": {
-          "R": -1.741,
+          "R": -1.786,
           "ovr": 4,
           "reliability": 0.234
         },
@@ -1634,8 +1634,8 @@
           "reliability": 0.372
         },
         "run_defense": {
-          "R": 0.023,
-          "ovr": 50,
+          "R": -0.078,
+          "ovr": 46,
           "reliability": 0.299
         },
         "block_shedding": {
@@ -1705,8 +1705,8 @@
           "reliability": 0.14
         },
         "run_defense": {
-          "R": -0.689,
-          "ovr": 24,
+          "R": -0.775,
+          "ovr": 22,
           "reliability": 0.195
         },
         "block_shedding": {
@@ -1776,7 +1776,7 @@
           "reliability": 0.411
         },
         "run_defense": {
-          "R": 0.301,
+          "R": 0.3,
           "ovr": 61,
           "reliability": 0.312
         },
@@ -1847,8 +1847,8 @@
           "reliability": 0.165
         },
         "run_defense": {
-          "R": -1.058,
-          "ovr": 14,
+          "R": -1.037,
+          "ovr": 15,
           "reliability": 0.194
         },
         "block_shedding": {
@@ -1918,8 +1918,8 @@
           "reliability": 0.377
         },
         "run_defense": {
-          "R": 0.223,
-          "ovr": 58,
+          "R": 0.242,
+          "ovr": 59,
           "reliability": 0.258
         },
         "block_shedding": {
@@ -1989,7 +1989,7 @@
           "reliability": 0.292
         },
         "run_defense": {
-          "R": -0.71,
+          "R": -0.707,
           "ovr": 24,
           "reliability": 0.29
         },
@@ -2131,8 +2131,8 @@
           "reliability": 0.182
         },
         "run_defense": {
-          "R": -0.022,
-          "ovr": 49,
+          "R": 0.014,
+          "ovr": 50,
           "reliability": 0.188
         },
         "block_shedding": {
@@ -2202,7 +2202,7 @@
           "reliability": 0.312
         },
         "run_defense": {
-          "R": -0.54,
+          "R": -0.546,
           "ovr": 29,
           "reliability": 0.291
         },
@@ -2273,7 +2273,7 @@
           "reliability": 0.207
         },
         "run_defense": {
-          "R": -0.703,
+          "R": -0.697,
           "ovr": 24,
           "reliability": 0.194
         },
@@ -2344,7 +2344,7 @@
           "reliability": 0.469
         },
         "run_defense": {
-          "R": -1.926,
+          "R": -1.874,
           "ovr": 3,
           "reliability": 0.317
         },
@@ -2415,8 +2415,8 @@
           "reliability": 0.345
         },
         "run_defense": {
-          "R": 0.201,
-          "ovr": 57,
+          "R": 0.295,
+          "ovr": 61,
           "reliability": 0.317
         },
         "block_shedding": {
@@ -2486,8 +2486,8 @@
           "reliability": 0.106
         },
         "run_defense": {
-          "R": -0.052,
-          "ovr": 47,
+          "R": -0.076,
+          "ovr": 46,
           "reliability": 0.147
         },
         "block_shedding": {
@@ -2557,8 +2557,8 @@
           "reliability": 0.215
         },
         "run_defense": {
-          "R": 0.33,
-          "ovr": 62,
+          "R": 0.357,
+          "ovr": 63,
           "reliability": 0.121
         },
         "block_shedding": {
@@ -2628,7 +2628,7 @@
           "reliability": 0.184
         },
         "run_defense": {
-          "R": -1.933,
+          "R": -1.947,
           "ovr": 3,
           "reliability": 0.198
         },
@@ -2699,8 +2699,8 @@
           "reliability": 0.306
         },
         "run_defense": {
-          "R": 0.838,
-          "ovr": 79,
+          "R": 0.932,
+          "ovr": 82,
           "reliability": 0.297
         },
         "block_shedding": {
@@ -2770,8 +2770,8 @@
           "reliability": 0.33
         },
         "run_defense": {
-          "R": -0.753,
-          "ovr": 22,
+          "R": -0.792,
+          "ovr": 21,
           "reliability": 0.163
         },
         "block_shedding": {
@@ -2841,8 +2841,8 @@
           "reliability": 0.428
         },
         "run_defense": {
-          "R": -1.325,
-          "ovr": 9,
+          "R": -1.286,
+          "ovr": 10,
           "reliability": 0.333
         },
         "block_shedding": {
@@ -2912,8 +2912,8 @@
           "reliability": 0.127
         },
         "run_defense": {
-          "R": 0.039,
-          "ovr": 51,
+          "R": -0.01,
+          "ovr": 49,
           "reliability": 0.133
         },
         "block_shedding": {
@@ -2983,7 +2983,7 @@
           "reliability": 0.193
         },
         "run_defense": {
-          "R": -0.507,
+          "R": -0.52,
           "ovr": 30,
           "reliability": 0.174
         },
@@ -3054,8 +3054,8 @@
           "reliability": 0.271
         },
         "run_defense": {
-          "R": -1.482,
-          "ovr": 7,
+          "R": -1.403,
+          "ovr": 8,
           "reliability": 0.319
         },
         "block_shedding": {
@@ -3125,7 +3125,7 @@
           "reliability": 0.417
         },
         "run_defense": {
-          "R": -1.4,
+          "R": -1.411,
           "ovr": 8,
           "reliability": 0.293
         },
@@ -3196,7 +3196,7 @@
           "reliability": 0.454
         },
         "run_defense": {
-          "R": -1.301,
+          "R": -1.281,
           "ovr": 10,
           "reliability": 0.344
         },
@@ -3267,8 +3267,8 @@
           "reliability": 0.29
         },
         "run_defense": {
-          "R": 1.502,
-          "ovr": 92,
+          "R": 1.624,
+          "ovr": 94,
           "reliability": 0.267
         },
         "block_shedding": {
@@ -3338,8 +3338,8 @@
           "reliability": 0.376
         },
         "run_defense": {
-          "R": 1.32,
-          "ovr": 90,
+          "R": 1.389,
+          "ovr": 91,
           "reliability": 0.235
         },
         "block_shedding": {
@@ -3409,7 +3409,7 @@
           "reliability": 0.308
         },
         "run_defense": {
-          "R": 2.717,
+          "R": 2.672,
           "ovr": 99,
           "reliability": 0.264
         },
@@ -3480,8 +3480,8 @@
           "reliability": 0.507
         },
         "run_defense": {
-          "R": 1.931,
-          "ovr": 96,
+          "R": 2.033,
+          "ovr": 97,
           "reliability": 0.338
         },
         "block_shedding": {
@@ -3551,8 +3551,8 @@
           "reliability": 0.217
         },
         "run_defense": {
-          "R": -0.706,
-          "ovr": 24,
+          "R": -0.735,
+          "ovr": 23,
           "reliability": 0.133
         },
         "block_shedding": {
@@ -3622,8 +3622,8 @@
           "reliability": 0.411
         },
         "run_defense": {
-          "R": -0.545,
-          "ovr": 29,
+          "R": -0.513,
+          "ovr": 30,
           "reliability": 0.249
         },
         "block_shedding": {
@@ -3693,7 +3693,7 @@
           "reliability": 0.022
         },
         "run_defense": {
-          "R": 0.013,
+          "R": 0.005,
           "ovr": 50,
           "reliability": 0.025
         },
@@ -3764,7 +3764,7 @@
           "reliability": 0.329
         },
         "run_defense": {
-          "R": 0.398,
+          "R": 0.395,
           "ovr": 65,
           "reliability": 0.255
         },
@@ -3835,8 +3835,8 @@
           "reliability": 0.066
         },
         "run_defense": {
-          "R": -0.486,
-          "ovr": 31,
+          "R": -0.505,
+          "ovr": 30,
           "reliability": 0.097
         },
         "block_shedding": {
@@ -3906,8 +3906,8 @@
           "reliability": 0.376
         },
         "run_defense": {
-          "R": 0.298,
-          "ovr": 61,
+          "R": 0.344,
+          "ovr": 63,
           "reliability": 0.23
         },
         "block_shedding": {
@@ -3977,8 +3977,8 @@
           "reliability": 0.085
         },
         "run_defense": {
-          "R": -0.35,
-          "ovr": 36,
+          "R": -0.37,
+          "ovr": 35,
           "reliability": 0.051
         },
         "block_shedding": {
@@ -4048,8 +4048,8 @@
           "reliability": 0.401
         },
         "run_defense": {
-          "R": 0.625,
-          "ovr": 73,
+          "R": 0.66,
+          "ovr": 74,
           "reliability": 0.27
         },
         "block_shedding": {
@@ -4119,7 +4119,7 @@
           "reliability": 0.198
         },
         "run_defense": {
-          "R": 0.259,
+          "R": 0.281,
           "ovr": 60,
           "reliability": 0.147
         },
@@ -4190,8 +4190,8 @@
           "reliability": 0.408
         },
         "run_defense": {
-          "R": 0.444,
-          "ovr": 66,
+          "R": 0.486,
+          "ovr": 68,
           "reliability": 0.303
         },
         "block_shedding": {
@@ -4261,8 +4261,8 @@
           "reliability": 0.251
         },
         "run_defense": {
-          "R": 0.987,
-          "ovr": 83,
+          "R": 0.945,
+          "ovr": 82,
           "reliability": 0.265
         },
         "block_shedding": {
@@ -4332,8 +4332,8 @@
           "reliability": 0.196
         },
         "run_defense": {
-          "R": 0.424,
-          "ovr": 66,
+          "R": 0.376,
+          "ovr": 64,
           "reliability": 0.23
         },
         "block_shedding": {
@@ -4403,8 +4403,8 @@
           "reliability": 0.334
         },
         "run_defense": {
-          "R": 0.495,
-          "ovr": 68,
+          "R": 0.454,
+          "ovr": 67,
           "reliability": 0.229
         },
         "block_shedding": {
@@ -4474,8 +4474,8 @@
           "reliability": 0.395
         },
         "run_defense": {
-          "R": -0.824,
-          "ovr": 20,
+          "R": -0.772,
+          "ovr": 22,
           "reliability": 0.281
         },
         "block_shedding": {
@@ -4545,7 +4545,7 @@
           "reliability": 0.353
         },
         "run_defense": {
-          "R": 2.036,
+          "R": 2.081,
           "ovr": 97,
           "reliability": 0.289
         },
@@ -4616,7 +4616,7 @@
           "reliability": 0.353
         },
         "run_defense": {
-          "R": 3.02,
+          "R": 3.024,
           "ovr": 99,
           "reliability": 0.353
         },
@@ -4687,7 +4687,7 @@
           "reliability": 0.209
         },
         "run_defense": {
-          "R": -0.971,
+          "R": -0.989,
           "ovr": 16,
           "reliability": 0.245
         },
@@ -4758,8 +4758,8 @@
           "reliability": 0.38
         },
         "run_defense": {
-          "R": -1.637,
-          "ovr": 5,
+          "R": -1.726,
+          "ovr": 4,
           "reliability": 0.251
         },
         "block_shedding": {
@@ -4829,7 +4829,7 @@
           "reliability": 0.361
         },
         "run_defense": {
-          "R": 1.904,
+          "R": 1.946,
           "ovr": 96,
           "reliability": 0.312
         },
@@ -4900,7 +4900,7 @@
           "reliability": 0.079
         },
         "run_defense": {
-          "R": -0.794,
+          "R": -0.791,
           "ovr": 21,
           "reliability": 0.068
         },
@@ -4971,7 +4971,7 @@
           "reliability": 0.259
         },
         "run_defense": {
-          "R": 1.205,
+          "R": 1.217,
           "ovr": 88,
           "reliability": 0.27
         },
@@ -5042,7 +5042,7 @@
           "reliability": 0.218
         },
         "run_defense": {
-          "R": -0.586,
+          "R": -0.575,
           "ovr": 28,
           "reliability": 0.224
         },
@@ -5113,8 +5113,8 @@
           "reliability": 0.466
         },
         "run_defense": {
-          "R": 0.311,
-          "ovr": 62,
+          "R": 0.336,
+          "ovr": 63,
           "reliability": 0.281
         },
         "block_shedding": {
@@ -5184,7 +5184,7 @@
           "reliability": 0.135
         },
         "run_defense": {
-          "R": -0.5,
+          "R": -0.486,
           "ovr": 31,
           "reliability": 0.199
         },
@@ -5255,8 +5255,8 @@
           "reliability": 0.041
         },
         "run_defense": {
-          "R": -0.141,
-          "ovr": 44,
+          "R": -0.098,
+          "ovr": 46,
           "reliability": 0.074
         },
         "block_shedding": {
@@ -5326,7 +5326,7 @@
           "reliability": 0.199
         },
         "run_defense": {
-          "R": 1.279,
+          "R": 1.291,
           "ovr": 89,
           "reliability": 0.237
         },
@@ -5397,7 +5397,7 @@
           "reliability": 0.428
         },
         "run_defense": {
-          "R": -1.184,
+          "R": -1.188,
           "ovr": 12,
           "reliability": 0.259
         },
@@ -5468,8 +5468,8 @@
           "reliability": 0.253
         },
         "run_defense": {
-          "R": 0.072,
-          "ovr": 52,
+          "R": 0.014,
+          "ovr": 50,
           "reliability": 0.305
         },
         "block_shedding": {
@@ -5539,8 +5539,8 @@
           "reliability": 0.411
         },
         "run_defense": {
-          "R": 0.455,
-          "ovr": 67,
+          "R": 0.339,
+          "ovr": 63,
           "reliability": 0.281
         },
         "block_shedding": {
@@ -5610,8 +5610,8 @@
           "reliability": 0.455
         },
         "run_defense": {
-          "R": 1.46,
-          "ovr": 92,
+          "R": 1.351,
+          "ovr": 90,
           "reliability": 0.332
         },
         "block_shedding": {
@@ -5681,8 +5681,8 @@
           "reliability": 0.156
         },
         "run_defense": {
-          "R": -0.018,
-          "ovr": 49,
+          "R": -0.059,
+          "ovr": 47,
           "reliability": 0.208
         },
         "block_shedding": {
@@ -5752,8 +5752,8 @@
           "reliability": 0.385
         },
         "run_defense": {
-          "R": -0.307,
-          "ovr": 38,
+          "R": -0.338,
+          "ovr": 36,
           "reliability": 0.244
         },
         "block_shedding": {
@@ -5823,7 +5823,7 @@
           "reliability": 0.299
         },
         "run_defense": {
-          "R": -0.521,
+          "R": -0.512,
           "ovr": 30,
           "reliability": 0.291
         },
@@ -5894,8 +5894,8 @@
           "reliability": 0.363
         },
         "run_defense": {
-          "R": 0.164,
-          "ovr": 56,
+          "R": 0.183,
+          "ovr": 57,
           "reliability": 0.291
         },
         "block_shedding": {
@@ -5965,8 +5965,8 @@
           "reliability": 0.468
         },
         "run_defense": {
-          "R": -0.028,
-          "ovr": 48,
+          "R": -0.025,
+          "ovr": 49,
           "reliability": 0.324
         },
         "block_shedding": {
@@ -6036,8 +6036,8 @@
           "reliability": 0.207
         },
         "run_defense": {
-          "R": -0.783,
-          "ovr": 21,
+          "R": -0.758,
+          "ovr": 22,
           "reliability": 0.15
         },
         "block_shedding": {
@@ -6107,8 +6107,8 @@
           "reliability": 0.302
         },
         "run_defense": {
-          "R": -0.452,
-          "ovr": 32,
+          "R": -0.348,
+          "ovr": 36,
           "reliability": 0.342
         },
         "block_shedding": {
@@ -6178,8 +6178,8 @@
           "reliability": 0.281
         },
         "run_defense": {
-          "R": 1.318,
-          "ovr": 90,
+          "R": 1.437,
+          "ovr": 92,
           "reliability": 0.276
         },
         "block_shedding": {
@@ -6249,8 +6249,8 @@
           "reliability": 0.064
         },
         "run_defense": {
-          "R": -0.086,
-          "ovr": 46,
+          "R": -0.157,
+          "ovr": 43,
           "reliability": 0.097
         },
         "block_shedding": {
@@ -6320,7 +6320,7 @@
           "reliability": 0.18
         },
         "run_defense": {
-          "R": 0.037,
+          "R": 0.029,
           "ovr": 51,
           "reliability": 0.201
         },
@@ -6391,8 +6391,8 @@
           "reliability": 0.289
         },
         "run_defense": {
-          "R": -0.579,
-          "ovr": 28,
+          "R": -0.557,
+          "ovr": 29,
           "reliability": 0.281
         },
         "block_shedding": {
@@ -6462,8 +6462,8 @@
           "reliability": 0.402
         },
         "run_defense": {
-          "R": 2.143,
-          "ovr": 97,
+          "R": 2.223,
+          "ovr": 98,
           "reliability": 0.263
         },
         "block_shedding": {
@@ -6533,8 +6533,8 @@
           "reliability": 0.338
         },
         "run_defense": {
-          "R": 0.073,
-          "ovr": 52,
+          "R": 0.084,
+          "ovr": 53,
           "reliability": 0.289
         },
         "block_shedding": {
@@ -6604,8 +6604,8 @@
           "reliability": 0.439
         },
         "run_defense": {
-          "R": 0.179,
-          "ovr": 57,
+          "R": 0.253,
+          "ovr": 59,
           "reliability": 0.31
         },
         "block_shedding": {
@@ -6675,7 +6675,7 @@
           "reliability": 0.372
         },
         "run_defense": {
-          "R": 1.156,
+          "R": 1.171,
           "ovr": 87,
           "reliability": 0.328
         },
@@ -6746,8 +6746,8 @@
           "reliability": 0.148
         },
         "run_defense": {
-          "R": 0.802,
-          "ovr": 78,
+          "R": 0.833,
+          "ovr": 79,
           "reliability": 0.164
         },
         "block_shedding": {
@@ -6817,7 +6817,7 @@
           "reliability": 0.293
         },
         "run_defense": {
-          "R": -0.131,
+          "R": -0.149,
           "ovr": 44,
           "reliability": 0.274
         },
@@ -6888,8 +6888,8 @@
           "reliability": 0.31
         },
         "run_defense": {
-          "R": 1.038,
-          "ovr": 84,
+          "R": 1.102,
+          "ovr": 86,
           "reliability": 0.319
         },
         "block_shedding": {
@@ -6959,8 +6959,8 @@
           "reliability": 0.377
         },
         "run_defense": {
-          "R": -0.567,
-          "ovr": 28,
+          "R": -0.545,
+          "ovr": 29,
           "reliability": 0.35
         },
         "block_shedding": {
@@ -7030,8 +7030,8 @@
           "reliability": 0.325
         },
         "run_defense": {
-          "R": 0.353,
-          "ovr": 63,
+          "R": 0.386,
+          "ovr": 64,
           "reliability": 0.369
         },
         "block_shedding": {
@@ -7101,8 +7101,8 @@
           "reliability": 0.075
         },
         "run_defense": {
-          "R": 0.274,
-          "ovr": 60,
+          "R": 0.293,
+          "ovr": 61,
           "reliability": 0.157
         },
         "block_shedding": {
@@ -7172,7 +7172,7 @@
           "reliability": 0.297
         },
         "run_defense": {
-          "R": 0.151,
+          "R": 0.139,
           "ovr": 55,
           "reliability": 0.254
         },
@@ -7243,7 +7243,7 @@
           "reliability": 0.434
         },
         "run_defense": {
-          "R": -2.204,
+          "R": -2.261,
           "ovr": 1,
           "reliability": 0.281
         },
@@ -7314,8 +7314,8 @@
           "reliability": 0.275
         },
         "run_defense": {
-          "R": -1.005,
-          "ovr": 16,
+          "R": -1.035,
+          "ovr": 15,
           "reliability": 0.28
         },
         "block_shedding": {
@@ -7385,8 +7385,8 @@
           "reliability": 0.336
         },
         "run_defense": {
-          "R": -0.069,
-          "ovr": 47,
+          "R": -0.08,
+          "ovr": 46,
           "reliability": 0.297
         },
         "block_shedding": {
@@ -7456,8 +7456,8 @@
           "reliability": 0.45
         },
         "run_defense": {
-          "R": -0.224,
-          "ovr": 41,
+          "R": -0.288,
+          "ovr": 38,
           "reliability": 0.354
         },
         "block_shedding": {
@@ -7527,8 +7527,8 @@
           "reliability": 0.158
         },
         "run_defense": {
-          "R": -0.316,
-          "ovr": 37,
+          "R": -0.474,
+          "ovr": 31,
           "reliability": 0.211
         },
         "block_shedding": {
@@ -7598,8 +7598,8 @@
           "reliability": 0.35
         },
         "run_defense": {
-          "R": -0.464,
-          "ovr": 32,
+          "R": -0.382,
+          "ovr": 35,
           "reliability": 0.274
         },
         "block_shedding": {
@@ -7669,7 +7669,7 @@
           "reliability": 0.301
         },
         "run_defense": {
-          "R": -0.21,
+          "R": -0.216,
           "ovr": 41,
           "reliability": 0.212
         },
@@ -7740,8 +7740,8 @@
           "reliability": 0.116
         },
         "run_defense": {
-          "R": 1.579,
-          "ovr": 93,
+          "R": 1.596,
+          "ovr": 94,
           "reliability": 0.115
         },
         "block_shedding": {
@@ -7811,8 +7811,8 @@
           "reliability": 0.147
         },
         "run_defense": {
-          "R": 0.345,
-          "ovr": 63,
+          "R": 0.375,
+          "ovr": 64,
           "reliability": 0.206
         },
         "block_shedding": {
@@ -7882,8 +7882,8 @@
           "reliability": 0.333
         },
         "run_defense": {
-          "R": -0.583,
-          "ovr": 28,
+          "R": -0.631,
+          "ovr": 26,
           "reliability": 0.327
         },
         "block_shedding": {
@@ -7953,8 +7953,8 @@
           "reliability": 0.384
         },
         "run_defense": {
-          "R": 0.496,
-          "ovr": 68,
+          "R": 0.537,
+          "ovr": 70,
           "reliability": 0.32
         },
         "block_shedding": {
@@ -8024,8 +8024,8 @@
           "reliability": 0.019
         },
         "run_defense": {
-          "R": -0.279,
-          "ovr": 39,
+          "R": -0.293,
+          "ovr": 38,
           "reliability": 0.061
         },
         "block_shedding": {
@@ -8095,8 +8095,8 @@
           "reliability": 0.415
         },
         "run_defense": {
-          "R": -0.011,
-          "ovr": 49,
+          "R": 0.033,
+          "ovr": 51,
           "reliability": 0.31
         },
         "block_shedding": {
@@ -8166,8 +8166,8 @@
           "reliability": 0.295
         },
         "run_defense": {
-          "R": -1.348,
-          "ovr": 9,
+          "R": -1.405,
+          "ovr": 8,
           "reliability": 0.255
         },
         "block_shedding": {
@@ -8237,8 +8237,8 @@
           "reliability": 0.468
         },
         "run_defense": {
-          "R": 0.752,
-          "ovr": 77,
+          "R": 0.715,
+          "ovr": 76,
           "reliability": 0.322
         },
         "block_shedding": {
@@ -8308,8 +8308,8 @@
           "reliability": 0.242
         },
         "run_defense": {
-          "R": 0.261,
-          "ovr": 60,
+          "R": 0.213,
+          "ovr": 58,
           "reliability": 0.261
         },
         "block_shedding": {
@@ -8379,8 +8379,8 @@
           "reliability": 0.328
         },
         "run_defense": {
-          "R": -0.705,
-          "ovr": 24,
+          "R": -0.786,
+          "ovr": 21,
           "reliability": 0.26
         },
         "block_shedding": {
@@ -8450,8 +8450,8 @@
           "reliability": 0.303
         },
         "run_defense": {
-          "R": 0.038,
-          "ovr": 51,
+          "R": 0.01,
+          "ovr": 50,
           "reliability": 0.189
         },
         "block_shedding": {
@@ -8521,8 +8521,8 @@
           "reliability": 0.121
         },
         "run_defense": {
-          "R": -0.133,
-          "ovr": 44,
+          "R": -0.159,
+          "ovr": 43,
           "reliability": 0.151
         },
         "block_shedding": {
@@ -8592,7 +8592,7 @@
           "reliability": 0.435
         },
         "run_defense": {
-          "R": 2.349,
+          "R": 2.293,
           "ovr": 98,
           "reliability": 0.325
         },
@@ -8663,8 +8663,8 @@
           "reliability": 0.099
         },
         "run_defense": {
-          "R": -1.521,
-          "ovr": 6,
+          "R": -1.48,
+          "ovr": 7,
           "reliability": 0.144
         },
         "block_shedding": {
@@ -8734,8 +8734,8 @@
           "reliability": 0.374
         },
         "run_defense": {
-          "R": 0.44,
-          "ovr": 66,
+          "R": 0.405,
+          "ovr": 65,
           "reliability": 0.309
         },
         "block_shedding": {
@@ -8805,8 +8805,8 @@
           "reliability": 0.325
         },
         "run_defense": {
-          "R": 0.878,
-          "ovr": 80,
+          "R": 0.932,
+          "ovr": 82,
           "reliability": 0.254
         },
         "block_shedding": {
@@ -8876,8 +8876,8 @@
           "reliability": 0.282
         },
         "run_defense": {
-          "R": 0.686,
-          "ovr": 75,
+          "R": 0.66,
+          "ovr": 74,
           "reliability": 0.266
         },
         "block_shedding": {
@@ -8947,7 +8947,7 @@
           "reliability": 0.216
         },
         "run_defense": {
-          "R": -0.536,
+          "R": -0.542,
           "ovr": 29,
           "reliability": 0.271
         },
@@ -9018,8 +9018,8 @@
           "reliability": 0.44
         },
         "run_defense": {
-          "R": 0.697,
-          "ovr": 75,
+          "R": 0.641,
+          "ovr": 73,
           "reliability": 0.3
         },
         "block_shedding": {
@@ -9089,8 +9089,8 @@
           "reliability": 0.153
         },
         "run_defense": {
-          "R": -0.062,
-          "ovr": 47,
+          "R": -0.017,
+          "ovr": 49,
           "reliability": 0.224
         },
         "block_shedding": {
@@ -9160,7 +9160,7 @@
           "reliability": 0.095
         },
         "run_defense": {
-          "R": -0.341,
+          "R": -0.348,
           "ovr": 36,
           "reliability": 0.083
         },
@@ -9231,8 +9231,8 @@
           "reliability": 0.26
         },
         "run_defense": {
-          "R": -0.408,
-          "ovr": 34,
+          "R": -0.363,
+          "ovr": 35,
           "reliability": 0.284
         },
         "block_shedding": {
@@ -9302,8 +9302,8 @@
           "reliability": 0.15
         },
         "run_defense": {
-          "R": 0.233,
-          "ovr": 59,
+          "R": 0.23,
+          "ovr": 58,
           "reliability": 0.136
         },
         "block_shedding": {
@@ -9373,8 +9373,8 @@
           "reliability": 0.418
         },
         "run_defense": {
-          "R": -2.016,
-          "ovr": 2,
+          "R": -1.942,
+          "ovr": 3,
           "reliability": 0.316
         },
         "block_shedding": {
@@ -9444,8 +9444,8 @@
           "reliability": 0.381
         },
         "run_defense": {
-          "R": -0.624,
-          "ovr": 26,
+          "R": -0.583,
+          "ovr": 28,
           "reliability": 0.225
         },
         "block_shedding": {
@@ -9515,8 +9515,8 @@
           "reliability": 0.293
         },
         "run_defense": {
-          "R": 0.384,
-          "ovr": 64,
+          "R": 0.392,
+          "ovr": 65,
           "reliability": 0.203
         },
         "block_shedding": {
@@ -9586,7 +9586,7 @@
           "reliability": 0.349
         },
         "run_defense": {
-          "R": -0.136,
+          "R": -0.147,
           "ovr": 44,
           "reliability": 0.263
         },
@@ -9657,8 +9657,8 @@
           "reliability": 0.437
         },
         "run_defense": {
-          "R": -0.01,
-          "ovr": 49,
+          "R": 0.034,
+          "ovr": 51,
           "reliability": 0.279
         },
         "block_shedding": {
@@ -9728,7 +9728,7 @@
           "reliability": 0.14
         },
         "run_defense": {
-          "R": 0.505,
+          "R": 0.507,
           "ovr": 69,
           "reliability": 0.168
         },
@@ -9799,8 +9799,8 @@
           "reliability": 0.428
         },
         "run_defense": {
-          "R": 1.8,
-          "ovr": 95,
+          "R": 1.64,
+          "ovr": 94,
           "reliability": 0.35
         },
         "block_shedding": {
@@ -9870,7 +9870,7 @@
           "reliability": 0.078
         },
         "run_defense": {
-          "R": -0.943,
+          "R": -0.939,
           "ovr": 17,
           "reliability": 0.127
         },
@@ -9941,8 +9941,8 @@
           "reliability": 0.264
         },
         "run_defense": {
-          "R": 0.854,
-          "ovr": 80,
+          "R": 0.759,
+          "ovr": 77,
           "reliability": 0.301
         },
         "block_shedding": {
@@ -10012,8 +10012,8 @@
           "reliability": 0.371
         },
         "run_defense": {
-          "R": 0.584,
-          "ovr": 71,
+          "R": 0.47,
+          "ovr": 67,
           "reliability": 0.343
         },
         "block_shedding": {
@@ -10083,7 +10083,7 @@
           "reliability": 0.415
         },
         "run_defense": {
-          "R": -1.411,
+          "R": -1.389,
           "ovr": 8,
           "reliability": 0.327
         },
@@ -10154,8 +10154,8 @@
           "reliability": 0.295
         },
         "run_defense": {
-          "R": -1.256,
-          "ovr": 10,
+          "R": -1.235,
+          "ovr": 11,
           "reliability": 0.301
         },
         "block_shedding": {
@@ -10225,8 +10225,8 @@
           "reliability": 0.223
         },
         "run_defense": {
-          "R": -0.792,
-          "ovr": 21,
+          "R": -0.78,
+          "ovr": 22,
           "reliability": 0.194
         },
         "block_shedding": {
