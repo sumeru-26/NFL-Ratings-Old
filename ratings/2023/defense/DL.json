@@ -4,18 +4,44 @@
   "season": 2023,
   "season_type": "REG",
   "population": "players who started at least one game (on field for the team's first offensive or defensive snap)",
-  "generated_at": "2026-12-04T03:02:27+00:00",
+  "generated_at": "2026-12-04T03:22:14+00:00",
   "scale": "R is a z-score within starters at this position (sim input); ovr = round(99·Φ(R)) for display, 50 = average starter",
-  "reliability": "n / (n + k) with the n and k from the shrinkage step: share of the rating from the player's own data (0 = position average, near 1 = fully data-driven). Blended ratings average their components' reliabilities with the blend weights; ridge components use plays on field and the ridge penalty as k; physical inputs are 1 if measured, 0 if position average; fallbacks with no skill data are 0.",
+  "reliability": "n / (n + k) with the n and k from the shrinkage step (k measured in 03_k_values.ipynb where available, see k_used; null k = no repeatable skill, reliability 0): share of the rating from the player's own data (0 = position average, near 1 = fully data-driven). Blended ratings average their components' reliabilities with the blend weights; ridge components use plays on field and the ridge penalty as k; physical inputs are 1 if measured, 0 if position average; fallbacks with no skill data are 0.",
   "attribution": "FTN Data via nflverse (CC-BY-SA 4.0); nflverse, Next Gen Stats, Pro Football Reference",
   "ratings_info": {
-    "pass_rush": "0.5·Z(pressures per pass-rush snap) + 0.3·Z(d_k from pressure ridge) + 0.2·Z(QB hits + sacks per pass-rush snap); k=250",
-    "run_defense": "0.5·Z(run stops per run snap) + 0.5·Z(run-defense coefficient from RYOE ridge); k=200",
-    "block_shedding": "Z(tackles on runs gaining ≤ 2 yd per run snap); k=200",
-    "finishing": "Z(sacks ÷ pressures); k=60 pressures",
-    "tackling": "−Z(missed tackle %); k=40 attempts",
+    "pass_rush": "0.5·Z(pressures per pass-rush snap) + 0.3·Z(d_k from pressure ridge) + 0.2·Z(QB hits + sacks per pass-rush snap)",
+    "run_defense": "0.5·Z(run stops per run snap) + 0.5·Z(run-defense coefficient from RYOE ridge)",
+    "block_shedding": "Z(tackles on runs gaining ≤ 2 yd per run snap)",
+    "finishing": "Z(sacks ÷ pressures)",
+    "tackling": "−Z(missed tackle %)",
     "play_recognition": "needs Big Data Bowl tracking: position average (R = 0)",
     "power_rush": "0.5·pass rush + 0.3·Z(weight) + 0.2·Z(bench reps)"
+  },
+  "k_used": {
+    "pressure_rate": {
+      "k": 665.7,
+      "source": "measured"
+    },
+    "hits_sacks_rate": {
+      "k": 599.6,
+      "source": "measured"
+    },
+    "run_stop_rate": {
+      "k": 222.0,
+      "source": "measured"
+    },
+    "shed_rate": {
+      "k": 292.6,
+      "source": "measured"
+    },
+    "sack_per_pressure_def": {
+      "k": 251.3,
+      "source": "measured"
+    },
+    "missed_tackle_pct": {
+      "k": 49.8,
+      "source": "measured"
+    }
   },
   "physical_info": {
     "top_speed_yps": "v_max from combine 40 via d(t) = v_max(t − τ(1 − e^(−t/τ))), τ = 0.65 s fixed; −1%/season after 28; position average if no 40",
@@ -41,29 +67,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 0.094,
-          "ovr": 53,
-          "reliability": 0.063
+          "R": -0.016,
+          "ovr": 49,
+          "reliability": 0.028
         },
         "run_defense": {
-          "R": 0.753,
-          "ovr": 77,
-          "reliability": 0.05
+          "R": 0.728,
+          "ovr": 76,
+          "reliability": 0.046
         },
         "block_shedding": {
-          "R": 0.994,
-          "ovr": 83,
-          "reliability": 0.083
+          "R": 0.845,
+          "ovr": 79,
+          "reliability": 0.058
         },
         "finishing": {
-          "R": 0.472,
+          "R": 0.453,
           "ovr": 67,
-          "reliability": 0.016
+          "reliability": 0.004
         },
         "tackling": {
-          "R": 0.323,
-          "ovr": 62,
-          "reliability": 0.111
+          "R": 0.247,
+          "ovr": 59,
+          "reliability": 0.091
         },
         "play_recognition": {
           "R": 0.0,
@@ -71,9 +97,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.25,
-          "ovr": 40,
-          "reliability": 0.532
+          "R": -0.345,
+          "ovr": 36,
+          "reliability": 0.514
         }
       },
       "physical": {
@@ -112,29 +138,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.731,
-          "ovr": 23,
-          "reliability": 0.406
+          "R": -0.802,
+          "ovr": 21,
+          "reliability": 0.249
         },
         "run_defense": {
-          "R": -0.874,
+          "R": -0.87,
           "ovr": 19,
-          "reliability": 0.369
+          "reliability": 0.356
         },
         "block_shedding": {
-          "R": -0.391,
+          "R": -0.404,
           "ovr": 34,
-          "reliability": 0.544
+          "reliability": 0.45
         },
         "finishing": {
-          "R": 1.017,
-          "ovr": 84,
-          "reliability": 0.104
+          "R": 0.978,
+          "ovr": 83,
+          "reliability": 0.027
         },
         "tackling": {
-          "R": 1.344,
+          "R": 1.329,
           "ovr": 90,
-          "reliability": 0.467
+          "reliability": 0.413
         },
         "play_recognition": {
           "R": 0.0,
@@ -142,9 +168,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -1.597,
+          "R": -1.662,
           "ovr": 5,
-          "reliability": 0.703
+          "reliability": 0.624
         }
       },
       "physical": {
@@ -183,29 +209,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.882,
-          "ovr": 19,
-          "reliability": 0.361
+          "R": -0.935,
+          "ovr": 17,
+          "reliability": 0.212
         },
         "run_defense": {
-          "R": -0.999,
-          "ovr": 16,
-          "reliability": 0.394
+          "R": -1.139,
+          "ovr": 13,
+          "reliability": 0.381
         },
         "block_shedding": {
-          "R": -0.817,
-          "ovr": 21,
-          "reliability": 0.574
+          "R": -0.844,
+          "ovr": 20,
+          "reliability": 0.48
         },
         "finishing": {
-          "R": -0.083,
-          "ovr": 46,
-          "reliability": 0.077
+          "R": -0.007,
+          "ovr": 49,
+          "reliability": 0.02
         },
         "tackling": {
-          "R": 0.19,
-          "ovr": 57,
-          "reliability": 0.467
+          "R": 0.148,
+          "ovr": 55,
+          "reliability": 0.413
         },
         "play_recognition": {
           "R": 0.0,
@@ -213,9 +239,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -1.721,
+          "R": -1.771,
           "ovr": 4,
-          "reliability": 0.681
+          "reliability": 0.606
         }
       },
       "physical": {
@@ -254,29 +280,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.777,
-          "ovr": 22,
-          "reliability": 0.362
+          "R": -0.834,
+          "ovr": 20,
+          "reliability": 0.213
         },
         "run_defense": {
-          "R": 1.402,
-          "ovr": 91,
-          "reliability": 0.359
+          "R": 1.349,
+          "ovr": 90,
+          "reliability": 0.346
         },
         "block_shedding": {
-          "R": 0.38,
+          "R": 0.377,
           "ovr": 64,
-          "reliability": 0.533
+          "reliability": 0.438
         },
         "finishing": {
-          "R": 0.475,
+          "R": 0.488,
           "ovr": 68,
-          "reliability": 0.091
+          "reliability": 0.023
         },
         "tackling": {
-          "R": 0.719,
-          "ovr": 76,
-          "reliability": 0.459
+          "R": 0.688,
+          "ovr": 75,
+          "reliability": 0.406
         },
         "play_recognition": {
           "R": 0.0,
@@ -284,9 +310,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -1.166,
-          "ovr": 12,
-          "reliability": 0.481
+          "R": -1.218,
+          "ovr": 11,
+          "reliability": 0.406
         }
       },
       "physical": {
@@ -325,28 +351,28 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 0.066,
-          "ovr": 52,
-          "reliability": 0.066
+          "R": 0.007,
+          "ovr": 50,
+          "reliability": 0.03
         },
         "run_defense": {
-          "R": -0.272,
-          "ovr": 39,
-          "reliability": 0.032
+          "R": -0.293,
+          "ovr": 38,
+          "reliability": 0.029
         },
         "block_shedding": {
-          "R": -0.384,
-          "ovr": 35,
-          "reliability": 0.052
+          "R": -0.34,
+          "ovr": 36,
+          "reliability": 0.036
         },
         "finishing": {
-          "R": -0.133,
-          "ovr": 44,
+          "R": -0.051,
+          "ovr": 47,
           "reliability": 0.0
         },
         "tackling": {
-          "R": -0.176,
-          "ovr": 43,
+          "R": -0.227,
+          "ovr": 41,
           "reliability": 0.0
         },
         "play_recognition": {
@@ -355,9 +381,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.429,
-          "ovr": 33,
-          "reliability": 0.533
+          "R": -0.48,
+          "ovr": 31,
+          "reliability": 0.515
         }
       },
       "physical": {
@@ -396,29 +422,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.589,
-          "ovr": 28,
-          "reliability": 0.248
+          "R": -0.64,
+          "ovr": 26,
+          "reliability": 0.131
         },
         "run_defense": {
-          "R": -0.745,
-          "ovr": 23,
-          "reliability": 0.295
+          "R": -0.692,
+          "ovr": 24,
+          "reliability": 0.282
         },
         "block_shedding": {
-          "R": -1.183,
+          "R": -1.166,
           "ovr": 12,
-          "reliability": 0.449
+          "reliability": 0.358
         },
         "finishing": {
-          "R": 1.213,
-          "ovr": 88,
-          "reliability": 0.048
+          "R": 1.099,
+          "ovr": 86,
+          "reliability": 0.012
         },
         "tackling": {
-          "R": 0.793,
-          "ovr": 78,
-          "reliability": 0.216
+          "R": 0.713,
+          "ovr": 75,
+          "reliability": 0.181
         },
         "play_recognition": {
           "R": 0.0,
@@ -426,9 +452,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.121,
-          "ovr": 45,
-          "reliability": 0.624
+          "R": -0.165,
+          "ovr": 43,
+          "reliability": 0.565
         }
       },
       "physical": {
@@ -467,28 +493,28 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.959,
-          "ovr": 17,
-          "reliability": 0.152
+          "R": -0.908,
+          "ovr": 18,
+          "reliability": 0.074
         },
         "run_defense": {
-          "R": 0.209,
+          "R": 0.208,
           "ovr": 58,
-          "reliability": 0.211
+          "reliability": 0.199
         },
         "block_shedding": {
-          "R": 0.027,
-          "ovr": 51,
-          "reliability": 0.331
+          "R": 0.017,
+          "ovr": 50,
+          "reliability": 0.253
         },
         "finishing": {
-          "R": -0.133,
-          "ovr": 44,
+          "R": -0.051,
+          "ovr": 47,
           "reliability": 0.0
         },
         "tackling": {
-          "R": -0.176,
-          "ovr": 43,
+          "R": -0.227,
+          "ovr": 41,
           "reliability": 0.0
         },
         "play_recognition": {
@@ -497,9 +523,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.375,
-          "ovr": 35,
-          "reliability": 0.576
+          "R": -0.332,
+          "ovr": 37,
+          "reliability": 0.537
         }
       },
       "physical": {
@@ -538,29 +564,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.572,
+          "R": -0.575,
           "ovr": 28,
-          "reliability": 0.14
+          "reliability": 0.067
         },
         "run_defense": {
-          "R": -1.265,
-          "ovr": 10,
-          "reliability": 0.151
+          "R": -1.244,
+          "ovr": 11,
+          "reliability": 0.142
         },
         "block_shedding": {
-          "R": -0.371,
-          "ovr": 35,
-          "reliability": 0.242
+          "R": -0.347,
+          "ovr": 36,
+          "reliability": 0.179
         },
         "finishing": {
-          "R": -0.377,
-          "ovr": 35,
-          "reliability": 0.016
+          "R": -0.254,
+          "ovr": 40,
+          "reliability": 0.004
         },
         "tackling": {
-          "R": -0.067,
-          "ovr": 47,
-          "reliability": 0.024
+          "R": -0.125,
+          "ovr": 45,
+          "reliability": 0.02
         },
         "play_recognition": {
           "R": 0.0,
@@ -568,9 +594,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -1.119,
+          "R": -1.124,
           "ovr": 13,
-          "reliability": 0.37
+          "reliability": 0.334
         }
       },
       "physical": {
@@ -609,29 +635,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.819,
-          "ovr": 20,
-          "reliability": 0.314
+          "R": -0.864,
+          "ovr": 19,
+          "reliability": 0.176
         },
         "run_defense": {
-          "R": 1.036,
-          "ovr": 84,
-          "reliability": 0.338
+          "R": 0.989,
+          "ovr": 83,
+          "reliability": 0.325
         },
         "block_shedding": {
-          "R": 1.217,
+          "R": 1.209,
           "ovr": 88,
-          "reliability": 0.506
+          "reliability": 0.412
         },
         "finishing": {
-          "R": -1.277,
-          "ovr": 10,
-          "reliability": 0.077
+          "R": -1.052,
+          "ovr": 15,
+          "reliability": 0.02
         },
         "tackling": {
-          "R": -0.803,
-          "ovr": 21,
-          "reliability": 0.231
+          "R": -0.838,
+          "ovr": 20,
+          "reliability": 0.194
         },
         "play_recognition": {
           "R": 0.0,
@@ -639,9 +665,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.351,
-          "ovr": 36,
-          "reliability": 0.457
+          "R": -0.391,
+          "ovr": 34,
+          "reliability": 0.388
         }
       },
       "physical": {
@@ -680,29 +706,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -1.364,
+          "R": -1.331,
           "ovr": 9,
-          "reliability": 0.288
+          "reliability": 0.158
         },
         "run_defense": {
-          "R": -1.698,
+          "R": -1.712,
           "ovr": 4,
-          "reliability": 0.283
+          "reliability": 0.27
         },
         "block_shedding": {
-          "R": -0.778,
+          "R": -0.765,
           "ovr": 22,
-          "reliability": 0.433
+          "reliability": 0.343
         },
         "finishing": {
-          "R": -0.377,
-          "ovr": 35,
-          "reliability": 0.016
+          "R": -0.254,
+          "ovr": 40,
+          "reliability": 0.004
         },
         "tackling": {
-          "R": 0.137,
-          "ovr": 55,
-          "reliability": 0.07
+          "R": 0.068,
+          "ovr": 52,
+          "reliability": 0.057
         },
         "play_recognition": {
           "R": 0.0,
@@ -710,9 +736,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.623,
-          "ovr": 26,
-          "reliability": 0.644
+          "R": -0.596,
+          "ovr": 27,
+          "reliability": 0.579
         }
       },
       "physical": {
@@ -751,29 +777,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 1.459,
-          "ovr": 92,
-          "reliability": 0.491
+          "R": 1.424,
+          "ovr": 91,
+          "reliability": 0.328
         },
         "run_defense": {
-          "R": 1.25,
-          "ovr": 89,
-          "reliability": 0.392
+          "R": 1.38,
+          "ovr": 91,
+          "reliability": 0.379
         },
         "block_shedding": {
-          "R": 1.978,
+          "R": 2.022,
           "ovr": 97,
-          "reliability": 0.573
+          "reliability": 0.478
         },
         "finishing": {
-          "R": -0.377,
-          "ovr": 35,
-          "reliability": 0.286
+          "R": -0.308,
+          "ovr": 38,
+          "reliability": 0.087
         },
         "tackling": {
-          "R": -1.276,
-          "ovr": 10,
-          "reliability": 0.574
+          "R": -1.38,
+          "ovr": 8,
+          "reliability": 0.52
         },
         "play_recognition": {
           "R": 0.0,
@@ -781,9 +807,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 0.393,
-          "ovr": 65,
-          "reliability": 0.745
+          "R": 0.364,
+          "ovr": 64,
+          "reliability": 0.664
         }
       },
       "physical": {
@@ -822,29 +848,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 1.186,
-          "ovr": 87,
-          "reliability": 0.451
+          "R": 1.086,
+          "ovr": 85,
+          "reliability": 0.289
         },
         "run_defense": {
-          "R": 0.739,
+          "R": 0.73,
           "ovr": 76,
-          "reliability": 0.357
+          "reliability": 0.344
         },
         "block_shedding": {
-          "R": 1.631,
+          "R": 1.638,
           "ovr": 94,
-          "reliability": 0.531
+          "reliability": 0.436
         },
         "finishing": {
-          "R": -1.433,
+          "R": -1.385,
           "ovr": 8,
-          "reliability": 0.259
+          "reliability": 0.077
         },
         "tackling": {
-          "R": 1.662,
+          "R": 1.678,
           "ovr": 94,
-          "reliability": 0.524
+          "reliability": 0.469
         },
         "play_recognition": {
           "R": 0.0,
@@ -852,9 +878,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 0.897,
-          "ovr": 81,
-          "reliability": 0.525
+          "R": 0.814,
+          "ovr": 78,
+          "reliability": 0.445
         }
       },
       "physical": {
@@ -893,29 +919,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 0.978,
-          "ovr": 83,
-          "reliability": 0.329
+          "R": 0.819,
+          "ovr": 79,
+          "reliability": 0.187
         },
         "run_defense": {
-          "R": 0.812,
-          "ovr": 78,
-          "reliability": 0.23
+          "R": 0.908,
+          "ovr": 81,
+          "reliability": 0.218
         },
         "block_shedding": {
-          "R": 0.018,
+          "R": 0.009,
           "ovr": 50,
-          "reliability": 0.359
+          "reliability": 0.277
         },
         "finishing": {
-          "R": -1.149,
-          "ovr": 12,
-          "reliability": 0.143
+          "R": -0.989,
+          "ovr": 16,
+          "reliability": 0.038
         },
         "tackling": {
-          "R": -0.12,
-          "ovr": 45,
-          "reliability": 0.333
+          "R": -0.172,
+          "ovr": 43,
+          "reliability": 0.287
         },
         "play_recognition": {
           "R": 0.0,
@@ -923,9 +949,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 1.044,
-          "ovr": 84,
-          "reliability": 0.664
+          "R": 0.91,
+          "ovr": 81,
+          "reliability": 0.593
         }
       },
       "physical": {
@@ -964,29 +990,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -1.088,
-          "ovr": 14,
-          "reliability": 0.293
+          "R": -1.046,
+          "ovr": 15,
+          "reliability": 0.161
         },
         "run_defense": {
-          "R": 0.55,
-          "ovr": 70,
-          "reliability": 0.211
+          "R": 0.471,
+          "ovr": 67,
+          "reliability": 0.199
         },
         "block_shedding": {
-          "R": 0.316,
-          "ovr": 62,
-          "reliability": 0.331
+          "R": 0.288,
+          "ovr": 61,
+          "reliability": 0.253
         },
         "finishing": {
-          "R": 0.472,
+          "R": 0.453,
           "ovr": 67,
-          "reliability": 0.016
+          "reliability": 0.004
         },
         "tackling": {
-          "R": -0.751,
+          "R": -0.771,
           "ovr": 22,
-          "reliability": 0.091
+          "reliability": 0.074
         },
         "play_recognition": {
           "R": 0.0,
@@ -994,9 +1020,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -1.317,
-          "ovr": 9,
-          "reliability": 0.647
+          "R": -1.285,
+          "ovr": 10,
+          "reliability": 0.581
         }
       },
       "physical": {
@@ -1035,29 +1061,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -1.311,
+          "R": -1.314,
           "ovr": 9,
-          "reliability": 0.307
+          "reliability": 0.171
         },
         "run_defense": {
-          "R": 0.215,
-          "ovr": 58,
-          "reliability": 0.31
+          "R": 0.175,
+          "ovr": 56,
+          "reliability": 0.297
         },
         "block_shedding": {
-          "R": -0.935,
+          "R": -0.929,
           "ovr": 17,
-          "reliability": 0.469
+          "reliability": 0.377
         },
         "finishing": {
-          "R": 0.222,
-          "ovr": 58,
-          "reliability": 0.032
+          "R": 0.249,
+          "ovr": 59,
+          "reliability": 0.008
         },
         "tackling": {
-          "R": -0.531,
-          "ovr": 29,
-          "reliability": 0.13
+          "R": -0.565,
+          "ovr": 28,
+          "reliability": 0.108
         },
         "play_recognition": {
           "R": 0.0,
@@ -1065,9 +1091,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -1.293,
+          "R": -1.299,
           "ovr": 10,
-          "reliability": 0.654
+          "reliability": 0.586
         }
       },
       "physical": {
@@ -1106,29 +1132,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.936,
-          "ovr": 17,
-          "reliability": 0.487
+          "R": -1.044,
+          "ovr": 15,
+          "reliability": 0.324
         },
         "run_defense": {
-          "R": 1.099,
-          "ovr": 86,
-          "reliability": 0.347
+          "R": 0.982,
+          "ovr": 83,
+          "reliability": 0.334
         },
         "block_shedding": {
-          "R": 1.25,
+          "R": 1.248,
           "ovr": 89,
-          "reliability": 0.517
+          "reliability": 0.422
         },
         "finishing": {
-          "R": -0.254,
-          "ovr": 40,
-          "reliability": 0.062
+          "R": -0.155,
+          "ovr": 43,
+          "reliability": 0.016
         },
         "tackling": {
-          "R": 0.472,
-          "ovr": 67,
-          "reliability": 0.31
+          "R": 0.415,
+          "ovr": 65,
+          "reliability": 0.265
         },
         "play_recognition": {
           "R": 0.0,
@@ -1136,9 +1162,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 0.115,
-          "ovr": 54,
-          "reliability": 0.543
+          "R": 0.024,
+          "ovr": 50,
+          "reliability": 0.462
         }
       },
       "physical": {
@@ -1177,29 +1203,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 2.028,
+          "R": 2.109,
           "ovr": 97,
-          "reliability": 0.537
+          "reliability": 0.376
         },
         "run_defense": {
-          "R": 0.562,
-          "ovr": 71,
-          "reliability": 0.359
+          "R": 0.479,
+          "ovr": 68,
+          "reliability": 0.346
         },
         "block_shedding": {
-          "R": 0.986,
+          "R": 0.988,
           "ovr": 83,
-          "reliability": 0.533
+          "reliability": 0.438
         },
         "finishing": {
-          "R": 1.825,
-          "ovr": 96,
-          "reliability": 0.355
+          "R": 2.158,
+          "ovr": 97,
+          "reliability": 0.116
         },
         "tackling": {
-          "R": 1.423,
-          "ovr": 91,
-          "reliability": 0.565
+          "R": 1.446,
+          "ovr": 92,
+          "reliability": 0.511
         },
         "play_recognition": {
           "R": 0.0,
@@ -1207,9 +1233,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 1.878,
+          "R": 1.952,
           "ovr": 96,
-          "reliability": 0.769
+          "reliability": 0.688
         }
       },
       "physical": {
@@ -1248,29 +1274,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 1.301,
-          "ovr": 89,
-          "reliability": 0.233
+          "R": 1.027,
+          "ovr": 84,
+          "reliability": 0.121
         },
         "run_defense": {
-          "R": 1.13,
+          "R": 1.103,
           "ovr": 86,
-          "reliability": 0.138
+          "reliability": 0.129
         },
         "block_shedding": {
-          "R": 1.15,
-          "ovr": 87,
-          "reliability": 0.222
+          "R": 1.028,
+          "ovr": 84,
+          "reliability": 0.163
         },
         "finishing": {
-          "R": -0.198,
-          "ovr": 42,
-          "reliability": 0.13
+          "R": -0.11,
+          "ovr": 45,
+          "reliability": 0.035
         },
         "tackling": {
-          "R": -1.31,
+          "R": -1.341,
           "ovr": 9,
-          "reliability": 0.273
+          "reliability": 0.231
         },
         "play_recognition": {
           "R": 0.0,
@@ -1278,9 +1304,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 1.425,
-          "ovr": 91,
-          "reliability": 0.617
+          "R": 1.193,
+          "ovr": 87,
+          "reliability": 0.561
         }
       },
       "physical": {
@@ -1319,29 +1345,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 0.804,
-          "ovr": 78,
-          "reliability": 0.519
+          "R": 0.76,
+          "ovr": 77,
+          "reliability": 0.357
         },
         "run_defense": {
-          "R": 1.37,
+          "R": 1.371,
           "ovr": 91,
-          "reliability": 0.361
+          "reliability": 0.348
         },
         "block_shedding": {
-          "R": 1.753,
+          "R": 1.765,
           "ovr": 95,
-          "reliability": 0.535
+          "reliability": 0.44
         },
         "finishing": {
-          "R": 2.514,
-          "ovr": 98,
-          "reliability": 0.241
+          "R": 2.618,
+          "ovr": 99,
+          "reliability": 0.07
         },
         "tackling": {
-          "R": -1.044,
-          "ovr": 15,
-          "reliability": 0.556
+          "R": -1.133,
+          "ovr": 13,
+          "reliability": 0.501
         },
         "play_recognition": {
           "R": 0.0,
@@ -1349,9 +1375,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 0.565,
-          "ovr": 71,
-          "reliability": 0.76
+          "R": 0.529,
+          "ovr": 69,
+          "reliability": 0.678
         }
       },
       "physical": {
@@ -1390,29 +1416,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.163,
-          "ovr": 43,
-          "reliability": 0.377
+          "R": -0.211,
+          "ovr": 41,
+          "reliability": 0.224
         },
         "run_defense": {
-          "R": -1.047,
-          "ovr": 15,
-          "reliability": 0.26
+          "R": -1.062,
+          "ovr": 14,
+          "reliability": 0.247
         },
         "block_shedding": {
-          "R": -1.985,
-          "ovr": 2,
-          "reliability": 0.401
+          "R": -1.918,
+          "ovr": 3,
+          "reliability": 0.314
         },
         "finishing": {
-          "R": 0.475,
+          "R": 0.488,
           "ovr": 68,
-          "reliability": 0.091
+          "reliability": 0.023
         },
         "tackling": {
-          "R": -2.339,
+          "R": -2.34,
           "ovr": 1,
-          "reliability": 0.245
+          "reliability": 0.207
         },
         "play_recognition": {
           "R": 0.0,
@@ -1420,9 +1446,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 0.864,
-          "ovr": 80,
-          "reliability": 0.688
+          "R": 0.825,
+          "ovr": 79,
+          "reliability": 0.612
         }
       },
       "physical": {
@@ -1461,29 +1487,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.954,
+          "R": -0.965,
           "ovr": 17,
-          "reliability": 0.366
+          "reliability": 0.216
         },
         "run_defense": {
-          "R": -2.072,
+          "R": -2.092,
           "ovr": 2,
-          "reliability": 0.267
+          "reliability": 0.255
         },
         "block_shedding": {
-          "R": -0.801,
-          "ovr": 21,
-          "reliability": 0.412
+          "R": -0.781,
+          "ovr": 22,
+          "reliability": 0.324
         },
         "finishing": {
-          "R": -0.02,
-          "ovr": 49,
-          "reliability": 0.048
+          "R": 0.046,
+          "ovr": 51,
+          "reliability": 0.012
         },
         "tackling": {
-          "R": -2.738,
+          "R": -2.706,
           "ovr": 0,
-          "reliability": 0.2
+          "reliability": 0.167
         },
         "play_recognition": {
           "R": 0.0,
@@ -1491,9 +1517,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.724,
+          "R": -0.735,
           "ovr": 23,
-          "reliability": 0.483
+          "reliability": 0.408
         }
       },
       "physical": {
@@ -1532,29 +1558,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -1.339,
+          "R": -1.31,
           "ovr": 9,
-          "reliability": 0.347
+          "reliability": 0.201
         },
         "run_defense": {
-          "R": -1.438,
-          "ovr": 7,
-          "reliability": 0.414
+          "R": -1.394,
+          "ovr": 8,
+          "reliability": 0.401
         },
         "block_shedding": {
-          "R": -1.329,
-          "ovr": 9,
-          "reliability": 0.598
+          "R": -1.382,
+          "ovr": 8,
+          "reliability": 0.505
         },
         "finishing": {
-          "R": 0.047,
-          "ovr": 51,
-          "reliability": 0.016
+          "R": 0.1,
+          "ovr": 53,
+          "reliability": 0.004
         },
         "tackling": {
-          "R": -3.257,
+          "R": -3.277,
           "ovr": 0,
-          "reliability": 0.31
+          "reliability": 0.265
         },
         "play_recognition": {
           "R": 0.0,
@@ -1562,9 +1588,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -1.259,
-          "ovr": 10,
-          "reliability": 0.474
+          "R": -1.237,
+          "ovr": 11,
+          "reliability": 0.401
         }
       },
       "physical": {
@@ -1603,29 +1629,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -1.569,
-          "ovr": 6,
-          "reliability": 0.401
+          "R": -1.613,
+          "ovr": 5,
+          "reliability": 0.245
         },
         "run_defense": {
-          "R": 0.592,
-          "ovr": 72,
-          "reliability": 0.363
+          "R": 0.649,
+          "ovr": 73,
+          "reliability": 0.35
         },
         "block_shedding": {
-          "R": 0.113,
+          "R": 0.108,
           "ovr": 54,
-          "reliability": 0.537
+          "reliability": 0.442
         },
         "finishing": {
-          "R": -0.841,
-          "ovr": 20,
-          "reliability": 0.048
+          "R": -0.656,
+          "ovr": 25,
+          "reliability": 0.012
         },
         "tackling": {
-          "R": -1.752,
+          "R": -1.757,
           "ovr": 4,
-          "reliability": 0.216
+          "reliability": 0.181
         },
         "play_recognition": {
           "R": 0.0,
@@ -1633,9 +1659,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.472,
-          "ovr": 32,
-          "reliability": 0.701
+          "R": -0.511,
+          "ovr": 30,
+          "reliability": 0.622
         }
       },
       "physical": {
@@ -1674,29 +1700,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 0.711,
-          "ovr": 75,
-          "reliability": 0.417
+          "R": 0.571,
+          "ovr": 71,
+          "reliability": 0.258
         },
         "run_defense": {
-          "R": -1.123,
-          "ovr": 13,
-          "reliability": 0.253
+          "R": -1.178,
+          "ovr": 12,
+          "reliability": 0.241
         },
         "block_shedding": {
-          "R": -0.599,
-          "ovr": 27,
-          "reliability": 0.392
+          "R": -0.582,
+          "ovr": 28,
+          "reliability": 0.306
         },
         "finishing": {
-          "R": -1.736,
-          "ovr": 4,
-          "reliability": 0.221
+          "R": -1.638,
+          "ovr": 5,
+          "reliability": 0.063
         },
         "tackling": {
-          "R": -0.273,
-          "ovr": 39,
-          "reliability": 0.31
+          "R": -0.323,
+          "ovr": 37,
+          "reliability": 0.265
         },
         "play_recognition": {
           "R": 0.0,
@@ -1704,9 +1730,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 0.489,
-          "ovr": 68,
-          "reliability": 0.708
+          "R": 0.37,
+          "ovr": 64,
+          "reliability": 0.629
         }
       },
       "physical": {
@@ -1745,29 +1771,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 0.022,
-          "ovr": 50,
-          "reliability": 0.532
+          "R": -0.038,
+          "ovr": 48,
+          "reliability": 0.37
         },
         "run_defense": {
-          "R": 0.727,
-          "ovr": 76,
-          "reliability": 0.362
+          "R": 0.769,
+          "ovr": 77,
+          "reliability": 0.349
         },
         "block_shedding": {
-          "R": 0.33,
+          "R": 0.327,
           "ovr": 62,
-          "reliability": 0.536
+          "reliability": 0.441
         },
         "finishing": {
-          "R": -1.114,
-          "ovr": 13,
-          "reliability": 0.259
+          "R": -1.057,
+          "ovr": 14,
+          "reliability": 0.077
         },
         "tackling": {
-          "R": 0.309,
-          "ovr": 61,
-          "reliability": 0.545
+          "R": 0.278,
+          "ovr": 60,
+          "reliability": 0.491
         },
         "play_recognition": {
           "R": 0.0,
@@ -1775,9 +1801,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.069,
-          "ovr": 47,
-          "reliability": 0.766
+          "R": -0.12,
+          "ovr": 45,
+          "reliability": 0.685
         }
       },
       "physical": {
@@ -1816,29 +1842,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 0.711,
-          "ovr": 75,
-          "reliability": 0.531
+          "R": 0.68,
+          "ovr": 74,
+          "reliability": 0.369
         },
         "run_defense": {
-          "R": -0.568,
-          "ovr": 28,
-          "reliability": 0.386
+          "R": -0.606,
+          "ovr": 27,
+          "reliability": 0.373
         },
         "block_shedding": {
-          "R": 1.568,
-          "ovr": 93,
-          "reliability": 0.565
+          "R": 1.597,
+          "ovr": 94,
+          "reliability": 0.471
         },
         "finishing": {
-          "R": -1.599,
-          "ovr": 5,
-          "reliability": 0.268
+          "R": -1.568,
+          "ovr": 6,
+          "reliability": 0.08
         },
         "tackling": {
-          "R": 1.257,
+          "R": 1.263,
           "ovr": 89,
-          "reliability": 0.54
+          "reliability": 0.486
         },
         "play_recognition": {
           "R": 0.0,
@@ -1846,9 +1872,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 1.303,
+          "R": 1.28,
           "ovr": 89,
-          "reliability": 0.766
+          "reliability": 0.685
         }
       },
       "physical": {
@@ -1887,29 +1913,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 0.505,
-          "ovr": 69,
-          "reliability": 0.358
+          "R": 0.335,
+          "ovr": 62,
+          "reliability": 0.21
         },
         "run_defense": {
-          "R": -0.418,
-          "ovr": 33,
-          "reliability": 0.28
+          "R": -0.336,
+          "ovr": 36,
+          "reliability": 0.267
         },
         "block_shedding": {
-          "R": -0.233,
+          "R": -0.234,
           "ovr": 40,
-          "reliability": 0.429
+          "reliability": 0.339
         },
         "finishing": {
-          "R": -1.718,
-          "ovr": 4,
-          "reliability": 0.178
+          "R": -1.561,
+          "ovr": 6,
+          "reliability": 0.049
         },
         "tackling": {
-          "R": 1.371,
-          "ovr": 91,
-          "reliability": 0.344
+          "R": 1.315,
+          "ovr": 90,
+          "reliability": 0.297
         },
         "play_recognition": {
           "R": 0.0,
@@ -1917,9 +1943,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.2,
-          "ovr": 42,
-          "reliability": 0.479
+          "R": -0.346,
+          "ovr": 36,
+          "reliability": 0.405
         }
       },
       "physical": {
@@ -1958,29 +1984,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.277,
-          "ovr": 39,
-          "reliability": 0.429
+          "R": -0.364,
+          "ovr": 35,
+          "reliability": 0.269
         },
         "run_defense": {
-          "R": 0.162,
-          "ovr": 56,
-          "reliability": 0.345
+          "R": 0.147,
+          "ovr": 55,
+          "reliability": 0.332
         },
         "block_shedding": {
-          "R": 1.919,
+          "R": 1.917,
           "ovr": 96,
-          "reliability": 0.515
+          "reliability": 0.42
         },
         "finishing": {
-          "R": -1.518,
-          "ovr": 6,
-          "reliability": 0.143
+          "R": -1.331,
+          "ovr": 9,
+          "reliability": 0.038
         },
         "tackling": {
-          "R": 0.886,
-          "ovr": 80,
-          "reliability": 0.385
+          "R": 0.841,
+          "ovr": 79,
+          "reliability": 0.334
         },
         "play_recognition": {
           "R": 0.0,
@@ -1988,9 +2014,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 1.054,
-          "ovr": 85,
-          "reliability": 0.715
+          "R": 0.982,
+          "ovr": 83,
+          "reliability": 0.635
         }
       },
       "physical": {
@@ -2029,29 +2055,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.496,
+          "R": -0.488,
           "ovr": 31,
-          "reliability": 0.266
+          "reliability": 0.143
         },
         "run_defense": {
-          "R": -0.072,
+          "R": -0.069,
           "ovr": 47,
-          "reliability": 0.27
+          "reliability": 0.257
         },
         "block_shedding": {
-          "R": -0.078,
+          "R": -0.084,
           "ovr": 46,
-          "reliability": 0.415
+          "reliability": 0.327
         },
         "finishing": {
-          "R": -0.613,
-          "ovr": 27,
-          "reliability": 0.032
+          "R": -0.456,
+          "ovr": 32,
+          "reliability": 0.008
         },
         "tackling": {
-          "R": -0.869,
+          "R": -0.88,
           "ovr": 19,
-          "reliability": 0.07
+          "reliability": 0.057
         },
         "play_recognition": {
           "R": 0.0,
@@ -2059,9 +2085,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 0.62,
+          "R": 0.628,
           "ovr": 73,
-          "reliability": 0.433
+          "reliability": 0.371
         }
       },
       "physical": {
@@ -2100,29 +2126,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 0.741,
-          "ovr": 76,
-          "reliability": 0.512
+          "R": 0.702,
+          "ovr": 75,
+          "reliability": 0.35
         },
         "run_defense": {
-          "R": -0.122,
+          "R": -0.111,
           "ovr": 45,
-          "reliability": 0.369
+          "reliability": 0.356
         },
         "block_shedding": {
-          "R": 0.593,
+          "R": 0.594,
           "ovr": 72,
-          "reliability": 0.544
+          "reliability": 0.45
         },
         "finishing": {
-          "R": -0.336,
-          "ovr": 36,
-          "reliability": 0.268
+          "R": -0.261,
+          "ovr": 39,
+          "reliability": 0.08
         },
         "tackling": {
-          "R": 1.839,
+          "R": 1.877,
           "ovr": 96,
-          "reliability": 0.556
+          "reliability": 0.501
         },
         "play_recognition": {
           "R": 0.0,
@@ -2130,9 +2156,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.384,
-          "ovr": 35,
-          "reliability": 0.556
+          "R": -0.419,
+          "ovr": 33,
+          "reliability": 0.475
         }
       },
       "physical": {
@@ -2171,29 +2197,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 2.278,
+          "R": 2.351,
           "ovr": 98,
-          "reliability": 0.526
+          "reliability": 0.364
         },
         "run_defense": {
-          "R": -1.153,
-          "ovr": 12,
-          "reliability": 0.367
+          "R": -1.199,
+          "ovr": 11,
+          "reliability": 0.354
         },
         "block_shedding": {
-          "R": -0.955,
-          "ovr": 17,
-          "reliability": 0.542
+          "R": -0.974,
+          "ovr": 16,
+          "reliability": 0.448
         },
         "finishing": {
-          "R": 3.922,
+          "R": 4.59,
           "ovr": 99,
-          "reliability": 0.368
+          "reliability": 0.122
         },
         "tackling": {
-          "R": -1.166,
-          "ovr": 12,
-          "reliability": 0.545
+          "R": -1.258,
+          "ovr": 10,
+          "reliability": 0.491
         },
         "play_recognition": {
           "R": 0.0,
@@ -2201,9 +2227,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 1.056,
-          "ovr": 85,
-          "reliability": 0.563
+          "R": 1.122,
+          "ovr": 86,
+          "reliability": 0.482
         }
       },
       "physical": {
@@ -2242,29 +2268,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -1.023,
+          "R": -1.043,
           "ovr": 15,
-          "reliability": 0.388
+          "reliability": 0.234
         },
         "run_defense": {
-          "R": -2.641,
+          "R": -2.577,
           "ovr": 0,
-          "reliability": 0.363
+          "reliability": 0.35
         },
         "block_shedding": {
-          "R": -1.887,
+          "R": -1.915,
           "ovr": 3,
-          "reliability": 0.537
+          "reliability": 0.442
         },
         "finishing": {
-          "R": -0.841,
-          "ovr": 20,
-          "reliability": 0.048
+          "R": -0.656,
+          "ovr": 25,
+          "reliability": 0.012
         },
         "tackling": {
-          "R": 0.263,
-          "ovr": 60,
-          "reliability": 0.273
+          "R": 0.204,
+          "ovr": 57,
+          "reliability": 0.231
         },
         "play_recognition": {
           "R": 0.0,
@@ -2272,9 +2298,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -1.784,
+          "R": -1.805,
           "ovr": 4,
-          "reliability": 0.694
+          "reliability": 0.617
         }
       },
       "physical": {
@@ -2313,29 +2339,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 0.261,
-          "ovr": 60,
-          "reliability": 0.472
+          "R": 0.183,
+          "ovr": 57,
+          "reliability": 0.31
         },
         "run_defense": {
-          "R": -1.949,
+          "R": -1.907,
           "ovr": 3,
-          "reliability": 0.351
+          "reliability": 0.338
         },
         "block_shedding": {
-          "R": -0.083,
+          "R": -0.091,
           "ovr": 46,
-          "reliability": 0.523
+          "reliability": 0.428
         },
         "finishing": {
-          "R": -0.849,
-          "ovr": 20,
-          "reliability": 0.189
+          "R": -0.739,
+          "ovr": 23,
+          "reliability": 0.053
         },
         "tackling": {
-          "R": -0.841,
-          "ovr": 20,
-          "reliability": 0.333
+          "R": -0.889,
+          "ovr": 19,
+          "reliability": 0.287
         },
         "play_recognition": {
           "R": 0.0,
@@ -2343,9 +2369,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 0.571,
-          "ovr": 71,
-          "reliability": 0.536
+          "R": 0.505,
+          "ovr": 69,
+          "reliability": 0.455
         }
       },
       "physical": {
@@ -2384,29 +2410,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.274,
-          "ovr": 39,
-          "reliability": 0.365
+          "R": -0.298,
+          "ovr": 38,
+          "reliability": 0.215
         },
         "run_defense": {
-          "R": -1.052,
-          "ovr": 15,
-          "reliability": 0.332
+          "R": -1.061,
+          "ovr": 14,
+          "reliability": 0.319
         },
         "block_shedding": {
           "R": -2.127,
           "ovr": 2,
-          "reliability": 0.499
+          "reliability": 0.405
         },
         "finishing": {
-          "R": 0.714,
+          "R": 0.69,
           "ovr": 75,
-          "reliability": 0.077
+          "reliability": 0.02
         },
         "tackling": {
-          "R": -0.903,
-          "ovr": 18,
-          "reliability": 0.216
+          "R": -0.933,
+          "ovr": 17,
+          "reliability": 0.181
         },
         "play_recognition": {
           "R": 0.0,
@@ -2414,9 +2440,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.167,
-          "ovr": 43,
-          "reliability": 0.682
+          "R": -0.188,
+          "ovr": 42,
+          "reliability": 0.607
         }
       },
       "physical": {
@@ -2455,29 +2481,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 0.239,
-          "ovr": 59,
-          "reliability": 0.372
+          "R": 0.158,
+          "ovr": 56,
+          "reliability": 0.221
         },
         "run_defense": {
-          "R": -0.33,
-          "ovr": 37,
-          "reliability": 0.309
+          "R": -0.282,
+          "ovr": 38,
+          "reliability": 0.296
         },
         "block_shedding": {
-          "R": 1.149,
-          "ovr": 87,
-          "reliability": 0.468
+          "R": 1.124,
+          "ovr": 86,
+          "reliability": 0.376
         },
         "finishing": {
-          "R": -0.948,
-          "ovr": 17,
-          "reliability": 0.13
+          "R": -0.796,
+          "ovr": 21,
+          "reliability": 0.035
         },
         "tackling": {
-          "R": 0.472,
-          "ovr": 67,
-          "reliability": 0.31
+          "R": 0.415,
+          "ovr": 65,
+          "reliability": 0.265
         },
         "play_recognition": {
           "R": 0.0,
@@ -2485,9 +2511,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.17,
-          "ovr": 43,
-          "reliability": 0.486
+          "R": -0.239,
+          "ovr": 40,
+          "reliability": 0.41
         }
       },
       "physical": {
@@ -2526,29 +2552,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 0.003,
-          "ovr": 50,
-          "reliability": 0.319
+          "R": -0.066,
+          "ovr": 47,
+          "reliability": 0.18
         },
         "run_defense": {
-          "R": -0.063,
-          "ovr": 47,
-          "reliability": 0.234
+          "R": -0.021,
+          "ovr": 49,
+          "reliability": 0.222
         },
         "block_shedding": {
-          "R": -0.047,
-          "ovr": 48,
-          "reliability": 0.365
+          "R": -0.053,
+          "ovr": 47,
+          "reliability": 0.282
         },
         "finishing": {
-          "R": -0.309,
-          "ovr": 37,
-          "reliability": 0.091
+          "R": -0.206,
+          "ovr": 41,
+          "reliability": 0.023
         },
         "tackling": {
-          "R": -0.234,
-          "ovr": 40,
-          "reliability": 0.184
+          "R": -0.283,
+          "ovr": 38,
+          "reliability": 0.153
         },
         "play_recognition": {
           "R": 0.0,
@@ -2556,9 +2582,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.886,
-          "ovr": 19,
-          "reliability": 0.459
+          "R": -0.948,
+          "ovr": 17,
+          "reliability": 0.39
         }
       },
       "physical": {
@@ -2597,29 +2623,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.783,
+          "R": -0.81,
           "ovr": 21,
-          "reliability": 0.3
+          "reliability": 0.166
         },
         "run_defense": {
-          "R": -0.656,
-          "ovr": 25,
-          "reliability": 0.307
+          "R": -0.584,
+          "ovr": 28,
+          "reliability": 0.294
         },
         "block_shedding": {
-          "R": -0.888,
+          "R": -0.881,
           "ovr": 19,
-          "reliability": 0.465
+          "reliability": 0.373
         },
         "finishing": {
-          "R": 1.624,
-          "ovr": 94,
-          "reliability": 0.048
+          "R": 1.45,
+          "ovr": 92,
+          "reliability": 0.012
         },
         "tackling": {
-          "R": 0.029,
-          "ovr": 51,
-          "reliability": 0.231
+          "R": -0.028,
+          "ovr": 48,
+          "reliability": 0.194
         },
         "play_recognition": {
           "R": 0.0,
@@ -2627,9 +2653,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 0.247,
-          "ovr": 59,
-          "reliability": 0.45
+          "R": 0.224,
+          "ovr": 58,
+          "reliability": 0.383
         }
       },
       "physical": {
@@ -2668,29 +2694,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.285,
-          "ovr": 38,
-          "reliability": 0.277
+          "R": -0.311,
+          "ovr": 37,
+          "reliability": 0.15
         },
         "run_defense": {
-          "R": -2.203,
-          "ovr": 1,
-          "reliability": 0.276
+          "R": -2.154,
+          "ovr": 2,
+          "reliability": 0.263
         },
         "block_shedding": {
-          "R": -1.171,
-          "ovr": 12,
-          "reliability": 0.424
+          "R": -1.144,
+          "ovr": 13,
+          "reliability": 0.334
         },
         "finishing": {
-          "R": -0.02,
-          "ovr": 49,
-          "reliability": 0.048
+          "R": 0.046,
+          "ovr": 51,
+          "reliability": 0.012
         },
         "tackling": {
-          "R": -1.008,
-          "ovr": 16,
-          "reliability": 0.2
+          "R": -1.032,
+          "ovr": 15,
+          "reliability": 0.167
         },
         "play_recognition": {
           "R": 0.0,
@@ -2698,9 +2724,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 1.056,
-          "ovr": 85,
-          "reliability": 0.638
+          "R": 1.036,
+          "ovr": 84,
+          "reliability": 0.575
         }
       },
       "physical": {
@@ -2739,29 +2765,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 0.202,
-          "ovr": 57,
-          "reliability": 0.447
+          "R": 0.112,
+          "ovr": 54,
+          "reliability": 0.286
         },
         "run_defense": {
-          "R": 0.806,
-          "ovr": 78,
-          "reliability": 0.395
+          "R": 0.779,
+          "ovr": 77,
+          "reliability": 0.382
         },
         "block_shedding": {
-          "R": 0.073,
+          "R": 0.069,
           "ovr": 52,
-          "reliability": 0.576
+          "reliability": 0.482
         },
         "finishing": {
-          "R": -0.455,
-          "ovr": 32,
-          "reliability": 0.167
+          "R": -0.355,
+          "ovr": 36,
+          "reliability": 0.046
         },
         "tackling": {
-          "R": -0.894,
-          "ovr": 18,
-          "reliability": 0.474
+          "R": -0.963,
+          "ovr": 17,
+          "reliability": 0.42
         },
         "play_recognition": {
           "R": 0.0,
@@ -2769,9 +2795,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.459,
-          "ovr": 32,
-          "reliability": 0.523
+          "R": -0.537,
+          "ovr": 29,
+          "reliability": 0.443
         }
       },
       "physical": {
@@ -2810,29 +2836,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -1.935,
-          "ovr": 3,
-          "reliability": 0.441
+          "R": -2.031,
+          "ovr": 2,
+          "reliability": 0.28
         },
         "run_defense": {
-          "R": -0.749,
-          "ovr": 22,
-          "reliability": 0.361
+          "R": -0.662,
+          "ovr": 25,
+          "reliability": 0.348
         },
         "block_shedding": {
-          "R": 0.347,
-          "ovr": 63,
-          "reliability": 0.535
-        },
-        "finishing": {
-          "R": 0.555,
-          "ovr": 70,
-          "reliability": 0.062
-        },
-        "tackling": {
           "R": 0.343,
           "ovr": 63,
-          "reliability": 0.403
+          "reliability": 0.44
+        },
+        "finishing": {
+          "R": 0.544,
+          "ovr": 70,
+          "reliability": 0.016
+        },
+        "tackling": {
+          "R": 0.297,
+          "ovr": 61,
+          "reliability": 0.352
         },
         "play_recognition": {
           "R": 0.0,
@@ -2840,9 +2866,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -1.364,
-          "ovr": 9,
-          "reliability": 0.72
+          "R": -1.45,
+          "ovr": 7,
+          "reliability": 0.64
         }
       },
       "physical": {
@@ -2881,29 +2907,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -1.065,
-          "ovr": 14,
-          "reliability": 0.418
+          "R": -1.107,
+          "ovr": 13,
+          "reliability": 0.26
         },
         "run_defense": {
-          "R": 0.671,
-          "ovr": 74,
-          "reliability": 0.347
+          "R": 0.64,
+          "ovr": 73,
+          "reliability": 0.334
         },
         "block_shedding": {
-          "R": 0.416,
+          "R": 0.41,
           "ovr": 65,
-          "reliability": 0.517
+          "reliability": 0.422
         },
         "finishing": {
-          "R": -0.02,
-          "ovr": 49,
-          "reliability": 0.048
+          "R": 0.046,
+          "ovr": 51,
+          "reliability": 0.012
         },
         "tackling": {
-          "R": 1.108,
-          "ovr": 86,
-          "reliability": 0.286
+          "R": 1.037,
+          "ovr": 84,
+          "reliability": 0.243
         },
         "play_recognition": {
           "R": 0.0,
@@ -2911,9 +2937,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -1.154,
+          "R": -1.193,
           "ovr": 12,
-          "reliability": 0.509
+          "reliability": 0.43
         }
       },
       "physical": {
@@ -2952,29 +2978,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.895,
-          "ovr": 18,
-          "reliability": 0.348
+          "R": -0.94,
+          "ovr": 17,
+          "reliability": 0.202
         },
         "run_defense": {
-          "R": 0.273,
+          "R": 0.269,
           "ovr": 60,
-          "reliability": 0.361
+          "reliability": 0.348
         },
         "block_shedding": {
-          "R": -0.457,
+          "R": -0.469,
           "ovr": 32,
-          "reliability": 0.535
+          "reliability": 0.44
         },
         "finishing": {
-          "R": -1.063,
-          "ovr": 14,
-          "reliability": 0.062
+          "R": -0.855,
+          "ovr": 19,
+          "reliability": 0.016
         },
         "tackling": {
-          "R": -1.008,
-          "ovr": 16,
-          "reliability": 0.2
+          "R": -1.032,
+          "ovr": 15,
+          "reliability": 0.167
         },
         "play_recognition": {
           "R": 0.0,
@@ -2982,9 +3008,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.158,
-          "ovr": 43,
-          "reliability": 0.474
+          "R": -0.197,
+          "ovr": 42,
+          "reliability": 0.401
         }
       },
       "physical": {
@@ -3023,29 +3049,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 0.452,
-          "ovr": 67,
-          "reliability": 0.552
+          "R": 0.442,
+          "ovr": 66,
+          "reliability": 0.392
         },
         "run_defense": {
-          "R": 0.066,
+          "R": 0.071,
           "ovr": 52,
-          "reliability": 0.436
+          "reliability": 0.424
         },
         "block_shedding": {
-          "R": 0.444,
-          "ovr": 66,
-          "reliability": 0.623
+          "R": 0.459,
+          "ovr": 67,
+          "reliability": 0.531
         },
         "finishing": {
-          "R": -1.774,
-          "ovr": 4,
-          "reliability": 0.31
+          "R": -1.821,
+          "ovr": 3,
+          "reliability": 0.097
         },
         "tackling": {
-          "R": 1.572,
-          "ovr": 93,
-          "reliability": 0.588
+          "R": 1.611,
+          "ovr": 94,
+          "reliability": 0.534
         },
         "play_recognition": {
           "R": 0.0,
@@ -3053,9 +3079,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.423,
+          "R": -0.433,
           "ovr": 33,
-          "reliability": 0.776
+          "reliability": 0.696
         }
       },
       "physical": {
@@ -3094,29 +3120,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 0.909,
-          "ovr": 81,
-          "reliability": 0.447
+          "R": 0.843,
+          "ovr": 79,
+          "reliability": 0.286
         },
         "run_defense": {
-          "R": -0.305,
-          "ovr": 38,
-          "reliability": 0.34
+          "R": -0.344,
+          "ovr": 36,
+          "reliability": 0.327
         },
         "block_shedding": {
-          "R": -0.733,
+          "R": -0.741,
           "ovr": 23,
-          "reliability": 0.509
+          "reliability": 0.414
         },
         "finishing": {
-          "R": 0.764,
-          "ovr": 77,
-          "reliability": 0.178
+          "R": 0.803,
+          "ovr": 78,
+          "reliability": 0.049
         },
         "tackling": {
-          "R": -1.282,
-          "ovr": 10,
-          "reliability": 0.365
+          "R": -1.335,
+          "ovr": 9,
+          "reliability": 0.316
         },
         "play_recognition": {
           "R": 0.0,
@@ -3124,9 +3150,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 1.047,
-          "ovr": 84,
-          "reliability": 0.523
+          "R": 0.993,
+          "ovr": 83,
+          "reliability": 0.443
         }
       },
       "physical": {
@@ -3165,29 +3191,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.449,
-          "ovr": 32,
-          "reliability": 0.423
+          "R": -0.505,
+          "ovr": 30,
+          "reliability": 0.264
         },
         "run_defense": {
-          "R": -0.573,
-          "ovr": 28,
-          "reliability": 0.376
+          "R": -0.462,
+          "ovr": 32,
+          "reliability": 0.363
         },
         "block_shedding": {
-          "R": -1.678,
-          "ovr": 5,
-          "reliability": 0.554
+          "R": -1.714,
+          "ovr": 4,
+          "reliability": 0.459
         },
         "finishing": {
-          "R": -0.701,
-          "ovr": 24,
-          "reliability": 0.091
+          "R": -0.553,
+          "ovr": 29,
+          "reliability": 0.023
         },
         "tackling": {
-          "R": -1.21,
+          "R": -1.245,
           "ovr": 11,
-          "reliability": 0.286
+          "reliability": 0.243
         },
         "play_recognition": {
           "R": 0.0,
@@ -3195,9 +3221,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 0.248,
-          "ovr": 59,
-          "reliability": 0.511
+          "R": 0.2,
+          "ovr": 57,
+          "reliability": 0.432
         }
       },
       "physical": {
@@ -3236,28 +3262,28 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.126,
-          "ovr": 45,
-          "reliability": 0.09
+          "R": -0.184,
+          "ovr": 42,
+          "reliability": 0.041
         },
         "run_defense": {
-          "R": -0.131,
-          "ovr": 44,
-          "reliability": 0.075
+          "R": -0.16,
+          "ovr": 43,
+          "reliability": 0.07
         },
         "block_shedding": {
-          "R": 0.271,
-          "ovr": 60,
-          "reliability": 0.123
+          "R": 0.226,
+          "ovr": 58,
+          "reliability": 0.087
         },
         "finishing": {
-          "R": -0.133,
-          "ovr": 44,
+          "R": -0.051,
+          "ovr": 47,
           "reliability": 0.0
         },
         "tackling": {
-          "R": -0.176,
-          "ovr": 43,
+          "R": -0.227,
+          "ovr": 41,
           "reliability": 0.0
         },
         "play_recognition": {
@@ -3266,9 +3292,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.524,
-          "ovr": 30,
-          "reliability": 0.545
+          "R": -0.575,
+          "ovr": 28,
+          "reliability": 0.521
         }
       },
       "physical": {
@@ -3307,29 +3333,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 0.657,
-          "ovr": 74,
-          "reliability": 0.42
+          "R": 0.55,
+          "ovr": 70,
+          "reliability": 0.262
         },
         "run_defense": {
-          "R": -0.7,
-          "ovr": 24,
-          "reliability": 0.366
+          "R": -0.724,
+          "ovr": 23,
+          "reliability": 0.353
         },
         "block_shedding": {
-          "R": -0.545,
+          "R": -0.559,
           "ovr": 29,
-          "reliability": 0.541
+          "reliability": 0.446
         },
         "finishing": {
-          "R": 0.688,
-          "ovr": 75,
-          "reliability": 0.2
+          "R": 0.747,
+          "ovr": 76,
+          "reliability": 0.056
         },
         "tackling": {
-          "R": -2.203,
+          "R": -2.299,
           "ovr": 1,
-          "reliability": 0.459
+          "reliability": 0.406
         },
         "play_recognition": {
           "R": 0.0,
@@ -3337,9 +3363,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 0.832,
-          "ovr": 79,
-          "reliability": 0.51
+          "R": 0.743,
+          "ovr": 76,
+          "reliability": 0.431
         }
       },
       "physical": {
@@ -3378,29 +3404,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 0.575,
-          "ovr": 71,
-          "reliability": 0.525
+          "R": 0.532,
+          "ovr": 70,
+          "reliability": 0.362
         },
         "run_defense": {
-          "R": -0.479,
-          "ovr": 31,
-          "reliability": 0.421
+          "R": -0.429,
+          "ovr": 33,
+          "reliability": 0.408
         },
         "block_shedding": {
-          "R": -0.587,
-          "ovr": 28,
-          "reliability": 0.606
+          "R": -0.616,
+          "ovr": 27,
+          "reliability": 0.513
         },
         "finishing": {
-          "R": 0.611,
-          "ovr": 72,
-          "reliability": 0.268
+          "R": 0.719,
+          "ovr": 76,
+          "reliability": 0.08
         },
         "tackling": {
-          "R": -1.166,
-          "ovr": 12,
-          "reliability": 0.545
+          "R": -1.258,
+          "ovr": 10,
+          "reliability": 0.491
         },
         "play_recognition": {
           "R": 0.0,
@@ -3408,9 +3434,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 0.865,
-          "ovr": 80,
-          "reliability": 0.762
+          "R": 0.83,
+          "ovr": 79,
+          "reliability": 0.681
         }
       },
       "physical": {
@@ -3449,29 +3475,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -1.12,
-          "ovr": 13,
-          "reliability": 0.395
+          "R": -1.151,
+          "ovr": 12,
+          "reliability": 0.24
         },
         "run_defense": {
-          "R": 0.022,
+          "R": 0.015,
           "ovr": 50,
-          "reliability": 0.44
+          "reliability": 0.428
         },
         "block_shedding": {
-          "R": 0.67,
-          "ovr": 74,
-          "reliability": 0.628
+          "R": 0.697,
+          "ovr": 75,
+          "reliability": 0.536
         },
         "finishing": {
-          "R": -1.063,
-          "ovr": 14,
-          "reliability": 0.062
+          "R": -0.855,
+          "ovr": 19,
+          "reliability": 0.016
         },
         "tackling": {
-          "R": -0.841,
-          "ovr": 20,
-          "reliability": 0.333
+          "R": -0.889,
+          "ovr": 19,
+          "reliability": 0.287
         },
         "play_recognition": {
           "R": 0.0,
@@ -3479,9 +3505,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.046,
-          "ovr": 48,
-          "reliability": 0.698
+          "R": -0.072,
+          "ovr": 47,
+          "reliability": 0.62
         }
       },
       "physical": {
@@ -3520,28 +3546,28 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.17,
-          "ovr": 43,
-          "reliability": 0.073
+          "R": -0.235,
+          "ovr": 40,
+          "reliability": 0.033
         },
         "run_defense": {
-          "R": 0.627,
+          "R": 0.634,
           "ovr": 73,
-          "reliability": 0.077
+          "reliability": 0.072
         },
         "block_shedding": {
-          "R": 0.617,
-          "ovr": 72,
-          "reliability": 0.127
+          "R": 0.529,
+          "ovr": 69,
+          "reliability": 0.09
         },
         "finishing": {
-          "R": -0.133,
-          "ovr": 44,
+          "R": -0.051,
+          "ovr": 47,
           "reliability": 0.0
         },
         "tackling": {
-          "R": -0.176,
-          "ovr": 43,
+          "R": -0.227,
+          "ovr": 41,
           "reliability": 0.0
         },
         "play_recognition": {
@@ -3550,9 +3576,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.336,
-          "ovr": 36,
-          "reliability": 0.537
+          "R": -0.392,
+          "ovr": 34,
+          "reliability": 0.517
         }
       },
       "physical": {
@@ -3591,29 +3617,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 0.451,
-          "ovr": 67,
-          "reliability": 0.368
+          "R": 0.337,
+          "ovr": 63,
+          "reliability": 0.217
         },
         "run_defense": {
-          "R": 1.366,
+          "R": 1.365,
           "ovr": 90,
-          "reliability": 0.31
+          "reliability": 0.297
         },
         "block_shedding": {
-          "R": 0.669,
+          "R": 0.652,
           "ovr": 74,
-          "reliability": 0.469
+          "reliability": 0.377
         },
         "finishing": {
-          "R": -0.779,
-          "ovr": 22,
-          "reliability": 0.143
+          "R": -0.648,
+          "ovr": 26,
+          "reliability": 0.038
         },
         "tackling": {
-          "R": 0.778,
-          "ovr": 77,
-          "reliability": 0.365
+          "R": 0.728,
+          "ovr": 76,
+          "reliability": 0.316
         },
         "play_recognition": {
           "R": 0.0,
@@ -3621,9 +3647,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 0.984,
-          "ovr": 83,
-          "reliability": 0.684
+          "R": 0.89,
+          "ovr": 81,
+          "reliability": 0.609
         }
       },
       "physical": {
@@ -3662,29 +3688,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.908,
+          "R": -0.915,
           "ovr": 18,
-          "reliability": 0.369
+          "reliability": 0.219
         },
         "run_defense": {
-          "R": -0.663,
-          "ovr": 25,
-          "reliability": 0.349
+          "R": -0.647,
+          "ovr": 26,
+          "reliability": 0.336
         },
         "block_shedding": {
-          "R": -0.88,
-          "ovr": 19,
-          "reliability": 0.52
+          "R": -0.891,
+          "ovr": 18,
+          "reliability": 0.426
         },
         "finishing": {
-          "R": -0.43,
-          "ovr": 33,
-          "reliability": 0.048
+          "R": -0.305,
+          "ovr": 38,
+          "reliability": 0.012
         },
         "tackling": {
-          "R": -3.257,
+          "R": -3.277,
           "ovr": 0,
-          "reliability": 0.31
+          "reliability": 0.265
         },
         "play_recognition": {
           "R": 0.0,
@@ -3692,9 +3718,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.995,
+          "R": -1.002,
           "ovr": 16,
-          "reliability": 0.485
+          "reliability": 0.409
         }
       },
       "physical": {
@@ -3733,29 +3759,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 1.886,
+          "R": 1.888,
           "ovr": 96,
-          "reliability": 0.503
+          "reliability": 0.34
         },
         "run_defense": {
-          "R": -0.261,
-          "ovr": 39,
-          "reliability": 0.364
+          "R": -0.135,
+          "ovr": 44,
+          "reliability": 0.351
         },
         "block_shedding": {
-          "R": -0.914,
-          "ovr": 18,
-          "reliability": 0.539
+          "R": -0.932,
+          "ovr": 17,
+          "reliability": 0.444
         },
         "finishing": {
-          "R": -2.072,
-          "ovr": 2,
-          "reliability": 0.326
+          "R": -2.174,
+          "ovr": 1,
+          "reliability": 0.103
         },
         "tackling": {
-          "R": 0.448,
-          "ovr": 67,
-          "reliability": 0.5
+          "R": 0.417,
+          "ovr": 65,
+          "reliability": 0.445
         },
         "play_recognition": {
           "R": 0.0,
@@ -3763,9 +3789,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 1.564,
+          "R": 1.569,
           "ovr": 93,
-          "reliability": 0.752
+          "reliability": 0.67
         }
       },
       "physical": {
@@ -3804,29 +3830,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 0.208,
-          "ovr": 58,
-          "reliability": 0.47
+          "R": 0.134,
+          "ovr": 55,
+          "reliability": 0.307
         },
         "run_defense": {
-          "R": -0.983,
-          "ovr": 16,
-          "reliability": 0.335
+          "R": -1.04,
+          "ovr": 15,
+          "reliability": 0.322
         },
         "block_shedding": {
-          "R": -0.657,
+          "R": -0.663,
           "ovr": 25,
-          "reliability": 0.502
+          "reliability": 0.408
         },
         "finishing": {
-          "R": 1.701,
-          "ovr": 95,
-          "reliability": 0.167
+          "R": 1.679,
+          "ovr": 94,
+          "reliability": 0.046
         },
         "tackling": {
-          "R": -0.696,
-          "ovr": 24,
-          "reliability": 0.494
+          "R": -0.762,
+          "ovr": 22,
+          "reliability": 0.439
         },
         "play_recognition": {
           "R": 0.0,
@@ -3834,9 +3860,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 0.253,
-          "ovr": 59,
-          "reliability": 0.735
+          "R": 0.19,
+          "ovr": 57,
+          "reliability": 0.654
         }
       },
       "physical": {
@@ -3875,29 +3901,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 0.002,
-          "ovr": 50,
-          "reliability": 0.321
+          "R": -0.048,
+          "ovr": 48,
+          "reliability": 0.181
         },
         "run_defense": {
-          "R": 0.136,
+          "R": 0.147,
           "ovr": 55,
-          "reliability": 0.315
+          "reliability": 0.302
         },
         "block_shedding": {
-          "R": -0.108,
+          "R": -0.114,
           "ovr": 45,
-          "reliability": 0.476
+          "reliability": 0.383
         },
         "finishing": {
-          "R": -0.481,
-          "ovr": 31,
-          "reliability": 0.077
+          "R": -0.355,
+          "ovr": 36,
+          "reliability": 0.02
         },
         "tackling": {
-          "R": -0.638,
-          "ovr": 26,
-          "reliability": 0.111
+          "R": -0.666,
+          "ovr": 25,
+          "reliability": 0.091
         },
         "play_recognition": {
           "R": 0.0,
@@ -3905,9 +3931,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.371,
-          "ovr": 35,
-          "reliability": 0.461
+          "R": -0.415,
+          "ovr": 34,
+          "reliability": 0.391
         }
       },
       "physical": {
@@ -3946,29 +3972,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 1.012,
+          "R": 1.013,
           "ovr": 84,
-          "reliability": 0.533
+          "reliability": 0.371
         },
         "run_defense": {
-          "R": 1.641,
-          "ovr": 94,
-          "reliability": 0.431
+          "R": 1.74,
+          "ovr": 95,
+          "reliability": 0.418
         },
         "block_shedding": {
-          "R": 1.051,
-          "ovr": 84,
-          "reliability": 0.618
+          "R": 1.091,
+          "ovr": 85,
+          "reliability": 0.525
         },
         "finishing": {
-          "R": 0.185,
-          "ovr": 57,
-          "reliability": 0.302
+          "R": 0.29,
+          "ovr": 61,
+          "reliability": 0.094
         },
         "tackling": {
-          "R": 1.139,
-          "ovr": 86,
-          "reliability": 0.64
+          "R": 1.172,
+          "ovr": 87,
+          "reliability": 0.588
         },
         "play_recognition": {
           "R": 0.0,
@@ -3976,9 +4002,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 0.749,
+          "R": 0.751,
           "ovr": 77,
-          "reliability": 0.566
+          "reliability": 0.486
         }
       },
       "physical": {
@@ -4017,29 +4043,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.326,
-          "ovr": 37,
-          "reliability": 0.358
+          "R": -0.388,
+          "ovr": 35,
+          "reliability": 0.21
         },
         "run_defense": {
-          "R": 1.448,
-          "ovr": 92,
-          "reliability": 0.346
+          "R": 1.39,
+          "ovr": 91,
+          "reliability": 0.333
         },
         "block_shedding": {
-          "R": 0.852,
+          "R": 0.847,
           "ovr": 79,
-          "reliability": 0.516
+          "reliability": 0.421
         },
         "finishing": {
-          "R": -1.093,
-          "ovr": 14,
-          "reliability": 0.091
+          "R": -0.9,
+          "ovr": 18,
+          "reliability": 0.023
         },
         "tackling": {
-          "R": 0.72,
-          "ovr": 76,
-          "reliability": 0.355
+          "R": 0.669,
+          "ovr": 74,
+          "reliability": 0.306
         },
         "play_recognition": {
           "R": 0.0,
@@ -4047,9 +4073,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.008,
-          "ovr": 49,
-          "reliability": 0.479
+          "R": -0.061,
+          "ovr": 47,
+          "reliability": 0.405
         }
       },
       "physical": {
@@ -4088,29 +4114,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.684,
-          "ovr": 24,
-          "reliability": 0.284
+          "R": -0.732,
+          "ovr": 23,
+          "reliability": 0.155
         },
         "run_defense": {
-          "R": -1.205,
-          "ovr": 11,
-          "reliability": 0.318
+          "R": -1.296,
+          "ovr": 10,
+          "reliability": 0.305
         },
         "block_shedding": {
-          "R": -1.506,
+          "R": -1.499,
           "ovr": 7,
-          "reliability": 0.481
+          "reliability": 0.387
         },
         "finishing": {
-          "R": 0.555,
+          "R": 0.544,
           "ovr": 70,
-          "reliability": 0.062
+          "reliability": 0.016
         },
         "tackling": {
-          "R": 0.232,
-          "ovr": 59,
-          "reliability": 0.091
+          "R": 0.159,
+          "ovr": 56,
+          "reliability": 0.074
         },
         "play_recognition": {
           "R": 0.0,
@@ -4118,9 +4144,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.736,
-          "ovr": 23,
-          "reliability": 0.642
+          "R": -0.779,
+          "ovr": 22,
+          "reliability": 0.578
         }
       },
       "physical": {
@@ -4159,29 +4185,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.938,
-          "ovr": 17,
-          "reliability": 0.187
+          "R": -0.866,
+          "ovr": 19,
+          "reliability": 0.093
         },
         "run_defense": {
-          "R": -1.586,
+          "R": -1.553,
           "ovr": 6,
-          "reliability": 0.211
+          "reliability": 0.199
         },
         "block_shedding": {
-          "R": 0.316,
-          "ovr": 62,
-          "reliability": 0.331
+          "R": 0.288,
+          "ovr": 61,
+          "reliability": 0.253
         },
         "finishing": {
-          "R": -0.133,
-          "ovr": 44,
+          "R": -0.051,
+          "ovr": 47,
           "reliability": 0.0
         },
         "tackling": {
-          "R": -1.117,
+          "R": -1.134,
           "ovr": 13,
-          "reliability": 0.184
+          "reliability": 0.153
         },
         "play_recognition": {
           "R": 0.0,
@@ -4189,9 +4215,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.264,
-          "ovr": 39,
-          "reliability": 0.594
+          "R": -0.203,
+          "ovr": 42,
+          "reliability": 0.547
         }
       },
       "physical": {
@@ -4230,29 +4256,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.642,
-          "ovr": 26,
-          "reliability": 0.356
+          "R": -0.659,
+          "ovr": 25,
+          "reliability": 0.208
         },
         "run_defense": {
-          "R": 0.453,
-          "ovr": 67,
-          "reliability": 0.316
+          "R": 0.477,
+          "ovr": 68,
+          "reliability": 0.303
         },
         "block_shedding": {
-          "R": 0.552,
+          "R": 0.538,
           "ovr": 70,
-          "reliability": 0.478
+          "reliability": 0.385
         },
         "finishing": {
-          "R": -1.063,
-          "ovr": 14,
-          "reliability": 0.062
+          "R": -0.855,
+          "ovr": 19,
+          "reliability": 0.016
         },
         "tackling": {
-          "R": -0.329,
-          "ovr": 37,
-          "reliability": 0.167
+          "R": -0.374,
+          "ovr": 35,
+          "reliability": 0.138
         },
         "play_recognition": {
           "R": 0.0,
@@ -4260,9 +4286,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.2,
-          "ovr": 42,
-          "reliability": 0.478
+          "R": -0.215,
+          "ovr": 41,
+          "reliability": 0.404
         }
       },
       "physical": {
@@ -4301,29 +4327,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -1.064,
+          "R": -1.068,
           "ovr": 14,
-          "reliability": 0.348
+          "reliability": 0.202
         },
         "run_defense": {
-          "R": -0.699,
-          "ovr": 24,
-          "reliability": 0.278
+          "R": -0.652,
+          "ovr": 25,
+          "reliability": 0.266
         },
         "block_shedding": {
-          "R": -0.461,
+          "R": -0.456,
           "ovr": 32,
-          "reliability": 0.427
+          "reliability": 0.337
         },
         "finishing": {
-          "R": -0.841,
-          "ovr": 20,
-          "reliability": 0.048
+          "R": -0.656,
+          "ovr": 25,
+          "reliability": 0.012
         },
         "tackling": {
-          "R": -2.339,
+          "R": -2.34,
           "ovr": 1,
-          "reliability": 0.245
+          "reliability": 0.207
         },
         "play_recognition": {
           "R": 0.0,
@@ -4331,9 +4357,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -1.025,
+          "R": -1.03,
           "ovr": 15,
-          "reliability": 0.674
+          "reliability": 0.601
         }
       },
       "physical": {
@@ -4372,29 +4398,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 3.074,
+          "R": 3.171,
           "ovr": 99,
-          "reliability": 0.518
+          "reliability": 0.355
         },
         "run_defense": {
-          "R": -1.147,
+          "R": -1.165,
           "ovr": 12,
-          "reliability": 0.375
+          "reliability": 0.362
         },
         "block_shedding": {
-          "R": -1.086,
-          "ovr": 14,
-          "reliability": 0.553
+          "R": -1.112,
+          "ovr": 13,
+          "reliability": 0.458
         },
         "finishing": {
-          "R": -0.503,
-          "ovr": 30,
-          "reliability": 0.394
+          "R": -0.486,
+          "ovr": 31,
+          "reliability": 0.134
         },
         "tackling": {
-          "R": -0.444,
-          "ovr": 33,
-          "reliability": 0.385
+          "R": -0.497,
+          "ovr": 31,
+          "reliability": 0.334
         },
         "play_recognition": {
           "R": 0.0,
@@ -4402,9 +4428,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 2.645,
+          "R": 2.734,
           "ovr": 99,
-          "reliability": 0.759
+          "reliability": 0.678
         }
       },
       "physical": {
@@ -4443,29 +4469,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -1.023,
-          "ovr": 15,
-          "reliability": 0.381
+          "R": -1.059,
+          "ovr": 14,
+          "reliability": 0.228
         },
         "run_defense": {
-          "R": -0.395,
-          "ovr": 34,
-          "reliability": 0.367
+          "R": -0.366,
+          "ovr": 35,
+          "reliability": 0.354
         },
         "block_shedding": {
-          "R": -0.757,
+          "R": -0.774,
           "ovr": 22,
-          "reliability": 0.542
+          "reliability": 0.448
         },
         "finishing": {
-          "R": -0.481,
-          "ovr": 31,
-          "reliability": 0.077
+          "R": -0.355,
+          "ovr": 36,
+          "reliability": 0.02
         },
         "tackling": {
-          "R": -1.21,
+          "R": -1.245,
           "ovr": 11,
-          "reliability": 0.286
+          "reliability": 0.243
         },
         "play_recognition": {
           "R": 0.0,
@@ -4473,9 +4499,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.869,
-          "ovr": 19,
-          "reliability": 0.691
+          "R": -0.902,
+          "ovr": 18,
+          "reliability": 0.614
         }
       },
       "physical": {
@@ -4514,29 +4540,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.633,
-          "ovr": 26,
-          "reliability": 0.265
+          "R": -0.581,
+          "ovr": 28,
+          "reliability": 0.142
         },
         "run_defense": {
-          "R": -0.131,
-          "ovr": 44,
-          "reliability": 0.223
+          "R": -0.092,
+          "ovr": 46,
+          "reliability": 0.211
         },
         "block_shedding": {
-          "R": -0.996,
-          "ovr": 16,
-          "reliability": 0.349
+          "R": -0.948,
+          "ovr": 17,
+          "reliability": 0.268
         },
         "finishing": {
-          "R": 0.472,
+          "R": 0.453,
           "ovr": 67,
-          "reliability": 0.016
+          "reliability": 0.004
         },
         "tackling": {
-          "R": -1.999,
+          "R": -1.986,
           "ovr": 2,
-          "reliability": 0.184
+          "reliability": 0.153
         },
         "play_recognition": {
           "R": 0.0,
@@ -4544,9 +4570,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -1.256,
-          "ovr": 10,
-          "reliability": 0.632
+          "R": -1.214,
+          "ovr": 11,
+          "reliability": 0.571
         }
       },
       "physical": {
@@ -4585,29 +4611,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.429,
-          "ovr": 33,
-          "reliability": 0.39
+          "R": -0.486,
+          "ovr": 31,
+          "reliability": 0.235
         },
         "run_defense": {
-          "R": -0.496,
-          "ovr": 31,
-          "reliability": 0.262
+          "R": -0.44,
+          "ovr": 33,
+          "reliability": 0.25
         },
         "block_shedding": {
-          "R": -1.243,
+          "R": -1.205,
           "ovr": 11,
-          "reliability": 0.405
+          "reliability": 0.317
         },
         "finishing": {
-          "R": 0.083,
-          "ovr": 53,
-          "reliability": 0.091
+          "R": 0.141,
+          "ovr": 55,
+          "reliability": 0.023
         },
         "tackling": {
-          "R": 0.926,
-          "ovr": 81,
-          "reliability": 0.245
+          "R": 0.849,
+          "ovr": 79,
+          "reliability": 0.207
         },
         "play_recognition": {
           "R": 0.0,
@@ -4615,9 +4641,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -1.642,
-          "ovr": 5,
-          "reliability": 0.495
+          "R": -1.694,
+          "ovr": 4,
+          "reliability": 0.418
         }
       },
       "physical": {
@@ -4656,29 +4682,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 0.945,
-          "ovr": 82,
-          "reliability": 0.554
+          "R": 0.983,
+          "ovr": 83,
+          "reliability": 0.394
         },
         "run_defense": {
-          "R": 1.665,
+          "R": 1.676,
           "ovr": 94,
-          "reliability": 0.4
+          "reliability": 0.388
         },
         "block_shedding": {
-          "R": 1.235,
-          "ovr": 88,
-          "reliability": 0.582
+          "R": 1.264,
+          "ovr": 89,
+          "reliability": 0.488
         },
         "finishing": {
-          "R": -0.65,
+          "R": -0.625,
           "ovr": 26,
-          "reliability": 0.341
+          "reliability": 0.11
         },
         "tackling": {
-          "R": -0.083,
-          "ovr": 46,
-          "reliability": 0.556
+          "R": -0.13,
+          "ovr": 44,
+          "reliability": 0.501
         },
         "play_recognition": {
           "R": 0.0,
@@ -4686,9 +4712,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 0.705,
-          "ovr": 75,
-          "reliability": 0.777
+          "R": 0.739,
+          "ovr": 76,
+          "reliability": 0.697
         }
       },
       "physical": {
@@ -4727,29 +4753,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -1.303,
+          "R": -1.29,
           "ovr": 10,
-          "reliability": 0.284
+          "reliability": 0.155
         },
         "run_defense": {
-          "R": 1.294,
-          "ovr": 89,
-          "reliability": 0.288
+          "R": 1.191,
+          "ovr": 87,
+          "reliability": 0.275
         },
         "block_shedding": {
-          "R": 1.332,
-          "ovr": 90,
-          "reliability": 0.44
+          "R": 1.291,
+          "ovr": 89,
+          "reliability": 0.349
         },
         "finishing": {
-          "R": -0.195,
-          "ovr": 42,
-          "reliability": 0.032
+          "R": -0.103,
+          "ovr": 45,
+          "reliability": 0.008
         },
         "tackling": {
-          "R": -0.803,
-          "ovr": 21,
-          "reliability": 0.231
+          "R": -0.838,
+          "ovr": 20,
+          "reliability": 0.194
         },
         "play_recognition": {
           "R": 0.0,
@@ -4757,9 +4783,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.584,
+          "R": -0.575,
           "ovr": 28,
-          "reliability": 0.442
+          "reliability": 0.378
         }
       },
       "physical": {
@@ -4798,29 +4824,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -1.437,
-          "ovr": 7,
-          "reliability": 0.431
+          "R": -1.531,
+          "ovr": 6,
+          "reliability": 0.271
         },
         "run_defense": {
-          "R": 0.733,
-          "ovr": 76,
-          "reliability": 0.392
+          "R": 0.672,
+          "ovr": 74,
+          "reliability": 0.379
         },
         "block_shedding": {
-          "R": 1.055,
+          "R": 1.076,
           "ovr": 85,
-          "reliability": 0.573
+          "reliability": 0.478
         },
         "finishing": {
-          "R": -0.142,
-          "ovr": 44,
-          "reliability": 0.104
+          "R": -0.059,
+          "ovr": 47,
+          "reliability": 0.027
         },
         "tackling": {
-          "R": 0.472,
-          "ovr": 67,
-          "reliability": 0.31
+          "R": 0.415,
+          "ovr": 65,
+          "reliability": 0.265
         },
         "play_recognition": {
           "R": 0.0,
@@ -4828,9 +4854,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -1.987,
+          "R": -2.072,
           "ovr": 2,
-          "reliability": 0.516
+          "reliability": 0.436
         }
       },
       "physical": {
@@ -4869,29 +4895,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 0.659,
-          "ovr": 74,
-          "reliability": 0.517
+          "R": 0.612,
+          "ovr": 72,
+          "reliability": 0.354
         },
         "run_defense": {
-          "R": 0.851,
-          "ovr": 79,
-          "reliability": 0.329
+          "R": 0.901,
+          "ovr": 81,
+          "reliability": 0.316
         },
         "block_shedding": {
-          "R": 2.491,
+          "R": 2.472,
           "ovr": 98,
-          "reliability": 0.495
+          "reliability": 0.401
         },
         "finishing": {
-          "R": 1.972,
+          "R": 2.09,
           "ovr": 97,
-          "reliability": 0.25
+          "reliability": 0.074
         },
         "tackling": {
-          "R": -0.035,
-          "ovr": 48,
-          "reliability": 0.56
+          "R": -0.079,
+          "ovr": 46,
+          "reliability": 0.506
         },
         "play_recognition": {
           "R": 0.0,
@@ -4899,9 +4925,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 0.189,
-          "ovr": 57,
-          "reliability": 0.558
+          "R": 0.15,
+          "ovr": 55,
+          "reliability": 0.477
         }
       },
       "physical": {
@@ -4940,28 +4966,28 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -1.48,
-          "ovr": 7,
-          "reliability": 0.251
+          "R": -1.407,
+          "ovr": 8,
+          "reliability": 0.132
         },
         "run_defense": {
-          "R": -0.582,
-          "ovr": 28,
-          "reliability": 0.231
+          "R": -0.524,
+          "ovr": 30,
+          "reliability": 0.219
         },
         "block_shedding": {
-          "R": -0.556,
+          "R": -0.535,
           "ovr": 29,
-          "reliability": 0.361
+          "reliability": 0.279
         },
         "finishing": {
-          "R": -0.133,
-          "ovr": 44,
+          "R": -0.051,
+          "ovr": 47,
           "reliability": 0.0
         },
         "tackling": {
-          "R": -0.176,
-          "ovr": 43,
+          "R": -0.227,
+          "ovr": 41,
           "reliability": 0.0
         },
         "play_recognition": {
@@ -4970,9 +4996,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -1.483,
-          "ovr": 7,
-          "reliability": 0.625
+          "R": -1.424,
+          "ovr": 8,
+          "reliability": 0.566
         }
       },
       "physical": {
@@ -5011,29 +5037,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -2.024,
+          "R": -2.107,
           "ovr": 2,
-          "reliability": 0.444
+          "reliability": 0.283
         },
         "run_defense": {
-          "R": -0.359,
-          "ovr": 36,
-          "reliability": 0.408
+          "R": -0.527,
+          "ovr": 30,
+          "reliability": 0.395
         },
         "block_shedding": {
-          "R": -1.227,
-          "ovr": 11,
-          "reliability": 0.591
+          "R": -1.274,
+          "ovr": 10,
+          "reliability": 0.497
         },
         "finishing": {
-          "R": -0.613,
-          "ovr": 27,
-          "reliability": 0.032
+          "R": -0.456,
+          "ovr": 32,
+          "reliability": 0.008
         },
         "tackling": {
-          "R": -0.437,
-          "ovr": 33,
-          "reliability": 0.286
+          "R": -0.484,
+          "ovr": 31,
+          "reliability": 0.243
         },
         "play_recognition": {
           "R": 0.0,
@@ -5041,9 +5067,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -1.621,
-          "ovr": 5,
-          "reliability": 0.722
+          "R": -1.696,
+          "ovr": 4,
+          "reliability": 0.642
         }
       },
       "physical": {
@@ -5082,29 +5108,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 0.266,
-          "ovr": 60,
-          "reliability": 0.434
+          "R": 0.169,
+          "ovr": 56,
+          "reliability": 0.274
         },
         "run_defense": {
-          "R": -0.7,
-          "ovr": 24,
-          "reliability": 0.231
+          "R": -0.744,
+          "ovr": 23,
+          "reliability": 0.219
         },
         "block_shedding": {
-          "R": -1.936,
+          "R": -1.843,
           "ovr": 3,
-          "reliability": 0.361
+          "reliability": 0.279
         },
         "finishing": {
-          "R": 0.201,
-          "ovr": 57,
-          "reliability": 0.189
+          "R": 0.27,
+          "ovr": 60,
+          "reliability": 0.053
         },
         "tackling": {
-          "R": 0.029,
-          "ovr": 51,
-          "reliability": 0.231
+          "R": -0.028,
+          "ovr": 48,
+          "reliability": 0.194
         },
         "play_recognition": {
           "R": 0.0,
@@ -5112,9 +5138,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.532,
-          "ovr": 29,
-          "reliability": 0.517
+          "R": -0.617,
+          "ovr": 27,
+          "reliability": 0.437
         }
       },
       "physical": {
@@ -5153,29 +5179,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -1.221,
+          "R": -1.208,
           "ovr": 11,
-          "reliability": 0.326
+          "reliability": 0.185
         },
         "run_defense": {
-          "R": -0.256,
+          "R": -0.249,
           "ovr": 40,
-          "reliability": 0.323
+          "reliability": 0.31
         },
         "block_shedding": {
-          "R": 0.64,
+          "R": 0.628,
           "ovr": 73,
-          "reliability": 0.487
+          "reliability": 0.394
         },
         "finishing": {
-          "R": 0.222,
-          "ovr": 58,
-          "reliability": 0.032
+          "R": 0.249,
+          "ovr": 59,
+          "reliability": 0.008
         },
         "tackling": {
-          "R": -1.414,
-          "ovr": 8,
-          "reliability": 0.259
+          "R": -1.44,
+          "ovr": 7,
+          "reliability": 0.219
         },
         "play_recognition": {
           "R": 0.0,
@@ -5183,9 +5209,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.864,
+          "R": -0.855,
           "ovr": 19,
-          "reliability": 0.663
+          "reliability": 0.592
         }
       },
       "physical": {
@@ -5224,29 +5250,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.397,
-          "ovr": 34,
-          "reliability": 0.219
+          "R": -0.419,
+          "ovr": 33,
+          "reliability": 0.112
         },
         "run_defense": {
-          "R": -0.601,
+          "R": -0.62,
           "ovr": 27,
-          "reliability": 0.228
+          "reliability": 0.217
         },
         "block_shedding": {
-          "R": -0.793,
-          "ovr": 21,
-          "reliability": 0.357
+          "R": -0.759,
+          "ovr": 22,
+          "reliability": 0.275
         },
         "finishing": {
-          "R": -0.613,
-          "ovr": 27,
-          "reliability": 0.032
+          "R": -0.456,
+          "ovr": 32,
+          "reliability": 0.008
         },
         "tackling": {
-          "R": 0.41,
-          "ovr": 65,
-          "reliability": 0.13
+          "R": 0.332,
+          "ovr": 62,
+          "reliability": 0.108
         },
         "play_recognition": {
           "R": 0.0,
@@ -5254,9 +5280,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 0.189,
-          "ovr": 57,
-          "reliability": 0.61
+          "R": 0.171,
+          "ovr": 56,
+          "reliability": 0.556
         }
       },
       "physical": {
@@ -5295,29 +5321,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -1.747,
-          "ovr": 4,
-          "reliability": 0.437
+          "R": -1.824,
+          "ovr": 3,
+          "reliability": 0.277
         },
         "run_defense": {
-          "R": 0.136,
-          "ovr": 55,
-          "reliability": 0.392
+          "R": 0.155,
+          "ovr": 56,
+          "reliability": 0.379
         },
         "block_shedding": {
-          "R": 0.132,
+          "R": 0.129,
           "ovr": 55,
-          "reliability": 0.573
+          "reliability": 0.478
         },
         "finishing": {
-          "R": 0.391,
+          "R": 0.397,
           "ovr": 65,
-          "reliability": 0.048
+          "reliability": 0.012
         },
         "tackling": {
-          "R": -0.234,
-          "ovr": 40,
-          "reliability": 0.412
+          "R": -0.286,
+          "ovr": 38,
+          "reliability": 0.36
         },
         "play_recognition": {
           "R": 0.0,
@@ -5325,9 +5351,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -1.144,
-          "ovr": 13,
-          "reliability": 0.719
+          "R": -1.213,
+          "ovr": 11,
+          "reliability": 0.638
         }
       },
       "physical": {
@@ -5366,29 +5392,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.121,
-          "ovr": 45,
-          "reliability": 0.412
+          "R": -0.197,
+          "ovr": 42,
+          "reliability": 0.254
         },
         "run_defense": {
-          "R": -0.308,
+          "R": -0.295,
           "ovr": 38,
-          "reliability": 0.334
+          "reliability": 0.321
         },
         "block_shedding": {
-          "R": -1.288,
+          "R": -1.293,
           "ovr": 10,
-          "reliability": 0.501
+          "reliability": 0.407
         },
         "finishing": {
-          "R": -0.573,
-          "ovr": 28,
-          "reliability": 0.13
+          "R": -0.453,
+          "ovr": 32,
+          "reliability": 0.035
         },
         "tackling": {
-          "R": -0.048,
-          "ovr": 48,
-          "reliability": 0.344
+          "R": -0.099,
+          "ovr": 46,
+          "reliability": 0.297
         },
         "play_recognition": {
           "R": 0.0,
@@ -5396,9 +5422,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.618,
-          "ovr": 27,
-          "reliability": 0.706
+          "R": -0.685,
+          "ovr": 24,
+          "reliability": 0.627
         }
       },
       "physical": {
@@ -5437,29 +5463,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -1.566,
-          "ovr": 6,
-          "reliability": 0.402
+          "R": -1.61,
+          "ovr": 5,
+          "reliability": 0.246
         },
         "run_defense": {
-          "R": 1.002,
-          "ovr": 83,
-          "reliability": 0.413
+          "R": 0.95,
+          "ovr": 82,
+          "reliability": 0.4
         },
         "block_shedding": {
-          "R": 0.784,
+          "R": 0.805,
           "ovr": 78,
-          "reliability": 0.597
+          "reliability": 0.503
         },
         "finishing": {
-          "R": -0.02,
-          "ovr": 49,
-          "reliability": 0.048
+          "R": 0.046,
+          "ovr": 51,
+          "reliability": 0.012
         },
         "tackling": {
-          "R": -0.048,
-          "ovr": 48,
-          "reliability": 0.344
+          "R": -0.099,
+          "ovr": 46,
+          "reliability": 0.297
         },
         "play_recognition": {
           "R": 0.0,
@@ -5467,9 +5493,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.562,
-          "ovr": 28,
-          "reliability": 0.701
+          "R": -0.6,
+          "ovr": 27,
+          "reliability": 0.623
         }
       },
       "physical": {
@@ -5508,29 +5534,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 1.895,
-          "ovr": 96,
-          "reliability": 0.552
+          "R": 1.96,
+          "ovr": 97,
+          "reliability": 0.392
         },
         "run_defense": {
-          "R": 0.8,
-          "ovr": 78,
-          "reliability": 0.425
+          "R": 0.817,
+          "ovr": 79,
+          "reliability": 0.412
         },
         "block_shedding": {
-          "R": -0.66,
-          "ovr": 25,
-          "reliability": 0.611
+          "R": -0.693,
+          "ovr": 24,
+          "reliability": 0.518
         },
         "finishing": {
-          "R": 0.085,
-          "ovr": 53,
-          "reliability": 0.333
+          "R": 0.19,
+          "ovr": 57,
+          "reliability": 0.107
         },
         "tackling": {
-          "R": 1.081,
-          "ovr": 85,
-          "reliability": 0.633
+          "R": 1.108,
+          "ovr": 86,
+          "reliability": 0.581
         },
         "play_recognition": {
           "R": 0.0,
@@ -5538,9 +5564,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 1.952,
-          "ovr": 96,
-          "reliability": 0.776
+          "R": 2.012,
+          "ovr": 97,
+          "reliability": 0.696
         }
       },
       "physical": {
@@ -5579,29 +5605,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 0.374,
-          "ovr": 64,
-          "reliability": 0.397
+          "R": 0.309,
+          "ovr": 62,
+          "reliability": 0.241
         },
         "run_defense": {
-          "R": -1.033,
-          "ovr": 15,
-          "reliability": 0.346
+          "R": -1.097,
+          "ovr": 13,
+          "reliability": 0.333
         },
         "block_shedding": {
-          "R": -0.822,
+          "R": -0.832,
           "ovr": 20,
-          "reliability": 0.516
+          "reliability": 0.421
         },
         "finishing": {
-          "R": -1.698,
-          "ovr": 4,
-          "reliability": 0.13
+          "R": -1.482,
+          "ovr": 7,
+          "reliability": 0.035
         },
         "tackling": {
-          "R": 0.472,
-          "ovr": 67,
-          "reliability": 0.31
+          "R": 0.415,
+          "ovr": 65,
+          "reliability": 0.265
         },
         "play_recognition": {
           "R": 0.0,
@@ -5609,9 +5635,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 0.258,
-          "ovr": 60,
-          "reliability": 0.699
+          "R": 0.202,
+          "ovr": 57,
+          "reliability": 0.621
         }
       },
       "physical": {
@@ -5650,29 +5676,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 1.428,
-          "ovr": 91,
-          "reliability": 0.538
+          "R": 1.448,
+          "ovr": 92,
+          "reliability": 0.377
         },
         "run_defense": {
-          "R": 0.414,
-          "ovr": 65,
-          "reliability": 0.421
+          "R": 0.388,
+          "ovr": 64,
+          "reliability": 0.408
         },
         "block_shedding": {
-          "R": -0.757,
-          "ovr": 22,
-          "reliability": 0.606
+          "R": -0.792,
+          "ovr": 21,
+          "reliability": 0.513
         },
         "finishing": {
-          "R": 1.201,
-          "ovr": 88,
-          "reliability": 0.31
+          "R": 1.387,
+          "ovr": 91,
+          "reliability": 0.097
         },
         "tackling": {
-          "R": -0.151,
-          "ovr": 44,
-          "reliability": 0.63
+          "R": -0.2,
+          "ovr": 42,
+          "reliability": 0.577
         },
         "play_recognition": {
           "R": 0.0,
@@ -5680,9 +5706,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 0.846,
-          "ovr": 79,
-          "reliability": 0.569
+          "R": 0.865,
+          "ovr": 80,
+          "reliability": 0.489
         }
       },
       "physical": {
@@ -5721,29 +5747,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -1.36,
-          "ovr": 9,
-          "reliability": 0.516
+          "R": -1.513,
+          "ovr": 6,
+          "reliability": 0.354
         },
         "run_defense": {
-          "R": 2.804,
+          "R": 2.822,
           "ovr": 99,
-          "reliability": 0.451
+          "reliability": 0.439
         },
         "block_shedding": {
-          "R": 2.137,
-          "ovr": 97,
-          "reliability": 0.64
+          "R": 2.244,
+          "ovr": 98,
+          "reliability": 0.549
         },
         "finishing": {
-          "R": 0.401,
-          "ovr": 65,
-          "reliability": 0.118
+          "R": 0.432,
+          "ovr": 66,
+          "reliability": 0.031
         },
         "tackling": {
-          "R": 0.892,
+          "R": 0.902,
           "ovr": 81,
-          "reliability": 0.612
+          "reliability": 0.559
         },
         "play_recognition": {
           "R": 0.0,
@@ -5751,9 +5777,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.102,
-          "ovr": 45,
-          "reliability": 0.758
+          "R": -0.233,
+          "ovr": 40,
+          "reliability": 0.677
         }
       },
       "physical": {
@@ -5792,29 +5818,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.028,
-          "ovr": 48,
-          "reliability": 0.111
+          "R": -0.077,
+          "ovr": 46,
+          "reliability": 0.052
         },
         "run_defense": {
-          "R": 0.253,
+          "R": 0.246,
           "ovr": 59,
-          "reliability": 0.115
+          "reliability": 0.108
         },
         "block_shedding": {
-          "R": 0.102,
-          "ovr": 54,
-          "reliability": 0.187
+          "R": 0.081,
+          "ovr": 53,
+          "reliability": 0.136
         },
         "finishing": {
-          "R": -0.377,
-          "ovr": 35,
-          "reliability": 0.016
+          "R": -0.254,
+          "ovr": 40,
+          "reliability": 0.004
         },
         "tackling": {
-          "R": 0.137,
-          "ovr": 55,
-          "reliability": 0.07
+          "R": 0.068,
+          "ovr": 52,
+          "reliability": 0.057
         },
         "play_recognition": {
           "R": 0.0,
@@ -5822,9 +5848,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 0.442,
-          "ovr": 66,
-          "reliability": 0.555
+          "R": 0.401,
+          "ovr": 65,
+          "reliability": 0.526
         }
       },
       "physical": {
@@ -5863,29 +5889,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -1.714,
+          "R": -1.794,
           "ovr": 4,
-          "reliability": 0.444
+          "reliability": 0.283
         },
         "run_defense": {
-          "R": 1.326,
+          "R": 1.313,
           "ovr": 90,
-          "reliability": 0.412
+          "reliability": 0.399
         },
         "block_shedding": {
-          "R": 0.276,
+          "R": 0.279,
           "ovr": 60,
-          "reliability": 0.596
+          "reliability": 0.502
         },
         "finishing": {
-          "R": 0.802,
-          "ovr": 78,
-          "reliability": 0.048
+          "R": 0.748,
+          "ovr": 77,
+          "reliability": 0.012
         },
         "tackling": {
-          "R": 0.573,
-          "ovr": 71,
-          "reliability": 0.167
+          "R": 0.492,
+          "ovr": 68,
+          "reliability": 0.138
         },
         "play_recognition": {
           "R": 0.0,
@@ -5893,9 +5919,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -1.953,
-          "ovr": 3,
-          "reliability": 0.722
+          "R": -2.026,
+          "ovr": 2,
+          "reliability": 0.642
         }
       },
       "physical": {
@@ -5934,29 +5960,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.278,
-          "ovr": 39,
-          "reliability": 0.18
+          "R": -0.385,
+          "ovr": 35,
+          "reliability": 0.089
         },
         "run_defense": {
-          "R": -0.723,
+          "R": -0.737,
           "ovr": 23,
-          "reliability": 0.215
+          "reliability": 0.204
         },
         "block_shedding": {
-          "R": 0.245,
-          "ovr": 59,
-          "reliability": 0.338
+          "R": 0.222,
+          "ovr": 58,
+          "reliability": 0.258
         },
         "finishing": {
-          "R": -0.841,
-          "ovr": 20,
-          "reliability": 0.048
+          "R": -0.656,
+          "ovr": 25,
+          "reliability": 0.012
         },
         "tackling": {
-          "R": -0.531,
-          "ovr": 29,
-          "reliability": 0.13
+          "R": -0.565,
+          "ovr": 28,
+          "reliability": 0.108
         },
         "play_recognition": {
           "R": 0.0,
@@ -5964,9 +5990,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 1.206,
-          "ovr": 88,
-          "reliability": 0.59
+          "R": 1.117,
+          "ovr": 86,
+          "reliability": 0.545
         }
       },
       "physical": {
@@ -6005,29 +6031,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.534,
-          "ovr": 29,
-          "reliability": 0.154
+          "R": -0.523,
+          "ovr": 30,
+          "reliability": 0.075
         },
         "run_defense": {
-          "R": 0.104,
+          "R": 0.106,
           "ovr": 54,
-          "reliability": 0.126
+          "reliability": 0.118
         },
         "block_shedding": {
-          "R": -0.036,
+          "R": -0.043,
           "ovr": 48,
-          "reliability": 0.203
+          "reliability": 0.148
         },
         "finishing": {
-          "R": -0.377,
-          "ovr": 35,
-          "reliability": 0.016
+          "R": -0.254,
+          "ovr": 40,
+          "reliability": 0.004
         },
         "tackling": {
-          "R": -0.531,
-          "ovr": 29,
-          "reliability": 0.13
+          "R": -0.565,
+          "ovr": 28,
+          "reliability": 0.108
         },
         "play_recognition": {
           "R": 0.0,
@@ -6035,9 +6061,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -1.13,
+          "R": -1.123,
           "ovr": 13,
-          "reliability": 0.577
+          "reliability": 0.537
         }
       },
       "physical": {
@@ -6076,29 +6102,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 0.411,
-          "ovr": 65,
-          "reliability": 0.522
+          "R": 0.353,
+          "ovr": 63,
+          "reliability": 0.359
         },
         "run_defense": {
-          "R": 2.049,
+          "R": 2.056,
           "ovr": 97,
-          "reliability": 0.375
+          "reliability": 0.362
         },
         "block_shedding": {
-          "R": 1.251,
+          "R": 1.266,
           "ovr": 89,
-          "reliability": 0.552
+          "reliability": 0.457
         },
         "finishing": {
-          "R": 1.859,
-          "ovr": 96,
-          "reliability": 0.241
+          "R": 1.957,
+          "ovr": 97,
+          "reliability": 0.07
         },
         "tackling": {
-          "R": 1.359,
-          "ovr": 90,
-          "reliability": 0.556
+          "R": 1.375,
+          "ovr": 91,
+          "reliability": 0.501
         },
         "play_recognition": {
           "R": 0.0,
@@ -6106,9 +6132,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 0.493,
-          "ovr": 68,
-          "reliability": 0.561
+          "R": 0.444,
+          "ovr": 66,
+          "reliability": 0.48
         }
       },
       "physical": {
@@ -6147,29 +6173,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -1.243,
-          "ovr": 11,
-          "reliability": 0.44
+          "R": -1.307,
+          "ovr": 9,
+          "reliability": 0.279
         },
         "run_defense": {
-          "R": 1.332,
+          "R": 1.326,
           "ovr": 90,
-          "reliability": 0.434
+          "reliability": 0.422
         },
         "block_shedding": {
-          "R": -0.005,
+          "R": -0.012,
           "ovr": 49,
-          "reliability": 0.621
+          "reliability": 0.529
         },
         "finishing": {
-          "R": -1.063,
-          "ovr": 14,
-          "reliability": 0.062
+          "R": -0.855,
+          "ovr": 19,
+          "reliability": 0.016
         },
         "tackling": {
-          "R": -0.354,
-          "ovr": 36,
-          "reliability": 0.298
+          "R": -0.403,
+          "ovr": 34,
+          "reliability": 0.254
         },
         "play_recognition": {
           "R": 0.0,
@@ -6177,9 +6203,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -1.498,
-          "ovr": 7,
-          "reliability": 0.72
+          "R": -1.555,
+          "ovr": 6,
+          "reliability": 0.64
         }
       },
       "physical": {
@@ -6218,29 +6244,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.194,
-          "ovr": 42,
-          "reliability": 0.431
+          "R": -0.286,
+          "ovr": 38,
+          "reliability": 0.271
         },
         "run_defense": {
-          "R": -0.437,
+          "R": -0.443,
           "ovr": 33,
-          "reliability": 0.32
+          "reliability": 0.307
         },
         "block_shedding": {
-          "R": -0.641,
+          "R": -0.643,
           "ovr": 26,
-          "reliability": 0.483
+          "reliability": 0.39
         },
         "finishing": {
-          "R": -2.073,
-          "ovr": 2,
-          "reliability": 0.178
+          "R": -1.899,
+          "ovr": 3,
+          "reliability": 0.049
         },
         "tackling": {
-          "R": -0.372,
-          "ovr": 35,
-          "reliability": 0.394
+          "R": -0.425,
+          "ovr": 33,
+          "reliability": 0.343
         },
         "play_recognition": {
           "R": 0.0,
@@ -6248,9 +6274,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.447,
-          "ovr": 32,
-          "reliability": 0.715
+          "R": -0.526,
+          "ovr": 30,
+          "reliability": 0.635
         }
       },
       "physical": {
@@ -6289,28 +6315,28 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.52,
-          "ovr": 30,
-          "reliability": 0.351
+          "R": -0.574,
+          "ovr": 28,
+          "reliability": 0.204
         },
         "run_defense": {
-          "R": 0.574,
+          "R": 0.568,
           "ovr": 71,
-          "reliability": 0.398
+          "reliability": 0.385
         },
         "block_shedding": {
-          "R": 0.56,
+          "R": 0.569,
           "ovr": 71,
-          "reliability": 0.58
+          "reliability": 0.485
         },
         "finishing": {
-          "R": -0.133,
-          "ovr": 44,
+          "R": -0.051,
+          "ovr": 47,
           "reliability": 0.0
         },
         "tackling": {
-          "R": -0.176,
-          "ovr": 43,
+          "R": -0.227,
+          "ovr": 41,
           "reliability": 0.0
         },
         "play_recognition": {
@@ -6319,9 +6345,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.111,
-          "ovr": 45,
-          "reliability": 0.676
+          "R": -0.158,
+          "ovr": 43,
+          "reliability": 0.602
         }
       },
       "physical": {
@@ -6360,28 +6386,28 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.132,
-          "ovr": 44,
-          "reliability": 0.132
+          "R": -0.181,
+          "ovr": 42,
+          "reliability": 0.063
         },
         "run_defense": {
-          "R": 0.126,
+          "R": 0.112,
           "ovr": 54,
-          "reliability": 0.094
+          "reliability": 0.087
         },
         "block_shedding": {
-          "R": -0.336,
-          "ovr": 36,
-          "reliability": 0.153
+          "R": -0.307,
+          "ovr": 38,
+          "reliability": 0.11
         },
         "finishing": {
-          "R": -0.133,
-          "ovr": 44,
+          "R": -0.051,
+          "ovr": 47,
           "reliability": 0.0
         },
         "tackling": {
-          "R": -0.176,
-          "ovr": 43,
+          "R": -0.227,
+          "ovr": 41,
           "reliability": 0.0
         },
         "play_recognition": {
@@ -6390,9 +6416,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.435,
-          "ovr": 33,
-          "reliability": 0.366
+          "R": -0.478,
+          "ovr": 31,
+          "reliability": 0.331
         }
       },
       "physical": {
@@ -6431,29 +6457,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -1.449,
+          "R": -1.464,
           "ovr": 7,
-          "reliability": 0.375
+          "reliability": 0.223
         },
         "run_defense": {
-          "R": 0.578,
+          "R": 0.576,
           "ovr": 71,
-          "reliability": 0.381
+          "reliability": 0.368
         },
         "block_shedding": {
-          "R": 0.918,
-          "ovr": 81,
-          "reliability": 0.559
+          "R": 0.93,
+          "ovr": 82,
+          "reliability": 0.465
         },
         "finishing": {
-          "R": -0.613,
-          "ovr": 27,
-          "reliability": 0.032
+          "R": -0.456,
+          "ovr": 32,
+          "reliability": 0.008
         },
         "tackling": {
-          "R": -1.282,
-          "ovr": 10,
-          "reliability": 0.365
+          "R": -1.335,
+          "ovr": 9,
+          "reliability": 0.316
         },
         "play_recognition": {
           "R": 0.0,
@@ -6461,9 +6487,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.739,
-          "ovr": 23,
-          "reliability": 0.687
+          "R": -0.753,
+          "ovr": 22,
+          "reliability": 0.611
         }
       },
       "physical": {
@@ -6502,29 +6528,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.551,
-          "ovr": 29,
-          "reliability": 0.41
+          "R": -0.664,
+          "ovr": 25,
+          "reliability": 0.252
         },
         "run_defense": {
-          "R": 0.154,
-          "ovr": 56,
-          "reliability": 0.401
+          "R": 0.254,
+          "ovr": 59,
+          "reliability": 0.388
         },
         "block_shedding": {
-          "R": -0.222,
-          "ovr": 41,
-          "reliability": 0.583
+          "R": -0.235,
+          "ovr": 40,
+          "reliability": 0.489
         },
         "finishing": {
-          "R": 0.114,
-          "ovr": 54,
-          "reliability": 0.155
+          "R": 0.18,
+          "ovr": 57,
+          "reliability": 0.042
         },
         "tackling": {
-          "R": -0.302,
-          "ovr": 38,
-          "reliability": 0.403
+          "R": -0.355,
+          "ovr": 36,
+          "reliability": 0.352
         },
         "play_recognition": {
           "R": 0.0,
@@ -6532,9 +6558,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.2,
-          "ovr": 42,
-          "reliability": 0.505
+          "R": -0.297,
+          "ovr": 38,
+          "reliability": 0.426
         }
       },
       "physical": {
@@ -6573,29 +6599,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -1.701,
+          "R": -1.704,
           "ovr": 4,
-          "reliability": 0.387
+          "reliability": 0.233
         },
         "run_defense": {
-          "R": 1.386,
+          "R": 1.434,
           "ovr": 91,
-          "reliability": 0.379
+          "reliability": 0.366
         },
         "block_shedding": {
-          "R": 2.311,
+          "R": 2.348,
           "ovr": 98,
-          "reliability": 0.557
+          "reliability": 0.462
         },
         "finishing": {
-          "R": -0.377,
-          "ovr": 35,
-          "reliability": 0.016
+          "R": -0.254,
+          "ovr": 40,
+          "reliability": 0.004
         },
         "tackling": {
-          "R": -0.427,
-          "ovr": 33,
-          "reliability": 0.149
+          "R": -0.468,
+          "ovr": 32,
+          "reliability": 0.123
         },
         "play_recognition": {
           "R": 0.0,
@@ -6603,9 +6629,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -1.133,
+          "R": -1.138,
           "ovr": 13,
-          "reliability": 0.694
+          "reliability": 0.617
         }
       },
       "physical": {
@@ -6644,29 +6670,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -1.137,
+          "R": -1.104,
           "ovr": 13,
-          "reliability": 0.232
+          "reliability": 0.12
         },
         "run_defense": {
-          "R": -0.967,
+          "R": -0.947,
           "ovr": 17,
-          "reliability": 0.247
+          "reliability": 0.234
         },
         "block_shedding": {
-          "R": -1.036,
-          "ovr": 15,
-          "reliability": 0.383
+          "R": -0.998,
+          "ovr": 16,
+          "reliability": 0.298
         },
         "finishing": {
-          "R": 0.047,
-          "ovr": 51,
-          "reliability": 0.016
+          "R": 0.1,
+          "ovr": 53,
+          "reliability": 0.004
         },
         "tackling": {
-          "R": -0.067,
-          "ovr": 47,
-          "reliability": 0.024
+          "R": -0.125,
+          "ovr": 45,
+          "reliability": 0.02
         },
         "play_recognition": {
           "R": 0.0,
@@ -6674,9 +6700,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.713,
+          "R": -0.687,
           "ovr": 24,
-          "reliability": 0.616
+          "reliability": 0.56
         }
       },
       "physical": {
@@ -6715,29 +6741,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 2.19,
+          "R": 2.2,
           "ovr": 98,
-          "reliability": 0.507
+          "reliability": 0.344
         },
         "run_defense": {
-          "R": 2.472,
+          "R": 2.444,
           "ovr": 98,
-          "reliability": 0.379
+          "reliability": 0.366
         },
         "block_shedding": {
-          "R": 0.587,
-          "ovr": 71,
-          "reliability": 0.557
+          "R": 0.591,
+          "ovr": 72,
+          "reliability": 0.462
         },
         "finishing": {
-          "R": -1.767,
+          "R": -1.785,
           "ovr": 4,
-          "reliability": 0.294
+          "reliability": 0.09
         },
         "tackling": {
-          "R": 0.245,
-          "ovr": 59,
-          "reliability": 0.474
+          "R": 0.204,
+          "ovr": 58,
+          "reliability": 0.42
         },
         "play_recognition": {
           "R": 0.0,
@@ -6745,9 +6771,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 3.432,
+          "R": 3.449,
           "ovr": 99,
-          "reliability": 0.753
+          "reliability": 0.672
         }
       },
       "physical": {
@@ -6786,29 +6812,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -1.425,
-          "ovr": 8,
-          "reliability": 0.374
+          "R": -1.442,
+          "ovr": 7,
+          "reliability": 0.222
         },
         "run_defense": {
-          "R": -2.199,
+          "R": -2.276,
           "ovr": 1,
-          "reliability": 0.344
+          "reliability": 0.331
         },
         "block_shedding": {
-          "R": -1.423,
+          "R": -1.434,
           "ovr": 8,
-          "reliability": 0.513
+          "reliability": 0.419
         },
         "finishing": {
-          "R": -0.43,
-          "ovr": 33,
-          "reliability": 0.048
+          "R": -0.305,
+          "ovr": 38,
+          "reliability": 0.012
         },
         "tackling": {
-          "R": -0.524,
-          "ovr": 30,
-          "reliability": 0.273
+          "R": -0.569,
+          "ovr": 28,
+          "reliability": 0.231
         },
         "play_recognition": {
           "R": 0.0,
@@ -6816,9 +6842,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -1.223,
+          "R": -1.24,
           "ovr": 11,
-          "reliability": 0.687
+          "reliability": 0.611
         }
       },
       "physical": {
@@ -6857,29 +6883,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 2.142,
+          "R": 2.166,
           "ovr": 97,
-          "reliability": 0.512
+          "reliability": 0.349
         },
         "run_defense": {
-          "R": 1.941,
+          "R": 1.918,
           "ovr": 96,
-          "reliability": 0.416
+          "reliability": 0.403
         },
         "block_shedding": {
-          "R": 1.915,
-          "ovr": 96,
-          "reliability": 0.601
+          "R": 1.979,
+          "ovr": 97,
+          "reliability": 0.507
         },
         "finishing": {
-          "R": -1.781,
-          "ovr": 4,
-          "reliability": 0.326
+          "R": -1.855,
+          "ovr": 3,
+          "reliability": 0.103
         },
         "tackling": {
-          "R": -0.709,
-          "ovr": 24,
-          "reliability": 0.583
+          "R": -0.787,
+          "ovr": 21,
+          "reliability": 0.529
         },
         "play_recognition": {
           "R": 0.0,
@@ -6887,9 +6913,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 1.791,
-          "ovr": 95,
-          "reliability": 0.556
+          "R": 1.816,
+          "ovr": 96,
+          "reliability": 0.475
         }
       },
       "physical": {
@@ -6928,29 +6954,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 1.815,
-          "ovr": 96,
-          "reliability": 0.373
+          "R": 1.606,
+          "ovr": 94,
+          "reliability": 0.221
         },
         "run_defense": {
-          "R": -0.761,
-          "ovr": 22,
-          "reliability": 0.347
+          "R": -0.741,
+          "ovr": 23,
+          "reliability": 0.334
         },
         "block_shedding": {
-          "R": -1.254,
+          "R": -1.266,
           "ovr": 10,
-          "reliability": 0.517
+          "reliability": 0.422
         },
         "finishing": {
-          "R": 0.416,
-          "ovr": 65,
-          "reliability": 0.231
+          "R": 0.498,
+          "ovr": 68,
+          "reliability": 0.067
         },
         "tackling": {
-          "R": 1.132,
+          "R": 1.1,
           "ovr": 86,
-          "reliability": 0.429
+          "reliability": 0.376
         },
         "play_recognition": {
           "R": 0.0,
@@ -6958,9 +6984,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 0.998,
-          "ovr": 83,
-          "reliability": 0.687
+          "R": 0.822,
+          "ovr": 79,
+          "reliability": 0.611
         }
       },
       "physical": {
@@ -6999,29 +7025,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.186,
-          "ovr": 42,
-          "reliability": 0.361
+          "R": -0.278,
+          "ovr": 39,
+          "reliability": 0.212
         },
         "run_defense": {
-          "R": -0.784,
-          "ovr": 21,
-          "reliability": 0.37
+          "R": -0.823,
+          "ovr": 20,
+          "reliability": 0.357
         },
         "block_shedding": {
-          "R": -1.596,
+          "R": -1.627,
           "ovr": 5,
-          "reliability": 0.546
+          "reliability": 0.452
         },
         "finishing": {
-          "R": 1.923,
+          "R": 1.809,
           "ovr": 96,
-          "reliability": 0.118
+          "reliability": 0.031
         },
         "tackling": {
-          "R": -0.048,
-          "ovr": 48,
-          "reliability": 0.344
+          "R": -0.099,
+          "ovr": 46,
+          "reliability": 0.297
         },
         "play_recognition": {
           "R": 0.0,
@@ -7029,9 +7055,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.594,
-          "ovr": 27,
-          "reliability": 0.681
+          "R": -0.675,
+          "ovr": 25,
+          "reliability": 0.606
         }
       },
       "physical": {
@@ -7070,29 +7096,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 1.136,
+          "R": 1.123,
           "ovr": 86,
-          "reliability": 0.516
+          "reliability": 0.354
         },
         "run_defense": {
-          "R": -1.226,
-          "ovr": 11,
-          "reliability": 0.333
+          "R": -1.302,
+          "ovr": 10,
+          "reliability": 0.32
         },
         "block_shedding": {
-          "R": -0.842,
+          "R": -0.847,
           "ovr": 20,
-          "reliability": 0.5
+          "reliability": 0.406
         },
         "finishing": {
-          "R": -2.072,
+          "R": -2.141,
           "ovr": 2,
-          "reliability": 0.31
+          "reliability": 0.097
         },
         "tackling": {
-          "R": 0.719,
-          "ovr": 76,
-          "reliability": 0.459
+          "R": 0.688,
+          "ovr": 75,
+          "reliability": 0.406
         },
         "play_recognition": {
           "R": 0.0,
@@ -7100,9 +7126,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 1.308,
-          "ovr": 90,
-          "reliability": 0.758
+          "R": 1.299,
+          "ovr": 89,
+          "reliability": 0.677
         }
       },
       "physical": {
@@ -7141,29 +7167,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 0.702,
-          "ovr": 75,
-          "reliability": 0.483
+          "R": 0.641,
+          "ovr": 73,
+          "reliability": 0.32
         },
         "run_defense": {
-          "R": -0.89,
-          "ovr": 18,
-          "reliability": 0.282
+          "R": -0.799,
+          "ovr": 21,
+          "reliability": 0.269
         },
         "block_shedding": {
-          "R": -0.27,
+          "R": -0.271,
           "ovr": 39,
-          "reliability": 0.432
+          "reliability": 0.342
         },
         "finishing": {
-          "R": 0.416,
-          "ovr": 65,
-          "reliability": 0.231
+          "R": 0.498,
+          "ovr": 68,
+          "reliability": 0.067
         },
         "tackling": {
-          "R": -0.675,
-          "ovr": 25,
-          "reliability": 0.355
+          "R": -0.726,
+          "ovr": 23,
+          "reliability": 0.306
         },
         "play_recognition": {
           "R": 0.0,
@@ -7171,9 +7197,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 0.741,
-          "ovr": 76,
-          "reliability": 0.541
+          "R": 0.691,
+          "ovr": 75,
+          "reliability": 0.46
         }
       },
       "physical": {
@@ -7212,29 +7238,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.571,
-          "ovr": 28,
-          "reliability": 0.407
+          "R": -0.661,
+          "ovr": 25,
+          "reliability": 0.25
         },
         "run_defense": {
-          "R": 1.417,
-          "ovr": 91,
-          "reliability": 0.359
+          "R": 1.442,
+          "ovr": 92,
+          "reliability": 0.346
         },
         "block_shedding": {
-          "R": 0.986,
+          "R": 0.988,
           "ovr": 83,
-          "reliability": 0.533
+          "reliability": 0.438
         },
         "finishing": {
-          "R": -0.409,
-          "ovr": 34,
-          "reliability": 0.143
+          "R": -0.306,
+          "ovr": 38,
+          "reliability": 0.038
         },
         "tackling": {
-          "R": -0.234,
-          "ovr": 40,
-          "reliability": 0.412
+          "R": -0.286,
+          "ovr": 38,
+          "reliability": 0.36
         },
         "play_recognition": {
           "R": 0.0,
@@ -7242,9 +7268,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 0.427,
-          "ovr": 66,
-          "reliability": 0.503
+          "R": 0.351,
+          "ovr": 63,
+          "reliability": 0.425
         }
       },
       "physical": {
@@ -7283,29 +7309,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.033,
-          "ovr": 48,
-          "reliability": 0.426
+          "R": -0.133,
+          "ovr": 44,
+          "reliability": 0.266
         },
         "run_defense": {
-          "R": 1.57,
-          "ovr": 93,
-          "reliability": 0.313
+          "R": 1.453,
+          "ovr": 92,
+          "reliability": 0.3
         },
         "block_shedding": {
-          "R": 1.974,
-          "ovr": 97,
-          "reliability": 0.474
+          "R": 1.942,
+          "ovr": 96,
+          "reliability": 0.381
         },
         "finishing": {
-          "R": -2.427,
+          "R": -2.236,
           "ovr": 1,
-          "reliability": 0.178
+          "reliability": 0.049
         },
         "tackling": {
-          "R": -0.104,
-          "ovr": 45,
-          "reliability": 0.429
+          "R": -0.154,
+          "ovr": 43,
+          "reliability": 0.376
         },
         "play_recognition": {
           "R": 0.0,
@@ -7313,9 +7339,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.249,
-          "ovr": 40,
-          "reliability": 0.713
+          "R": -0.335,
+          "ovr": 37,
+          "reliability": 0.633
         }
       },
       "physical": {
@@ -7354,29 +7380,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.902,
-          "ovr": 18,
-          "reliability": 0.399
+          "R": -0.944,
+          "ovr": 17,
+          "reliability": 0.243
         },
         "run_defense": {
-          "R": 1.258,
+          "R": 1.304,
           "ovr": 89,
-          "reliability": 0.293
+          "reliability": 0.281
         },
         "block_shedding": {
-          "R": 0.264,
-          "ovr": 60,
-          "reliability": 0.448
+          "R": 0.251,
+          "ovr": 59,
+          "reliability": 0.356
         },
         "finishing": {
-          "R": 0.316,
-          "ovr": 62,
-          "reliability": 0.077
+          "R": 0.342,
+          "ovr": 63,
+          "reliability": 0.02
         },
         "tackling": {
-          "R": -0.929,
-          "ovr": 17,
-          "reliability": 0.322
+          "R": -0.974,
+          "ovr": 16,
+          "reliability": 0.276
         },
         "play_recognition": {
           "R": 0.0,
@@ -7384,9 +7410,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -1.015,
-          "ovr": 15,
-          "reliability": 0.499
+          "R": -1.054,
+          "ovr": 14,
+          "reliability": 0.421
         }
       },
       "physical": {
@@ -7425,29 +7451,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.32,
-          "ovr": 37,
-          "reliability": 0.221
+          "R": -0.339,
+          "ovr": 36,
+          "reliability": 0.113
         },
         "run_defense": {
-          "R": -1.061,
-          "ovr": 14,
-          "reliability": 0.198
+          "R": -1.138,
+          "ovr": 13,
+          "reliability": 0.187
         },
         "block_shedding": {
-          "R": -0.674,
-          "ovr": 25,
-          "reliability": 0.313
+          "R": -0.638,
+          "ovr": 26,
+          "reliability": 0.237
         },
         "finishing": {
-          "R": 0.222,
-          "ovr": 58,
-          "reliability": 0.032
+          "R": 0.249,
+          "ovr": 59,
+          "reliability": 0.008
         },
         "tackling": {
-          "R": -0.427,
-          "ovr": 33,
-          "reliability": 0.149
+          "R": -0.468,
+          "ovr": 32,
+          "reliability": 0.123
         },
         "play_recognition": {
           "R": 0.0,
@@ -7455,9 +7481,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.647,
-          "ovr": 26,
-          "reliability": 0.41
+          "R": -0.664,
+          "ovr": 25,
+          "reliability": 0.357
         }
       },
       "physical": {
@@ -7496,29 +7522,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 0.606,
-          "ovr": 72,
-          "reliability": 0.397
+          "R": 0.539,
+          "ovr": 70,
+          "reliability": 0.241
         },
         "run_defense": {
-          "R": 0.041,
-          "ovr": 51,
-          "reliability": 0.335
+          "R": 0.123,
+          "ovr": 54,
+          "reliability": 0.322
         },
         "block_shedding": {
-          "R": -1.517,
+          "R": -1.522,
           "ovr": 6,
-          "reliability": 0.502
+          "reliability": 0.408
         },
         "finishing": {
-          "R": -1.323,
-          "ovr": 9,
-          "reliability": 0.13
+          "R": -1.139,
+          "ovr": 13,
+          "reliability": 0.035
         },
         "tackling": {
-          "R": -1.113,
-          "ovr": 13,
-          "reliability": 0.298
+          "R": -1.152,
+          "ovr": 12,
+          "reliability": 0.254
         },
         "play_recognition": {
           "R": 0.0,
@@ -7526,9 +7552,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 0.007,
-          "ovr": 50,
-          "reliability": 0.699
+          "R": -0.05,
+          "ovr": 48,
+          "reliability": 0.621
         }
       },
       "physical": {
@@ -7567,29 +7593,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.768,
-          "ovr": 22,
-          "reliability": 0.516
+          "R": -0.891,
+          "ovr": 18,
+          "reliability": 0.354
         },
         "run_defense": {
-          "R": -0.694,
-          "ovr": 24,
-          "reliability": 0.405
+          "R": -0.753,
+          "ovr": 22,
+          "reliability": 0.392
         },
         "block_shedding": {
-          "R": -0.647,
-          "ovr": 26,
-          "reliability": 0.588
+          "R": -0.673,
+          "ovr": 25,
+          "reliability": 0.493
         },
         "finishing": {
-          "R": -0.25,
-          "ovr": 40,
-          "reliability": 0.155
+          "R": -0.16,
+          "ovr": 43,
+          "reliability": 0.042
         },
         "tackling": {
-          "R": 1.085,
-          "ovr": 85,
-          "reliability": 0.42
+          "R": 1.051,
+          "ovr": 84,
+          "reliability": 0.368
         },
         "play_recognition": {
           "R": 0.0,
@@ -7597,9 +7623,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.714,
-          "ovr": 24,
-          "reliability": 0.758
+          "R": -0.82,
+          "ovr": 20,
+          "reliability": 0.677
         }
       },
       "physical": {
@@ -7638,29 +7664,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.508,
-          "ovr": 30,
-          "reliability": 0.383
+          "R": -0.495,
+          "ovr": 31,
+          "reliability": 0.229
         },
         "run_defense": {
-          "R": -0.046,
-          "ovr": 48,
-          "reliability": 0.288
+          "R": -0.147,
+          "ovr": 44,
+          "reliability": 0.275
         },
         "block_shedding": {
-          "R": 0.606,
-          "ovr": 72,
-          "reliability": 0.44
+          "R": 0.583,
+          "ovr": 71,
+          "reliability": 0.349
         },
         "finishing": {
-          "R": -0.841,
-          "ovr": 20,
-          "reliability": 0.048
+          "R": -0.656,
+          "ovr": 25,
+          "reliability": 0.012
         },
         "tackling": {
-          "R": 0.323,
-          "ovr": 62,
-          "reliability": 0.111
+          "R": 0.247,
+          "ovr": 59,
+          "reliability": 0.091
         },
         "play_recognition": {
           "R": 0.0,
@@ -7668,9 +7694,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.784,
-          "ovr": 21,
-          "reliability": 0.691
+          "R": -0.774,
+          "ovr": 22,
+          "reliability": 0.615
         }
       },
       "physical": {
@@ -7709,29 +7735,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.255,
-          "ovr": 40,
-          "reliability": 0.206
+          "R": -0.262,
+          "ovr": 39,
+          "reliability": 0.105
         },
         "run_defense": {
-          "R": 0.082,
-          "ovr": 53,
-          "reliability": 0.212
+          "R": 0.053,
+          "ovr": 52,
+          "reliability": 0.201
         },
         "block_shedding": {
-          "R": 0.293,
-          "ovr": 61,
-          "reliability": 0.333
+          "R": 0.266,
+          "ovr": 60,
+          "reliability": 0.255
         },
         "finishing": {
-          "R": -0.613,
-          "ovr": 27,
-          "reliability": 0.032
+          "R": -0.456,
+          "ovr": 32,
+          "reliability": 0.008
         },
         "tackling": {
-          "R": -1.999,
+          "R": -1.986,
           "ovr": 2,
-          "reliability": 0.184
+          "reliability": 0.153
         },
         "play_recognition": {
           "R": 0.0,
@@ -7739,9 +7765,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 0.053,
-          "ovr": 52,
-          "reliability": 0.403
+          "R": 0.047,
+          "ovr": 51,
+          "reliability": 0.352
         }
       },
       "physical": {
@@ -7780,29 +7806,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 0.61,
-          "ovr": 72,
-          "reliability": 0.505
+          "R": 0.557,
+          "ovr": 70,
+          "reliability": 0.342
         },
         "run_defense": {
-          "R": -1.862,
+          "R": -1.841,
           "ovr": 3,
-          "reliability": 0.418
+          "reliability": 0.406
         },
         "block_shedding": {
-          "R": -0.537,
-          "ovr": 29,
-          "reliability": 0.603
+          "R": -0.563,
+          "ovr": 28,
+          "reliability": 0.51
         },
         "finishing": {
-          "R": -0.94,
-          "ovr": 17,
-          "reliability": 0.25
+          "R": -0.872,
+          "ovr": 19,
+          "reliability": 0.074
         },
         "tackling": {
-          "R": 0.633,
-          "ovr": 73,
-          "reliability": 0.524
+          "R": 0.611,
+          "ovr": 72,
+          "reliability": 0.469
         },
         "play_recognition": {
           "R": 0.0,
@@ -7810,9 +7836,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.084,
-          "ovr": 46,
-          "reliability": 0.552
+          "R": -0.13,
+          "ovr": 44,
+          "reliability": 0.471
         }
       },
       "physical": {
@@ -7851,29 +7877,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 0.12,
-          "ovr": 54,
-          "reliability": 0.519
+          "R": 0.051,
+          "ovr": 52,
+          "reliability": 0.357
         },
         "run_defense": {
-          "R": 0.531,
-          "ovr": 70,
-          "reliability": 0.424
+          "R": 0.64,
+          "ovr": 73,
+          "reliability": 0.412
         },
         "block_shedding": {
-          "R": 0.363,
+          "R": 0.371,
           "ovr": 64,
-          "reliability": 0.61
+          "reliability": 0.517
         },
         "finishing": {
-          "R": 0.549,
-          "ovr": 70,
-          "reliability": 0.241
+          "R": 0.636,
+          "ovr": 73,
+          "reliability": 0.07
         },
         "tackling": {
-          "R": -1.489,
-          "ovr": 7,
-          "reliability": 0.592
+          "R": -1.609,
+          "ovr": 5,
+          "reliability": 0.538
         },
         "play_recognition": {
           "R": 0.0,
@@ -7881,9 +7907,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 0.142,
-          "ovr": 55,
-          "reliability": 0.56
+          "R": 0.083,
+          "ovr": 53,
+          "reliability": 0.478
         }
       },
       "physical": {
@@ -7922,29 +7948,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 0.798,
-          "ovr": 78,
-          "reliability": 0.528
+          "R": 0.764,
+          "ovr": 77,
+          "reliability": 0.366
         },
         "run_defense": {
-          "R": -0.637,
-          "ovr": 26,
-          "reliability": 0.458
+          "R": -0.619,
+          "ovr": 27,
+          "reliability": 0.446
         },
         "block_shedding": {
-          "R": 0.882,
-          "ovr": 80,
-          "reliability": 0.648
+          "R": 0.926,
+          "ovr": 81,
+          "reliability": 0.557
         },
         "finishing": {
-          "R": -0.652,
-          "ovr": 25,
-          "reliability": 0.268
+          "R": -0.588,
+          "ovr": 28,
+          "reliability": 0.08
         },
         "tackling": {
-          "R": 0.564,
-          "ovr": 71,
-          "reliability": 0.574
+          "R": 0.549,
+          "ovr": 70,
+          "reliability": 0.52
         },
         "play_recognition": {
           "R": 0.0,
@@ -7952,9 +7978,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 0.617,
+          "R": 0.59,
           "ovr": 72,
-          "reliability": 0.564
+          "reliability": 0.483
         }
       },
       "physical": {
@@ -7993,29 +8019,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.559,
-          "ovr": 29,
-          "reliability": 0.356
+          "R": -0.591,
+          "ovr": 27,
+          "reliability": 0.208
         },
         "run_defense": {
-          "R": -0.227,
-          "ovr": 41,
-          "reliability": 0.299
+          "R": -0.124,
+          "ovr": 45,
+          "reliability": 0.286
         },
         "block_shedding": {
-          "R": -1.48,
+          "R": -1.46,
           "ovr": 7,
-          "reliability": 0.455
+          "reliability": 0.363
         },
         "finishing": {
-          "R": 0.555,
+          "R": 0.544,
           "ovr": 70,
-          "reliability": 0.062
+          "reliability": 0.016
         },
         "tackling": {
-          "R": -1.31,
+          "R": -1.341,
           "ovr": 9,
-          "reliability": 0.273
+          "reliability": 0.231
         },
         "play_recognition": {
           "R": 0.0,
@@ -8023,9 +8049,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.78,
-          "ovr": 22,
-          "reliability": 0.678
+          "R": -0.809,
+          "ovr": 21,
+          "reliability": 0.604
         }
       },
       "physical": {
@@ -8064,29 +8090,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 1.35,
-          "ovr": 90,
-          "reliability": 0.458
+          "R": 1.295,
+          "ovr": 89,
+          "reliability": 0.296
         },
         "run_defense": {
-          "R": -0.0,
+          "R": -0.012,
           "ovr": 49,
-          "reliability": 0.27
+          "reliability": 0.257
         },
         "block_shedding": {
-          "R": -0.078,
+          "R": -0.084,
           "ovr": 46,
-          "reliability": 0.415
+          "reliability": 0.327
         },
         "finishing": {
-          "R": 0.141,
-          "ovr": 55,
-          "reliability": 0.211
+          "R": 0.218,
+          "ovr": 58,
+          "reliability": 0.06
         },
         "tackling": {
-          "R": 1.271,
-          "ovr": 89,
-          "reliability": 0.322
+          "R": 1.209,
+          "ovr": 88,
+          "reliability": 0.276
         },
         "play_recognition": {
           "R": 0.0,
@@ -8094,9 +8120,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 0.627,
-          "ovr": 73,
-          "reliability": 0.729
+          "R": 0.582,
+          "ovr": 71,
+          "reliability": 0.648
         }
       },
       "physical": {
@@ -8135,29 +8161,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 0.878,
-          "ovr": 80,
-          "reliability": 0.504
+          "R": 0.824,
+          "ovr": 79,
+          "reliability": 0.341
         },
         "run_defense": {
-          "R": 0.794,
-          "ovr": 78,
-          "reliability": 0.307
+          "R": 0.766,
+          "ovr": 77,
+          "reliability": 0.294
         },
         "block_shedding": {
-          "R": 0.036,
+          "R": 0.028,
           "ovr": 51,
-          "reliability": 0.465
+          "reliability": 0.373
         },
         "finishing": {
-          "R": 1.949,
+          "R": 1.953,
           "ovr": 96,
-          "reliability": 0.189
+          "reliability": 0.053
         },
         "tackling": {
-          "R": 1.304,
+          "R": 1.285,
           "ovr": 89,
-          "reliability": 0.459
+          "reliability": 0.406
         },
         "play_recognition": {
           "R": 0.0,
@@ -8165,9 +8191,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 0.892,
-          "ovr": 81,
-          "reliability": 0.752
+          "R": 0.848,
+          "ovr": 79,
+          "reliability": 0.671
         }
       },
       "physical": {
@@ -8206,29 +8232,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.453,
-          "ovr": 32,
-          "reliability": 0.433
+          "R": -0.523,
+          "ovr": 30,
+          "reliability": 0.272
         },
         "run_defense": {
-          "R": -0.798,
-          "ovr": 21,
-          "reliability": 0.277
+          "R": -0.78,
+          "ovr": 22,
+          "reliability": 0.264
         },
         "block_shedding": {
-          "R": -1.188,
+          "R": -1.16,
           "ovr": 12,
-          "reliability": 0.425
+          "reliability": 0.336
         },
         "finishing": {
-          "R": 0.781,
+          "R": 0.776,
           "ovr": 77,
-          "reliability": 0.118
+          "reliability": 0.031
         },
         "tackling": {
-          "R": 0.662,
-          "ovr": 74,
-          "reliability": 0.344
+          "R": 0.608,
+          "ovr": 72,
+          "reliability": 0.297
         },
         "play_recognition": {
           "R": 0.0,
@@ -8236,9 +8262,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.245,
-          "ovr": 40,
-          "reliability": 0.516
+          "R": -0.305,
+          "ovr": 38,
+          "reliability": 0.436
         }
       },
       "physical": {
@@ -8277,29 +8303,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -1.239,
-          "ovr": 11,
-          "reliability": 0.386
+          "R": -1.288,
+          "ovr": 10,
+          "reliability": 0.232
         },
         "run_defense": {
-          "R": -0.707,
-          "ovr": 24,
-          "reliability": 0.256
+          "R": -0.725,
+          "ovr": 23,
+          "reliability": 0.243
         },
         "block_shedding": {
-          "R": -0.897,
-          "ovr": 18,
-          "reliability": 0.396
+          "R": -0.87,
+          "ovr": 19,
+          "reliability": 0.309
         },
         "finishing": {
-          "R": 0.151,
-          "ovr": 55,
-          "reliability": 0.062
+          "R": 0.194,
+          "ovr": 57,
+          "reliability": 0.016
         },
         "tackling": {
-          "R": -0.273,
-          "ovr": 39,
-          "reliability": 0.31
+          "R": -0.323,
+          "ovr": 37,
+          "reliability": 0.265
         },
         "play_recognition": {
           "R": 0.0,
@@ -8307,9 +8333,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -1.232,
-          "ovr": 11,
-          "reliability": 0.693
+          "R": -1.277,
+          "ovr": 10,
+          "reliability": 0.616
         }
       },
       "physical": {
@@ -8348,29 +8374,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.276,
-          "ovr": 39,
-          "reliability": 0.451
+          "R": -0.37,
+          "ovr": 35,
+          "reliability": 0.289
         },
         "run_defense": {
-          "R": -0.364,
-          "ovr": 35,
-          "reliability": 0.374
+          "R": -0.393,
+          "ovr": 34,
+          "reliability": 0.361
         },
         "block_shedding": {
-          "R": 0.104,
-          "ovr": 54,
-          "reliability": 0.551
+          "R": 0.099,
+          "ovr": 53,
+          "reliability": 0.456
         },
         "finishing": {
-          "R": -0.25,
-          "ovr": 40,
-          "reliability": 0.155
+          "R": -0.16,
+          "ovr": 43,
+          "reliability": 0.042
         },
         "tackling": {
-          "R": -0.273,
-          "ovr": 39,
-          "reliability": 0.31
+          "R": -0.323,
+          "ovr": 37,
+          "reliability": 0.265
         },
         "play_recognition": {
           "R": 0.0,
@@ -8378,9 +8404,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.094,
-          "ovr": 46,
-          "reliability": 0.525
+          "R": -0.174,
+          "ovr": 43,
+          "reliability": 0.445
         }
       },
       "physical": {
@@ -8419,29 +8445,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.08,
-          "ovr": 46,
-          "reliability": 0.473
+          "R": -0.167,
+          "ovr": 43,
+          "reliability": 0.31
         },
         "run_defense": {
-          "R": 0.06,
-          "ovr": 52,
-          "reliability": 0.319
+          "R": 0.031,
+          "ovr": 51,
+          "reliability": 0.306
         },
         "block_shedding": {
-          "R": 0.047,
+          "R": 0.039,
           "ovr": 51,
-          "reliability": 0.482
+          "reliability": 0.389
         },
         "finishing": {
-          "R": 0.054,
-          "ovr": 52,
-          "reliability": 0.178
+          "R": 0.128,
+          "ovr": 55,
+          "reliability": 0.049
         },
         "tackling": {
-          "R": 0.662,
-          "ovr": 74,
-          "reliability": 0.344
+          "R": 0.608,
+          "ovr": 72,
+          "reliability": 0.297
         },
         "play_recognition": {
           "R": 0.0,
@@ -8449,9 +8475,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.828,
-          "ovr": 20,
-          "reliability": 0.536
+          "R": -0.904,
+          "ovr": 18,
+          "reliability": 0.455
         }
       },
       "physical": {
@@ -8490,29 +8516,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.339,
-          "ovr": 36,
-          "reliability": 0.404
+          "R": -0.39,
+          "ovr": 34,
+          "reliability": 0.248
         },
         "run_defense": {
-          "R": -0.775,
-          "ovr": 22,
-          "reliability": 0.323
+          "R": -0.807,
+          "ovr": 21,
+          "reliability": 0.31
         },
         "block_shedding": {
-          "R": -0.246,
+          "R": -0.251,
           "ovr": 40,
-          "reliability": 0.487
+          "reliability": 0.394
         },
         "finishing": {
-          "R": -0.701,
-          "ovr": 24,
-          "reliability": 0.091
+          "R": -0.553,
+          "ovr": 29,
+          "reliability": 0.023
         },
         "tackling": {
-          "R": -0.196,
-          "ovr": 42,
-          "reliability": 0.322
+          "R": -0.246,
+          "ovr": 40,
+          "reliability": 0.276
         },
         "play_recognition": {
           "R": 0.0,
@@ -8520,9 +8546,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 0.1,
-          "ovr": 53,
-          "reliability": 0.702
+          "R": 0.056,
+          "ovr": 52,
+          "reliability": 0.624
         }
       },
       "physical": {
@@ -8561,29 +8587,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -1.858,
+          "R": -1.928,
           "ovr": 3,
-          "reliability": 0.439
+          "reliability": 0.278
         },
         "run_defense": {
-          "R": -1.301,
+          "R": -1.261,
           "ovr": 10,
-          "reliability": 0.337
+          "reliability": 0.324
         },
         "block_shedding": {
-          "R": -1.543,
+          "R": -1.549,
           "ovr": 6,
-          "reliability": 0.505
+          "reliability": 0.411
         },
         "finishing": {
-          "R": -0.195,
-          "ovr": 42,
-          "reliability": 0.032
+          "R": -0.103,
+          "ovr": 45,
+          "reliability": 0.008
         },
         "tackling": {
-          "R": -1.734,
+          "R": -1.702,
           "ovr": 4,
-          "reliability": 0.091
+          "reliability": 0.074
         },
         "play_recognition": {
           "R": 0.0,
@@ -8591,9 +8617,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -2.347,
+          "R": -2.412,
           "ovr": 1,
-          "reliability": 0.519
+          "reliability": 0.439
         }
       },
       "physical": {
@@ -8632,29 +8658,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.757,
-          "ovr": 22,
-          "reliability": 0.206
+          "R": -0.67,
+          "ovr": 25,
+          "reliability": 0.105
         },
         "run_defense": {
-          "R": -0.609,
-          "ovr": 27,
-          "reliability": 0.161
+          "R": -0.633,
+          "ovr": 26,
+          "reliability": 0.151
         },
         "block_shedding": {
-          "R": -0.813,
-          "ovr": 21,
-          "reliability": 0.257
+          "R": -0.752,
+          "ovr": 22,
+          "reliability": 0.191
         },
         "finishing": {
-          "R": -0.133,
-          "ovr": 44,
+          "R": -0.051,
+          "ovr": 47,
           "reliability": 0.0
         },
         "tackling": {
-          "R": -0.992,
+          "R": -0.993,
           "ovr": 16,
-          "reliability": 0.048
+          "reliability": 0.039
         },
         "play_recognition": {
           "R": 0.0,
@@ -8662,9 +8688,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -1.148,
-          "ovr": 12,
-          "reliability": 0.403
+          "R": -1.077,
+          "ovr": 14,
+          "reliability": 0.352
         }
       },
       "physical": {
@@ -8703,29 +8729,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.14,
-          "ovr": 44,
-          "reliability": 0.475
+          "R": -0.226,
+          "ovr": 41,
+          "reliability": 0.312
         },
         "run_defense": {
-          "R": 0.976,
+          "R": 0.984,
           "ovr": 83,
-          "reliability": 0.339
+          "reliability": 0.326
         },
         "block_shedding": {
-          "R": 0.133,
-          "ovr": 55,
-          "reliability": 0.507
+          "R": 0.126,
+          "ovr": 54,
+          "reliability": 0.413
         },
         "finishing": {
-          "R": 1.118,
+          "R": 1.141,
           "ovr": 86,
-          "reliability": 0.178
+          "reliability": 0.049
         },
         "tackling": {
-          "R": 0.343,
-          "ovr": 63,
-          "reliability": 0.403
+          "R": 0.297,
+          "ovr": 61,
+          "reliability": 0.352
         },
         "play_recognition": {
           "R": 0.0,
@@ -8733,9 +8759,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 1.904,
+          "R": 1.835,
           "ovr": 96,
-          "reliability": 0.738
+          "reliability": 0.656
         }
       },
       "physical": {
@@ -8774,29 +8800,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.881,
-          "ovr": 19,
-          "reliability": 0.232
+          "R": -0.791,
+          "ovr": 21,
+          "reliability": 0.12
         },
         "run_defense": {
-          "R": 0.525,
-          "ovr": 69,
-          "reliability": 0.245
+          "R": 0.395,
+          "ovr": 65,
+          "reliability": 0.233
         },
         "block_shedding": {
-          "R": 0.052,
-          "ovr": 52,
-          "reliability": 0.381
+          "R": 0.041,
+          "ovr": 51,
+          "reliability": 0.296
         },
         "finishing": {
-          "R": -0.133,
-          "ovr": 44,
+          "R": -0.051,
+          "ovr": 47,
           "reliability": 0.0
         },
         "tackling": {
-          "R": -1.122,
+          "R": -1.111,
           "ovr": 13,
-          "reliability": 0.024
+          "reliability": 0.02
         },
         "play_recognition": {
           "R": 0.0,
@@ -8804,9 +8830,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -1.628,
-          "ovr": 5,
-          "reliability": 0.616
+          "R": -1.555,
+          "ovr": 6,
+          "reliability": 0.56
         }
       },
       "physical": {
@@ -8845,29 +8871,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 0.653,
-          "ovr": 74,
-          "reliability": 0.529
+          "R": 0.62,
+          "ovr": 72,
+          "reliability": 0.368
         },
         "run_defense": {
-          "R": -0.841,
+          "R": -0.836,
           "ovr": 20,
-          "reliability": 0.377
+          "reliability": 0.364
         },
         "block_shedding": {
-          "R": -0.727,
+          "R": -0.747,
           "ovr": 23,
-          "reliability": 0.555
+          "reliability": 0.46
         },
         "finishing": {
-          "R": 2.605,
+          "R": 2.807,
           "ovr": 99,
-          "reliability": 0.277
+          "reliability": 0.084
         },
         "tackling": {
-          "R": -1.104,
-          "ovr": 13,
-          "reliability": 0.551
+          "R": -1.195,
+          "ovr": 11,
+          "reliability": 0.496
         },
         "play_recognition": {
           "R": 0.0,
@@ -8875,9 +8901,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 0.056,
-          "ovr": 52,
-          "reliability": 0.565
+          "R": 0.027,
+          "ovr": 51,
+          "reliability": 0.484
         }
       },
       "physical": {
@@ -8916,29 +8942,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.858,
-          "ovr": 19,
-          "reliability": 0.248
+          "R": -0.818,
+          "ovr": 20,
+          "reliability": 0.131
         },
         "run_defense": {
-          "R": -0.183,
+          "R": -0.186,
           "ovr": 42,
-          "reliability": 0.265
+          "reliability": 0.252
         },
         "block_shedding": {
-          "R": 0.258,
-          "ovr": 60,
-          "reliability": 0.408
+          "R": 0.24,
+          "ovr": 59,
+          "reliability": 0.32
         },
         "finishing": {
-          "R": 0.472,
+          "R": 0.453,
           "ovr": 67,
-          "reliability": 0.016
+          "reliability": 0.004
         },
         "tackling": {
-          "R": 0.137,
-          "ovr": 55,
-          "reliability": 0.07
+          "R": 0.068,
+          "ovr": 52,
+          "reliability": 0.057
         },
         "play_recognition": {
           "R": 0.0,
@@ -8946,9 +8972,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.973,
-          "ovr": 16,
-          "reliability": 0.624
+          "R": -0.942,
+          "ovr": 17,
+          "reliability": 0.565
         }
       },
       "physical": {
@@ -8987,29 +9013,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 1.086,
-          "ovr": 85,
-          "reliability": 0.479
+          "R": 1.034,
+          "ovr": 84,
+          "reliability": 0.316
         },
         "run_defense": {
-          "R": 1.058,
-          "ovr": 85,
-          "reliability": 0.371
+          "R": 1.116,
+          "ovr": 86,
+          "reliability": 0.358
         },
         "block_shedding": {
-          "R": 1.911,
+          "R": 1.933,
           "ovr": 96,
-          "reliability": 0.548
+          "reliability": 0.453
         },
         "finishing": {
-          "R": 0.616,
-          "ovr": 72,
-          "reliability": 0.221
+          "R": 0.691,
+          "ovr": 75,
+          "reliability": 0.063
         },
         "tackling": {
-          "R": 0.588,
+          "R": 0.564,
           "ovr": 71,
-          "reliability": 0.518
+          "reliability": 0.463
         },
         "play_recognition": {
           "R": 0.0,
@@ -9017,9 +9043,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 0.811,
-          "ovr": 78,
-          "reliability": 0.54
+          "R": 0.769,
+          "ovr": 77,
+          "reliability": 0.458
         }
       },
       "physical": {
@@ -9058,29 +9084,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.398,
-          "ovr": 34,
-          "reliability": 0.284
+          "R": -0.437,
+          "ovr": 33,
+          "reliability": 0.155
         },
         "run_defense": {
-          "R": -0.06,
-          "ovr": 47,
-          "reliability": 0.311
+          "R": 0.069,
+          "ovr": 52,
+          "reliability": 0.298
         },
         "block_shedding": {
-          "R": -0.493,
+          "R": -0.494,
           "ovr": 31,
-          "reliability": 0.471
+          "reliability": 0.378
         },
         "finishing": {
-          "R": -1.063,
-          "ovr": 14,
-          "reliability": 0.062
+          "R": -0.855,
+          "ovr": 19,
+          "reliability": 0.016
         },
         "tackling": {
-          "R": -1.752,
+          "R": -1.757,
           "ovr": 4,
-          "reliability": 0.216
+          "reliability": 0.181
         },
         "play_recognition": {
           "R": 0.0,
@@ -9088,9 +9114,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.327,
-          "ovr": 37,
-          "reliability": 0.442
+          "R": -0.361,
+          "ovr": 36,
+          "reliability": 0.378
         }
       },
       "physical": {
@@ -9129,29 +9155,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.525,
-          "ovr": 30,
-          "reliability": 0.206
+          "R": -0.541,
+          "ovr": 29,
+          "reliability": 0.105
         },
         "run_defense": {
-          "R": -0.146,
-          "ovr": 44,
-          "reliability": 0.144
+          "R": -0.178,
+          "ovr": 43,
+          "reliability": 0.135
         },
         "block_shedding": {
-          "R": -0.604,
-          "ovr": 27,
-          "reliability": 0.231
+          "R": -0.557,
+          "ovr": 29,
+          "reliability": 0.17
         },
         "finishing": {
-          "R": 0.222,
-          "ovr": 58,
-          "reliability": 0.032
+          "R": 0.249,
+          "ovr": 59,
+          "reliability": 0.008
         },
         "tackling": {
-          "R": 0.493,
-          "ovr": 68,
-          "reliability": 0.149
+          "R": 0.413,
+          "ovr": 65,
+          "reliability": 0.123
         },
         "play_recognition": {
           "R": 0.0,
@@ -9159,9 +9185,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -1.509,
+          "R": -1.526,
           "ovr": 6,
-          "reliability": 0.603
+          "reliability": 0.552
         }
       },
       "physical": {
@@ -9200,28 +9226,28 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.421,
-          "ovr": 33,
-          "reliability": 0.092
+          "R": -0.488,
+          "ovr": 31,
+          "reliability": 0.042
         },
         "run_defense": {
-          "R": 0.498,
-          "ovr": 68,
-          "reliability": 0.168
+          "R": 0.525,
+          "ovr": 69,
+          "reliability": 0.158
         },
         "block_shedding": {
-          "R": 0.049,
+          "R": 0.035,
           "ovr": 51,
-          "reliability": 0.267
+          "reliability": 0.2
         },
         "finishing": {
-          "R": -0.133,
-          "ovr": 44,
+          "R": -0.051,
+          "ovr": 47,
           "reliability": 0.0
         },
         "tackling": {
-          "R": -0.176,
-          "ovr": 43,
+          "R": -0.227,
+          "ovr": 41,
           "reliability": 0.0
         },
         "play_recognition": {
@@ -9230,9 +9256,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": 0.942,
-          "ovr": 82,
-          "reliability": 0.346
+          "R": 0.887,
+          "ovr": 80,
+          "reliability": 0.321
         }
       },
       "physical": {
@@ -9271,29 +9297,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.394,
-          "ovr": 34,
-          "reliability": 0.108
+          "R": -0.361,
+          "ovr": 36,
+          "reliability": 0.05
         },
         "run_defense": {
-          "R": -0.25,
-          "ovr": 40,
-          "reliability": 0.138
+          "R": -0.213,
+          "ovr": 41,
+          "reliability": 0.129
         },
         "block_shedding": {
-          "R": 0.814,
-          "ovr": 78,
-          "reliability": 0.222
+          "R": 0.724,
+          "ovr": 76,
+          "reliability": 0.163
         },
         "finishing": {
-          "R": -0.133,
-          "ovr": 44,
+          "R": -0.051,
+          "ovr": 47,
           "reliability": 0.0
         },
         "tackling": {
-          "R": -1.734,
+          "R": -1.702,
           "ovr": 4,
-          "reliability": 0.091
+          "reliability": 0.074
         },
         "play_recognition": {
           "R": 0.0,
@@ -9301,9 +9327,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -1.226,
+          "R": -1.2,
           "ovr": 11,
-          "reliability": 0.354
+          "reliability": 0.325
         }
       },
       "physical": {
@@ -9342,29 +9368,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -0.796,
-          "ovr": 21,
-          "reliability": 0.561
+          "R": -0.958,
+          "ovr": 17,
+          "reliability": 0.401
         },
         "run_defense": {
-          "R": 0.072,
-          "ovr": 52,
-          "reliability": 0.439
+          "R": 0.086,
+          "ovr": 53,
+          "reliability": 0.427
         },
         "block_shedding": {
-          "R": -0.591,
-          "ovr": 27,
-          "reliability": 0.627
+          "R": -0.625,
+          "ovr": 26,
+          "reliability": 0.535
         },
         "finishing": {
-          "R": 0.054,
-          "ovr": 52,
-          "reliability": 0.178
+          "R": 0.128,
+          "ovr": 55,
+          "reliability": 0.049
         },
         "tackling": {
-          "R": -0.791,
-          "ovr": 21,
-          "reliability": 0.535
+          "R": -0.866,
+          "ovr": 19,
+          "reliability": 0.48
         },
         "play_recognition": {
           "R": 0.0,
@@ -9372,9 +9398,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.285,
-          "ovr": 38,
-          "reliability": 0.78
+          "R": -0.424,
+          "ovr": 33,
+          "reliability": 0.701
         }
       },
       "physical": {
@@ -9413,29 +9439,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": -1.454,
-          "ovr": 7,
-          "reliability": 0.297
+          "R": -1.383,
+          "ovr": 8,
+          "reliability": 0.164
         },
         "run_defense": {
-          "R": -0.435,
-          "ovr": 33,
-          "reliability": 0.311
+          "R": -0.482,
+          "ovr": 31,
+          "reliability": 0.298
         },
         "block_shedding": {
-          "R": -0.722,
+          "R": -0.72,
           "ovr": 23,
-          "reliability": 0.471
+          "reliability": 0.378
         },
         "finishing": {
-          "R": -0.133,
-          "ovr": 44,
+          "R": -0.051,
+          "ovr": 47,
           "reliability": 0.0
         },
         "tackling": {
-          "R": -0.992,
+          "R": -0.993,
           "ovr": 16,
-          "reliability": 0.048
+          "reliability": 0.039
         },
         "play_recognition": {
           "R": 0.0,
@@ -9443,9 +9469,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.842,
-          "ovr": 20,
-          "reliability": 0.448
+          "R": -0.783,
+          "ovr": 21,
+          "reliability": 0.382
         }
       },
       "physical": {
@@ -9484,29 +9510,29 @@
       },
       "ratings": {
         "pass_rush": {
-          "R": 0.026,
-          "ovr": 51,
-          "reliability": 0.547
+          "R": -0.03,
+          "ovr": 48,
+          "reliability": 0.386
         },
         "run_defense": {
-          "R": 0.033,
+          "R": 0.03,
           "ovr": 51,
-          "reliability": 0.427
+          "reliability": 0.414
         },
         "block_shedding": {
-          "R": -0.194,
-          "ovr": 42,
-          "reliability": 0.613
+          "R": -0.208,
+          "ovr": 41,
+          "reliability": 0.52
         },
         "finishing": {
-          "R": -0.652,
-          "ovr": 25,
-          "reliability": 0.268
+          "R": -0.588,
+          "ovr": 28,
+          "reliability": 0.08
         },
         "tackling": {
-          "R": -0.211,
-          "ovr": 41,
-          "reliability": 0.588
+          "R": -0.264,
+          "ovr": 39,
+          "reliability": 0.534
         },
         "play_recognition": {
           "R": 0.0,
@@ -9514,9 +9540,9 @@
           "reliability": 0.0
         },
         "power_rush": {
-          "R": -0.497,
-          "ovr": 31,
-          "reliability": 0.773
+          "R": -0.546,
+          "ovr": 29,
+          "reliability": 0.693
         }
       },
       "physical": {

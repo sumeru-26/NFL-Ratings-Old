@@ -4,18 +4,48 @@
   "season": 2023,
   "season_type": "REG",
   "population": "players who started at least one game (on field for the team's first offensive or defensive snap)",
-  "generated_at": "2026-12-04T03:02:27+00:00",
+  "generated_at": "2026-12-04T03:22:14+00:00",
   "scale": "R is a z-score within starters at this position (sim input); ovr = round(99·Φ(R)) for display, 50 = average starter",
-  "reliability": "n / (n + k) with the n and k from the shrinkage step: share of the rating from the player's own data (0 = position average, near 1 = fully data-driven). Blended ratings average their components' reliabilities with the blend weights; ridge components use plays on field and the ridge penalty as k; physical inputs are 1 if measured, 0 if position average; fallbacks with no skill data are 0.",
+  "reliability": "n / (n + k) with the n and k from the shrinkage step (k measured in 03_k_values.ipynb where available, see k_used; null k = no repeatable skill, reliability 0): share of the rating from the player's own data (0 = position average, near 1 = fully data-driven). Blended ratings average their components' reliabilities with the blend weights; ridge components use plays on field and the ridge penalty as k; physical inputs are 1 if measured, 0 if position average; fallbacks with no skill data are 0.",
   "attribution": "FTN Data via nflverse (CC-BY-SA 4.0); nflverse, Next Gen Stats, Pro Football Reference",
   "ratings_info": {
-    "man_coverage": "0.35·(−Z(targets per cov snap)) + 0.35·(−Z(yards per cov snap)) + 0.3·(−Z(completion % over expected)); n × team man share; target-type split (TE/slot) not available; k=150",
-    "zone_coverage": "0.5·(−Z(yards per cov snap)) + 0.3·(−Z(air yards completed per target)) + 0.2·Z(ball skills); n × team zone share; k=300",
-    "ball_skills": "Z((INT + passes defensed) ÷ targets); k=80 tgt",
-    "tackling": "−Z(missed tackle %); k=40 attempts",
+    "man_coverage": "0.35·(−Z(targets per cov snap)) + 0.35·(−Z(yards per cov snap)) + 0.3·(−Z(completion % over expected)); n × team man share; target-type split (TE/slot) not available",
+    "zone_coverage": "0.5·(−Z(yards per cov snap)) + 0.3·(−Z(air yards completed per target)) + 0.2·Z(ball skills); n × team zone share",
+    "ball_skills": "Z((INT + passes defensed) ÷ targets)",
+    "tackling": "−Z(missed tackle %)",
     "play_recognition": "needs Big Data Bowl tracking: position average (R = 0)",
     "range": "0.4·Z(top speed) + 0.6·Z(−coefficient for allowing 20+ yd completions, ridge over all 11 defenders)",
-    "run_support": "Z(run stops per run snap); k=200"
+    "run_support": "Z(run stops per run snap)"
+  },
+  "k_used": {
+    "targets_per_cov": {
+      "k": 207.8,
+      "source": "measured"
+    },
+    "yds_per_cov": {
+      "k": 1470.1,
+      "source": "measured"
+    },
+    "comp_rate_allowed": {
+      "k": 226.4,
+      "source": "measured"
+    },
+    "air_per_target": {
+      "k": 71.4,
+      "source": "measured"
+    },
+    "ball_skill_rate": {
+      "k": 436.3,
+      "source": "measured"
+    },
+    "run_stop_rate": {
+      "k": 129.8,
+      "source": "measured"
+    },
+    "missed_tackle_pct": {
+      "k": 196.2,
+      "source": "measured"
+    }
   },
   "physical_info": {
     "top_speed_yps": "v_max from combine 40 via d(t) = v_max(t − τ(1 − e^(−t/τ))), τ = 0.65 s fixed; −1%/season after 28; position average if no 40",
@@ -46,29 +76,29 @@
           "reliability": 0.004
         },
         "zone_coverage": {
-          "R": -0.881,
-          "ovr": 19,
-          "reliability": 0.322
+          "R": -1.132,
+          "ovr": 13,
+          "reliability": 0.108
         },
         "man_coverage": {
-          "R": 0.55,
-          "ovr": 70,
-          "reliability": 0.354
+          "R": 0.43,
+          "ovr": 66,
+          "reliability": 0.133
         },
         "run_support": {
-          "R": -0.887,
-          "ovr": 19,
-          "reliability": 0.452
+          "R": -0.923,
+          "ovr": 18,
+          "reliability": 0.56
         },
         "ball_skills": {
-          "R": 0.008,
+          "R": 0.018,
           "ovr": 50,
-          "reliability": 0.184
+          "reliability": 0.04
         },
         "tackling": {
-          "R": 0.468,
-          "ovr": 67,
-          "reliability": 0.444
+          "R": 0.241,
+          "ovr": 59,
+          "reliability": 0.14
         },
         "play_recognition": {
           "R": 0.0,
@@ -117,29 +147,29 @@
           "reliability": 0.405
         },
         "zone_coverage": {
-          "R": -1.103,
-          "ovr": 13,
-          "reliability": 0.412
+          "R": -1.522,
+          "ovr": 6,
+          "reliability": 0.152
         },
         "man_coverage": {
-          "R": -0.074,
+          "R": -0.075,
           "ovr": 47,
-          "reliability": 0.44
+          "reliability": 0.168
         },
         "run_support": {
-          "R": 0.611,
-          "ovr": 72,
-          "reliability": 0.63
+          "R": 0.576,
+          "ovr": 71,
+          "reliability": 0.724
         },
         "ball_skills": {
-          "R": -1.742,
-          "ovr": 4,
-          "reliability": 0.273
+          "R": -1.648,
+          "ovr": 5,
+          "reliability": 0.064
         },
         "tackling": {
-          "R": 0.708,
-          "ovr": 75,
-          "reliability": 0.699
+          "R": 0.729,
+          "ovr": 76,
+          "reliability": 0.322
         },
         "play_recognition": {
           "R": 0.0,
@@ -188,29 +218,29 @@
           "reliability": 0.006
         },
         "zone_coverage": {
-          "R": -0.471,
-          "ovr": 32,
-          "reliability": 0.497
+          "R": -0.604,
+          "ovr": 27,
+          "reliability": 0.202
         },
         "man_coverage": {
-          "R": -0.568,
-          "ovr": 28,
-          "reliability": 0.518
+          "R": -0.601,
+          "ovr": 27,
+          "reliability": 0.203
         },
         "run_support": {
-          "R": -1.441,
-          "ovr": 7,
-          "reliability": 0.669
+          "R": -1.363,
+          "ovr": 9,
+          "reliability": 0.757
         },
         "ball_skills": {
-          "R": 1.503,
-          "ovr": 92,
-          "reliability": 0.37
+          "R": 1.589,
+          "ovr": 93,
+          "reliability": 0.097
         },
         "tackling": {
-          "R": 0.731,
-          "ovr": 76,
-          "reliability": 0.667
+          "R": 0.704,
+          "ovr": 75,
+          "reliability": 0.29
         },
         "play_recognition": {
           "R": 0.0,
@@ -259,29 +289,29 @@
           "reliability": 0.403
         },
         "zone_coverage": {
-          "R": 0.243,
-          "ovr": 59,
-          "reliability": 0.254
+          "R": -0.22,
+          "ovr": 41,
+          "reliability": 0.079
         },
         "man_coverage": {
-          "R": 0.581,
-          "ovr": 71,
-          "reliability": 0.442
+          "R": 0.496,
+          "ovr": 68,
+          "reliability": 0.169
         },
         "run_support": {
-          "R": 0.206,
+          "R": 0.209,
           "ovr": 58,
-          "reliability": 0.359
+          "reliability": 0.463
         },
         "ball_skills": {
-          "R": -1.209,
-          "ovr": 11,
-          "reliability": 0.192
+          "R": -1.048,
+          "ovr": 15,
+          "reliability": 0.042
         },
         "tackling": {
-          "R": 0.216,
-          "ovr": 58,
-          "reliability": 0.494
+          "R": 0.047,
+          "ovr": 51,
+          "reliability": 0.166
         },
         "play_recognition": {
           "R": 0.0,
@@ -330,29 +360,29 @@
           "reliability": 0.408
         },
         "zone_coverage": {
-          "R": 0.919,
+          "R": 0.915,
           "ovr": 81,
-          "reliability": 0.47
+          "reliability": 0.181
         },
         "man_coverage": {
-          "R": 0.133,
+          "R": 0.138,
           "ovr": 55,
-          "reliability": 0.673
+          "reliability": 0.304
         },
         "run_support": {
-          "R": 1.043,
-          "ovr": 84,
-          "reliability": 0.69
+          "R": 0.966,
+          "ovr": 82,
+          "reliability": 0.775
         },
         "ball_skills": {
-          "R": 2.417,
-          "ovr": 98,
-          "reliability": 0.389
+          "R": 2.613,
+          "ovr": 99,
+          "reliability": 0.105
         },
         "tackling": {
-          "R": 0.298,
+          "R": 0.303,
           "ovr": 61,
-          "reliability": 0.777
+          "reliability": 0.415
         },
         "play_recognition": {
           "R": 0.0,
@@ -401,29 +431,29 @@
           "reliability": 0.407
         },
         "zone_coverage": {
-          "R": -1.763,
-          "ovr": 4,
-          "reliability": 0.463
+          "R": -2.096,
+          "ovr": 2,
+          "reliability": 0.179
         },
         "man_coverage": {
-          "R": -1.885,
-          "ovr": 3,
-          "reliability": 0.654
+          "R": -2.369,
+          "ovr": 1,
+          "reliability": 0.285
         },
         "run_support": {
-          "R": -0.428,
-          "ovr": 33,
-          "reliability": 0.639
+          "R": -0.415,
+          "ovr": 34,
+          "reliability": 0.732
         },
         "ball_skills": {
-          "R": -0.747,
-          "ovr": 23,
-          "reliability": 0.416
+          "R": -0.84,
+          "ovr": 20,
+          "reliability": 0.116
         },
         "tackling": {
-          "R": -0.278,
-          "ovr": 39,
-          "reliability": 0.74
+          "R": -0.482,
+          "ovr": 31,
+          "reliability": 0.368
         },
         "play_recognition": {
           "R": 0.0,
@@ -472,29 +502,29 @@
           "reliability": 0.401
         },
         "zone_coverage": {
-          "R": 0.02,
-          "ovr": 50,
-          "reliability": 0.164
+          "R": -0.179,
+          "ovr": 42,
+          "reliability": 0.051
         },
         "man_coverage": {
-          "R": -1.099,
-          "ovr": 13,
-          "reliability": 0.277
+          "R": -1.041,
+          "ovr": 15,
+          "reliability": 0.082
         },
         "run_support": {
-          "R": -0.357,
-          "ovr": 36,
-          "reliability": 0.095
+          "R": -0.452,
+          "ovr": 32,
+          "reliability": 0.139
         },
         "ball_skills": {
-          "R": -0.316,
-          "ovr": 37,
-          "reliability": 0.175
+          "R": -0.261,
+          "ovr": 39,
+          "reliability": 0.038
         },
         "tackling": {
-          "R": -0.742,
-          "ovr": 23,
-          "reliability": 0.245
+          "R": -0.65,
+          "ovr": 26,
+          "reliability": 0.062
         },
         "play_recognition": {
           "R": 0.0,
@@ -543,29 +573,29 @@
           "reliability": 0.009
         },
         "zone_coverage": {
-          "R": -1.368,
-          "ovr": 8,
-          "reliability": 0.574
+          "R": -1.796,
+          "ovr": 4,
+          "reliability": 0.257
         },
         "man_coverage": {
-          "R": -2.501,
-          "ovr": 1,
-          "reliability": 0.735
+          "R": -2.979,
+          "ovr": 0,
+          "reliability": 0.349
         },
         "run_support": {
-          "R": -1.767,
+          "R": -1.697,
           "ovr": 4,
-          "reliability": 0.63
+          "reliability": 0.724
         },
         "ball_skills": {
-          "R": -1.107,
-          "ovr": 13,
-          "reliability": 0.574
+          "R": -1.559,
+          "ovr": 6,
+          "reliability": 0.198
         },
         "tackling": {
-          "R": 1.749,
-          "ovr": 95,
-          "reliability": 0.655
+          "R": 1.827,
+          "ovr": 96,
+          "reliability": 0.279
         },
         "play_recognition": {
           "R": 0.0,
@@ -614,29 +644,29 @@
           "reliability": 0.401
         },
         "zone_coverage": {
-          "R": 0.552,
-          "ovr": 70,
-          "reliability": 0.106
+          "R": 0.099,
+          "ovr": 53,
+          "reliability": 0.029
         },
         "man_coverage": {
-          "R": 1.199,
-          "ovr": 88,
-          "reliability": 0.217
+          "R": 0.713,
+          "ovr": 75,
+          "reliability": 0.073
         },
         "run_support": {
-          "R": -0.311,
-          "ovr": 37,
-          "reliability": 0.17
+          "R": -0.379,
+          "ovr": 35,
+          "reliability": 0.24
         },
         "ball_skills": {
-          "R": -0.036,
-          "ovr": 48,
-          "reliability": 0.08
+          "R": -0.014,
+          "ovr": 49,
+          "reliability": 0.016
         },
         "tackling": {
-          "R": 0.525,
-          "ovr": 69,
-          "reliability": 0.149
+          "R": 0.159,
+          "ovr": 56,
+          "reliability": 0.034
         },
         "play_recognition": {
           "R": 0.0,
@@ -685,29 +715,29 @@
           "reliability": 0.408
         },
         "zone_coverage": {
-          "R": 1.258,
-          "ovr": 89,
-          "reliability": 0.451
+          "R": 1.234,
+          "ovr": 88,
+          "reliability": 0.17
         },
         "man_coverage": {
-          "R": 0.745,
-          "ovr": 76,
-          "reliability": 0.667
+          "R": 0.902,
+          "ovr": 81,
+          "reliability": 0.303
         },
         "run_support": {
-          "R": -1.697,
-          "ovr": 4,
-          "reliability": 0.591
+          "R": -1.656,
+          "ovr": 5,
+          "reliability": 0.69
         },
         "ball_skills": {
-          "R": 2.616,
+          "R": 2.719,
           "ovr": 99,
-          "reliability": 0.355
+          "reliability": 0.092
         },
         "tackling": {
-          "R": -0.837,
-          "ovr": 20,
-          "reliability": 0.658
+          "R": -1.072,
+          "ovr": 14,
+          "reliability": 0.282
         },
         "play_recognition": {
           "R": 0.0,
@@ -756,29 +786,29 @@
           "reliability": 0.408
         },
         "zone_coverage": {
-          "R": 2.943,
+          "R": 3.016,
           "ovr": 99,
-          "reliability": 0.485
+          "reliability": 0.192
         },
         "man_coverage": {
-          "R": 1.911,
-          "ovr": 96,
-          "reliability": 0.679
+          "R": 2.758,
+          "ovr": 99,
+          "reliability": 0.304
         },
         "run_support": {
-          "R": -0.118,
+          "R": -0.123,
           "ovr": 45,
-          "reliability": 0.591
+          "reliability": 0.69
         },
         "ball_skills": {
-          "R": 1.723,
-          "ovr": 95,
-          "reliability": 0.437
+          "R": 1.971,
+          "ovr": 97,
+          "reliability": 0.124
         },
         "tackling": {
-          "R": -0.064,
-          "ovr": 47,
-          "reliability": 0.69
+          "R": -0.203,
+          "ovr": 42,
+          "reliability": 0.312
         },
         "play_recognition": {
           "R": 0.0,
@@ -827,29 +857,29 @@
           "reliability": 0.405
         },
         "zone_coverage": {
-          "R": -0.1,
-          "ovr": 46,
-          "reliability": 0.375
+          "R": -0.235,
+          "ovr": 40,
+          "reliability": 0.132
         },
         "man_coverage": {
-          "R": -0.447,
-          "ovr": 32,
-          "reliability": 0.581
+          "R": -0.518,
+          "ovr": 30,
+          "reliability": 0.24
         },
         "run_support": {
-          "R": -0.471,
-          "ovr": 32,
-          "reliability": 0.522
+          "R": -0.48,
+          "ovr": 31,
+          "reliability": 0.627
         },
         "ball_skills": {
-          "R": 0.892,
+          "R": 0.891,
           "ovr": 81,
-          "reliability": 0.316
+          "reliability": 0.078
         },
         "tackling": {
-          "R": 0.51,
-          "ovr": 69,
-          "reliability": 0.596
+          "R": 0.383,
+          "ovr": 64,
+          "reliability": 0.231
         },
         "play_recognition": {
           "R": 0.0,
@@ -898,29 +928,29 @@
           "reliability": 0.407
         },
         "zone_coverage": {
-          "R": 0.157,
-          "ovr": 56,
-          "reliability": 0.504
+          "R": -0.288,
+          "ovr": 38,
+          "reliability": 0.205
         },
         "man_coverage": {
-          "R": 0.549,
-          "ovr": 70,
-          "reliability": 0.588
+          "R": 0.581,
+          "ovr": 71,
+          "reliability": 0.247
         },
         "run_support": {
-          "R": 0.814,
-          "ovr": 78,
-          "reliability": 0.627
+          "R": 0.772,
+          "ovr": 77,
+          "reliability": 0.721
         },
         "ball_skills": {
-          "R": -1.23,
-          "ovr": 11,
-          "reliability": 0.375
+          "R": -1.31,
+          "ovr": 9,
+          "reliability": 0.099
         },
         "tackling": {
-          "R": 0.886,
-          "ovr": 80,
-          "reliability": 0.716
+          "R": 0.98,
+          "ovr": 83,
+          "reliability": 0.34
         },
         "play_recognition": {
           "R": 0.0,
@@ -969,29 +999,29 @@
           "reliability": 0.406
         },
         "zone_coverage": {
-          "R": 0.05,
-          "ovr": 51,
-          "reliability": 0.448
+          "R": -0.203,
+          "ovr": 42,
+          "reliability": 0.171
         },
         "man_coverage": {
-          "R": -0.092,
+          "R": -0.086,
           "ovr": 46,
-          "reliability": 0.535
+          "reliability": 0.218
         },
         "run_support": {
-          "R": -1.584,
+          "R": -1.559,
           "ovr": 6,
-          "reliability": 0.572
+          "reliability": 0.673
         },
         "ball_skills": {
-          "R": 0.892,
+          "R": 0.891,
           "ovr": 81,
-          "reliability": 0.316
+          "reliability": 0.078
         },
         "tackling": {
-          "R": -0.328,
-          "ovr": 37,
-          "reliability": 0.6
+          "R": -0.472,
+          "ovr": 32,
+          "reliability": 0.234
         },
         "play_recognition": {
           "R": 0.0,
@@ -1040,29 +1070,29 @@
           "reliability": 0.003
         },
         "zone_coverage": {
-          "R": 0.368,
-          "ovr": 64,
-          "reliability": 0.289
+          "R": -0.038,
+          "ovr": 48,
+          "reliability": 0.092
         },
         "man_coverage": {
-          "R": 0.845,
-          "ovr": 79,
-          "reliability": 0.375
+          "R": 0.769,
+          "ovr": 77,
+          "reliability": 0.146
         },
         "run_support": {
-          "R": 0.06,
+          "R": 0.052,
           "ovr": 52,
-          "reliability": 0.381
+          "reliability": 0.487
         },
         "ball_skills": {
-          "R": 0.215,
-          "ovr": 58,
-          "reliability": 0.158
+          "R": 0.194,
+          "ovr": 57,
+          "reliability": 0.033
         },
         "tackling": {
-          "R": -0.192,
-          "ovr": 42,
-          "reliability": 0.437
+          "R": -0.306,
+          "ovr": 38,
+          "reliability": 0.136
         },
         "play_recognition": {
           "R": 0.0,
@@ -1111,29 +1141,29 @@
           "reliability": 0.001
         },
         "zone_coverage": {
-          "R": 0.667,
-          "ovr": 74,
-          "reliability": 0.084
+          "R": 0.136,
+          "ovr": 55,
+          "reliability": 0.021
         },
         "man_coverage": {
-          "R": 0.881,
-          "ovr": 80,
-          "reliability": 0.12
+          "R": 0.588,
+          "ovr": 71,
+          "reliability": 0.047
         },
         "run_support": {
-          "R": 0.026,
-          "ovr": 51,
-          "reliability": 0.24
+          "R": 0.016,
+          "ovr": 50,
+          "reliability": 0.327
         },
         "ball_skills": {
-          "R": -0.103,
-          "ovr": 45,
-          "reliability": 0.024
+          "R": -0.06,
+          "ovr": 47,
+          "reliability": 0.005
         },
         "tackling": {
-          "R": -1.017,
-          "ovr": 15,
-          "reliability": 0.2
+          "R": -0.806,
+          "ovr": 21,
+          "reliability": 0.048
         },
         "play_recognition": {
           "R": 0.0,
@@ -1182,29 +1212,29 @@
           "reliability": 0.401
         },
         "zone_coverage": {
-          "R": -0.107,
-          "ovr": 45,
-          "reliability": 0.073
+          "R": -0.349,
+          "ovr": 36,
+          "reliability": 0.02
         },
         "man_coverage": {
-          "R": -0.399,
-          "ovr": 34,
-          "reliability": 0.089
+          "R": -0.286,
+          "ovr": 38,
+          "reliability": 0.027
         },
         "run_support": {
-          "R": 0.378,
-          "ovr": 64,
-          "reliability": 0.103
+          "R": 0.443,
+          "ovr": 66,
+          "reliability": 0.151
         },
         "ball_skills": {
-          "R": -0.256,
-          "ovr": 39,
-          "reliability": 0.048
+          "R": -0.181,
+          "ovr": 42,
+          "reliability": 0.009
         },
         "tackling": {
-          "R": -1.117,
-          "ovr": 13,
-          "reliability": 0.184
+          "R": -0.859,
+          "ovr": 19,
+          "reliability": 0.044
         },
         "play_recognition": {
           "R": 0.0,
@@ -1253,29 +1283,29 @@
           "reliability": 0.0
         },
         "zone_coverage": {
-          "R": 0.07,
-          "ovr": 52,
-          "reliability": 0.059
+          "R": -0.238,
+          "ovr": 40,
+          "reliability": 0.016
         },
         "man_coverage": {
-          "R": 0.03,
-          "ovr": 51,
-          "reliability": 0.074
+          "R": -0.037,
+          "ovr": 48,
+          "reliability": 0.023
         },
         "run_support": {
-          "R": -0.488,
-          "ovr": 31,
-          "reliability": 0.127
+          "R": -0.6,
+          "ovr": 27,
+          "reliability": 0.183
         },
         "ball_skills": {
-          "R": -0.181,
-          "ovr": 42,
-          "reliability": 0.036
+          "R": -0.121,
+          "ovr": 45,
+          "reliability": 0.007
         },
         "tackling": {
-          "R": -2.005,
-          "ovr": 2,
-          "reliability": 0.184
+          "R": -1.416,
+          "ovr": 8,
+          "reliability": 0.044
         },
         "play_recognition": {
           "R": 0.0,
@@ -1324,29 +1354,29 @@
           "reliability": 0.002
         },
         "zone_coverage": {
-          "R": -0.353,
-          "ovr": 36,
-          "reliability": 0.231
+          "R": -0.488,
+          "ovr": 31,
+          "reliability": 0.073
         },
         "man_coverage": {
-          "R": -0.56,
-          "ovr": 28,
-          "reliability": 0.272
+          "R": -0.492,
+          "ovr": 31,
+          "reliability": 0.09
         },
         "run_support": {
-          "R": 0.245,
+          "R": 0.248,
           "ovr": 59,
-          "reliability": 0.392
+          "reliability": 0.498
         },
         "ball_skills": {
-          "R": 0.54,
-          "ovr": 70,
-          "reliability": 0.167
+          "R": 0.473,
+          "ovr": 68,
+          "reliability": 0.035
         },
         "tackling": {
-          "R": -1.651,
-          "ovr": 5,
-          "reliability": 0.412
+          "R": -1.464,
+          "ovr": 7,
+          "reliability": 0.125
         },
         "play_recognition": {
           "R": 0.0,
@@ -1395,29 +1425,29 @@
           "reliability": 0.405
         },
         "zone_coverage": {
-          "R": -0.427,
-          "ovr": 33,
-          "reliability": 0.393
+          "R": -0.827,
+          "ovr": 20,
+          "reliability": 0.142
         },
         "man_coverage": {
-          "R": 0.287,
+          "R": 0.303,
           "ovr": 61,
-          "reliability": 0.469
+          "reliability": 0.186
         },
         "run_support": {
-          "R": -1.431,
+          "R": -1.376,
           "ovr": 8,
-          "reliability": 0.628
+          "reliability": 0.722
         },
         "ball_skills": {
-          "R": -0.543,
-          "ovr": 29,
-          "reliability": 0.252
+          "R": -0.497,
+          "ovr": 31,
+          "reliability": 0.058
         },
         "tackling": {
-          "R": -0.503,
-          "ovr": 30,
-          "reliability": 0.655
+          "R": -0.693,
+          "ovr": 24,
+          "reliability": 0.279
         },
         "play_recognition": {
           "R": 0.0,
@@ -1466,29 +1496,29 @@
           "reliability": 0.405
         },
         "zone_coverage": {
-          "R": 1.186,
-          "ovr": 87,
-          "reliability": 0.447
+          "R": 1.002,
+          "ovr": 83,
+          "reliability": 0.172
         },
         "man_coverage": {
-          "R": 0.325,
-          "ovr": 62,
-          "reliability": 0.508
+          "R": 0.259,
+          "ovr": 60,
+          "reliability": 0.197
         },
         "run_support": {
-          "R": -0.986,
-          "ovr": 16,
-          "reliability": 0.632
+          "R": -0.95,
+          "ovr": 17,
+          "reliability": 0.725
         },
         "ball_skills": {
-          "R": 0.646,
-          "ovr": 73,
-          "reliability": 0.339
+          "R": 0.661,
+          "ovr": 74,
+          "reliability": 0.086
         },
         "tackling": {
-          "R": -0.502,
-          "ovr": 30,
-          "reliability": 0.623
+          "R": -0.667,
+          "ovr": 25,
+          "reliability": 0.252
         },
         "play_recognition": {
           "R": 0.0,
@@ -1537,29 +1567,29 @@
           "reliability": 0.005
         },
         "zone_coverage": {
-          "R": -1.342,
-          "ovr": 9,
-          "reliability": 0.422
+          "R": -1.638,
+          "ovr": 5,
+          "reliability": 0.157
         },
         "man_coverage": {
-          "R": -0.455,
-          "ovr": 32,
-          "reliability": 0.456
+          "R": -0.379,
+          "ovr": 35,
+          "reliability": 0.178
         },
         "run_support": {
-          "R": -1.312,
+          "R": -1.318,
           "ovr": 9,
-          "reliability": 0.525
+          "reliability": 0.63
         },
         "ball_skills": {
-          "R": 0.33,
+          "R": 0.319,
           "ovr": 62,
-          "reliability": 0.273
+          "reliability": 0.064
         },
         "tackling": {
-          "R": -2.088,
+          "R": -2.074,
           "ovr": 2,
-          "reliability": 0.529
+          "reliability": 0.187
         },
         "play_recognition": {
           "R": 0.0,
@@ -1608,29 +1638,29 @@
           "reliability": 0.004
         },
         "zone_coverage": {
-          "R": 0.519,
-          "ovr": 69,
-          "reliability": 0.34
+          "R": 0.071,
+          "ovr": 52,
+          "reliability": 0.116
         },
         "man_coverage": {
-          "R": 0.834,
-          "ovr": 79,
-          "reliability": 0.378
+          "R": 0.726,
+          "ovr": 76,
+          "reliability": 0.145
         },
         "run_support": {
-          "R": -0.535,
-          "ovr": 29,
-          "reliability": 0.433
+          "R": -0.566,
+          "ovr": 28,
+          "reliability": 0.541
         },
         "ball_skills": {
-          "R": -0.825,
-          "ovr": 20,
-          "reliability": 0.192
+          "R": -0.712,
+          "ovr": 24,
+          "reliability": 0.042
         },
         "tackling": {
-          "R": -1.574,
+          "R": -1.51,
           "ovr": 6,
-          "reliability": 0.481
+          "reliability": 0.159
         },
         "play_recognition": {
           "R": 0.0,
@@ -1679,29 +1709,29 @@
           "reliability": 0.408
         },
         "zone_coverage": {
-          "R": -0.185,
-          "ovr": 42,
-          "reliability": 0.543
+          "R": -0.412,
+          "ovr": 34,
+          "reliability": 0.234
         },
         "man_coverage": {
-          "R": -0.299,
-          "ovr": 38,
-          "reliability": 0.563
+          "R": -0.335,
+          "ovr": 37,
+          "reliability": 0.226
         },
         "run_support": {
-          "R": 1.823,
-          "ovr": 96,
-          "reliability": 0.59
+          "R": 1.763,
+          "ovr": 95,
+          "reliability": 0.689
         },
         "ball_skills": {
-          "R": -0.058,
+          "R": -0.071,
           "ovr": 47,
-          "reliability": 0.429
+          "reliability": 0.121
         },
         "tackling": {
-          "R": -0.151,
-          "ovr": 44,
-          "reliability": 0.73
+          "R": -0.314,
+          "ovr": 37,
+          "reliability": 0.355
         },
         "play_recognition": {
           "R": 0.0,
@@ -1750,29 +1780,29 @@
           "reliability": 0.408
         },
         "zone_coverage": {
-          "R": -0.244,
-          "ovr": 40,
-          "reliability": 0.502
+          "R": -0.445,
+          "ovr": 32,
+          "reliability": 0.203
         },
         "man_coverage": {
-          "R": -0.14,
-          "ovr": 44,
-          "reliability": 0.633
+          "R": -0.207,
+          "ovr": 41,
+          "reliability": 0.276
         },
         "run_support": {
-          "R": 0.729,
-          "ovr": 76,
-          "reliability": 0.666
+          "R": 0.68,
+          "ovr": 74,
+          "reliability": 0.755
         },
         "ball_skills": {
-          "R": 1.317,
-          "ovr": 90,
-          "reliability": 0.385
+          "R": 1.416,
+          "ovr": 91,
+          "reliability": 0.103
         },
         "tackling": {
-          "R": 0.505,
-          "ovr": 69,
-          "reliability": 0.735
+          "R": 0.531,
+          "ovr": 70,
+          "reliability": 0.361
         },
         "play_recognition": {
           "R": 0.0,
@@ -1821,29 +1851,29 @@
           "reliability": 0.404
         },
         "zone_coverage": {
-          "R": -0.085,
-          "ovr": 46,
-          "reliability": 0.311
+          "R": -0.26,
+          "ovr": 39,
+          "reliability": 0.103
         },
         "man_coverage": {
-          "R": -1.043,
-          "ovr": 15,
-          "reliability": 0.433
+          "R": -0.854,
+          "ovr": 19,
+          "reliability": 0.165
         },
         "run_support": {
-          "R": 2.544,
+          "R": 2.545,
           "ovr": 98,
-          "reliability": 0.511
+          "reliability": 0.617
         },
         "ball_skills": {
-          "R": 0.868,
-          "ovr": 80,
-          "reliability": 0.216
+          "R": 0.787,
+          "ovr": 78,
+          "reliability": 0.048
         },
         "tackling": {
-          "R": 0.567,
-          "ovr": 71,
-          "reliability": 0.649
+          "R": 0.497,
+          "ovr": 68,
+          "reliability": 0.274
         },
         "play_recognition": {
           "R": 0.0,
@@ -1892,29 +1922,29 @@
           "reliability": 0.005
         },
         "zone_coverage": {
-          "R": -1.537,
-          "ovr": 6,
-          "reliability": 0.382
+          "R": -1.881,
+          "ovr": 3,
+          "reliability": 0.136
         },
         "man_coverage": {
-          "R": -0.98,
+          "R": -0.979,
           "ovr": 16,
-          "reliability": 0.505
+          "reliability": 0.197
         },
         "run_support": {
-          "R": 1.258,
+          "R": 1.275,
           "ovr": 89,
-          "reliability": 0.472
+          "reliability": 0.58
         },
         "ball_skills": {
-          "R": -1.869,
-          "ovr": 3,
-          "reliability": 0.292
+          "R": -1.807,
+          "ovr": 4,
+          "reliability": 0.07
         },
         "tackling": {
-          "R": 0.476,
-          "ovr": 68,
-          "reliability": 0.592
+          "R": 0.345,
+          "ovr": 63,
+          "reliability": 0.228
         },
         "play_recognition": {
           "R": 0.0,
@@ -1963,29 +1993,29 @@
           "reliability": 0.002
         },
         "zone_coverage": {
-          "R": 0.575,
-          "ovr": 71,
-          "reliability": 0.218
+          "R": 0.313,
+          "ovr": 62,
+          "reliability": 0.069
         },
         "man_coverage": {
-          "R": 0.21,
-          "ovr": 58,
-          "reliability": 0.319
+          "R": 0.011,
+          "ovr": 50,
+          "reliability": 0.105
         },
         "run_support": {
-          "R": 0.91,
-          "ovr": 81,
-          "reliability": 0.254
+          "R": 1.012,
+          "ovr": 84,
+          "reliability": 0.344
         },
         "ball_skills": {
-          "R": 1.171,
-          "ovr": 87,
-          "reliability": 0.184
+          "R": 1.027,
+          "ovr": 84,
+          "reliability": 0.04
         },
         "tackling": {
-          "R": -0.309,
-          "ovr": 37,
-          "reliability": 0.42
+          "R": -0.398,
+          "ovr": 34,
+          "reliability": 0.129
         },
         "play_recognition": {
           "R": 0.0,
@@ -2034,29 +2064,29 @@
           "reliability": 0.002
         },
         "zone_coverage": {
-          "R": 0.161,
-          "ovr": 56,
-          "reliability": 0.188
+          "R": -0.123,
+          "ovr": 45,
+          "reliability": 0.056
         },
         "man_coverage": {
-          "R": -0.328,
-          "ovr": 37,
-          "reliability": 0.29
+          "R": -0.299,
+          "ovr": 38,
+          "reliability": 0.099
         },
         "run_support": {
-          "R": -0.095,
-          "ovr": 46,
-          "reliability": 0.262
+          "R": -0.12,
+          "ovr": 45,
+          "reliability": 0.354
         },
         "ball_skills": {
-          "R": 0.361,
-          "ovr": 63,
-          "reliability": 0.14
+          "R": 0.313,
+          "ovr": 62,
+          "reliability": 0.029
         },
         "tackling": {
-          "R": 1.287,
-          "ovr": 89,
-          "reliability": 0.344
+          "R": 0.797,
+          "ovr": 78,
+          "reliability": 0.097
         },
         "play_recognition": {
           "R": 0.0,
@@ -2105,29 +2135,29 @@
           "reliability": 0.005
         },
         "zone_coverage": {
-          "R": 0.526,
-          "ovr": 69,
-          "reliability": 0.384
+          "R": 0.197,
+          "ovr": 57,
+          "reliability": 0.137
         },
         "man_coverage": {
-          "R": 0.223,
-          "ovr": 58,
-          "reliability": 0.533
+          "R": 0.196,
+          "ovr": 57,
+          "reliability": 0.214
         },
         "run_support": {
-          "R": 2.075,
+          "R": 2.011,
           "ovr": 97,
-          "reliability": 0.585
+          "reliability": 0.685
         },
         "ball_skills": {
-          "R": -0.525,
+          "R": -0.504,
           "ovr": 30,
-          "reliability": 0.292
+          "reliability": 0.07
         },
         "tackling": {
-          "R": 0.533,
-          "ovr": 70,
-          "reliability": 0.683
+          "R": 0.498,
+          "ovr": 68,
+          "reliability": 0.305
         },
         "play_recognition": {
           "R": 0.0,
@@ -2176,29 +2206,29 @@
           "reliability": 0.404
         },
         "zone_coverage": {
-          "R": -0.188,
-          "ovr": 42,
-          "reliability": 0.358
+          "R": -0.617,
+          "ovr": 27,
+          "reliability": 0.124
         },
         "man_coverage": {
-          "R": 0.19,
-          "ovr": 57,
-          "reliability": 0.502
+          "R": 0.145,
+          "ovr": 55,
+          "reliability": 0.197
         },
         "run_support": {
-          "R": -0.949,
+          "R": -0.953,
           "ovr": 17,
-          "reliability": 0.532
+          "reliability": 0.636
         },
         "ball_skills": {
-          "R": -1.397,
-          "ovr": 8,
-          "reliability": 0.273
+          "R": -1.32,
+          "ovr": 9,
+          "reliability": 0.064
         },
         "tackling": {
-          "R": 1.312,
-          "ovr": 90,
-          "reliability": 0.583
+          "R": 1.174,
+          "ovr": 87,
+          "reliability": 0.222
         },
         "play_recognition": {
           "R": 0.0,
@@ -2247,29 +2277,29 @@
           "reliability": 0.002
         },
         "zone_coverage": {
-          "R": 0.478,
-          "ovr": 68,
-          "reliability": 0.198
+          "R": 0.035,
+          "ovr": 51,
+          "reliability": 0.059
         },
         "man_coverage": {
-          "R": 1.551,
-          "ovr": 93,
-          "reliability": 0.315
+          "R": 1.082,
+          "ovr": 85,
+          "reliability": 0.114
         },
         "run_support": {
-          "R": 2.315,
+          "R": 2.494,
           "ovr": 98,
-          "reliability": 0.34
+          "reliability": 0.442
         },
         "ball_skills": {
-          "R": -0.39,
-          "ovr": 34,
-          "reliability": 0.13
+          "R": -0.309,
+          "ovr": 37,
+          "reliability": 0.027
         },
         "tackling": {
-          "R": -2.645,
-          "ovr": 0,
-          "reliability": 0.437
+          "R": -2.318,
+          "ovr": 1,
+          "reliability": 0.136
         },
         "play_recognition": {
           "R": 0.0,
@@ -2318,29 +2348,29 @@
           "reliability": 0.003
         },
         "zone_coverage": {
-          "R": 1.923,
-          "ovr": 96,
-          "reliability": 0.218
+          "R": 1.272,
+          "ovr": 89,
+          "reliability": 0.065
         },
         "man_coverage": {
-          "R": 2.083,
-          "ovr": 97,
-          "reliability": 0.354
+          "R": 1.675,
+          "ovr": 94,
+          "reliability": 0.138
         },
         "run_support": {
-          "R": -0.567,
-          "ovr": 28,
-          "reliability": 0.293
+          "R": -0.64,
+          "ovr": 26,
+          "reliability": 0.39
         },
         "ball_skills": {
-          "R": 0.93,
-          "ovr": 82,
-          "reliability": 0.121
+          "R": 0.775,
+          "ovr": 77,
+          "reliability": 0.025
         },
         "tackling": {
-          "R": 0.161,
-          "ovr": 56,
-          "reliability": 0.394
+          "R": -0.024,
+          "ovr": 49,
+          "reliability": 0.117
         },
         "play_recognition": {
           "R": 0.0,
@@ -2389,29 +2419,29 @@
           "reliability": 0.005
         },
         "zone_coverage": {
-          "R": 0.303,
-          "ovr": 61,
-          "reliability": 0.311
+          "R": -0.032,
+          "ovr": 48,
+          "reliability": 0.1
         },
         "man_coverage": {
-          "R": -0.099,
-          "ovr": 46,
-          "reliability": 0.598
+          "R": -0.031,
+          "ovr": 48,
+          "reliability": 0.259
         },
         "run_support": {
-          "R": 2.794,
+          "R": 2.724,
           "ovr": 99,
-          "reliability": 0.574
+          "reliability": 0.675
         },
         "ball_skills": {
-          "R": 0.167,
+          "R": 0.162,
           "ovr": 56,
-          "reliability": 0.252
+          "reliability": 0.058
         },
         "tackling": {
-          "R": 0.585,
+          "R": 0.565,
           "ovr": 71,
-          "reliability": 0.688
+          "reliability": 0.31
         },
         "play_recognition": {
           "R": 0.0,
@@ -2460,29 +2490,29 @@
           "reliability": 0.405
         },
         "zone_coverage": {
-          "R": -0.233,
-          "ovr": 40,
-          "reliability": 0.35
+          "R": -0.545,
+          "ovr": 29,
+          "reliability": 0.119
         },
         "man_coverage": {
-          "R": 0.018,
-          "ovr": 50,
-          "reliability": 0.629
+          "R": -0.009,
+          "ovr": 49,
+          "reliability": 0.272
         },
         "run_support": {
-          "R": -0.704,
+          "R": -0.684,
           "ovr": 24,
-          "reliability": 0.618
+          "reliability": 0.713
         },
         "ball_skills": {
-          "R": -0.406,
+          "R": -0.401,
           "ovr": 34,
-          "reliability": 0.316
+          "reliability": 0.078
         },
         "tackling": {
-          "R": 1.655,
+          "R": 1.673,
           "ovr": 94,
-          "reliability": 0.64
+          "reliability": 0.266
         },
         "play_recognition": {
           "R": 0.0,
@@ -2531,29 +2561,29 @@
           "reliability": 0.401
         },
         "zone_coverage": {
-          "R": 0.637,
-          "ovr": 73,
-          "reliability": 0.128
+          "R": 0.32,
+          "ovr": 62,
+          "reliability": 0.036
         },
         "man_coverage": {
-          "R": 0.591,
-          "ovr": 72,
-          "reliability": 0.307
+          "R": 0.332,
+          "ovr": 62,
+          "reliability": 0.105
         },
         "run_support": {
-          "R": 0.128,
+          "R": 0.13,
           "ovr": 55,
-          "reliability": 0.278
+          "reliability": 0.372
         },
         "ball_skills": {
-          "R": 0.93,
-          "ovr": 82,
-          "reliability": 0.121
+          "R": 0.775,
+          "ovr": 77,
+          "reliability": 0.025
         },
         "tackling": {
-          "R": -1.014,
-          "ovr": 15,
-          "reliability": 0.322
+          "R": -0.883,
+          "ovr": 19,
+          "reliability": 0.088
         },
         "play_recognition": {
           "R": 0.0,
@@ -2602,29 +2632,29 @@
           "reliability": 0.006
         },
         "zone_coverage": {
-          "R": 0.236,
-          "ovr": 59,
-          "reliability": 0.318
+          "R": -0.103,
+          "ovr": 45,
+          "reliability": 0.103
         },
         "man_coverage": {
-          "R": 1.318,
-          "ovr": 90,
-          "reliability": 0.615
+          "R": 1.479,
+          "ovr": 92,
+          "reliability": 0.277
         },
         "run_support": {
-          "R": -1.223,
-          "ovr": 11,
-          "reliability": 0.598
+          "R": -1.192,
+          "ovr": 12,
+          "reliability": 0.697
         },
         "ball_skills": {
-          "R": -0.004,
-          "ovr": 49,
-          "reliability": 0.231
+          "R": 0.004,
+          "ovr": 50,
+          "reliability": 0.052
         },
         "tackling": {
-          "R": -0.604,
-          "ovr": 27,
-          "reliability": 0.524
+          "R": -0.697,
+          "ovr": 24,
+          "reliability": 0.183
         },
         "play_recognition": {
           "R": 0.0,
@@ -2673,29 +2703,29 @@
           "reliability": 0.005
         },
         "zone_coverage": {
-          "R": 0.129,
-          "ovr": 55,
-          "reliability": 0.346
+          "R": -0.14,
+          "ovr": 44,
+          "reliability": 0.119
         },
         "man_coverage": {
-          "R": -0.849,
-          "ovr": 20,
-          "reliability": 0.61
+          "R": -0.963,
+          "ovr": 17,
+          "reliability": 0.253
         },
         "run_support": {
-          "R": 3.886,
+          "R": 3.842,
           "ovr": 99,
-          "reliability": 0.542
+          "reliability": 0.646
         },
         "ball_skills": {
-          "R": -0.969,
+          "R": -0.994,
           "ovr": 16,
-          "reliability": 0.344
+          "reliability": 0.088
         },
         "tackling": {
-          "R": 1.381,
-          "ovr": 91,
-          "reliability": 0.701
+          "R": 1.549,
+          "ovr": 93,
+          "reliability": 0.324
         },
         "play_recognition": {
           "R": 0.0,
@@ -2744,29 +2774,29 @@
           "reliability": 0.401
         },
         "zone_coverage": {
-          "R": -2.306,
-          "ovr": 1,
-          "reliability": 0.156
+          "R": -1.994,
+          "ovr": 2,
+          "reliability": 0.046
         },
         "man_coverage": {
-          "R": -2.746,
-          "ovr": 0,
-          "reliability": 0.27
+          "R": -1.998,
+          "ovr": 2,
+          "reliability": 0.088
         },
         "run_support": {
-          "R": -0.207,
-          "ovr": 41,
-          "reliability": 0.336
+          "R": -0.237,
+          "ovr": 40,
+          "reliability": 0.438
         },
         "ball_skills": {
-          "R": -0.39,
-          "ovr": 34,
-          "reliability": 0.13
+          "R": -0.309,
+          "ovr": 37,
+          "reliability": 0.027
         },
         "tackling": {
-          "R": 0.468,
-          "ovr": 67,
-          "reliability": 0.444
+          "R": 0.241,
+          "ovr": 59,
+          "reliability": 0.14
         },
         "play_recognition": {
           "R": 0.0,
@@ -2815,29 +2845,29 @@
           "reliability": 0.407
         },
         "zone_coverage": {
-          "R": -0.007,
-          "ovr": 49,
-          "reliability": 0.464
+          "R": -0.195,
+          "ovr": 42,
+          "reliability": 0.178
         },
         "man_coverage": {
-          "R": -0.066,
-          "ovr": 47,
-          "reliability": 0.65
+          "R": -0.122,
+          "ovr": 45,
+          "reliability": 0.287
         },
         "run_support": {
-          "R": -1.218,
-          "ovr": 11,
-          "reliability": 0.641
+          "R": -1.166,
+          "ovr": 12,
+          "reliability": 0.733
         },
         "ball_skills": {
-          "R": 0.847,
-          "ovr": 79,
-          "reliability": 0.375
+          "R": 0.9,
+          "ovr": 81,
+          "reliability": 0.099
         },
         "tackling": {
-          "R": 0.595,
-          "ovr": 72,
-          "reliability": 0.652
+          "R": 0.532,
+          "ovr": 70,
+          "reliability": 0.277
         },
         "play_recognition": {
           "R": 0.0,
@@ -2886,29 +2916,29 @@
           "reliability": 0.004
         },
         "zone_coverage": {
-          "R": -0.491,
-          "ovr": 31,
-          "reliability": 0.357
+          "R": -0.655,
+          "ovr": 25,
+          "reliability": 0.124
         },
         "man_coverage": {
-          "R": -0.495,
-          "ovr": 31,
-          "reliability": 0.53
+          "R": -0.528,
+          "ovr": 30,
+          "reliability": 0.208
         },
         "run_support": {
-          "R": 0.072,
+          "R": 0.064,
           "ovr": 52,
-          "reliability": 0.479
+          "reliability": 0.586
         },
         "ball_skills": {
-          "R": -0.299,
+          "R": -0.29,
           "ovr": 38,
-          "reliability": 0.304
+          "reliability": 0.074
         },
         "tackling": {
-          "R": -1.689,
-          "ovr": 5,
-          "reliability": 0.596
+          "R": -1.857,
+          "ovr": 3,
+          "reliability": 0.231
         },
         "play_recognition": {
           "R": 0.0,
@@ -2957,29 +2987,29 @@
           "reliability": 0.402
         },
         "zone_coverage": {
-          "R": 0.096,
-          "ovr": 53,
-          "reliability": 0.16
+          "R": -0.146,
+          "ovr": 44,
+          "reliability": 0.046
         },
         "man_coverage": {
-          "R": 0.108,
-          "ovr": 54,
-          "reliability": 0.229
+          "R": 0.096,
+          "ovr": 53,
+          "reliability": 0.082
         },
         "run_support": {
-          "R": 0.546,
-          "ovr": 70,
-          "reliability": 0.206
+          "R": 0.615,
+          "ovr": 72,
+          "reliability": 0.286
         },
         "ball_skills": {
-          "R": 1.184,
-          "ovr": 87,
-          "reliability": 0.091
+          "R": 0.959,
+          "ovr": 82,
+          "reliability": 0.018
         },
         "tackling": {
-          "R": -0.276,
-          "ovr": 39,
-          "reliability": 0.322
+          "R": -0.352,
+          "ovr": 36,
+          "reliability": 0.088
         },
         "play_recognition": {
           "R": 0.0,
@@ -3028,29 +3058,29 @@
           "reliability": 0.403
         },
         "zone_coverage": {
-          "R": 1.299,
-          "ovr": 89,
-          "reliability": 0.334
+          "R": 1.094,
+          "ovr": 85,
+          "reliability": 0.115
         },
         "man_coverage": {
-          "R": 0.57,
-          "ovr": 71,
-          "reliability": 0.42
+          "R": 0.39,
+          "ovr": 65,
+          "reliability": 0.152
         },
         "run_support": {
-          "R": 1.254,
-          "ovr": 89,
-          "reliability": 0.365
+          "R": 1.331,
+          "ovr": 90,
+          "reliability": 0.47
         },
         "ball_skills": {
-          "R": 1.863,
-          "ovr": 96,
-          "reliability": 0.259
+          "R": 1.751,
+          "ovr": 95,
+          "reliability": 0.06
         },
         "tackling": {
-          "R": -0.5,
-          "ovr": 31,
-          "reliability": 0.474
+          "R": -0.575,
+          "ovr": 28,
+          "reliability": 0.155
         },
         "play_recognition": {
           "R": 0.0,
@@ -3099,29 +3129,29 @@
           "reliability": 0.007
         },
         "zone_coverage": {
-          "R": -1.053,
-          "ovr": 14,
-          "reliability": 0.507
+          "R": -1.181,
+          "ovr": 12,
+          "reliability": 0.207
         },
         "man_coverage": {
-          "R": -1.004,
-          "ovr": 16,
-          "reliability": 0.604
+          "R": -1.159,
+          "ovr": 12,
+          "reliability": 0.253
         },
         "run_support": {
-          "R": -1.479,
-          "ovr": 7,
-          "reliability": 0.611
+          "R": -1.432,
+          "ovr": 8,
+          "reliability": 0.708
         },
         "ball_skills": {
-          "R": 1.589,
-          "ovr": 93,
-          "reliability": 0.407
+          "R": 1.754,
+          "ovr": 95,
+          "reliability": 0.112
         },
         "tackling": {
-          "R": -1.795,
-          "ovr": 4,
-          "reliability": 0.688
+          "R": -2.251,
+          "ovr": 1,
+          "reliability": 0.31
         },
         "play_recognition": {
           "R": 0.0,
@@ -3170,29 +3200,29 @@
           "reliability": 0.004
         },
         "zone_coverage": {
-          "R": -0.042,
-          "ovr": 48,
-          "reliability": 0.36
+          "R": -0.456,
+          "ovr": 32,
+          "reliability": 0.125
         },
         "man_coverage": {
-          "R": 0.711,
-          "ovr": 75,
-          "reliability": 0.465
+          "R": 0.623,
+          "ovr": 73,
+          "reliability": 0.181
         },
         "run_support": {
-          "R": 1.114,
+          "R": 1.132,
           "ovr": 86,
-          "reliability": 0.464
+          "reliability": 0.571
         },
         "ball_skills": {
-          "R": -0.844,
-          "ovr": 20,
-          "reliability": 0.245
+          "R": -0.772,
+          "ovr": 22,
+          "reliability": 0.056
         },
         "tackling": {
-          "R": -0.642,
-          "ovr": 26,
-          "reliability": 0.57
+          "R": -0.767,
+          "ovr": 22,
+          "reliability": 0.213
         },
         "play_recognition": {
           "R": 0.0,
@@ -3241,29 +3271,29 @@
           "reliability": 0.002
         },
         "zone_coverage": {
-          "R": 0.417,
-          "ovr": 65,
-          "reliability": 0.231
+          "R": 0.098,
+          "ovr": 53,
+          "reliability": 0.07
         },
         "man_coverage": {
-          "R": 0.625,
-          "ovr": 73,
-          "reliability": 0.275
+          "R": 0.514,
+          "ovr": 69,
+          "reliability": 0.104
         },
         "run_support": {
-          "R": -1.001,
-          "ovr": 16,
-          "reliability": 0.322
+          "R": -1.104,
+          "ovr": 13,
+          "reliability": 0.423
         },
         "ball_skills": {
-          "R": 1.013,
-          "ovr": 84,
-          "reliability": 0.111
+          "R": 0.836,
+          "ovr": 79,
+          "reliability": 0.022
         },
         "tackling": {
-          "R": -2.384,
-          "ovr": 1,
-          "reliability": 0.333
+          "R": -1.89,
+          "ovr": 3,
+          "reliability": 0.093
         },
         "play_recognition": {
           "R": 0.0,
@@ -3312,29 +3342,29 @@
           "reliability": 0.404
         },
         "zone_coverage": {
-          "R": -0.676,
-          "ovr": 25,
-          "reliability": 0.353
+          "R": -1.018,
+          "ovr": 15,
+          "reliability": 0.122
         },
         "man_coverage": {
-          "R": -0.28,
-          "ovr": 39,
-          "reliability": 0.396
+          "R": -0.2,
+          "ovr": 42,
+          "reliability": 0.149
         },
         "run_support": {
-          "R": 0.636,
+          "R": 0.624,
           "ovr": 73,
-          "reliability": 0.534
+          "reliability": 0.638
         },
         "ball_skills": {
-          "R": -1.047,
-          "ovr": 15,
-          "reliability": 0.223
+          "R": -0.937,
+          "ovr": 17,
+          "reliability": 0.05
         },
         "tackling": {
-          "R": -1.198,
-          "ovr": 11,
-          "reliability": 0.6
+          "R": -1.364,
+          "ovr": 9,
+          "reliability": 0.234
         },
         "play_recognition": {
           "R": 0.0,
@@ -3383,29 +3413,29 @@
           "reliability": 0.005
         },
         "zone_coverage": {
-          "R": 0.602,
-          "ovr": 72,
-          "reliability": 0.42
+          "R": 0.217,
+          "ovr": 58,
+          "reliability": 0.156
         },
         "man_coverage": {
-          "R": 1.084,
-          "ovr": 85,
-          "reliability": 0.474
+          "R": 1.017,
+          "ovr": 84,
+          "reliability": 0.191
         },
         "run_support": {
-          "R": 0.408,
-          "ovr": 65,
-          "reliability": 0.591
+          "R": 0.388,
+          "ovr": 64,
+          "reliability": 0.69
         },
         "ball_skills": {
-          "R": -0.598,
-          "ovr": 27,
-          "reliability": 0.259
+          "R": -0.554,
+          "ovr": 29,
+          "reliability": 0.06
         },
         "tackling": {
-          "R": 0.923,
-          "ovr": 81,
-          "reliability": 0.646
+          "R": 0.886,
+          "ovr": 80,
+          "reliability": 0.271
         },
         "play_recognition": {
           "R": 0.0,
@@ -3454,29 +3484,29 @@
           "reliability": 0.004
         },
         "zone_coverage": {
-          "R": 0.945,
-          "ovr": 82,
-          "reliability": 0.385
+          "R": 0.742,
+          "ovr": 76,
+          "reliability": 0.138
         },
         "man_coverage": {
-          "R": 0.392,
-          "ovr": 65,
-          "reliability": 0.425
+          "R": 0.3,
+          "ovr": 61,
+          "reliability": 0.16
         },
         "run_support": {
-          "R": 0.465,
+          "R": 0.447,
           "ovr": 67,
-          "reliability": 0.569
+          "reliability": 0.67
         },
         "ball_skills": {
-          "R": 1.16,
-          "ovr": 87,
-          "reliability": 0.259
+          "R": 1.093,
+          "ovr": 85,
+          "reliability": 0.06
         },
         "tackling": {
-          "R": -0.461,
-          "ovr": 32,
-          "reliability": 0.626
+          "R": -0.626,
+          "ovr": 26,
+          "reliability": 0.255
         },
         "play_recognition": {
           "R": 0.0,
@@ -3525,29 +3555,29 @@
           "reliability": 0.402
         },
         "zone_coverage": {
-          "R": -0.679,
-          "ovr": 25,
-          "reliability": 0.255
+          "R": -0.875,
+          "ovr": 19,
+          "reliability": 0.082
         },
         "man_coverage": {
-          "R": -0.094,
-          "ovr": 46,
-          "reliability": 0.292
+          "R": -0.148,
+          "ovr": 44,
+          "reliability": 0.099
         },
         "run_support": {
-          "R": -0.182,
+          "R": -0.197,
           "ovr": 42,
-          "reliability": 0.452
+          "reliability": 0.56
         },
         "ball_skills": {
-          "R": -0.707,
-          "ovr": 24,
-          "reliability": 0.175
+          "R": -0.598,
+          "ovr": 27,
+          "reliability": 0.038
         },
         "tackling": {
-          "R": 0.27,
-          "ovr": 60,
-          "reliability": 0.412
+          "R": 0.066,
+          "ovr": 52,
+          "reliability": 0.125
         },
         "play_recognition": {
           "R": 0.0,
@@ -3596,29 +3626,29 @@
           "reliability": 0.404
         },
         "zone_coverage": {
-          "R": 0.821,
-          "ovr": 79,
-          "reliability": 0.327
+          "R": 0.515,
+          "ovr": 69,
+          "reliability": 0.11
         },
         "man_coverage": {
-          "R": 0.584,
-          "ovr": 71,
-          "reliability": 0.385
+          "R": 0.491,
+          "ovr": 68,
+          "reliability": 0.145
         },
         "run_support": {
-          "R": -1.429,
-          "ovr": 8,
-          "reliability": 0.467
+          "R": -1.472,
+          "ovr": 7,
+          "reliability": 0.574
         },
         "ball_skills": {
-          "R": 1.396,
-          "ovr": 91,
-          "reliability": 0.2
+          "R": 1.242,
+          "ovr": 88,
+          "reliability": 0.044
         },
         "tackling": {
-          "R": -0.946,
-          "ovr": 17,
-          "reliability": 0.487
+          "R": -0.972,
+          "ovr": 16,
+          "reliability": 0.162
         },
         "play_recognition": {
           "R": 0.0,
@@ -3667,29 +3697,29 @@
           "reliability": 0.401
         },
         "zone_coverage": {
-          "R": -0.019,
-          "ovr": 49,
-          "reliability": 0.127
+          "R": -0.371,
+          "ovr": 35,
+          "reliability": 0.034
         },
         "man_coverage": {
-          "R": 0.475,
-          "ovr": 68,
-          "reliability": 0.166
+          "R": 0.377,
+          "ovr": 64,
+          "reliability": 0.063
         },
         "run_support": {
-          "R": -0.285,
-          "ovr": 38,
-          "reliability": 0.237
+          "R": -0.338,
+          "ovr": 36,
+          "reliability": 0.323
         },
         "ball_skills": {
-          "R": -0.256,
-          "ovr": 39,
-          "reliability": 0.048
+          "R": -0.181,
+          "ovr": 42,
+          "reliability": 0.009
         },
         "tackling": {
-          "R": -1.776,
-          "ovr": 4,
-          "reliability": 0.216
+          "R": -1.305,
+          "ovr": 9,
+          "reliability": 0.053
         },
         "play_recognition": {
           "R": 0.0,
@@ -3738,29 +3768,29 @@
           "reliability": 0.007
         },
         "zone_coverage": {
-          "R": -2.024,
-          "ovr": 2,
-          "reliability": 0.466
+          "R": -2.48,
+          "ovr": 1,
+          "reliability": 0.182
         },
         "man_coverage": {
-          "R": -0.862,
-          "ovr": 19,
-          "reliability": 0.527
+          "R": -0.843,
+          "ovr": 20,
+          "reliability": 0.214
         },
         "run_support": {
-          "R": 1.764,
-          "ovr": 95,
-          "reliability": 0.628
+          "R": 1.68,
+          "ovr": 94,
+          "reliability": 0.722
         },
         "ball_skills": {
-          "R": -0.458,
+          "R": -0.456,
           "ovr": 32,
-          "reliability": 0.322
+          "reliability": 0.08
         },
         "tackling": {
-          "R": -0.965,
-          "ovr": 17,
-          "reliability": 0.697
+          "R": -1.287,
+          "ovr": 10,
+          "reliability": 0.319
         },
         "play_recognition": {
           "R": 0.0,
@@ -3809,29 +3839,29 @@
           "reliability": 0.404
         },
         "zone_coverage": {
-          "R": -1.725,
-          "ovr": 4,
-          "reliability": 0.389
+          "R": -1.834,
+          "ovr": 3,
+          "reliability": 0.142
         },
         "man_coverage": {
-          "R": -1.944,
-          "ovr": 3,
-          "reliability": 0.43
+          "R": -1.773,
+          "ovr": 4,
+          "reliability": 0.156
         },
         "run_support": {
-          "R": 0.116,
+          "R": 0.108,
           "ovr": 54,
-          "reliability": 0.474
+          "reliability": 0.581
         },
         "ball_skills": {
-          "R": -0.578,
-          "ovr": 28,
-          "reliability": 0.298
+          "R": -0.56,
+          "ovr": 29,
+          "reliability": 0.072
         },
         "tackling": {
-          "R": 0.795,
-          "ovr": 78,
-          "reliability": 0.574
+          "R": 0.647,
+          "ovr": 73,
+          "reliability": 0.216
         },
         "play_recognition": {
           "R": 0.0,
@@ -3880,29 +3910,29 @@
           "reliability": 0.404
         },
         "zone_coverage": {
-          "R": -0.665,
-          "ovr": 25,
-          "reliability": 0.347
+          "R": -0.875,
+          "ovr": 19,
+          "reliability": 0.12
         },
         "man_coverage": {
-          "R": -0.128,
+          "R": -0.152,
           "ovr": 44,
-          "reliability": 0.396
+          "reliability": 0.145
         },
         "run_support": {
-          "R": -0.643,
-          "ovr": 26,
-          "reliability": 0.517
+          "R": -0.653,
+          "ovr": 25,
+          "reliability": 0.622
         },
         "ball_skills": {
-          "R": 0.295,
-          "ovr": 61,
-          "reliability": 0.238
+          "R": 0.278,
+          "ovr": 60,
+          "reliability": 0.054
         },
         "tackling": {
-          "R": -0.048,
-          "ovr": 48,
-          "reliability": 0.583
+          "R": -0.185,
+          "ovr": 42,
+          "reliability": 0.222
         },
         "play_recognition": {
           "R": 0.0,
@@ -3951,29 +3981,29 @@
           "reliability": 0.401
         },
         "zone_coverage": {
-          "R": -0.103,
-          "ovr": 45,
-          "reliability": 0.185
+          "R": -0.423,
+          "ovr": 33,
+          "reliability": 0.058
         },
         "man_coverage": {
-          "R": -0.101,
-          "ovr": 46,
-          "reliability": 0.206
+          "R": -0.208,
+          "ovr": 41,
+          "reliability": 0.063
         },
         "run_support": {
-          "R": -0.242,
-          "ovr": 40,
-          "reliability": 0.228
+          "R": -0.289,
+          "ovr": 38,
+          "reliability": 0.312
         },
         "ball_skills": {
-          "R": -0.865,
-          "ovr": 19,
-          "reliability": 0.14
+          "R": -0.708,
+          "ovr": 24,
+          "reliability": 0.029
         },
         "tackling": {
-          "R": -0.207,
-          "ovr": 41,
-          "reliability": 0.333
+          "R": -0.304,
+          "ovr": 38,
+          "reliability": 0.093
         },
         "play_recognition": {
           "R": 0.0,
@@ -4022,29 +4052,29 @@
           "reliability": 0.007
         },
         "zone_coverage": {
-          "R": 0.811,
-          "ovr": 78,
-          "reliability": 0.505
+          "R": 0.715,
+          "ovr": 76,
+          "reliability": 0.207
         },
         "man_coverage": {
-          "R": 0.362,
-          "ovr": 63,
-          "reliability": 0.52
+          "R": 0.323,
+          "ovr": 62,
+          "reliability": 0.207
         },
         "run_support": {
-          "R": 0.697,
-          "ovr": 75,
-          "reliability": 0.668
+          "R": 0.649,
+          "ovr": 73,
+          "reliability": 0.756
         },
         "ball_skills": {
-          "R": 1.328,
-          "ovr": 90,
-          "reliability": 0.36
+          "R": 1.388,
+          "ovr": 91,
+          "reliability": 0.093
         },
         "tackling": {
-          "R": 1.324,
-          "ovr": 90,
-          "reliability": 0.695
+          "R": 1.46,
+          "ovr": 92,
+          "reliability": 0.317
         },
         "play_recognition": {
           "R": 0.0,
@@ -4093,29 +4123,29 @@
           "reliability": 0.402
         },
         "zone_coverage": {
-          "R": 0.665,
-          "ovr": 74,
-          "reliability": 0.22
+          "R": 0.226,
+          "ovr": 58,
+          "reliability": 0.066
         },
         "man_coverage": {
-          "R": 0.685,
-          "ovr": 75,
-          "reliability": 0.236
+          "R": 0.493,
+          "ovr": 68,
+          "reliability": 0.086
         },
         "run_support": {
-          "R": 0.395,
+          "R": 0.41,
           "ovr": 65,
-          "reliability": 0.371
+          "reliability": 0.476
         },
         "ball_skills": {
-          "R": 0.591,
-          "ovr": 72,
-          "reliability": 0.111
+          "R": 0.493,
+          "ovr": 68,
+          "reliability": 0.022
         },
         "tackling": {
-          "R": 0.372,
-          "ovr": 64,
-          "reliability": 0.429
+          "R": 0.154,
+          "ovr": 56,
+          "reliability": 0.133
         },
         "play_recognition": {
           "R": 0.0,
@@ -4164,29 +4194,29 @@
           "reliability": 0.007
         },
         "zone_coverage": {
-          "R": -0.469,
-          "ovr": 32,
-          "reliability": 0.446
+          "R": -0.814,
+          "ovr": 21,
+          "reliability": 0.172
         },
         "man_coverage": {
-          "R": 0.563,
-          "ovr": 71,
-          "reliability": 0.484
+          "R": 0.654,
+          "ovr": 74,
+          "reliability": 0.202
         },
         "run_support": {
-          "R": -2.546,
+          "R": -2.41,
           "ovr": 1,
-          "reliability": 0.662
+          "reliability": 0.751
         },
         "ball_skills": {
-          "R": 0.522,
-          "ovr": 69,
-          "reliability": 0.252
+          "R": 0.492,
+          "ovr": 68,
+          "reliability": 0.058
         },
         "tackling": {
-          "R": -1.371,
-          "ovr": 8,
-          "reliability": 0.5
+          "R": -1.363,
+          "ovr": 9,
+          "reliability": 0.169
         },
         "play_recognition": {
           "R": 0.0,
@@ -4235,29 +4265,29 @@
           "reliability": 0.007
         },
         "zone_coverage": {
-          "R": -1.327,
-          "ovr": 9,
-          "reliability": 0.517
+          "R": -1.723,
+          "ovr": 4,
+          "reliability": 0.216
         },
         "man_coverage": {
-          "R": -0.659,
+          "R": -0.669,
           "ovr": 25,
-          "reliability": 0.514
+          "reliability": 0.203
         },
         "run_support": {
-          "R": -0.299,
+          "R": -0.301,
           "ovr": 38,
-          "reliability": 0.572
+          "reliability": 0.673
         },
         "ball_skills": {
-          "R": 0.307,
-          "ovr": 61,
-          "reliability": 0.37
+          "R": 0.324,
+          "ovr": 62,
+          "reliability": 0.097
         },
         "tackling": {
-          "R": -1.435,
-          "ovr": 7,
-          "reliability": 0.643
+          "R": -1.706,
+          "ovr": 4,
+          "reliability": 0.268
         },
         "play_recognition": {
           "R": 0.0,
@@ -4306,29 +4336,29 @@
           "reliability": 0.402
         },
         "zone_coverage": {
-          "R": -0.258,
-          "ovr": 39,
-          "reliability": 0.279
+          "R": -0.504,
+          "ovr": 30,
+          "reliability": 0.092
         },
         "man_coverage": {
-          "R": -0.098,
-          "ovr": 46,
-          "reliability": 0.268
+          "R": -0.149,
+          "ovr": 44,
+          "reliability": 0.09
         },
         "run_support": {
-          "R": 1.255,
-          "ovr": 89,
-          "reliability": 0.396
+          "R": 1.314,
+          "ovr": 90,
+          "reliability": 0.502
         },
         "ball_skills": {
-          "R": 0.008,
+          "R": 0.018,
           "ovr": 50,
-          "reliability": 0.184
+          "reliability": 0.04
         },
         "tackling": {
-          "R": 0.17,
-          "ovr": 56,
-          "reliability": 0.487
+          "R": 0.004,
+          "ovr": 50,
+          "reliability": 0.162
         },
         "play_recognition": {
           "R": 0.0,
@@ -4377,29 +4407,29 @@
           "reliability": 0.401
         },
         "zone_coverage": {
-          "R": 0.233,
-          "ovr": 59,
-          "reliability": 0.212
+          "R": 0.079,
+          "ovr": 53,
+          "reliability": 0.068
         },
         "man_coverage": {
-          "R": -0.631,
-          "ovr": 26,
-          "reliability": 0.193
+          "R": -0.56,
+          "ovr": 28,
+          "reliability": 0.057
         },
         "run_support": {
-          "R": -0.242,
-          "ovr": 40,
-          "reliability": 0.228
+          "R": -0.289,
+          "ovr": 38,
+          "reliability": 0.312
         },
         "ball_skills": {
-          "R": 1.015,
-          "ovr": 84,
-          "reliability": 0.158
+          "R": 0.871,
+          "ovr": 80,
+          "reliability": 0.033
         },
         "tackling": {
-          "R": -0.497,
+          "R": -0.499,
           "ovr": 31,
-          "reliability": 0.286
+          "reliability": 0.075
         },
         "play_recognition": {
           "R": 0.0,
@@ -4448,29 +4478,29 @@
           "reliability": 0.409
         },
         "zone_coverage": {
-          "R": 0.544,
-          "ovr": 70,
-          "reliability": 0.573
+          "R": 0.388,
+          "ovr": 64,
+          "reliability": 0.255
         },
         "man_coverage": {
-          "R": 0.766,
-          "ovr": 77,
-          "reliability": 0.569
+          "R": 0.784,
+          "ovr": 78,
+          "reliability": 0.234
         },
         "run_support": {
-          "R": 1.198,
-          "ovr": 88,
-          "reliability": 0.644
+          "R": 1.131,
+          "ovr": 86,
+          "reliability": 0.736
         },
         "ball_skills": {
-          "R": 0.213,
-          "ovr": 58,
-          "reliability": 0.429
+          "R": 0.237,
+          "ovr": 59,
+          "reliability": 0.121
         },
         "tackling": {
-          "R": -0.124,
-          "ovr": 45,
-          "reliability": 0.732
+          "R": -0.28,
+          "ovr": 39,
+          "reliability": 0.357
         },
         "play_recognition": {
           "R": 0.0,
@@ -4519,29 +4549,29 @@
           "reliability": 0.005
         },
         "zone_coverage": {
-          "R": -0.895,
-          "ovr": 18,
-          "reliability": 0.327
+          "R": -1.149,
+          "ovr": 12,
+          "reliability": 0.108
         },
         "man_coverage": {
-          "R": -0.247,
-          "ovr": 40,
-          "reliability": 0.526
+          "R": -0.198,
+          "ovr": 42,
+          "reliability": 0.217
         },
         "run_support": {
-          "R": -0.803,
+          "R": -0.816,
           "ovr": 21,
-          "reliability": 0.51
+          "reliability": 0.616
         },
         "ball_skills": {
-          "R": -0.37,
-          "ovr": 35,
-          "reliability": 0.231
+          "R": -0.328,
+          "ovr": 37,
+          "reliability": 0.052
         },
         "tackling": {
-          "R": -0.896,
-          "ovr": 18,
-          "reliability": 0.545
+          "R": -0.989,
+          "ovr": 16,
+          "reliability": 0.197
         },
         "play_recognition": {
           "R": 0.0,
@@ -4590,29 +4620,29 @@
           "reliability": 0.402
         },
         "zone_coverage": {
-          "R": -0.512,
-          "ovr": 30,
-          "reliability": 0.241
+          "R": -0.706,
+          "ovr": 24,
+          "reliability": 0.076
         },
         "man_coverage": {
-          "R": -1.304,
-          "ovr": 10,
-          "reliability": 0.4
+          "R": -1.153,
+          "ovr": 12,
+          "reliability": 0.144
         },
         "run_support": {
-          "R": -0.06,
-          "ovr": 47,
-          "reliability": 0.31
+          "R": -0.079,
+          "ovr": 46,
+          "reliability": 0.409
         },
         "ball_skills": {
-          "R": -0.502,
-          "ovr": 30,
-          "reliability": 0.2
+          "R": -0.434,
+          "ovr": 33,
+          "reliability": 0.044
         },
         "tackling": {
-          "R": 0.023,
-          "ovr": 50,
-          "reliability": 0.467
+          "R": -0.126,
+          "ovr": 45,
+          "reliability": 0.151
         },
         "play_recognition": {
           "R": 0.0,
@@ -4661,29 +4691,29 @@
           "reliability": 0.407
         },
         "zone_coverage": {
-          "R": 0.046,
-          "ovr": 51,
-          "reliability": 0.485
+          "R": -0.282,
+          "ovr": 39,
+          "reliability": 0.193
         },
         "man_coverage": {
-          "R": -0.197,
-          "ovr": 42,
-          "reliability": 0.661
+          "R": -0.122,
+          "ovr": 45,
+          "reliability": 0.289
         },
         "run_support": {
-          "R": 0.929,
-          "ovr": 82,
-          "reliability": 0.642
+          "R": 0.876,
+          "ovr": 80,
+          "reliability": 0.734
         },
         "ball_skills": {
-          "R": -0.684,
-          "ovr": 24,
-          "reliability": 0.437
+          "R": -0.79,
+          "ovr": 21,
+          "reliability": 0.124
         },
         "tackling": {
-          "R": 0.6,
-          "ovr": 72,
-          "reliability": 0.718
+          "R": 0.627,
+          "ovr": 73,
+          "reliability": 0.342
         },
         "play_recognition": {
           "R": 0.0,
@@ -4732,29 +4762,29 @@
           "reliability": 0.005
         },
         "zone_coverage": {
-          "R": 0.788,
-          "ovr": 78,
-          "reliability": 0.368
+          "R": 0.425,
+          "ovr": 66,
+          "reliability": 0.127
         },
         "man_coverage": {
-          "R": 1.532,
+          "R": 1.566,
           "ovr": 93,
-          "reliability": 0.565
+          "reliability": 0.235
         },
         "run_support": {
-          "R": 0.654,
+          "R": 0.661,
           "ovr": 74,
-          "reliability": 0.464
+          "reliability": 0.571
         },
         "ball_skills": {
-          "R": 0.268,
+          "R": 0.261,
           "ovr": 60,
-          "reliability": 0.279
+          "reliability": 0.066
         },
         "tackling": {
-          "R": -0.048,
-          "ovr": 48,
-          "reliability": 0.583
+          "R": -0.185,
+          "ovr": 42,
+          "reliability": 0.222
         },
         "play_recognition": {
           "R": 0.0,
@@ -4803,29 +4833,29 @@
           "reliability": 0.405
         },
         "zone_coverage": {
-          "R": 0.437,
-          "ovr": 66,
-          "reliability": 0.34
+          "R": 0.184,
+          "ovr": 57,
+          "reliability": 0.115
         },
         "man_coverage": {
-          "R": 0.469,
+          "R": 0.46,
           "ovr": 67,
-          "reliability": 0.514
+          "reliability": 0.208
         },
         "run_support": {
-          "R": -0.611,
-          "ovr": 27,
-          "reliability": 0.405
+          "R": -0.653,
+          "ovr": 25,
+          "reliability": 0.512
         },
         "ball_skills": {
-          "R": 1.305,
-          "ovr": 90,
-          "reliability": 0.245
+          "R": 1.212,
+          "ovr": 88,
+          "reliability": 0.056
         },
         "tackling": {
-          "R": 0.88,
-          "ovr": 80,
-          "reliability": 0.512
+          "R": 0.653,
+          "ovr": 74,
+          "reliability": 0.176
         },
         "play_recognition": {
           "R": 0.0,
@@ -4874,29 +4904,29 @@
           "reliability": 0.408
         },
         "zone_coverage": {
-          "R": -0.154,
-          "ovr": 43,
-          "reliability": 0.498
+          "R": -0.418,
+          "ovr": 33,
+          "reliability": 0.199
         },
         "man_coverage": {
-          "R": -0.034,
-          "ovr": 48,
-          "reliability": 0.666
+          "R": -0.085,
+          "ovr": 46,
+          "reliability": 0.298
         },
         "run_support": {
-          "R": 0.484,
-          "ovr": 68,
-          "reliability": 0.64
+          "R": 0.453,
+          "ovr": 67,
+          "reliability": 0.733
         },
         "ball_skills": {
-          "R": 0.232,
+          "R": 0.253,
           "ovr": 59,
-          "reliability": 0.403
+          "reliability": 0.11
         },
         "tackling": {
-          "R": 0.948,
-          "ovr": 82,
-          "reliability": 0.69
+          "R": 0.999,
+          "ovr": 83,
+          "reliability": 0.312
         },
         "play_recognition": {
           "R": 0.0,
@@ -4945,29 +4975,29 @@
           "reliability": 0.404
         },
         "zone_coverage": {
-          "R": -0.01,
-          "ovr": 49,
-          "reliability": 0.399
+          "R": -0.258,
+          "ovr": 39,
+          "reliability": 0.151
         },
         "man_coverage": {
-          "R": -1.054,
-          "ovr": 14,
-          "reliability": 0.535
+          "R": -1.026,
+          "ovr": 15,
+          "reliability": 0.203
         },
         "run_support": {
-          "R": 0.481,
-          "ovr": 68,
-          "reliability": 0.359
+          "R": 0.504,
+          "ovr": 69,
+          "reliability": 0.463
         },
         "ball_skills": {
-          "R": -0.772,
-          "ovr": 22,
-          "reliability": 0.389
+          "R": -0.837,
+          "ovr": 20,
+          "reliability": 0.105
         },
         "tackling": {
-          "R": 0.828,
-          "ovr": 79,
-          "reliability": 0.579
+          "R": 0.684,
+          "ovr": 75,
+          "reliability": 0.219
         },
         "play_recognition": {
           "R": 0.0,
@@ -5016,29 +5046,29 @@
           "reliability": 0.006
         },
         "zone_coverage": {
-          "R": -1.031,
-          "ovr": 15,
-          "reliability": 0.426
+          "R": -1.365,
+          "ovr": 9,
+          "reliability": 0.158
         },
         "man_coverage": {
-          "R": -0.576,
-          "ovr": 28,
-          "reliability": 0.597
+          "R": -0.678,
+          "ovr": 25,
+          "reliability": 0.251
         },
         "run_support": {
-          "R": -0.695,
+          "R": -0.688,
           "ovr": 24,
-          "reliability": 0.575
+          "reliability": 0.676
         },
         "ball_skills": {
-          "R": -0.609,
+          "R": -0.62,
           "ovr": 27,
-          "reliability": 0.339
+          "reliability": 0.086
         },
         "tackling": {
-          "R": -3.749,
+          "R": -4.367,
           "ovr": 0,
-          "reliability": 0.661
+          "reliability": 0.284
         },
         "play_recognition": {
           "R": 0.0,
@@ -5087,29 +5117,29 @@
           "reliability": 0.407
         },
         "zone_coverage": {
-          "R": 0.339,
-          "ovr": 63,
-          "reliability": 0.443
+          "R": 0.181,
+          "ovr": 57,
+          "reliability": 0.167
         },
         "man_coverage": {
-          "R": 0.009,
-          "ovr": 50,
-          "reliability": 0.643
+          "R": -0.013,
+          "ovr": 49,
+          "reliability": 0.281
         },
         "run_support": {
-          "R": -0.614,
+          "R": -0.592,
           "ovr": 27,
-          "reliability": 0.642
+          "reliability": 0.734
         },
         "ball_skills": {
-          "R": 0.905,
-          "ovr": 81,
-          "reliability": 0.37
+          "R": 0.957,
+          "ovr": 82,
+          "reliability": 0.097
         },
         "tackling": {
-          "R": -1.083,
-          "ovr": 14,
-          "reliability": 0.667
+          "R": -1.365,
+          "ovr": 9,
+          "reliability": 0.29
         },
         "play_recognition": {
           "R": 0.0,
@@ -5158,29 +5188,29 @@
           "reliability": 0.402
         },
         "zone_coverage": {
-          "R": -1.106,
-          "ovr": 13,
-          "reliability": 0.225
+          "R": -1.254,
+          "ovr": 10,
+          "reliability": 0.069
         },
         "man_coverage": {
-          "R": -1.644,
-          "ovr": 5,
-          "reliability": 0.396
+          "R": -1.339,
+          "ovr": 9,
+          "reliability": 0.146
         },
         "run_support": {
-          "R": 0.878,
-          "ovr": 80,
-          "reliability": 0.303
+          "R": 0.954,
+          "ovr": 82,
+          "reliability": 0.401
         },
         "ball_skills": {
-          "R": -1.099,
-          "ovr": 13,
-          "reliability": 0.175
+          "R": -0.935,
+          "ovr": 17,
+          "reliability": 0.038
         },
         "tackling": {
-          "R": 0.17,
-          "ovr": 56,
-          "reliability": 0.487
+          "R": 0.004,
+          "ovr": 50,
+          "reliability": 0.162
         },
         "play_recognition": {
           "R": 0.0,
@@ -5229,29 +5259,29 @@
           "reliability": 0.408
         },
         "zone_coverage": {
-          "R": -0.321,
-          "ovr": 37,
-          "reliability": 0.478
+          "R": -0.595,
+          "ovr": 27,
+          "reliability": 0.188
         },
         "man_coverage": {
-          "R": -0.888,
-          "ovr": 19,
-          "reliability": 0.666
+          "R": -1.094,
+          "ovr": 14,
+          "reliability": 0.293
         },
         "run_support": {
-          "R": 0.607,
-          "ovr": 72,
-          "reliability": 0.654
+          "R": 0.567,
+          "ovr": 71,
+          "reliability": 0.744
         },
         "ball_skills": {
-          "R": -0.6,
-          "ovr": 27,
-          "reliability": 0.429
+          "R": -0.687,
+          "ovr": 24,
+          "reliability": 0.121
         },
         "tackling": {
-          "R": -0.146,
-          "ovr": 44,
-          "reliability": 0.765
+          "R": -0.316,
+          "ovr": 37,
+          "reliability": 0.399
         },
         "play_recognition": {
           "R": 0.0,
@@ -5300,29 +5330,29 @@
           "reliability": 0.001
         },
         "zone_coverage": {
-          "R": 0.473,
-          "ovr": 67,
-          "reliability": 0.09
+          "R": 0.043,
+          "ovr": 51,
+          "reliability": 0.023
         },
         "man_coverage": {
-          "R": 0.908,
-          "ovr": 81,
-          "reliability": 0.196
+          "R": 0.639,
+          "ovr": 73,
+          "reliability": 0.073
         },
         "run_support": {
-          "R": 0.292,
-          "ovr": 61,
-          "reliability": 0.19
+          "R": 0.325,
+          "ovr": 62,
+          "reliability": 0.266
         },
         "ball_skills": {
-          "R": 0.196,
-          "ovr": 57,
-          "reliability": 0.048
+          "R": 0.167,
+          "ovr": 56,
+          "reliability": 0.009
         },
         "tackling": {
-          "R": -0.797,
-          "ovr": 21,
-          "reliability": 0.07
+          "R": -0.614,
+          "ovr": 27,
+          "reliability": 0.015
         },
         "play_recognition": {
           "R": 0.0,
@@ -5371,29 +5401,29 @@
           "reliability": 0.001
         },
         "zone_coverage": {
-          "R": -0.06,
-          "ovr": 47,
-          "reliability": 0.06
+          "R": -0.35,
+          "ovr": 36,
+          "reliability": 0.015
         },
         "man_coverage": {
-          "R": -0.124,
-          "ovr": 45,
-          "reliability": 0.131
+          "R": -0.053,
+          "ovr": 47,
+          "reliability": 0.046
         },
         "run_support": {
-          "R": -0.391,
-          "ovr": 34,
-          "reliability": 0.103
+          "R": -0.491,
+          "ovr": 31,
+          "reliability": 0.151
         },
         "ball_skills": {
-          "R": -0.181,
-          "ovr": 42,
-          "reliability": 0.036
+          "R": -0.121,
+          "ovr": 45,
+          "reliability": 0.007
         },
         "tackling": {
-          "R": 0.377,
-          "ovr": 64,
-          "reliability": 0.111
+          "R": 0.061,
+          "ovr": 52,
+          "reliability": 0.025
         },
         "play_recognition": {
           "R": 0.0,
@@ -5442,29 +5472,29 @@
           "reliability": 0.007
         },
         "zone_coverage": {
-          "R": 0.848,
-          "ovr": 79,
-          "reliability": 0.499
+          "R": 0.523,
+          "ovr": 69,
+          "reliability": 0.204
         },
         "man_coverage": {
-          "R": 1.053,
+          "R": 1.092,
           "ovr": 85,
-          "reliability": 0.516
+          "reliability": 0.214
         },
         "run_support": {
-          "R": -1.015,
-          "ovr": 15,
-          "reliability": 0.653
+          "R": -0.968,
+          "ovr": 16,
+          "reliability": 0.743
         },
         "ball_skills": {
-          "R": -1.008,
+          "R": -0.993,
           "ovr": 16,
-          "reliability": 0.31
+          "reliability": 0.076
         },
         "tackling": {
-          "R": -1.954,
-          "ovr": 3,
-          "reliability": 0.658
+          "R": -2.328,
+          "ovr": 1,
+          "reliability": 0.282
         },
         "play_recognition": {
           "R": 0.0,
@@ -5513,29 +5543,29 @@
           "reliability": 0.408
         },
         "zone_coverage": {
-          "R": 1.661,
+          "R": 1.636,
           "ovr": 94,
-          "reliability": 0.53
+          "reliability": 0.225
         },
         "man_coverage": {
-          "R": 1.055,
+          "R": 1.083,
           "ovr": 85,
-          "reliability": 0.543
+          "reliability": 0.225
         },
         "run_support": {
-          "R": -0.883,
-          "ovr": 19,
-          "reliability": 0.67
+          "R": -0.838,
+          "ovr": 20,
+          "reliability": 0.758
         },
         "ball_skills": {
-          "R": 1.085,
-          "ovr": 85,
-          "reliability": 0.355
+          "R": 1.128,
+          "ovr": 86,
+          "reliability": 0.092
         },
         "tackling": {
-          "R": 1.245,
-          "ovr": 88,
-          "reliability": 0.685
+          "R": 1.339,
+          "ovr": 90,
+          "reliability": 0.307
         },
         "play_recognition": {
           "R": 0.0,
@@ -5584,29 +5614,29 @@
           "reliability": 0.004
         },
         "zone_coverage": {
-          "R": 0.935,
-          "ovr": 82,
-          "reliability": 0.247
+          "R": 0.568,
+          "ovr": 71,
+          "reliability": 0.075
         },
         "man_coverage": {
-          "R": 0.998,
+          "R": 1.001,
           "ovr": 83,
-          "reliability": 0.457
+          "reliability": 0.186
         },
         "run_support": {
-          "R": 0.361,
-          "ovr": 63,
-          "reliability": 0.443
+          "R": 0.363,
+          "ovr": 64,
+          "reliability": 0.551
         },
         "ball_skills": {
-          "R": 1.414,
-          "ovr": 91,
-          "reliability": 0.158
+          "R": 1.21,
+          "ovr": 88,
+          "reliability": 0.033
         },
         "tackling": {
-          "R": -1.11,
-          "ovr": 13,
-          "reliability": 0.57
+          "R": -1.226,
+          "ovr": 11,
+          "reliability": 0.213
         },
         "play_recognition": {
           "R": 0.0,
@@ -5655,29 +5685,29 @@
           "reliability": 0.407
         },
         "zone_coverage": {
-          "R": -1.246,
-          "ovr": 11,
-          "reliability": 0.414
+          "R": -1.449,
+          "ovr": 7,
+          "reliability": 0.15
         },
         "man_coverage": {
-          "R": -0.64,
-          "ovr": 26,
-          "reliability": 0.638
+          "R": -0.827,
+          "ovr": 20,
+          "reliability": 0.284
         },
         "run_support": {
-          "R": 0.022,
+          "R": 0.013,
           "ovr": 50,
-          "reliability": 0.626
+          "reliability": 0.721
         },
         "ball_skills": {
           "R": 0.568,
           "ovr": 71,
-          "reliability": 0.316
+          "reliability": 0.078
         },
         "tackling": {
-          "R": -0.19,
-          "ovr": 42,
-          "reliability": 0.68
+          "R": -0.349,
+          "ovr": 36,
+          "reliability": 0.302
         },
         "play_recognition": {
           "R": 0.0,
@@ -5726,29 +5756,29 @@
           "reliability": 0.001
         },
         "zone_coverage": {
-          "R": -0.497,
-          "ovr": 31,
-          "reliability": 0.116
+          "R": -0.663,
+          "ovr": 25,
+          "reliability": 0.032
         },
         "man_coverage": {
-          "R": -0.44,
-          "ovr": 33,
-          "reliability": 0.237
+          "R": -0.337,
+          "ovr": 36,
+          "reliability": 0.08
         },
         "run_support": {
-          "R": -0.006,
+          "R": -0.024,
           "ovr": 49,
-          "reliability": 0.103
+          "reliability": 0.151
         },
         "ball_skills": {
-          "R": -0.11,
-          "ovr": 45,
-          "reliability": 0.091
+          "R": -0.073,
+          "ovr": 47,
+          "reliability": 0.018
         },
         "tackling": {
-          "R": -0.228,
-          "ovr": 41,
-          "reliability": 0.184
+          "R": -0.302,
+          "ovr": 38,
+          "reliability": 0.044
         },
         "play_recognition": {
           "R": 0.0,
@@ -5797,29 +5827,29 @@
           "reliability": 0.405
         },
         "zone_coverage": {
-          "R": 0.251,
-          "ovr": 59,
-          "reliability": 0.37
+          "R": -0.109,
+          "ovr": 45,
+          "reliability": 0.128
         },
         "man_coverage": {
-          "R": 0.037,
+          "R": 0.027,
           "ovr": 51,
-          "reliability": 0.586
+          "reliability": 0.246
         },
         "run_support": {
-          "R": 0.187,
-          "ovr": 57,
-          "reliability": 0.559
+          "R": 0.176,
+          "ovr": 56,
+          "reliability": 0.662
         },
         "ball_skills": {
-          "R": -0.578,
-          "ovr": 28,
-          "reliability": 0.298
+          "R": -0.56,
+          "ovr": 29,
+          "reliability": 0.072
         },
         "tackling": {
-          "R": 0.595,
-          "ovr": 72,
-          "reliability": 0.652
+          "R": 0.532,
+          "ovr": 70,
+          "reliability": 0.277
         },
         "play_recognition": {
           "R": 0.0,
@@ -5868,29 +5898,29 @@
           "reliability": 0.409
         },
         "zone_coverage": {
-          "R": -1.351,
-          "ovr": 9,
-          "reliability": 0.639
+          "R": -1.841,
+          "ovr": 3,
+          "reliability": 0.313
         },
         "man_coverage": {
-          "R": -1.992,
+          "R": -2.136,
           "ovr": 2,
-          "reliability": 0.54
+          "reliability": 0.209
         },
         "run_support": {
-          "R": -0.851,
-          "ovr": 20,
-          "reliability": 0.667
+          "R": -0.809,
+          "ovr": 21,
+          "reliability": 0.755
         },
         "ball_skills": {
-          "R": -1.011,
-          "ovr": 15,
-          "reliability": 0.532
+          "R": -1.335,
+          "ovr": 9,
+          "reliability": 0.173
         },
         "tackling": {
-          "R": 0.255,
+          "R": 0.254,
           "ovr": 59,
-          "reliability": 0.788
+          "reliability": 0.432
         },
         "play_recognition": {
           "R": 0.0,
@@ -5939,29 +5969,29 @@
           "reliability": 0.409
         },
         "zone_coverage": {
-          "R": 0.69,
-          "ovr": 75,
-          "reliability": 0.558
+          "R": 0.416,
+          "ovr": 65,
+          "reliability": 0.246
         },
         "man_coverage": {
-          "R": 0.412,
-          "ovr": 65,
-          "reliability": 0.474
+          "R": 0.337,
+          "ovr": 63,
+          "reliability": 0.182
         },
         "run_support": {
-          "R": -0.416,
+          "R": -0.399,
           "ovr": 34,
-          "reliability": 0.666
+          "reliability": 0.755
         },
         "ball_skills": {
-          "R": -1.679,
-          "ovr": 5,
-          "reliability": 0.394
+          "R": -1.829,
+          "ovr": 3,
+          "reliability": 0.106
         },
         "tackling": {
-          "R": -0.013,
-          "ovr": 49,
-          "reliability": 0.718
+          "R": -0.14,
+          "ovr": 44,
+          "reliability": 0.342
         },
         "play_recognition": {
           "R": 0.0,
@@ -6010,29 +6040,29 @@
           "reliability": 0.408
         },
         "zone_coverage": {
-          "R": -0.551,
-          "ovr": 29,
-          "reliability": 0.602
+          "R": -0.791,
+          "ovr": 21,
+          "reliability": 0.281
         },
         "man_coverage": {
-          "R": -1.878,
+          "R": -1.953,
           "ovr": 3,
-          "reliability": 0.498
+          "reliability": 0.185
         },
         "run_support": {
-          "R": 0.656,
-          "ovr": 74,
-          "reliability": 0.65
+          "R": 0.615,
+          "ovr": 72,
+          "reliability": 0.741
         },
         "ball_skills": {
-          "R": -1.788,
-          "ovr": 4,
-          "reliability": 0.497
+          "R": -2.232,
+          "ovr": 1,
+          "reliability": 0.153
         },
         "tackling": {
-          "R": -0.452,
-          "ovr": 32,
-          "reliability": 0.762
+          "R": -0.733,
+          "ovr": 23,
+          "reliability": 0.395
         },
         "play_recognition": {
           "R": 0.0,
@@ -6081,29 +6111,29 @@
           "reliability": 0.001
         },
         "zone_coverage": {
-          "R": -0.164,
-          "ovr": 43,
-          "reliability": 0.099
+          "R": -0.448,
+          "ovr": 32,
+          "reliability": 0.026
         },
         "man_coverage": {
-          "R": -0.061,
-          "ovr": 47,
-          "reliability": 0.175
+          "R": 0.045,
+          "ovr": 51,
+          "reliability": 0.064
         },
         "run_support": {
-          "R": 0.717,
-          "ovr": 76,
-          "reliability": 0.177
+          "R": 0.824,
+          "ovr": 79,
+          "reliability": 0.249
         },
         "ball_skills": {
-          "R": -0.256,
-          "ovr": 39,
-          "reliability": 0.048
+          "R": -0.181,
+          "ovr": 42,
+          "reliability": 0.009
         },
         "tackling": {
-          "R": -0.497,
+          "R": -0.499,
           "ovr": 31,
-          "reliability": 0.286
+          "reliability": 0.075
         },
         "play_recognition": {
           "R": 0.0,
@@ -6152,29 +6182,29 @@
           "reliability": 0.407
         },
         "zone_coverage": {
-          "R": 2.304,
-          "ovr": 98,
-          "reliability": 0.427
+          "R": 2.096,
+          "ovr": 97,
+          "reliability": 0.158
         },
         "man_coverage": {
-          "R": 1.61,
-          "ovr": 94,
-          "reliability": 0.583
+          "R": 1.748,
+          "ovr": 95,
+          "reliability": 0.248
         },
         "run_support": {
-          "R": 0.621,
-          "ovr": 73,
-          "reliability": 0.642
+          "R": 0.584,
+          "ovr": 71,
+          "reliability": 0.734
         },
         "ball_skills": {
-          "R": 1.352,
+          "R": 1.331,
           "ovr": 90,
-          "reliability": 0.304
+          "reliability": 0.074
         },
         "tackling": {
-          "R": -0.469,
-          "ovr": 32,
-          "reliability": 0.685
+          "R": -0.679,
+          "ovr": 25,
+          "reliability": 0.307
         },
         "play_recognition": {
           "R": 0.0,
@@ -6223,29 +6253,29 @@
           "reliability": 0.404
         },
         "zone_coverage": {
-          "R": -0.205,
-          "ovr": 41,
-          "reliability": 0.345
+          "R": -0.531,
+          "ovr": 29,
+          "reliability": 0.119
         },
         "man_coverage": {
-          "R": -0.005,
-          "ovr": 49,
-          "reliability": 0.478
+          "R": -0.065,
+          "ovr": 47,
+          "reliability": 0.181
         },
         "run_support": {
-          "R": 0.451,
+          "R": 0.464,
           "ovr": 67,
-          "reliability": 0.399
+          "reliability": 0.506
         },
         "ball_skills": {
-          "R": -1.397,
-          "ovr": 8,
-          "reliability": 0.273
+          "R": -1.32,
+          "ovr": 9,
+          "reliability": 0.064
         },
         "tackling": {
-          "R": -1.219,
-          "ovr": 11,
-          "reliability": 0.56
+          "R": -1.317,
+          "ovr": 9,
+          "reliability": 0.206
         },
         "play_recognition": {
           "R": 0.0,
@@ -6294,29 +6324,29 @@
           "reliability": 0.408
         },
         "zone_coverage": {
-          "R": -0.217,
-          "ovr": 41,
-          "reliability": 0.519
+          "R": -0.488,
+          "ovr": 31,
+          "reliability": 0.215
         },
         "man_coverage": {
-          "R": -0.696,
-          "ovr": 24,
-          "reliability": 0.652
+          "R": -0.85,
+          "ovr": 20,
+          "reliability": 0.284
         },
         "run_support": {
-          "R": 0.325,
-          "ovr": 62,
-          "reliability": 0.675
+          "R": 0.298,
+          "ovr": 61,
+          "reliability": 0.762
         },
         "ball_skills": {
-          "R": -0.459,
-          "ovr": 32,
-          "reliability": 0.441
+          "R": -0.536,
+          "ovr": 29,
+          "reliability": 0.126
         },
         "tackling": {
-          "R": 0.612,
-          "ovr": 72,
-          "reliability": 0.744
+          "R": 0.683,
+          "ovr": 75,
+          "reliability": 0.372
         },
         "play_recognition": {
           "R": 0.0,
@@ -6365,29 +6395,29 @@
           "reliability": 0.402
         },
         "zone_coverage": {
-          "R": -0.039,
-          "ovr": 48,
-          "reliability": 0.162
+          "R": -0.253,
+          "ovr": 40,
+          "reliability": 0.047
         },
         "man_coverage": {
-          "R": -0.443,
-          "ovr": 33,
-          "reliability": 0.321
+          "R": -0.412,
+          "ovr": 34,
+          "reliability": 0.11
         },
         "run_support": {
-          "R": 2.535,
-          "ovr": 98,
-          "reliability": 0.251
+          "R": 2.846,
+          "ovr": 99,
+          "reliability": 0.34
         },
         "ball_skills": {
-          "R": -0.048,
+          "R": -0.027,
           "ovr": 48,
-          "reliability": 0.14
+          "reliability": 0.029
         },
         "tackling": {
-          "R": -0.433,
-          "ovr": 33,
-          "reliability": 0.403
+          "R": -0.491,
+          "ovr": 31,
+          "reliability": 0.121
         },
         "play_recognition": {
           "R": 0.0,
@@ -6436,29 +6466,29 @@
           "reliability": 0.405
         },
         "zone_coverage": {
-          "R": -0.063,
-          "ovr": 47,
-          "reliability": 0.319
+          "R": -0.362,
+          "ovr": 36,
+          "reliability": 0.105
         },
         "man_coverage": {
-          "R": 0.462,
+          "R": 0.453,
           "ovr": 67,
-          "reliability": 0.548
+          "reliability": 0.225
         },
         "run_support": {
-          "R": -0.035,
+          "R": -0.046,
           "ovr": 48,
-          "reliability": 0.464
+          "reliability": 0.571
         },
         "ball_skills": {
-          "R": 0.167,
+          "R": 0.162,
           "ovr": 56,
-          "reliability": 0.252
+          "reliability": 0.058
         },
         "tackling": {
-          "R": -0.552,
-          "ovr": 29,
-          "reliability": 0.529
+          "R": -0.652,
+          "ovr": 25,
+          "reliability": 0.187
         },
         "play_recognition": {
           "R": 0.0,
@@ -6507,29 +6537,29 @@
           "reliability": 0.003
         },
         "zone_coverage": {
-          "R": 0.391,
-          "ovr": 65,
-          "reliability": 0.217
+          "R": 0.056,
+          "ovr": 52,
+          "reliability": 0.064
         },
         "man_coverage": {
-          "R": 0.594,
-          "ovr": 72,
-          "reliability": 0.429
+          "R": 0.636,
+          "ovr": 73,
+          "reliability": 0.172
         },
         "run_support": {
-          "R": -0.276,
-          "ovr": 39,
-          "reliability": 0.465
+          "R": -0.292,
+          "ovr": 38,
+          "reliability": 0.573
         },
         "ball_skills": {
-          "R": 0.769,
-          "ovr": 77,
-          "reliability": 0.14
+          "R": 0.653,
+          "ovr": 74,
+          "reliability": 0.029
         },
         "tackling": {
-          "R": 0.603,
-          "ovr": 72,
-          "reliability": 0.467
+          "R": 0.368,
+          "ovr": 64,
+          "reliability": 0.151
         },
         "play_recognition": {
           "R": 0.0,
@@ -6578,29 +6608,29 @@
           "reliability": 0.408
         },
         "zone_coverage": {
-          "R": 1.738,
-          "ovr": 95,
-          "reliability": 0.448
+          "R": 1.644,
+          "ovr": 94,
+          "reliability": 0.168
         },
         "man_coverage": {
-          "R": 1.801,
-          "ovr": 95,
-          "reliability": 0.68
+          "R": 2.287,
+          "ovr": 98,
+          "reliability": 0.312
         },
         "run_support": {
-          "R": -0.999,
-          "ovr": 16,
-          "reliability": 0.667
+          "R": -0.948,
+          "ovr": 17,
+          "reliability": 0.755
         },
         "ball_skills": {
-          "R": 1.567,
-          "ovr": 93,
-          "reliability": 0.365
+          "R": 1.647,
+          "ovr": 94,
+          "reliability": 0.095
         },
         "tackling": {
-          "R": 0.005,
-          "ovr": 50,
-          "reliability": 0.667
+          "R": -0.124,
+          "ovr": 45,
+          "reliability": 0.29
         },
         "play_recognition": {
           "R": 0.0,
@@ -6649,29 +6679,29 @@
           "reliability": 0.402
         },
         "zone_coverage": {
-          "R": -0.144,
-          "ovr": 44,
-          "reliability": 0.227
+          "R": -0.315,
+          "ovr": 37,
+          "reliability": 0.071
         },
         "man_coverage": {
-          "R": -0.707,
+          "R": -0.689,
           "ovr": 24,
-          "reliability": 0.375
+          "reliability": 0.13
         },
         "run_support": {
-          "R": 0.466,
-          "ovr": 67,
-          "reliability": 0.361
+          "R": 0.488,
+          "ovr": 68,
+          "reliability": 0.465
         },
         "ball_skills": {
-          "R": 0.257,
-          "ovr": 60,
-          "reliability": 0.2
+          "R": 0.236,
+          "ovr": 59,
+          "reliability": 0.044
         },
         "tackling": {
-          "R": -0.558,
-          "ovr": 29,
-          "reliability": 0.467
+          "R": -0.621,
+          "ovr": 26,
+          "reliability": 0.151
         },
         "play_recognition": {
           "R": 0.0,
@@ -6720,29 +6750,29 @@
           "reliability": 0.008
         },
         "zone_coverage": {
-          "R": 0.523,
-          "ovr": 69,
-          "reliability": 0.433
+          "R": 0.242,
+          "ovr": 59,
+          "reliability": 0.161
         },
         "man_coverage": {
-          "R": 1.202,
-          "ovr": 88,
-          "reliability": 0.631
+          "R": 1.378,
+          "ovr": 91,
+          "reliability": 0.275
         },
         "run_support": {
-          "R": -0.189,
+          "R": -0.184,
           "ovr": 42,
-          "reliability": 0.671
+          "reliability": 0.759
         },
         "ball_skills": {
-          "R": 0.276,
-          "ovr": 60,
-          "reliability": 0.344
+          "R": 0.285,
+          "ovr": 61,
+          "reliability": 0.088
         },
         "tackling": {
-          "R": 0.245,
-          "ovr": 59,
-          "reliability": 0.688
+          "R": 0.163,
+          "ovr": 56,
+          "reliability": 0.31
         },
         "play_recognition": {
           "R": 0.0,
@@ -6791,29 +6821,29 @@
           "reliability": 0.408
         },
         "zone_coverage": {
-          "R": 0.364,
-          "ovr": 64,
-          "reliability": 0.502
+          "R": 0.313,
+          "ovr": 62,
+          "reliability": 0.203
         },
         "man_coverage": {
-          "R": -0.344,
-          "ovr": 36,
-          "reliability": 0.679
+          "R": -0.33,
+          "ovr": 37,
+          "reliability": 0.303
         },
         "run_support": {
-          "R": 0.094,
+          "R": 0.081,
           "ovr": 53,
-          "reliability": 0.692
+          "reliability": 0.776
         },
         "ball_skills": {
-          "R": 0.766,
-          "ovr": 77,
-          "reliability": 0.448
+          "R": 0.885,
+          "ovr": 80,
+          "reliability": 0.13
         },
         "tackling": {
-          "R": 0.751,
-          "ovr": 77,
-          "reliability": 0.755
+          "R": 0.889,
+          "ovr": 80,
+          "reliability": 0.385
         },
         "play_recognition": {
           "R": 0.0,
@@ -6862,29 +6892,29 @@
           "reliability": 0.001
         },
         "zone_coverage": {
-          "R": 1.046,
-          "ovr": 84,
-          "reliability": 0.21
+          "R": 1.061,
+          "ovr": 85,
+          "reliability": 0.068
         },
         "man_coverage": {
-          "R": -0.668,
+          "R": -0.679,
           "ovr": 25,
-          "reliability": 0.277
+          "reliability": 0.084
         },
         "run_support": {
-          "R": 0.916,
-          "ovr": 81,
-          "reliability": 0.338
+          "R": 0.98,
+          "ovr": 83,
+          "reliability": 0.44
         },
         "ball_skills": {
-          "R": 3.011,
+          "R": 2.645,
           "ovr": 99,
-          "reliability": 0.192
+          "reliability": 0.042
         },
         "tackling": {
-          "R": -1.011,
-          "ovr": 15,
-          "reliability": 0.412
+          "R": -0.954,
+          "ovr": 17,
+          "reliability": 0.125
         },
         "play_recognition": {
           "R": 0.0,
@@ -6933,29 +6963,29 @@
           "reliability": 0.007
         },
         "zone_coverage": {
-          "R": 1.892,
+          "R": 1.816,
           "ovr": 96,
-          "reliability": 0.452
+          "reliability": 0.172
         },
         "man_coverage": {
-          "R": 1.657,
-          "ovr": 94,
-          "reliability": 0.592
+          "R": 1.789,
+          "ovr": 95,
+          "reliability": 0.256
         },
         "run_support": {
-          "R": 0.594,
-          "ovr": 72,
-          "reliability": 0.694
+          "R": 0.547,
+          "ovr": 70,
+          "reliability": 0.777
         },
         "ball_skills": {
-          "R": 2.266,
+          "R": 2.244,
           "ovr": 98,
-          "reliability": 0.31
+          "reliability": 0.076
         },
         "tackling": {
-          "R": -1.312,
-          "ovr": 9,
-          "reliability": 0.714
+          "R": -1.752,
+          "ovr": 4,
+          "reliability": 0.338
         },
         "play_recognition": {
           "R": 0.0,
@@ -7004,29 +7034,29 @@
           "reliability": 0.006
         },
         "zone_coverage": {
-          "R": 0.407,
-          "ovr": 65,
-          "reliability": 0.405
+          "R": 0.123,
+          "ovr": 54,
+          "reliability": 0.147
         },
         "man_coverage": {
-          "R": 1.002,
-          "ovr": 83,
-          "reliability": 0.549
+          "R": 1.072,
+          "ovr": 85,
+          "reliability": 0.234
         },
         "run_support": {
-          "R": 1.574,
-          "ovr": 93,
-          "reliability": 0.64
+          "R": 1.491,
+          "ovr": 92,
+          "reliability": 0.732
         },
         "ball_skills": {
-          "R": 1.16,
-          "ovr": 87,
-          "reliability": 0.259
+          "R": 1.093,
+          "ovr": 85,
+          "reliability": 0.06
         },
         "tackling": {
-          "R": 0.188,
-          "ovr": 57,
-          "reliability": 0.683
+          "R": 0.093,
+          "ovr": 53,
+          "reliability": 0.305
         },
         "play_recognition": {
           "R": 0.0,
@@ -7075,29 +7105,29 @@
           "reliability": 0.002
         },
         "zone_coverage": {
-          "R": 0.135,
-          "ovr": 55,
-          "reliability": 0.206
+          "R": -0.19,
+          "ovr": 42,
+          "reliability": 0.063
         },
         "man_coverage": {
-          "R": 0.441,
-          "ovr": 66,
-          "reliability": 0.304
+          "R": 0.247,
+          "ovr": 59,
+          "reliability": 0.105
         },
         "run_support": {
-          "R": -0.022,
-          "ovr": 49,
-          "reliability": 0.184
+          "R": -0.04,
+          "ovr": 48,
+          "reliability": 0.257
         },
         "ball_skills": {
-          "R": -0.117,
-          "ovr": 45,
-          "reliability": 0.149
+          "R": -0.086,
+          "ovr": 46,
+          "reliability": 0.031
         },
         "tackling": {
-          "R": 0.955,
-          "ovr": 82,
-          "reliability": 0.259
+          "R": 0.488,
+          "ovr": 68,
+          "reliability": 0.067
         },
         "play_recognition": {
           "R": 0.0,
@@ -7146,29 +7176,29 @@
           "reliability": 0.008
         },
         "zone_coverage": {
-          "R": -0.765,
-          "ovr": 22,
-          "reliability": 0.533
+          "R": -1.294,
+          "ovr": 10,
+          "reliability": 0.224
         },
         "man_coverage": {
-          "R": -0.813,
-          "ovr": 21,
-          "reliability": 0.66
+          "R": -1.055,
+          "ovr": 14,
+          "reliability": 0.291
         },
         "run_support": {
-          "R": -1.025,
-          "ovr": 15,
-          "reliability": 0.67
+          "R": -0.971,
+          "ovr": 16,
+          "reliability": 0.758
         },
         "ball_skills": {
-          "R": -1.787,
-          "ovr": 4,
-          "reliability": 0.441
+          "R": -2.066,
+          "ovr": 2,
+          "reliability": 0.126
         },
         "tackling": {
-          "R": 1.62,
-          "ovr": 94,
-          "reliability": 0.762
+          "R": 2.088,
+          "ovr": 97,
+          "reliability": 0.395
         },
         "play_recognition": {
           "R": 0.0,
@@ -7217,29 +7247,29 @@
           "reliability": 0.008
         },
         "zone_coverage": {
-          "R": -0.478,
-          "ovr": 31,
-          "reliability": 0.527
+          "R": -0.597,
+          "ovr": 27,
+          "reliability": 0.22
         },
         "man_coverage": {
-          "R": -1.028,
-          "ovr": 15,
-          "reliability": 0.647
+          "R": -1.218,
+          "ovr": 11,
+          "reliability": 0.279
         },
         "run_support": {
-          "R": -0.942,
-          "ovr": 17,
-          "reliability": 0.606
+          "R": -0.917,
+          "ovr": 18,
+          "reliability": 0.704
         },
         "ball_skills": {
-          "R": 0.716,
-          "ovr": 76,
-          "reliability": 0.452
+          "R": 0.831,
+          "ovr": 79,
+          "reliability": 0.131
         },
         "tackling": {
-          "R": -0.05,
-          "ovr": 48,
-          "reliability": 0.755
+          "R": -0.185,
+          "ovr": 42,
+          "reliability": 0.385
         },
         "play_recognition": {
           "R": 0.0,
@@ -7288,29 +7318,29 @@
           "reliability": 0.403
         },
         "zone_coverage": {
-          "R": -0.493,
-          "ovr": 31,
-          "reliability": 0.288
+          "R": -0.632,
+          "ovr": 26,
+          "reliability": 0.095
         },
         "man_coverage": {
-          "R": -1.291,
-          "ovr": 10,
-          "reliability": 0.397
+          "R": -1.168,
+          "ovr": 12,
+          "reliability": 0.141
         },
         "run_support": {
-          "R": 0.899,
-          "ovr": 81,
-          "reliability": 0.34
+          "R": 0.962,
+          "ovr": 82,
+          "reliability": 0.442
         },
         "ball_skills": {
-          "R": -0.004,
-          "ovr": 49,
-          "reliability": 0.231
+          "R": 0.004,
+          "ovr": 50,
+          "reliability": 0.052
         },
         "tackling": {
-          "R": 0.432,
-          "ovr": 66,
-          "reliability": 0.524
+          "R": 0.255,
+          "ovr": 59,
+          "reliability": 0.183
         },
         "play_recognition": {
           "R": 0.0,
@@ -7359,29 +7389,29 @@
           "reliability": 0.406
         },
         "zone_coverage": {
-          "R": -1.916,
-          "ovr": 3,
-          "reliability": 0.457
+          "R": -2.306,
+          "ovr": 1,
+          "reliability": 0.177
         },
         "man_coverage": {
-          "R": -0.987,
-          "ovr": 16,
-          "reliability": 0.553
+          "R": -1.06,
+          "ovr": 14,
+          "reliability": 0.223
         },
         "run_support": {
-          "R": -1.199,
-          "ovr": 11,
-          "reliability": 0.569
+          "R": -1.183,
+          "ovr": 12,
+          "reliability": 0.67
         },
         "ball_skills": {
-          "R": -0.705,
-          "ovr": 24,
-          "reliability": 0.35
+          "R": -0.728,
+          "ovr": 23,
+          "reliability": 0.09
         },
         "tackling": {
-          "R": 0.608,
-          "ovr": 72,
-          "reliability": 0.608
+          "R": 0.495,
+          "ovr": 68,
+          "reliability": 0.24
         },
         "play_recognition": {
           "R": 0.0,
@@ -7430,29 +7460,29 @@
           "reliability": 0.401
         },
         "zone_coverage": {
-          "R": -0.733,
+          "R": -0.717,
           "ovr": 23,
-          "reliability": 0.228
+          "reliability": 0.076
         },
         "man_coverage": {
-          "R": -1.549,
-          "ovr": 6,
-          "reliability": 0.274
+          "R": -1.334,
+          "ovr": 9,
+          "reliability": 0.082
         },
         "run_support": {
-          "R": 0.401,
-          "ovr": 65,
-          "reliability": 0.17
+          "R": 0.456,
+          "ovr": 67,
+          "reliability": 0.24
         },
         "ball_skills": {
-          "R": -0.186,
-          "ovr": 42,
-          "reliability": 0.208
+          "R": -0.156,
+          "ovr": 43,
+          "reliability": 0.046
         },
         "tackling": {
-          "R": 0.994,
-          "ovr": 83,
-          "reliability": 0.429
+          "R": 0.659,
+          "ovr": 74,
+          "reliability": 0.133
         },
         "play_recognition": {
           "R": 0.0,
@@ -7501,29 +7531,29 @@
           "reliability": 0.403
         },
         "zone_coverage": {
-          "R": -1.134,
-          "ovr": 13,
-          "reliability": 0.358
+          "R": -1.249,
+          "ovr": 10,
+          "reliability": 0.128
         },
         "man_coverage": {
-          "R": -0.942,
-          "ovr": 17,
-          "reliability": 0.432
+          "R": -0.906,
+          "ovr": 18,
+          "reliability": 0.153
         },
         "run_support": {
-          "R": 0.98,
-          "ovr": 83,
-          "reliability": 0.427
+          "R": 1.01,
+          "ovr": 84,
+          "reliability": 0.534
         },
         "ball_skills": {
-          "R": -0.911,
-          "ovr": 18,
-          "reliability": 0.298
+          "R": -0.885,
+          "ovr": 19,
+          "reliability": 0.072
         },
         "tackling": {
-          "R": -1.301,
-          "ovr": 10,
-          "reliability": 0.592
+          "R": -1.454,
+          "ovr": 7,
+          "reliability": 0.228
         },
         "play_recognition": {
           "R": 0.0,
@@ -7572,29 +7602,29 @@
           "reliability": 0.401
         },
         "zone_coverage": {
-          "R": -0.477,
-          "ovr": 31,
-          "reliability": 0.175
+          "R": -0.678,
+          "ovr": 25,
+          "reliability": 0.055
         },
         "man_coverage": {
-          "R": -0.728,
-          "ovr": 23,
-          "reliability": 0.219
+          "R": -0.667,
+          "ovr": 25,
+          "reliability": 0.065
         },
         "run_support": {
-          "R": 0.502,
-          "ovr": 69,
-          "reliability": 0.078
+          "R": 0.6,
+          "ovr": 72,
+          "reliability": 0.116
         },
         "ball_skills": {
-          "R": -0.925,
-          "ovr": 18,
-          "reliability": 0.149
+          "R": -0.765,
+          "ovr": 22,
+          "reliability": 0.031
         },
         "tackling": {
-          "R": 1.154,
-          "ovr": 87,
-          "reliability": 0.31
+          "R": 0.667,
+          "ovr": 74,
+          "reliability": 0.084
         },
         "play_recognition": {
           "R": 0.0,
@@ -7643,29 +7673,29 @@
           "reliability": 0.404
         },
         "zone_coverage": {
-          "R": -0.491,
-          "ovr": 31,
-          "reliability": 0.365
+          "R": -0.745,
+          "ovr": 23,
+          "reliability": 0.13
         },
         "man_coverage": {
-          "R": -0.149,
-          "ovr": 44,
-          "reliability": 0.449
+          "R": -0.207,
+          "ovr": 41,
+          "reliability": 0.165
         },
         "run_support": {
-          "R": 0.36,
-          "ovr": 63,
-          "reliability": 0.52
-        },
-        "ball_skills": {
-          "R": -0.81,
-          "ovr": 21,
-          "reliability": 0.286
-        },
-        "tackling": {
-          "R": 0.352,
+          "R": 0.351,
           "ovr": 63,
           "reliability": 0.626
+        },
+        "ball_skills": {
+          "R": -0.775,
+          "ovr": 22,
+          "reliability": 0.068
+        },
+        "tackling": {
+          "R": 0.242,
+          "ovr": 59,
+          "reliability": 0.255
         },
         "play_recognition": {
           "R": 0.0,
@@ -7714,29 +7744,29 @@
           "reliability": 0.002
         },
         "zone_coverage": {
-          "R": 0.707,
-          "ovr": 75,
-          "reliability": 0.194
+          "R": 0.411,
+          "ovr": 65,
+          "reliability": 0.059
         },
         "man_coverage": {
-          "R": 0.127,
-          "ovr": 55,
-          "reliability": 0.254
+          "R": -0.009,
+          "ovr": 49,
+          "reliability": 0.084
         },
         "run_support": {
-          "R": -0.195,
-          "ovr": 42,
-          "reliability": 0.281
+          "R": -0.23,
+          "ovr": 40,
+          "reliability": 0.375
         },
         "ball_skills": {
-          "R": 0.769,
-          "ovr": 77,
-          "reliability": 0.14
+          "R": 0.653,
+          "ovr": 74,
+          "reliability": 0.029
         },
         "tackling": {
-          "R": -1.733,
-          "ovr": 4,
-          "reliability": 0.403
+          "R": -1.515,
+          "ovr": 6,
+          "reliability": 0.121
         },
         "play_recognition": {
           "R": 0.0,
@@ -7785,29 +7815,29 @@
           "reliability": 0.401
         },
         "zone_coverage": {
-          "R": -0.778,
-          "ovr": 22,
-          "reliability": 0.178
+          "R": -0.863,
+          "ovr": 19,
+          "reliability": 0.056
         },
         "man_coverage": {
-          "R": -1.549,
-          "ovr": 6,
-          "reliability": 0.214
+          "R": -1.205,
+          "ovr": 11,
+          "reliability": 0.063
         },
         "run_support": {
-          "R": -0.402,
-          "ovr": 34,
-          "reliability": 0.19
+          "R": -0.482,
+          "ovr": 31,
+          "reliability": 0.266
         },
         "ball_skills": {
-          "R": -0.925,
-          "ovr": 18,
-          "reliability": 0.149
+          "R": -0.765,
+          "ovr": 22,
+          "reliability": 0.031
         },
         "tackling": {
-          "R": -1.568,
-          "ovr": 6,
-          "reliability": 0.344
+          "R": -1.309,
+          "ovr": 9,
+          "reliability": 0.097
         },
         "play_recognition": {
           "R": 0.0,
@@ -7856,29 +7886,29 @@
           "reliability": 0.404
         },
         "zone_coverage": {
-          "R": 0.512,
-          "ovr": 69,
-          "reliability": 0.336
+          "R": 0.122,
+          "ovr": 54,
+          "reliability": 0.115
         },
         "man_coverage": {
-          "R": -0.026,
+          "R": -0.029,
           "ovr": 48,
-          "reliability": 0.419
+          "reliability": 0.157
         },
         "run_support": {
-          "R": 1.505,
-          "ovr": 92,
-          "reliability": 0.491
+          "R": 1.514,
+          "ovr": 93,
+          "reliability": 0.598
         },
         "ball_skills": {
-          "R": -0.735,
-          "ovr": 23,
-          "reliability": 0.231
+          "R": -0.66,
+          "ovr": 25,
+          "reliability": 0.052
         },
         "tackling": {
-          "R": -2.175,
+          "R": -2.242,
           "ovr": 1,
-          "reliability": 0.56
+          "reliability": 0.206
         },
         "play_recognition": {
           "R": 0.0,
@@ -7927,29 +7957,29 @@
           "reliability": 0.407
         },
         "zone_coverage": {
-          "R": -1.704,
-          "ovr": 4,
-          "reliability": 0.525
+          "R": -1.849,
+          "ovr": 3,
+          "reliability": 0.221
         },
         "man_coverage": {
-          "R": -1.945,
-          "ovr": 3,
-          "reliability": 0.596
+          "R": -2.172,
+          "ovr": 1,
+          "reliability": 0.244
         },
         "run_support": {
-          "R": -0.598,
-          "ovr": 27,
-          "reliability": 0.656
+          "R": -0.573,
+          "ovr": 28,
+          "reliability": 0.746
         },
         "ball_skills": {
-          "R": 0.817,
-          "ovr": 79,
-          "reliability": 0.444
+          "R": 0.94,
+          "ovr": 82,
+          "reliability": 0.128
         },
         "tackling": {
-          "R": 0.195,
-          "ovr": 57,
-          "reliability": 0.753
+          "R": 0.142,
+          "ovr": 55,
+          "reliability": 0.383
         },
         "play_recognition": {
           "R": 0.0,
@@ -7998,29 +8028,29 @@
           "reliability": 0.408
         },
         "zone_coverage": {
-          "R": 0.852,
-          "ovr": 79,
-          "reliability": 0.461
+          "R": 0.569,
+          "ovr": 71,
+          "reliability": 0.18
         },
         "man_coverage": {
-          "R": 1.714,
-          "ovr": 95,
-          "reliability": 0.576
+          "R": 1.917,
+          "ovr": 96,
+          "reliability": 0.256
         },
         "run_support": {
-          "R": -0.904,
-          "ovr": 18,
-          "reliability": 0.699
+          "R": -0.848,
+          "ovr": 20,
+          "reliability": 0.781
         },
         "ball_skills": {
-          "R": 0.33,
+          "R": 0.319,
           "ovr": 62,
-          "reliability": 0.273
+          "reliability": 0.064
         },
         "tackling": {
-          "R": -1.144,
-          "ovr": 13,
-          "reliability": 0.706
+          "R": -1.523,
+          "ovr": 6,
+          "reliability": 0.329
         },
         "play_recognition": {
           "R": 0.0,
@@ -8069,29 +8099,29 @@
           "reliability": 0.403
         },
         "zone_coverage": {
-          "R": 0.489,
-          "ovr": 68,
-          "reliability": 0.302
+          "R": 0.235,
+          "ovr": 59,
+          "reliability": 0.099
         },
         "man_coverage": {
-          "R": 0.474,
-          "ovr": 68,
-          "reliability": 0.327
+          "R": 0.422,
+          "ovr": 66,
+          "reliability": 0.124
         },
         "run_support": {
-          "R": 0.179,
+          "R": 0.18,
           "ovr": 57,
-          "reliability": 0.363
+          "reliability": 0.468
         },
         "ball_skills": {
-          "R": 1.414,
-          "ovr": 91,
-          "reliability": 0.158
+          "R": 1.21,
+          "ovr": 88,
+          "reliability": 0.033
         },
         "tackling": {
-          "R": -0.192,
-          "ovr": 42,
-          "reliability": 0.437
+          "R": -0.306,
+          "ovr": 38,
+          "reliability": 0.136
         },
         "play_recognition": {
           "R": 0.0,
@@ -8140,29 +8170,29 @@
           "reliability": 0.401
         },
         "zone_coverage": {
-          "R": 0.467,
-          "ovr": 67,
-          "reliability": 0.098
+          "R": 0.004,
+          "ovr": 50,
+          "reliability": 0.026
         },
         "man_coverage": {
-          "R": 0.485,
-          "ovr": 68,
-          "reliability": 0.111
+          "R": 0.316,
+          "ovr": 62,
+          "reliability": 0.041
         },
         "run_support": {
-          "R": 0.31,
-          "ovr": 62,
-          "reliability": 0.187
+          "R": 0.346,
+          "ovr": 63,
+          "reliability": 0.262
         },
         "ball_skills": {
-          "R": -0.181,
-          "ovr": 42,
-          "reliability": 0.036
+          "R": -0.121,
+          "ovr": 45,
+          "reliability": 0.007
         },
         "tackling": {
-          "R": 0.594,
-          "ovr": 72,
-          "reliability": 0.167
+          "R": 0.207,
+          "ovr": 58,
+          "reliability": 0.039
         },
         "play_recognition": {
           "R": 0.0,
@@ -8211,29 +8241,29 @@
           "reliability": 0.405
         },
         "zone_coverage": {
-          "R": 1.791,
-          "ovr": 95,
-          "reliability": 0.366
+          "R": 1.39,
+          "ovr": 91,
+          "reliability": 0.128
         },
         "man_coverage": {
-          "R": 1.378,
-          "ovr": 91,
-          "reliability": 0.399
+          "R": 1.251,
+          "ovr": 89,
+          "reliability": 0.159
         },
         "run_support": {
-          "R": -0.203,
-          "ovr": 42,
-          "reliability": 0.455
+          "R": -0.219,
+          "ovr": 41,
+          "reliability": 0.563
         },
         "ball_skills": {
-          "R": 1.093,
-          "ovr": 85,
-          "reliability": 0.192
+          "R": 0.967,
+          "ovr": 82,
+          "reliability": 0.042
         },
         "tackling": {
-          "R": 1.259,
-          "ovr": 89,
-          "reliability": 0.574
+          "R": 1.103,
+          "ovr": 86,
+          "reliability": 0.216
         },
         "play_recognition": {
           "R": 0.0,
@@ -8282,29 +8312,29 @@
           "reliability": 0.008
         },
         "zone_coverage": {
-          "R": 2.59,
-          "ovr": 99,
-          "reliability": 0.465
+          "R": 2.42,
+          "ovr": 98,
+          "reliability": 0.185
         },
         "man_coverage": {
-          "R": 2.717,
+          "R": 2.75,
           "ovr": 99,
-          "reliability": 0.515
+          "reliability": 0.224
         },
         "run_support": {
-          "R": -0.254,
+          "R": -0.256,
           "ovr": 40,
-          "reliability": 0.587
+          "reliability": 0.686
         },
         "ball_skills": {
-          "R": -0.128,
-          "ovr": 44,
-          "reliability": 0.245
+          "R": -0.111,
+          "ovr": 45,
+          "reliability": 0.056
         },
         "tackling": {
-          "R": 0.588,
-          "ovr": 71,
-          "reliability": 0.545
+          "R": 0.415,
+          "ovr": 65,
+          "reliability": 0.197
         },
         "play_recognition": {
           "R": 0.0,
@@ -8353,29 +8383,29 @@
           "reliability": 0.0
         },
         "zone_coverage": {
-          "R": -0.522,
-          "ovr": 30,
-          "reliability": 0.06
+          "R": -0.586,
+          "ovr": 28,
+          "reliability": 0.016
         },
         "man_coverage": {
-          "R": -0.385,
-          "ovr": 35,
-          "reliability": 0.06
+          "R": -0.269,
+          "ovr": 39,
+          "reliability": 0.018
         },
         "run_support": {
-          "R": -0.519,
-          "ovr": 30,
-          "reliability": 0.134
+          "R": -0.635,
+          "ovr": 26,
+          "reliability": 0.193
         },
         "ball_skills": {
-          "R": 0.735,
-          "ovr": 76,
-          "reliability": 0.036
+          "R": 0.575,
+          "ovr": 71,
+          "reliability": 0.007
         },
         "tackling": {
-          "R": 0.298,
-          "ovr": 61,
-          "reliability": 0.091
+          "R": 0.011,
+          "ovr": 50,
+          "reliability": 0.02
         },
         "play_recognition": {
           "R": 0.0,
@@ -8424,29 +8454,29 @@
           "reliability": 0.409
         },
         "zone_coverage": {
-          "R": 0.156,
-          "ovr": 56,
-          "reliability": 0.531
+          "R": 0.049,
+          "ovr": 51,
+          "reliability": 0.224
         },
         "man_coverage": {
-          "R": -0.121,
-          "ovr": 45,
-          "reliability": 0.577
+          "R": -0.135,
+          "ovr": 44,
+          "reliability": 0.243
         },
         "run_support": {
-          "R": 1.248,
-          "ovr": 88,
-          "reliability": 0.66
+          "R": 1.171,
+          "ovr": 87,
+          "reliability": 0.75
         },
         "ball_skills": {
-          "R": 2.033,
+          "R": 2.162,
           "ovr": 97,
-          "reliability": 0.375
+          "reliability": 0.099
         },
         "tackling": {
-          "R": 1.118,
-          "ovr": 86,
-          "reliability": 0.763
+          "R": 1.41,
+          "ovr": 91,
+          "reliability": 0.397
         },
         "play_recognition": {
           "R": 0.0,
@@ -8495,29 +8525,29 @@
           "reliability": 0.007
         },
         "zone_coverage": {
-          "R": -0.401,
-          "ovr": 34,
-          "reliability": 0.511
+          "R": -0.675,
+          "ovr": 25,
+          "reliability": 0.213
         },
         "man_coverage": {
-          "R": -1.133,
-          "ovr": 13,
-          "reliability": 0.53
+          "R": -1.206,
+          "ovr": 11,
+          "reliability": 0.204
         },
         "run_support": {
-          "R": 0.029,
-          "ovr": 51,
-          "reliability": 0.485
+          "R": 0.02,
+          "ovr": 50,
+          "reliability": 0.592
         },
         "ball_skills": {
-          "R": -1.615,
-          "ovr": 5,
-          "reliability": 0.42
+          "R": -1.819,
+          "ovr": 3,
+          "reliability": 0.117
         },
         "tackling": {
-          "R": -0.306,
-          "ovr": 38,
-          "reliability": 0.64
+          "R": -0.466,
+          "ovr": 32,
+          "reliability": 0.266
         },
         "play_recognition": {
           "R": 0.0,
@@ -8566,29 +8596,29 @@
           "reliability": 0.401
         },
         "zone_coverage": {
-          "R": 0.1,
-          "ovr": 53,
-          "reliability": 0.133
+          "R": -0.232,
+          "ovr": 40,
+          "reliability": 0.038
         },
         "man_coverage": {
-          "R": 0.037,
-          "ovr": 51,
-          "reliability": 0.148
+          "R": -0.026,
+          "ovr": 48,
+          "reliability": 0.048
         },
         "run_support": {
-          "R": -0.08,
-          "ovr": 46,
-          "reliability": 0.259
+          "R": -0.103,
+          "ovr": 45,
+          "reliability": 0.35
         },
         "ball_skills": {
-          "R": -0.036,
-          "ovr": 48,
-          "reliability": 0.08
+          "R": -0.014,
+          "ovr": 49,
+          "reliability": 0.016
         },
         "tackling": {
-          "R": 0.281,
-          "ovr": 60,
-          "reliability": 0.286
+          "R": 0.04,
+          "ovr": 51,
+          "reliability": 0.075
         },
         "play_recognition": {
           "R": 0.0,
@@ -8637,29 +8667,29 @@
           "reliability": 0.004
         },
         "zone_coverage": {
-          "R": -4.669,
+          "R": -4.744,
           "ovr": 0,
-          "reliability": 0.402
+          "reliability": 0.148
         },
         "man_coverage": {
-          "R": -3.25,
+          "R": -2.836,
           "ovr": 0,
-          "reliability": 0.43
+          "reliability": 0.158
         },
         "run_support": {
-          "R": 0.658,
-          "ovr": 74,
-          "reliability": 0.532
+          "R": 0.646,
+          "ovr": 73,
+          "reliability": 0.636
         },
         "ball_skills": {
-          "R": -1.869,
-          "ovr": 3,
-          "reliability": 0.292
+          "R": -1.807,
+          "ovr": 4,
+          "reliability": 0.07
         },
         "tackling": {
-          "R": 0.651,
-          "ovr": 73,
-          "reliability": 0.658
+          "R": 0.601,
+          "ovr": 72,
+          "reliability": 0.282
         },
         "play_recognition": {
           "R": 0.0,
@@ -8708,29 +8738,29 @@
           "reliability": 0.406
         },
         "zone_coverage": {
-          "R": -0.868,
-          "ovr": 19,
-          "reliability": 0.509
+          "R": -1.104,
+          "ovr": 13,
+          "reliability": 0.21
         },
         "man_coverage": {
-          "R": -1.28,
-          "ovr": 10,
-          "reliability": 0.555
+          "R": -1.381,
+          "ovr": 8,
+          "reliability": 0.219
         },
         "run_support": {
-          "R": -0.32,
+          "R": -0.313,
           "ovr": 37,
-          "reliability": 0.628
+          "reliability": 0.723
         },
         "ball_skills": {
-          "R": -0.47,
-          "ovr": 32,
-          "reliability": 0.416
+          "R": -0.53,
+          "ovr": 30,
+          "reliability": 0.116
         },
         "tackling": {
-          "R": 0.053,
-          "ovr": 52,
-          "reliability": 0.699
+          "R": -0.062,
+          "ovr": 47,
+          "reliability": 0.322
         },
         "play_recognition": {
           "R": 0.0,
@@ -8779,29 +8809,29 @@
           "reliability": 0.406
         },
         "zone_coverage": {
-          "R": -0.684,
-          "ovr": 24,
-          "reliability": 0.427
+          "R": -0.986,
+          "ovr": 16,
+          "reliability": 0.159
         },
         "man_coverage": {
-          "R": -0.347,
-          "ovr": 36,
-          "reliability": 0.491
+          "R": -0.322,
+          "ovr": 37,
+          "reliability": 0.194
         },
         "run_support": {
-          "R": 1.397,
+          "R": 1.379,
           "ovr": 91,
-          "reliability": 0.537
+          "reliability": 0.641
         },
         "ball_skills": {
-          "R": -0.189,
+          "R": -0.179,
           "ovr": 42,
-          "reliability": 0.292
+          "reliability": 0.07
         },
         "tackling": {
-          "R": 1.374,
+          "R": 1.407,
           "ovr": 91,
-          "reliability": 0.655
+          "reliability": 0.279
         },
         "play_recognition": {
           "R": 0.0,
@@ -8850,29 +8880,29 @@
           "reliability": 0.406
         },
         "zone_coverage": {
-          "R": 0.062,
-          "ovr": 52,
-          "reliability": 0.47
+          "R": -0.209,
+          "ovr": 41,
+          "reliability": 0.185
         },
         "man_coverage": {
-          "R": -0.53,
-          "ovr": 29,
-          "reliability": 0.528
+          "R": -0.564,
+          "ovr": 28,
+          "reliability": 0.21
         },
         "run_support": {
-          "R": -1.558,
+          "R": -1.517,
           "ovr": 6,
-          "reliability": 0.597
+          "reliability": 0.695
         },
         "ball_skills": {
-          "R": -0.088,
+          "R": -0.09,
           "ovr": 46,
-          "reliability": 0.35
+          "reliability": 0.09
         },
         "tackling": {
-          "R": 0.432,
-          "ovr": 66,
-          "reliability": 0.704
+          "R": 0.4,
+          "ovr": 65,
+          "reliability": 0.326
         },
         "play_recognition": {
           "R": 0.0,
@@ -8921,29 +8951,29 @@
           "reliability": 0.001
         },
         "zone_coverage": {
-          "R": 0.163,
-          "ovr": 56,
-          "reliability": 0.125
+          "R": -0.125,
+          "ovr": 45,
+          "reliability": 0.036
         },
         "man_coverage": {
-          "R": -0.086,
-          "ovr": 46,
-          "reliability": 0.149
+          "R": -0.115,
+          "ovr": 45,
+          "reliability": 0.048
         },
         "run_support": {
-          "R": -0.231,
-          "ovr": 40,
-          "reliability": 0.153
+          "R": -0.288,
+          "ovr": 38,
+          "reliability": 0.217
         },
         "ball_skills": {
-          "R": -0.036,
-          "ovr": 48,
-          "reliability": 0.08
+          "R": -0.014,
+          "ovr": 49,
+          "reliability": 0.016
         },
         "tackling": {
-          "R": 0.525,
-          "ovr": 69,
-          "reliability": 0.149
+          "R": 0.159,
+          "ovr": 56,
+          "reliability": 0.034
         },
         "play_recognition": {
           "R": 0.0,
@@ -8992,29 +9022,29 @@
           "reliability": 0.404
         },
         "zone_coverage": {
-          "R": -0.462,
-          "ovr": 32,
-          "reliability": 0.379
+          "R": -0.803,
+          "ovr": 21,
+          "reliability": 0.136
         },
         "man_coverage": {
-          "R": -0.029,
-          "ovr": 48,
-          "reliability": 0.432
+          "R": -0.086,
+          "ovr": 46,
+          "reliability": 0.16
         },
         "run_support": {
-          "R": -0.768,
-          "ovr": 22,
-          "reliability": 0.387
+          "R": -0.825,
+          "ovr": 20,
+          "reliability": 0.493
         },
         "ball_skills": {
-          "R": -0.706,
-          "ovr": 24,
-          "reliability": 0.273
+          "R": -0.665,
+          "ovr": 25,
+          "reliability": 0.064
         },
         "tackling": {
-          "R": 0.695,
-          "ovr": 75,
-          "reliability": 0.56
+          "R": 0.532,
+          "ovr": 70,
+          "reliability": 0.206
         },
         "play_recognition": {
           "R": 0.0,
@@ -9063,29 +9093,29 @@
           "reliability": 0.402
         },
         "zone_coverage": {
-          "R": -1.745,
+          "R": -1.792,
           "ovr": 4,
-          "reliability": 0.254
+          "reliability": 0.08
         },
         "man_coverage": {
-          "R": -0.314,
-          "ovr": 37,
-          "reliability": 0.314
+          "R": -0.278,
+          "ovr": 39,
+          "reliability": 0.111
         },
         "run_support": {
-          "R": -0.241,
-          "ovr": 40,
-          "reliability": 0.387
+          "R": -0.267,
+          "ovr": 39,
+          "reliability": 0.493
         },
         "ball_skills": {
-          "R": -1.042,
-          "ovr": 15,
-          "reliability": 0.167
+          "R": -0.879,
+          "ovr": 19,
+          "reliability": 0.035
         },
         "tackling": {
-          "R": -1.718,
-          "ovr": 4,
-          "reliability": 0.467
+          "R": -1.61,
+          "ovr": 5,
+          "reliability": 0.151
         },
         "play_recognition": {
           "R": 0.0,
@@ -9134,29 +9164,29 @@
           "reliability": 0.408
         },
         "zone_coverage": {
-          "R": 0.04,
-          "ovr": 51,
-          "reliability": 0.512
+          "R": -0.362,
+          "ovr": 35,
+          "reliability": 0.21
         },
         "man_coverage": {
-          "R": 0.452,
-          "ovr": 67,
-          "reliability": 0.594
+          "R": 0.485,
+          "ovr": 68,
+          "reliability": 0.253
         },
         "run_support": {
-          "R": 0.604,
-          "ovr": 72,
-          "reliability": 0.675
+          "R": 0.56,
+          "ovr": 71,
+          "reliability": 0.762
         },
         "ball_skills": {
-          "R": -0.889,
-          "ovr": 19,
-          "reliability": 0.37
+          "R": -0.941,
+          "ovr": 17,
+          "reliability": 0.097
         },
         "tackling": {
-          "R": 0.653,
-          "ovr": 74,
-          "reliability": 0.747
+          "R": 0.743,
+          "ovr": 76,
+          "reliability": 0.376
         },
         "play_recognition": {
           "R": 0.0,
@@ -9205,29 +9235,29 @@
           "reliability": 0.407
         },
         "zone_coverage": {
-          "R": 0.678,
-          "ovr": 74,
-          "reliability": 0.422
+          "R": 0.414,
+          "ovr": 65,
+          "reliability": 0.157
         },
         "man_coverage": {
-          "R": 1.063,
-          "ovr": 85,
-          "reliability": 0.518
+          "R": 1.114,
+          "ovr": 86,
+          "reliability": 0.218
         },
         "run_support": {
-          "R": -0.513,
+          "R": -0.505,
           "ovr": 30,
-          "reliability": 0.596
+          "reliability": 0.694
         },
         "ball_skills": {
-          "R": 1.232,
-          "ovr": 88,
-          "reliability": 0.252
+          "R": 1.152,
+          "ovr": 87,
+          "reliability": 0.058
         },
         "tackling": {
-          "R": -0.461,
-          "ovr": 32,
-          "reliability": 0.626
+          "R": -0.626,
+          "ovr": 26,
+          "reliability": 0.255
         },
         "play_recognition": {
           "R": 0.0,
@@ -9276,29 +9306,29 @@
           "reliability": 0.401
         },
         "zone_coverage": {
-          "R": 0.316,
-          "ovr": 62,
-          "reliability": 0.055
+          "R": -0.092,
+          "ovr": 46,
+          "reliability": 0.014
         },
         "man_coverage": {
-          "R": 0.386,
-          "ovr": 64,
-          "reliability": 0.077
+          "R": 0.209,
+          "ovr": 58,
+          "reliability": 0.027
         },
         "run_support": {
-          "R": -0.391,
-          "ovr": 34,
-          "reliability": 0.103
+          "R": -0.491,
+          "ovr": 31,
+          "reliability": 0.151
         },
         "ball_skills": {
-          "R": -0.103,
-          "ovr": 45,
-          "reliability": 0.024
+          "R": -0.06,
+          "ovr": 47,
+          "reliability": 0.005
         },
         "tackling": {
-          "R": 0.216,
-          "ovr": 58,
-          "reliability": 0.07
+          "R": -0.04,
+          "ovr": 48,
+          "reliability": 0.015
         },
         "play_recognition": {
           "R": 0.0,
@@ -9347,29 +9377,29 @@
           "reliability": 0.401
         },
         "zone_coverage": {
-          "R": -1.003,
+          "R": -0.995,
           "ovr": 16,
-          "reliability": 0.124
+          "reliability": 0.036
         },
         "man_coverage": {
-          "R": -1.265,
-          "ovr": 10,
-          "reliability": 0.15
+          "R": -0.865,
+          "ovr": 19,
+          "reliability": 0.045
         },
         "run_support": {
-          "R": -0.135,
-          "ovr": 44,
-          "reliability": 0.206
+          "R": -0.17,
+          "ovr": 43,
+          "reliability": 0.286
         },
         "ball_skills": {
-          "R": -0.542,
-          "ovr": 29,
-          "reliability": 0.091
+          "R": -0.417,
+          "ovr": 33,
+          "reliability": 0.018
         },
         "tackling": {
-          "R": 0.404,
-          "ovr": 65,
-          "reliability": 0.31
+          "R": 0.133,
+          "ovr": 55,
+          "reliability": 0.084
         },
         "play_recognition": {
           "R": 0.0,

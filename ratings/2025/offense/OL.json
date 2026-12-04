@@ -4,16 +4,22 @@
   "season": 2025,
   "season_type": "REG",
   "population": "players who started at least one game (on field for the team's first offensive or defensive snap)",
-  "generated_at": "2026-12-04T03:02:55+00:00",
+  "generated_at": "2026-12-04T03:22:43+00:00",
   "scale": "R is a z-score within starters at this position (sim input); ovr = round(99·Φ(R)) for display, 50 = average starter",
-  "reliability": "n / (n + k) with the n and k from the shrinkage step: share of the rating from the player's own data (0 = position average, near 1 = fully data-driven). Blended ratings average their components' reliabilities with the blend weights; ridge components use plays on field and the ridge penalty as k; physical inputs are 1 if measured, 0 if position average; fallbacks with no skill data are 0.",
+  "reliability": "n / (n + k) with the n and k from the shrinkage step (k measured in 03_k_values.ipynb where available, see k_used; null k = no repeatable skill, reliability 0): share of the rating from the player's own data (0 = position average, near 1 = fully data-driven). Blended ratings average their components' reliabilities with the blend weights; ridge components use plays on field and the ridge penalty as k; physical inputs are 1 if measured, 0 if position average; fallbacks with no skill data are 0.",
   "attribution": "FTN Data via nflverse (CC-BY-SA 4.0); nflverse, Next Gen Stats, Pro Football Reference",
   "ratings_info": {
     "pass_blocking": "Z(−b_j), pressure ridge logistic on every dropback (OL + DL on field, TTT, play action, rushers)",
     "run_blocking": "Z(gap-weighted run-block coefficient), RYOE ridge; linemen at the run's gap counted double",
     "anchor": "0.4·Z(−b_j on dropbacks with TTT > 3 s) + 0.3·Z(weight) + 0.3·Z(bench reps)",
     "awareness": "Z(−b_j on blitz plays) − Z(−b_j on all plays), re-standardized",
-    "penalty_rate": "value: holding + false starts per offensive snap, shrunk k=800 snaps"
+    "penalty_rate": "value: holding + false starts per offensive snap, shrunk"
+  },
+  "k_used": {
+    "penalty_rate": {
+      "k": 2226.5,
+      "source": "measured"
+    }
   },
   "physical_info": {
     "top_speed_yps": "v_max from combine 40 via d(t) = v_max(t − τ(1 − e^(−t/τ))), τ = 0.65 s fixed; −1%/season after 28; position average if no 40",
@@ -43,8 +49,8 @@
           "reliability": 0.514
         },
         "run_blocking": {
-          "R": -1.974,
-          "ovr": 2,
+          "R": -1.932,
+          "ovr": 3,
           "reliability": 0.18
         },
         "anchor": {
@@ -58,8 +64,8 @@
           "reliability": 0.241
         },
         "penalty_rate": {
-          "value": 0.0041,
-          "reliability": 0.49
+          "value": 0.0043,
+          "reliability": 0.257
         }
       },
       "physical": {
@@ -102,8 +108,8 @@
           "reliability": 0.609
         },
         "run_blocking": {
-          "R": -0.396,
-          "ovr": 34,
+          "R": -0.482,
+          "ovr": 31,
           "reliability": 0.241
         },
         "anchor": {
@@ -117,8 +123,8 @@
           "reliability": 0.289
         },
         "penalty_rate": {
-          "value": 0.0023,
-          "reliability": 0.584
+          "value": 0.0032,
+          "reliability": 0.335
         }
       },
       "physical": {
@@ -161,8 +167,8 @@
           "reliability": 0.517
         },
         "run_blocking": {
-          "R": 0.034,
-          "ovr": 51,
+          "R": 0.08,
+          "ovr": 53,
           "reliability": 0.178
         },
         "anchor": {
@@ -176,8 +182,8 @@
           "reliability": 0.198
         },
         "penalty_rate": {
-          "value": 0.0054,
-          "reliability": 0.488
+          "value": 0.0049,
+          "reliability": 0.255
         }
       },
       "physical": {
@@ -220,8 +226,8 @@
           "reliability": 0.32
         },
         "run_blocking": {
-          "R": 0.899,
-          "ovr": 81,
+          "R": 0.888,
+          "ovr": 80,
           "reliability": 0.093
         },
         "anchor": {
@@ -235,8 +241,8 @@
           "reliability": 0.08
         },
         "penalty_rate": {
-          "value": 0.004,
-          "reliability": 0.298
+          "value": 0.0042,
+          "reliability": 0.132
         }
       },
       "physical": {
@@ -279,8 +285,8 @@
           "reliability": 0.433
         },
         "run_blocking": {
-          "R": -0.184,
-          "ovr": 42,
+          "R": -0.097,
+          "ovr": 46,
           "reliability": 0.162
         },
         "anchor": {
@@ -294,8 +300,8 @@
           "reliability": 0.184
         },
         "penalty_rate": {
-          "value": 0.0054,
-          "reliability": 0.425
+          "value": 0.0049,
+          "reliability": 0.21
         }
       },
       "physical": {
@@ -338,7 +344,7 @@
           "reliability": 0.282
         },
         "run_blocking": {
-          "R": -1.313,
+          "R": -1.325,
           "ovr": 9,
           "reliability": 0.083
         },
@@ -353,8 +359,8 @@
           "reliability": 0.061
         },
         "penalty_rate": {
-          "value": 0.006,
-          "reliability": 0.265
+          "value": 0.0051,
+          "reliability": 0.115
         }
       },
       "physical": {
@@ -397,8 +403,8 @@
           "reliability": 0.475
         },
         "run_blocking": {
-          "R": 0.359,
-          "ovr": 63,
+          "R": 0.429,
+          "ovr": 66,
           "reliability": 0.171
         },
         "anchor": {
@@ -412,8 +418,8 @@
           "reliability": 0.184
         },
         "penalty_rate": {
-          "value": 0.0072,
-          "reliability": 0.455
+          "value": 0.0058,
+          "reliability": 0.231
         }
       },
       "physical": {
@@ -456,8 +462,8 @@
           "reliability": 0.526
         },
         "run_blocking": {
-          "R": -0.621,
-          "ovr": 26,
+          "R": -0.555,
+          "ovr": 29,
           "reliability": 0.186
         },
         "anchor": {
@@ -471,8 +477,8 @@
           "reliability": 0.247
         },
         "penalty_rate": {
-          "value": 0.0053,
-          "reliability": 0.502
+          "value": 0.0049,
+          "reliability": 0.266
         }
       },
       "physical": {
@@ -515,7 +521,7 @@
           "reliability": 0.347
         },
         "run_blocking": {
-          "R": -0.468,
+          "R": -0.471,
           "ovr": 32,
           "reliability": 0.106
         },
@@ -530,8 +536,8 @@
           "reliability": 0.139
         },
         "penalty_rate": {
-          "value": 0.0046,
-          "reliability": 0.331
+          "value": 0.0045,
+          "reliability": 0.151
         }
       },
       "physical": {
@@ -574,8 +580,8 @@
           "reliability": 0.55
         },
         "run_blocking": {
-          "R": -0.596,
-          "ovr": 27,
+          "R": -0.626,
+          "ovr": 26,
           "reliability": 0.308
         },
         "anchor": {
@@ -590,7 +596,7 @@
         },
         "penalty_rate": {
           "value": 0.0045,
-          "reliability": 0.576
+          "reliability": 0.328
         }
       },
       "physical": {
@@ -633,8 +639,8 @@
           "reliability": 0.552
         },
         "run_blocking": {
-          "R": -0.251,
-          "ovr": 40,
+          "R": -0.2,
+          "ovr": 42,
           "reliability": 0.31
         },
         "anchor": {
@@ -648,8 +654,8 @@
           "reliability": 0.297
         },
         "penalty_rate": {
-          "value": 0.0077,
-          "reliability": 0.578
+          "value": 0.0062,
+          "reliability": 0.33
         }
       },
       "physical": {
@@ -692,8 +698,8 @@
           "reliability": 0.545
         },
         "run_blocking": {
-          "R": 1.409,
-          "ovr": 91,
+          "R": 1.466,
+          "ovr": 92,
           "reliability": 0.303
         },
         "anchor": {
@@ -707,8 +713,8 @@
           "reliability": 0.292
         },
         "penalty_rate": {
-          "value": 0.0056,
-          "reliability": 0.57
+          "value": 0.0051,
+          "reliability": 0.323
         }
       },
       "physical": {
@@ -751,8 +757,8 @@
           "reliability": 0.173
         },
         "run_blocking": {
-          "R": -0.024,
-          "ovr": 49,
+          "R": -0.095,
+          "ovr": 46,
           "reliability": 0.067
         },
         "anchor": {
@@ -766,8 +772,8 @@
           "reliability": 0.073
         },
         "penalty_rate": {
-          "value": 0.0036,
-          "reliability": 0.188
+          "value": 0.004,
+          "reliability": 0.077
         }
       },
       "physical": {
@@ -810,8 +816,8 @@
           "reliability": 0.505
         },
         "run_blocking": {
-          "R": 0.879,
-          "ovr": 80,
+          "R": 1.016,
+          "ovr": 84,
           "reliability": 0.275
         },
         "anchor": {
@@ -825,8 +831,8 @@
           "reliability": 0.255
         },
         "penalty_rate": {
-          "value": 0.0026,
-          "reliability": 0.533
+          "value": 0.0034,
+          "reliability": 0.291
         }
       },
       "physical": {
@@ -869,8 +875,8 @@
           "reliability": 0.552
         },
         "run_blocking": {
-          "R": -0.534,
-          "ovr": 29,
+          "R": -0.577,
+          "ovr": 28,
           "reliability": 0.31
         },
         "anchor": {
@@ -884,8 +890,8 @@
           "reliability": 0.297
         },
         "penalty_rate": {
-          "value": 0.0024,
-          "reliability": 0.578
+          "value": 0.0032,
+          "reliability": 0.33
         }
       },
       "physical": {
@@ -928,8 +934,8 @@
           "reliability": 0.504
         },
         "run_blocking": {
-          "R": -0.881,
-          "ovr": 19,
+          "R": -0.702,
+          "ovr": 24,
           "reliability": 0.304
         },
         "anchor": {
@@ -943,8 +949,8 @@
           "reliability": 0.307
         },
         "penalty_rate": {
-          "value": 0.0037,
-          "reliability": 0.548
+          "value": 0.004,
+          "reliability": 0.303
         }
       },
       "physical": {
@@ -987,8 +993,8 @@
           "reliability": 0.514
         },
         "run_blocking": {
-          "R": 0.773,
-          "ovr": 77,
+          "R": 0.879,
+          "ovr": 80,
           "reliability": 0.311
         },
         "anchor": {
@@ -1002,8 +1008,8 @@
           "reliability": 0.319
         },
         "penalty_rate": {
-          "value": 0.0036,
-          "reliability": 0.558
+          "value": 0.0039,
+          "reliability": 0.312
         }
       },
       "physical": {
@@ -1046,8 +1052,8 @@
           "reliability": 0.151
         },
         "run_blocking": {
-          "R": -0.481,
-          "ovr": 31,
+          "R": -0.417,
+          "ovr": 34,
           "reliability": 0.054
         },
         "anchor": {
@@ -1061,8 +1067,8 @@
           "reliability": 0.067
         },
         "penalty_rate": {
-          "value": 0.0037,
-          "reliability": 0.159
+          "value": 0.0041,
+          "reliability": 0.064
         }
       },
       "physical": {
@@ -1105,8 +1111,8 @@
           "reliability": 0.268
         },
         "run_blocking": {
-          "R": -0.653,
-          "ovr": 25,
+          "R": -0.788,
+          "ovr": 21,
           "reliability": 0.083
         },
         "anchor": {
@@ -1120,8 +1126,8 @@
           "reliability": 0.128
         },
         "penalty_rate": {
-          "value": 0.0042,
-          "reliability": 0.262
+          "value": 0.0043,
+          "reliability": 0.113
         }
       },
       "physical": {
@@ -1164,7 +1170,7 @@
           "reliability": 0.515
         },
         "run_blocking": {
-          "R": 2.929,
+          "R": 2.99,
           "ovr": 99,
           "reliability": 0.312
         },
@@ -1179,8 +1185,8 @@
           "reliability": 0.319
         },
         "penalty_rate": {
-          "value": 0.0036,
-          "reliability": 0.559
+          "value": 0.0039,
+          "reliability": 0.313
         }
       },
       "physical": {
@@ -1223,7 +1229,7 @@
           "reliability": 0.468
         },
         "run_blocking": {
-          "R": 2.297,
+          "R": 2.331,
           "ovr": 98,
           "reliability": 0.283
         },
@@ -1239,7 +1245,7 @@
         },
         "penalty_rate": {
           "value": 0.0045,
-          "reliability": 0.517
+          "reliability": 0.278
         }
       },
       "physical": {
@@ -1282,8 +1288,8 @@
           "reliability": 0.515
         },
         "run_blocking": {
-          "R": 0.489,
-          "ovr": 68,
+          "R": 0.613,
+          "ovr": 72,
           "reliability": 0.31
         },
         "anchor": {
@@ -1297,8 +1303,8 @@
           "reliability": 0.319
         },
         "penalty_rate": {
-          "value": 0.003,
-          "reliability": 0.557
+          "value": 0.0036,
+          "reliability": 0.311
         }
       },
       "physical": {
@@ -1341,8 +1347,8 @@
           "reliability": 0.126
         },
         "run_blocking": {
-          "R": 0.123,
-          "ovr": 54,
+          "R": 0.136,
+          "ovr": 55,
           "reliability": 0.098
         },
         "anchor": {
@@ -1356,8 +1362,8 @@
           "reliability": 0.059
         },
         "penalty_rate": {
-          "value": 0.0056,
-          "reliability": 0.191
+          "value": 0.0049,
+          "reliability": 0.078
         }
       },
       "physical": {
@@ -1400,7 +1406,7 @@
           "reliability": 0.539
         },
         "run_blocking": {
-          "R": 1.371,
+          "R": 1.398,
           "ovr": 91,
           "reliability": 0.297
         },
@@ -1415,8 +1421,8 @@
           "reliability": 0.291
         },
         "penalty_rate": {
-          "value": 0.0035,
-          "reliability": 0.565
+          "value": 0.0039,
+          "reliability": 0.318
         }
       },
       "physical": {
@@ -1459,8 +1465,8 @@
           "reliability": 0.539
         },
         "run_blocking": {
-          "R": 0.725,
-          "ovr": 76,
+          "R": 0.698,
+          "ovr": 75,
           "reliability": 0.297
         },
         "anchor": {
@@ -1474,8 +1480,8 @@
           "reliability": 0.292
         },
         "penalty_rate": {
-          "value": 0.003,
-          "reliability": 0.564
+          "value": 0.0036,
+          "reliability": 0.317
         }
       },
       "physical": {
@@ -1518,8 +1524,8 @@
           "reliability": 0.526
         },
         "run_blocking": {
-          "R": 0.859,
-          "ovr": 80,
+          "R": 0.797,
+          "ovr": 78,
           "reliability": 0.272
         },
         "anchor": {
@@ -1533,8 +1539,8 @@
           "reliability": 0.275
         },
         "penalty_rate": {
-          "value": 0.0077,
-          "reliability": 0.545
+          "value": 0.0062,
+          "reliability": 0.301
         }
       },
       "physical": {
@@ -1577,8 +1583,8 @@
           "reliability": 0.555
         },
         "run_blocking": {
-          "R": 1.79,
-          "ovr": 95,
+          "R": 1.864,
+          "ovr": 96,
           "reliability": 0.321
         },
         "anchor": {
@@ -1592,8 +1598,8 @@
           "reliability": 0.304
         },
         "penalty_rate": {
-          "value": 0.0023,
-          "reliability": 0.585
+          "value": 0.0032,
+          "reliability": 0.336
         }
       },
       "physical": {
@@ -1636,8 +1642,8 @@
           "reliability": 0.229
         },
         "run_blocking": {
-          "R": 0.41,
-          "ovr": 65,
+          "R": 0.329,
+          "ovr": 62,
           "reliability": 0.13
         },
         "anchor": {
@@ -1651,8 +1657,8 @@
           "reliability": 0.109
         },
         "penalty_rate": {
-          "value": 0.005,
-          "reliability": 0.281
+          "value": 0.0046,
+          "reliability": 0.123
         }
       },
       "physical": {
@@ -1695,8 +1701,8 @@
           "reliability": 0.072
         },
         "run_blocking": {
-          "R": 0.358,
-          "ovr": 63,
+          "R": 0.324,
+          "ovr": 62,
           "reliability": 0.047
         },
         "anchor": {
@@ -1710,8 +1716,8 @@
           "reliability": 0.023
         },
         "penalty_rate": {
-          "value": 0.005,
-          "reliability": 0.108
+          "value": 0.0046,
+          "reliability": 0.042
         }
       },
       "physical": {
@@ -1754,8 +1760,8 @@
           "reliability": 0.492
         },
         "run_blocking": {
-          "R": 0.618,
-          "ovr": 72,
+          "R": 0.696,
+          "ovr": 75,
           "reliability": 0.252
         },
         "anchor": {
@@ -1769,8 +1775,8 @@
           "reliability": 0.242
         },
         "penalty_rate": {
-          "value": 0.004,
-          "reliability": 0.514
+          "value": 0.0042,
+          "reliability": 0.275
         }
       },
       "physical": {
@@ -1813,7 +1819,7 @@
           "reliability": 0.059
         },
         "run_blocking": {
-          "R": 1.084,
+          "R": 1.068,
           "ovr": 85,
           "reliability": 0.036
         },
@@ -1828,8 +1834,8 @@
           "reliability": 0.021
         },
         "penalty_rate": {
-          "value": 0.004,
-          "reliability": 0.083
+          "value": 0.0042,
+          "reliability": 0.031
         }
       },
       "physical": {
@@ -1872,8 +1878,8 @@
           "reliability": 0.447
         },
         "run_blocking": {
-          "R": -1.634,
-          "ovr": 5,
+          "R": -1.822,
+          "ovr": 3,
           "reliability": 0.203
         },
         "anchor": {
@@ -1887,8 +1893,8 @@
           "reliability": 0.203
         },
         "penalty_rate": {
-          "value": 0.0024,
-          "reliability": 0.457
+          "value": 0.0034,
+          "reliability": 0.232
         }
       },
       "physical": {
@@ -1931,7 +1937,7 @@
           "reliability": 0.225
         },
         "run_blocking": {
-          "R": 1.837,
+          "R": 1.859,
           "ovr": 96,
           "reliability": 0.114
         },
@@ -1946,8 +1952,8 @@
           "reliability": 0.097
         },
         "penalty_rate": {
-          "value": 0.0041,
-          "reliability": 0.263
+          "value": 0.0043,
+          "reliability": 0.114
         }
       },
       "physical": {
@@ -1990,7 +1996,7 @@
           "reliability": 0.456
         },
         "run_blocking": {
-          "R": -0.793,
+          "R": -0.803,
           "ovr": 21,
           "reliability": 0.222
         },
@@ -2005,8 +2011,8 @@
           "reliability": 0.231
         },
         "penalty_rate": {
-          "value": 0.0036,
-          "reliability": 0.476
+          "value": 0.004,
+          "reliability": 0.246
         }
       },
       "physical": {
@@ -2049,8 +2055,8 @@
           "reliability": 0.208
         },
         "run_blocking": {
-          "R": -0.569,
-          "ovr": 28,
+          "R": -0.476,
+          "ovr": 31,
           "reliability": 0.068
         },
         "anchor": {
@@ -2064,8 +2070,8 @@
           "reliability": 0.092
         },
         "penalty_rate": {
-          "value": 0.0064,
-          "reliability": 0.209
+          "value": 0.0052,
+          "reliability": 0.087
         }
       },
       "physical": {
@@ -2108,8 +2114,8 @@
           "reliability": 0.537
         },
         "run_blocking": {
-          "R": -0.593,
-          "ovr": 27,
+          "R": -0.793,
+          "ovr": 21,
           "reliability": 0.274
         },
         "anchor": {
@@ -2123,8 +2129,8 @@
           "reliability": 0.274
         },
         "penalty_rate": {
-          "value": 0.0048,
-          "reliability": 0.553
+          "value": 0.0046,
+          "reliability": 0.307
         }
       },
       "physical": {
@@ -2167,8 +2173,8 @@
           "reliability": 0.518
         },
         "run_blocking": {
-          "R": -0.374,
-          "ovr": 35,
+          "R": -0.203,
+          "ovr": 42,
           "reliability": 0.272
         },
         "anchor": {
@@ -2183,7 +2189,7 @@
         },
         "penalty_rate": {
           "value": 0.0043,
-          "reliability": 0.541
+          "reliability": 0.298
         }
       },
       "physical": {
@@ -2226,8 +2232,8 @@
           "reliability": 0.132
         },
         "run_blocking": {
-          "R": 0.46,
-          "ovr": 67,
+          "R": 0.49,
+          "ovr": 68,
           "reliability": 0.071
         },
         "anchor": {
@@ -2241,8 +2247,8 @@
           "reliability": 0.037
         },
         "penalty_rate": {
-          "value": 0.0037,
-          "reliability": 0.165
+          "value": 0.0041,
+          "reliability": 0.066
         }
       },
       "physical": {
@@ -2285,8 +2291,8 @@
           "reliability": 0.145
         },
         "run_blocking": {
-          "R": -0.524,
-          "ovr": 30,
+          "R": -0.605,
+          "ovr": 27,
           "reliability": 0.037
         },
         "anchor": {
@@ -2300,8 +2306,8 @@
           "reliability": 0.046
         },
         "penalty_rate": {
-          "value": 0.0038,
-          "reliability": 0.136
+          "value": 0.0041,
+          "reliability": 0.054
         }
       },
       "physical": {
@@ -2344,7 +2350,7 @@
           "reliability": 0.523
         },
         "run_blocking": {
-          "R": 1.213,
+          "R": 1.225,
           "ovr": 88,
           "reliability": 0.246
         },
@@ -2360,7 +2366,7 @@
         },
         "penalty_rate": {
           "value": 0.0044,
-          "reliability": 0.53
+          "reliability": 0.288
         }
       },
       "physical": {
@@ -2403,7 +2409,7 @@
           "reliability": 0.229
         },
         "run_blocking": {
-          "R": 1.844,
+          "R": 1.847,
           "ovr": 96,
           "reliability": 0.11
         },
@@ -2418,8 +2424,8 @@
           "reliability": 0.097
         },
         "penalty_rate": {
-          "value": 0.0042,
-          "reliability": 0.259
+          "value": 0.0043,
+          "reliability": 0.111
         }
       },
       "physical": {
@@ -2462,7 +2468,7 @@
           "reliability": 0.208
         },
         "run_blocking": {
-          "R": -2.131,
+          "R": -2.08,
           "ovr": 2,
           "reliability": 0.068
         },
@@ -2477,8 +2483,8 @@
           "reliability": 0.09
         },
         "penalty_rate": {
-          "value": 0.0035,
-          "reliability": 0.208
+          "value": 0.004,
+          "reliability": 0.086
         }
       },
       "physical": {
@@ -2521,7 +2527,7 @@
           "reliability": 0.558
         },
         "run_blocking": {
-          "R": 3.422,
+          "R": 3.372,
           "ovr": 99,
           "reliability": 0.298
         },
@@ -2536,8 +2542,8 @@
           "reliability": 0.324
         },
         "penalty_rate": {
-          "value": 0.0067,
-          "reliability": 0.573
+          "value": 0.0057,
+          "reliability": 0.325
         }
       },
       "physical": {
@@ -2580,8 +2586,8 @@
           "reliability": 0.577
         },
         "run_blocking": {
-          "R": -0.306,
-          "ovr": 38,
+          "R": -0.395,
+          "ovr": 34,
           "reliability": 0.311
         },
         "anchor": {
@@ -2595,8 +2601,8 @@
           "reliability": 0.336
         },
         "penalty_rate": {
-          "value": 0.0033,
-          "reliability": 0.591
+          "value": 0.0038,
+          "reliability": 0.341
         }
       },
       "physical": {
@@ -2639,8 +2645,8 @@
           "reliability": 0.576
         },
         "run_blocking": {
-          "R": -0.04,
-          "ovr": 48,
+          "R": -0.129,
+          "ovr": 44,
           "reliability": 0.31
         },
         "anchor": {
@@ -2654,8 +2660,8 @@
           "reliability": 0.336
         },
         "penalty_rate": {
-          "value": 0.0028,
-          "reliability": 0.59
+          "value": 0.0035,
+          "reliability": 0.34
         }
       },
       "physical": {
@@ -2698,8 +2704,8 @@
           "reliability": 0.571
         },
         "run_blocking": {
-          "R": 0.334,
-          "ovr": 62,
+          "R": 0.184,
+          "ovr": 57,
           "reliability": 0.309
         },
         "anchor": {
@@ -2713,8 +2719,8 @@
           "reliability": 0.335
         },
         "penalty_rate": {
-          "value": 0.0039,
-          "reliability": 0.586
+          "value": 0.0041,
+          "reliability": 0.337
         }
       },
       "physical": {
@@ -2757,7 +2763,7 @@
           "reliability": 0.36
         },
         "run_blocking": {
-          "R": 1.663,
+          "R": 1.675,
           "ovr": 94,
           "reliability": 0.167
         },
@@ -2773,7 +2779,7 @@
         },
         "penalty_rate": {
           "value": 0.0043,
-          "reliability": 0.38
+          "reliability": 0.18
         }
       },
       "physical": {
@@ -2816,8 +2822,8 @@
           "reliability": 0.4
         },
         "run_blocking": {
-          "R": 0.942,
-          "ovr": 82,
+          "R": 0.901,
+          "ovr": 81,
           "reliability": 0.188
         },
         "anchor": {
@@ -2831,8 +2837,8 @@
           "reliability": 0.207
         },
         "penalty_rate": {
-          "value": 0.0069,
-          "reliability": 0.419
+          "value": 0.0056,
+          "reliability": 0.206
         }
       },
       "physical": {
@@ -2875,7 +2881,7 @@
           "reliability": 0.578
         },
         "run_blocking": {
-          "R": 0.261,
+          "R": 0.262,
           "ovr": 60,
           "reliability": 0.254
         },
@@ -2890,8 +2896,8 @@
           "reliability": 0.269
         },
         "penalty_rate": {
-          "value": 0.0024,
-          "reliability": 0.568
+          "value": 0.0033,
+          "reliability": 0.321
         }
       },
       "physical": {
@@ -2934,7 +2940,7 @@
           "reliability": 0.5
         },
         "run_blocking": {
-          "R": -1.334,
+          "R": -1.311,
           "ovr": 9,
           "reliability": 0.204
         },
@@ -2949,8 +2955,8 @@
           "reliability": 0.224
         },
         "penalty_rate": {
-          "value": 0.0041,
-          "reliability": 0.49
+          "value": 0.0043,
+          "reliability": 0.256
         }
       },
       "physical": {
@@ -2993,8 +2999,8 @@
           "reliability": 0.555
         },
         "run_blocking": {
-          "R": 0.491,
-          "ovr": 68,
+          "R": 0.573,
+          "ovr": 71,
           "reliability": 0.241
         },
         "anchor": {
@@ -3008,8 +3014,8 @@
           "reliability": 0.249
         },
         "penalty_rate": {
-          "value": 0.0054,
-          "reliability": 0.546
+          "value": 0.0049,
+          "reliability": 0.302
         }
       },
       "physical": {
@@ -3052,8 +3058,8 @@
           "reliability": 0.393
         },
         "run_blocking": {
-          "R": 0.632,
-          "ovr": 73,
+          "R": 0.681,
+          "ovr": 74,
           "reliability": 0.119
         },
         "anchor": {
@@ -3067,8 +3073,8 @@
           "reliability": 0.144
         },
         "penalty_rate": {
-          "value": 0.0035,
-          "reliability": 0.373
+          "value": 0.004,
+          "reliability": 0.176
         }
       },
       "physical": {
@@ -3111,8 +3117,8 @@
           "reliability": 0.016
         },
         "run_blocking": {
-          "R": 0.054,
-          "ovr": 52,
+          "R": 0.02,
+          "ovr": 50,
           "reliability": 0.013
         },
         "anchor": {
@@ -3127,7 +3133,7 @@
         },
         "penalty_rate": {
           "value": 0.0043,
-          "reliability": 0.028
+          "reliability": 0.01
         }
       },
       "physical": {
@@ -3170,8 +3176,8 @@
           "reliability": 0.592
         },
         "run_blocking": {
-          "R": 1.088,
-          "ovr": 85,
+          "R": 1.102,
+          "ovr": 86,
           "reliability": 0.264
         },
         "anchor": {
@@ -3185,8 +3191,8 @@
           "reliability": 0.282
         },
         "penalty_rate": {
-          "value": 0.0065,
-          "reliability": 0.581
+          "value": 0.0056,
+          "reliability": 0.333
         }
       },
       "physical": {
@@ -3229,8 +3235,8 @@
           "reliability": 0.592
         },
         "run_blocking": {
-          "R": -0.21,
-          "ovr": 41,
+          "R": -0.188,
+          "ovr": 42,
           "reliability": 0.264
         },
         "anchor": {
@@ -3244,8 +3250,8 @@
           "reliability": 0.282
         },
         "penalty_rate": {
-          "value": 0.0034,
-          "reliability": 0.581
+          "value": 0.0038,
+          "reliability": 0.333
         }
       },
       "physical": {
@@ -3288,8 +3294,8 @@
           "reliability": 0.481
         },
         "run_blocking": {
-          "R": -1.277,
-          "ovr": 10,
+          "R": -1.099,
+          "ovr": 13,
           "reliability": 0.216
         },
         "anchor": {
@@ -3303,8 +3309,8 @@
           "reliability": 0.213
         },
         "penalty_rate": {
-          "value": 0.0068,
-          "reliability": 0.486
+          "value": 0.0056,
+          "reliability": 0.253
         }
       },
       "physical": {
@@ -3347,7 +3353,7 @@
           "reliability": 0.273
         },
         "run_blocking": {
-          "R": -0.404,
+          "R": -0.4,
           "ovr": 34,
           "reliability": 0.088
         },
@@ -3362,8 +3368,8 @@
           "reliability": 0.117
         },
         "penalty_rate": {
-          "value": 0.005,
-          "reliability": 0.267
+          "value": 0.0047,
+          "reliability": 0.116
         }
       },
       "physical": {
@@ -3406,8 +3412,8 @@
           "reliability": 0.164
         },
         "run_blocking": {
-          "R": -0.063,
-          "ovr": 47,
+          "R": -0.119,
+          "ovr": 45,
           "reliability": 0.042
         },
         "anchor": {
@@ -3421,8 +3427,8 @@
           "reliability": 0.048
         },
         "penalty_rate": {
-          "value": 0.0069,
-          "reliability": 0.152
+          "value": 0.0054,
+          "reliability": 0.06
         }
       },
       "physical": {
@@ -3465,7 +3471,7 @@
           "reliability": 0.502
         },
         "run_blocking": {
-          "R": -1.374,
+          "R": -1.391,
           "ovr": 8,
           "reliability": 0.23
         },
@@ -3480,8 +3486,8 @@
           "reliability": 0.249
         },
         "penalty_rate": {
-          "value": 0.0034,
-          "reliability": 0.508
+          "value": 0.0039,
+          "reliability": 0.27
         }
       },
       "physical": {
@@ -3524,7 +3530,7 @@
           "reliability": 0.3
         },
         "run_blocking": {
-          "R": 0.358,
+          "R": 0.357,
           "ovr": 63,
           "reliability": 0.134
         },
@@ -3539,8 +3545,8 @@
           "reliability": 0.12
         },
         "penalty_rate": {
-          "value": 0.0038,
-          "reliability": 0.323
+          "value": 0.0041,
+          "reliability": 0.146
         }
       },
       "physical": {
@@ -3583,7 +3589,7 @@
           "reliability": 0.574
         },
         "run_blocking": {
-          "R": -2.187,
+          "R": -2.199,
           "ovr": 1,
           "reliability": 0.278
         },
@@ -3598,8 +3604,8 @@
           "reliability": 0.3
         },
         "penalty_rate": {
-          "value": 0.0024,
-          "reliability": 0.574
+          "value": 0.0033,
+          "reliability": 0.327
         }
       },
       "physical": {
@@ -3642,8 +3648,8 @@
           "reliability": 0.451
         },
         "run_blocking": {
-          "R": -0.24,
-          "ovr": 40,
+          "R": -0.115,
+          "ovr": 45,
           "reliability": 0.188
         },
         "anchor": {
@@ -3657,8 +3663,8 @@
           "reliability": 0.229
         },
         "penalty_rate": {
-          "value": 0.0093,
-          "reliability": 0.449
+          "value": 0.0069,
+          "reliability": 0.227
         }
       },
       "physical": {
@@ -3701,8 +3707,8 @@
           "reliability": 0.155
         },
         "run_blocking": {
-          "R": -1.037,
-          "ovr": 15,
+          "R": -1.068,
+          "ovr": 14,
           "reliability": 0.042
         },
         "anchor": {
@@ -3716,8 +3722,8 @@
           "reliability": 0.094
         },
         "penalty_rate": {
-          "value": 0.0059,
-          "reliability": 0.147
+          "value": 0.005,
+          "reliability": 0.058
         }
       },
       "physical": {
@@ -3760,8 +3766,8 @@
           "reliability": 0.25
         },
         "run_blocking": {
-          "R": -0.151,
-          "ovr": 44,
+          "R": -0.11,
+          "ovr": 45,
           "reliability": 0.092
         },
         "anchor": {
@@ -3775,8 +3781,8 @@
           "reliability": 0.097
         },
         "penalty_rate": {
-          "value": 0.007,
-          "reliability": 0.254
+          "value": 0.0055,
+          "reliability": 0.109
         }
       },
       "physical": {
@@ -3819,8 +3825,8 @@
           "reliability": 0.272
         },
         "run_blocking": {
-          "R": -0.927,
-          "ovr": 18,
+          "R": -1.006,
+          "ovr": 16,
           "reliability": 0.119
         },
         "anchor": {
@@ -3834,8 +3840,8 @@
           "reliability": 0.088
         },
         "penalty_rate": {
-          "value": 0.0031,
-          "reliability": 0.288
+          "value": 0.0038,
+          "reliability": 0.127
         }
       },
       "physical": {
@@ -3878,8 +3884,8 @@
           "reliability": 0.486
         },
         "run_blocking": {
-          "R": -0.729,
-          "ovr": 23,
+          "R": -0.852,
+          "ovr": 20,
           "reliability": 0.211
         },
         "anchor": {
@@ -3893,8 +3899,8 @@
           "reliability": 0.247
         },
         "penalty_rate": {
-          "value": 0.0042,
-          "reliability": 0.488
+          "value": 0.0043,
+          "reliability": 0.255
         }
       },
       "physical": {
@@ -3937,8 +3943,8 @@
           "reliability": 0.361
         },
         "run_blocking": {
-          "R": 0.236,
-          "ovr": 59,
+          "R": 0.327,
+          "ovr": 62,
           "reliability": 0.15
         },
         "anchor": {
@@ -3952,8 +3958,8 @@
           "reliability": 0.163
         },
         "penalty_rate": {
-          "value": 0.0035,
-          "reliability": 0.372
+          "value": 0.004,
+          "reliability": 0.176
         }
       },
       "physical": {
@@ -3996,8 +4002,8 @@
           "reliability": 0.482
         },
         "run_blocking": {
-          "R": 0.169,
-          "ovr": 56,
+          "R": -0.009,
+          "ovr": 49,
           "reliability": 0.213
         },
         "anchor": {
@@ -4011,8 +4017,8 @@
           "reliability": 0.267
         },
         "penalty_rate": {
-          "value": 0.0029,
-          "reliability": 0.489
+          "value": 0.0036,
+          "reliability": 0.256
         }
       },
       "physical": {
@@ -4055,7 +4061,7 @@
           "reliability": 0.077
         },
         "run_blocking": {
-          "R": 0.264,
+          "R": 0.259,
           "ovr": 60,
           "reliability": 0.031
         },
@@ -4070,8 +4076,8 @@
           "reliability": 0.041
         },
         "penalty_rate": {
-          "value": 0.0051,
-          "reliability": 0.087
+          "value": 0.0047,
+          "reliability": 0.033
         }
       },
       "physical": {
@@ -4114,8 +4120,8 @@
           "reliability": 0.299
         },
         "run_blocking": {
-          "R": 1.018,
-          "ovr": 84,
+          "R": 0.904,
+          "ovr": 81,
           "reliability": 0.102
         },
         "anchor": {
@@ -4129,8 +4135,8 @@
           "reliability": 0.168
         },
         "penalty_rate": {
-          "value": 0.0048,
-          "reliability": 0.299
+          "value": 0.0046,
+          "reliability": 0.133
         }
       },
       "physical": {
@@ -4173,8 +4179,8 @@
           "reliability": 0.295
         },
         "run_blocking": {
-          "R": -0.843,
-          "ovr": 20,
+          "R": -0.765,
+          "ovr": 22,
           "reliability": 0.12
         },
         "anchor": {
@@ -4188,8 +4194,8 @@
           "reliability": 0.115
         },
         "penalty_rate": {
-          "value": 0.0048,
-          "reliability": 0.305
+          "value": 0.0046,
+          "reliability": 0.136
         }
       },
       "physical": {
@@ -4232,8 +4238,8 @@
           "reliability": 0.584
         },
         "run_blocking": {
-          "R": 0.004,
-          "ovr": 50,
+          "R": 0.061,
+          "ovr": 52,
           "reliability": 0.294
         },
         "anchor": {
@@ -4247,8 +4253,8 @@
           "reliability": 0.346
         },
         "penalty_rate": {
-          "value": 0.0033,
-          "reliability": 0.592
+          "value": 0.0038,
+          "reliability": 0.343
         }
       },
       "physical": {
@@ -4291,8 +4297,8 @@
           "reliability": 0.549
         },
         "run_blocking": {
-          "R": 0.503,
-          "ovr": 69,
+          "R": 0.483,
+          "ovr": 68,
           "reliability": 0.261
         },
         "anchor": {
@@ -4306,8 +4312,8 @@
           "reliability": 0.315
         },
         "penalty_rate": {
-          "value": 0.0036,
-          "reliability": 0.556
+          "value": 0.004,
+          "reliability": 0.31
         }
       },
       "physical": {
@@ -4350,8 +4356,8 @@
           "reliability": 0.448
         },
         "run_blocking": {
-          "R": 0.577,
-          "ovr": 71,
+          "R": 0.668,
+          "ovr": 74,
           "reliability": 0.18
         },
         "anchor": {
@@ -4365,8 +4371,8 @@
           "reliability": 0.215
         },
         "penalty_rate": {
-          "value": 0.0059,
-          "reliability": 0.448
+          "value": 0.0051,
+          "reliability": 0.226
         }
       },
       "physical": {
@@ -4409,8 +4415,8 @@
           "reliability": 0.575
         },
         "run_blocking": {
-          "R": 0.17,
-          "ovr": 56,
+          "R": 0.147,
+          "ovr": 55,
           "reliability": 0.28
         },
         "anchor": {
@@ -4424,8 +4430,8 @@
           "reliability": 0.331
         },
         "penalty_rate": {
-          "value": 0.0055,
-          "reliability": 0.581
+          "value": 0.005,
+          "reliability": 0.332
         }
       },
       "physical": {
@@ -4468,8 +4474,8 @@
           "reliability": 0.137
         },
         "run_blocking": {
-          "R": -0.434,
-          "ovr": 33,
+          "R": -0.393,
+          "ovr": 34,
           "reliability": 0.048
         },
         "anchor": {
@@ -4483,8 +4489,8 @@
           "reliability": 0.054
         },
         "penalty_rate": {
-          "value": 0.0037,
-          "reliability": 0.145
+          "value": 0.0041,
+          "reliability": 0.058
         }
       },
       "physical": {
@@ -4527,8 +4533,8 @@
           "reliability": 0.442
         },
         "run_blocking": {
-          "R": -0.742,
-          "ovr": 23,
+          "R": -0.713,
+          "ovr": 24,
           "reliability": 0.201
         },
         "anchor": {
@@ -4542,8 +4548,8 @@
           "reliability": 0.168
         },
         "penalty_rate": {
-          "value": 0.0031,
-          "reliability": 0.454
+          "value": 0.0037,
+          "reliability": 0.23
         }
       },
       "physical": {
@@ -4586,8 +4592,8 @@
           "reliability": 0.364
         },
         "run_blocking": {
-          "R": 0.006,
-          "ovr": 50,
+          "R": -0.199,
+          "ovr": 42,
           "reliability": 0.141
         },
         "anchor": {
@@ -4601,8 +4607,8 @@
           "reliability": 0.151
         },
         "penalty_rate": {
-          "value": 0.0051,
-          "reliability": 0.367
+          "value": 0.0047,
+          "reliability": 0.172
         }
       },
       "physical": {
@@ -4645,8 +4651,8 @@
           "reliability": 0.04
         },
         "run_blocking": {
-          "R": -0.467,
-          "ovr": 32,
+          "R": -0.417,
+          "ovr": 34,
           "reliability": 0.038
         },
         "anchor": {
@@ -4660,8 +4666,8 @@
           "reliability": 0.017
         },
         "penalty_rate": {
-          "value": 0.0041,
-          "reliability": 0.075
+          "value": 0.0043,
+          "reliability": 0.028
         }
       },
       "physical": {
@@ -4704,8 +4710,8 @@
           "reliability": 0.584
         },
         "run_blocking": {
-          "R": 0.91,
-          "ovr": 81,
+          "R": 0.863,
+          "ovr": 80,
           "reliability": 0.286
         },
         "anchor": {
@@ -4720,7 +4726,7 @@
         },
         "penalty_rate": {
           "value": 0.0044,
-          "reliability": 0.584
+          "reliability": 0.336
         }
       },
       "physical": {
@@ -4763,8 +4769,8 @@
           "reliability": 0.556
         },
         "run_blocking": {
-          "R": -0.164,
-          "ovr": 43,
+          "R": -0.145,
+          "ovr": 44,
           "reliability": 0.26
         },
         "anchor": {
@@ -4778,8 +4784,8 @@
           "reliability": 0.246
         },
         "penalty_rate": {
-          "value": 0.0042,
-          "reliability": 0.557
+          "value": 0.0043,
+          "reliability": 0.311
         }
       },
       "physical": {
@@ -4822,7 +4828,7 @@
           "reliability": 0.064
         },
         "run_blocking": {
-          "R": -0.425,
+          "R": -0.429,
           "ovr": 33,
           "reliability": 0.022
         },
@@ -4837,8 +4843,8 @@
           "reliability": 0.019
         },
         "penalty_rate": {
-          "value": 0.0075,
-          "reliability": 0.074
+          "value": 0.0056,
+          "reliability": 0.028
         }
       },
       "physical": {
@@ -4881,8 +4887,8 @@
           "reliability": 0.585
         },
         "run_blocking": {
-          "R": 0.11,
-          "ovr": 54,
+          "R": 0.091,
+          "ovr": 53,
           "reliability": 0.285
         },
         "anchor": {
@@ -4896,8 +4902,8 @@
           "reliability": 0.277
         },
         "penalty_rate": {
-          "value": 0.0049,
-          "reliability": 0.585
+          "value": 0.0047,
+          "reliability": 0.336
         }
       },
       "physical": {
@@ -4940,8 +4946,8 @@
           "reliability": 0.582
         },
         "run_blocking": {
-          "R": 0.246,
-          "ovr": 59,
+          "R": 0.33,
+          "ovr": 62,
           "reliability": 0.28
         },
         "anchor": {
@@ -4955,8 +4961,8 @@
           "reliability": 0.276
         },
         "penalty_rate": {
-          "value": 0.0024,
-          "reliability": 0.581
+          "value": 0.0032,
+          "reliability": 0.332
         }
       },
       "physical": {
@@ -4999,8 +5005,8 @@
           "reliability": 0.086
         },
         "run_blocking": {
-          "R": -0.2,
-          "ovr": 42,
+          "R": -0.113,
+          "ovr": 45,
           "reliability": 0.026
         },
         "anchor": {
@@ -5014,8 +5020,8 @@
           "reliability": 0.028
         },
         "penalty_rate": {
-          "value": 0.004,
-          "reliability": 0.084
+          "value": 0.0042,
+          "reliability": 0.032
         }
       },
       "physical": {
@@ -5058,7 +5064,7 @@
           "reliability": 0.449
         },
         "run_blocking": {
-          "R": -2.216,
+          "R": -2.292,
           "ovr": 1,
           "reliability": 0.219
         },
@@ -5073,8 +5079,8 @@
           "reliability": 0.246
         },
         "penalty_rate": {
-          "value": 0.003,
-          "reliability": 0.466
+          "value": 0.0037,
+          "reliability": 0.239
         }
       },
       "physical": {
@@ -5117,8 +5123,8 @@
           "reliability": 0.195
         },
         "run_blocking": {
-          "R": -0.316,
-          "ovr": 37,
+          "R": -0.262,
+          "ovr": 39,
           "reliability": 0.093
         },
         "anchor": {
@@ -5133,7 +5139,7 @@
         },
         "penalty_rate": {
           "value": 0.0044,
-          "reliability": 0.222
+          "reliability": 0.093
         }
       },
       "physical": {
@@ -5176,8 +5182,8 @@
           "reliability": 0.055
         },
         "run_blocking": {
-          "R": -0.274,
-          "ovr": 39,
+          "R": -0.246,
+          "ovr": 40,
           "reliability": 0.035
         },
         "anchor": {
@@ -5191,8 +5197,8 @@
           "reliability": 0.017
         },
         "penalty_rate": {
-          "value": 0.004,
-          "reliability": 0.079
+          "value": 0.0043,
+          "reliability": 0.03
         }
       },
       "physical": {
@@ -5235,7 +5241,7 @@
           "reliability": 0.509
         },
         "run_blocking": {
-          "R": 1.939,
+          "R": 1.955,
           "ovr": 96,
           "reliability": 0.255
         },
@@ -5250,8 +5256,8 @@
           "reliability": 0.245
         },
         "penalty_rate": {
-          "value": 0.0027,
-          "reliability": 0.522
+          "value": 0.0035,
+          "reliability": 0.281
         }
       },
       "physical": {
@@ -5294,8 +5300,8 @@
           "reliability": 0.253
         },
         "run_blocking": {
-          "R": 0.947,
-          "ovr": 82,
+          "R": 0.903,
+          "ovr": 81,
           "reliability": 0.101
         },
         "anchor": {
@@ -5309,8 +5315,8 @@
           "reliability": 0.092
         },
         "penalty_rate": {
-          "value": 0.0032,
-          "reliability": 0.263
+          "value": 0.0039,
+          "reliability": 0.114
         }
       },
       "physical": {
@@ -5353,8 +5359,8 @@
           "reliability": 0.545
         },
         "run_blocking": {
-          "R": 1.016,
-          "ovr": 84,
+          "R": 0.905,
+          "ovr": 81,
           "reliability": 0.276
         },
         "anchor": {
@@ -5368,8 +5374,8 @@
           "reliability": 0.299
         },
         "penalty_rate": {
-          "value": 0.0031,
-          "reliability": 0.555
+          "value": 0.0036,
+          "reliability": 0.309
         }
       },
       "physical": {
@@ -5412,8 +5418,8 @@
           "reliability": 0.564
         },
         "run_blocking": {
-          "R": 0.577,
-          "ovr": 71,
+          "R": 0.658,
+          "ovr": 74,
           "reliability": 0.297
         },
         "anchor": {
@@ -5427,8 +5433,8 @@
           "reliability": 0.314
         },
         "penalty_rate": {
-          "value": 0.005,
-          "reliability": 0.576
+          "value": 0.0048,
+          "reliability": 0.328
         }
       },
       "physical": {
@@ -5471,8 +5477,8 @@
           "reliability": 0.523
         },
         "run_blocking": {
-          "R": 0.539,
-          "ovr": 70,
+          "R": 0.467,
+          "ovr": 67,
           "reliability": 0.248
         },
         "anchor": {
@@ -5487,7 +5493,7 @@
         },
         "penalty_rate": {
           "value": 0.0044,
-          "reliability": 0.527
+          "reliability": 0.286
         }
       },
       "physical": {
@@ -5530,8 +5536,8 @@
           "reliability": 0.17
         },
         "run_blocking": {
-          "R": -0.565,
-          "ovr": 28,
+          "R": -0.472,
+          "ovr": 32,
           "reliability": 0.068
         },
         "anchor": {
@@ -5545,8 +5551,8 @@
           "reliability": 0.048
         },
         "penalty_rate": {
-          "value": 0.0036,
-          "reliability": 0.186
+          "value": 0.004,
+          "reliability": 0.076
         }
       },
       "physical": {
@@ -5589,8 +5595,8 @@
           "reliability": 0.46
         },
         "run_blocking": {
-          "R": 0.228,
-          "ovr": 58,
+          "R": 0.161,
+          "ovr": 56,
           "reliability": 0.232
         },
         "anchor": {
@@ -5604,8 +5610,8 @@
           "reliability": 0.234
         },
         "penalty_rate": {
-          "value": 0.0049,
-          "reliability": 0.483
+          "value": 0.0046,
+          "reliability": 0.251
         }
       },
       "physical": {
@@ -5648,7 +5654,7 @@
           "reliability": 0.335
         },
         "run_blocking": {
-          "R": 0.609,
+          "R": 0.607,
           "ovr": 72,
           "reliability": 0.178
         },
@@ -5664,7 +5670,7 @@
         },
         "penalty_rate": {
           "value": 0.0043,
-          "reliability": 0.379
+          "reliability": 0.18
         }
       },
       "physical": {
@@ -5707,8 +5713,8 @@
           "reliability": 0.217
         },
         "run_blocking": {
-          "R": -0.154,
-          "ovr": 43,
+          "R": -0.141,
+          "ovr": 44,
           "reliability": 0.121
         },
         "anchor": {
@@ -5722,8 +5728,8 @@
           "reliability": 0.13
         },
         "penalty_rate": {
-          "value": 0.0051,
-          "reliability": 0.263
+          "value": 0.0047,
+          "reliability": 0.113
         }
       },
       "physical": {
@@ -5766,7 +5772,7 @@
           "reliability": 0.376
         },
         "run_blocking": {
-          "R": -0.943,
+          "R": -0.931,
           "ovr": 17,
           "reliability": 0.18
         },
@@ -5781,8 +5787,8 @@
           "reliability": 0.171
         },
         "penalty_rate": {
-          "value": 0.0049,
-          "reliability": 0.402
+          "value": 0.0046,
+          "reliability": 0.194
         }
       },
       "physical": {
@@ -5825,7 +5831,7 @@
           "reliability": 0.042
         },
         "run_blocking": {
-          "R": -0.295,
+          "R": -0.303,
           "ovr": 38,
           "reliability": 0.033
         },
@@ -5840,8 +5846,8 @@
           "reliability": 0.026
         },
         "penalty_rate": {
-          "value": 0.0041,
-          "reliability": 0.067
+          "value": 0.0043,
+          "reliability": 0.025
         }
       },
       "physical": {
@@ -5884,8 +5890,8 @@
           "reliability": 0.451
         },
         "run_blocking": {
-          "R": -0.291,
-          "ovr": 38,
+          "R": -0.309,
+          "ovr": 37,
           "reliability": 0.239
         },
         "anchor": {
@@ -5899,8 +5905,8 @@
           "reliability": 0.218
         },
         "penalty_rate": {
-          "value": 0.0048,
-          "reliability": 0.484
+          "value": 0.0046,
+          "reliability": 0.252
         }
       },
       "physical": {
@@ -5943,8 +5949,8 @@
           "reliability": 0.034
         },
         "run_blocking": {
-          "R": -0.349,
-          "ovr": 36,
+          "R": -0.318,
+          "ovr": 37,
           "reliability": 0.031
         },
         "anchor": {
@@ -5958,8 +5964,8 @@
           "reliability": 0.023
         },
         "penalty_rate": {
-          "value": 0.0041,
-          "reliability": 0.06
+          "value": 0.0043,
+          "reliability": 0.022
         }
       },
       "physical": {
@@ -6002,8 +6008,8 @@
           "reliability": 0.527
         },
         "run_blocking": {
-          "R": -0.112,
-          "ovr": 45,
+          "R": -0.177,
+          "ovr": 43,
           "reliability": 0.286
         },
         "anchor": {
@@ -6017,8 +6023,8 @@
           "reliability": 0.284
         },
         "penalty_rate": {
-          "value": 0.0048,
-          "reliability": 0.553
+          "value": 0.0046,
+          "reliability": 0.307
         }
       },
       "physical": {
@@ -6061,8 +6067,8 @@
           "reliability": 0.474
         },
         "run_blocking": {
-          "R": -0.386,
-          "ovr": 35,
+          "R": -0.411,
+          "ovr": 34,
           "reliability": 0.248
         },
         "anchor": {
@@ -6076,8 +6082,8 @@
           "reliability": 0.247
         },
         "penalty_rate": {
-          "value": 0.004,
-          "reliability": 0.502
+          "value": 0.0042,
+          "reliability": 0.266
         }
       },
       "physical": {
@@ -6120,8 +6126,8 @@
           "reliability": 0.408
         },
         "run_blocking": {
-          "R": 0.741,
-          "ovr": 76,
+          "R": 0.793,
+          "ovr": 78,
           "reliability": 0.198
         },
         "anchor": {
@@ -6135,8 +6141,8 @@
           "reliability": 0.201
         },
         "penalty_rate": {
-          "value": 0.0025,
-          "reliability": 0.431
+          "value": 0.0034,
+          "reliability": 0.214
         }
       },
       "physical": {
@@ -6179,8 +6185,8 @@
           "reliability": 0.565
         },
         "run_blocking": {
-          "R": -0.224,
-          "ovr": 41,
+          "R": -0.254,
+          "ovr": 40,
           "reliability": 0.282
         },
         "anchor": {
@@ -6195,7 +6201,7 @@
         },
         "penalty_rate": {
           "value": 0.0045,
-          "reliability": 0.575
+          "reliability": 0.327
         }
       },
       "physical": {
@@ -6238,8 +6244,8 @@
           "reliability": 0.185
         },
         "run_blocking": {
-          "R": -1.737,
-          "ovr": 4,
+          "R": -1.858,
+          "ovr": 3,
           "reliability": 0.17
         },
         "anchor": {
@@ -6253,8 +6259,8 @@
           "reliability": 0.084
         },
         "penalty_rate": {
-          "value": 0.0048,
-          "reliability": 0.296
+          "value": 0.0046,
+          "reliability": 0.131
         }
       },
       "physical": {
@@ -6297,8 +6303,8 @@
           "reliability": 0.514
         },
         "run_blocking": {
-          "R": -0.871,
-          "ovr": 19,
+          "R": -0.843,
+          "ovr": 20,
           "reliability": 0.263
         },
         "anchor": {
@@ -6312,8 +6318,8 @@
           "reliability": 0.272
         },
         "penalty_rate": {
-          "value": 0.002,
-          "reliability": 0.537
+          "value": 0.0031,
+          "reliability": 0.294
         }
       },
       "physical": {
@@ -6356,8 +6362,8 @@
           "reliability": 0.561
         },
         "run_blocking": {
-          "R": 0.173,
-          "ovr": 56,
+          "R": 0.214,
+          "ovr": 58,
           "reliability": 0.29
         },
         "anchor": {
@@ -6371,8 +6377,8 @@
           "reliability": 0.317
         },
         "penalty_rate": {
-          "value": 0.0029,
-          "reliability": 0.577
+          "value": 0.0035,
+          "reliability": 0.329
         }
       },
       "physical": {
@@ -6415,8 +6421,8 @@
           "reliability": 0.289
         },
         "run_blocking": {
-          "R": 0.755,
-          "ovr": 77,
+          "R": 0.855,
+          "ovr": 80,
           "reliability": 0.104
         },
         "anchor": {
@@ -6430,8 +6436,8 @@
           "reliability": 0.161
         },
         "penalty_rate": {
-          "value": 0.004,
-          "reliability": 0.295
+          "value": 0.0042,
+          "reliability": 0.13
         }
       },
       "physical": {
@@ -6474,8 +6480,8 @@
           "reliability": 0.3
         },
         "run_blocking": {
-          "R": 1.041,
-          "ovr": 84,
+          "R": 0.996,
+          "ovr": 83,
           "reliability": 0.11
         },
         "anchor": {
@@ -6489,8 +6495,8 @@
           "reliability": 0.124
         },
         "penalty_rate": {
-          "value": 0.0057,
-          "reliability": 0.305
+          "value": 0.0049,
+          "reliability": 0.136
         }
       },
       "physical": {
@@ -6533,7 +6539,7 @@
           "reliability": 0.014
         },
         "run_blocking": {
-          "R": -0.153,
+          "R": -0.156,
           "ovr": 43,
           "reliability": 0.002
         },
@@ -6548,8 +6554,8 @@
           "reliability": 0.005
         },
         "penalty_rate": {
-          "value": 0.0043,
-          "reliability": 0.011
+          "value": 0.0044,
+          "reliability": 0.004
         }
       },
       "physical": {
@@ -6592,8 +6598,8 @@
           "reliability": 0.36
         },
         "run_blocking": {
-          "R": -0.352,
-          "ovr": 36,
+          "R": -0.319,
+          "ovr": 37,
           "reliability": 0.154
         },
         "anchor": {
@@ -6607,8 +6613,8 @@
           "reliability": 0.174
         },
         "penalty_rate": {
-          "value": 0.0067,
-          "reliability": 0.375
+          "value": 0.0055,
+          "reliability": 0.177
         }
       },
       "physical": {
@@ -6651,7 +6657,7 @@
           "reliability": 0.541
         },
         "run_blocking": {
-          "R": -1.599,
+          "R": -1.61,
           "ovr": 5,
           "reliability": 0.277
         },
@@ -6666,8 +6672,8 @@
           "reliability": 0.306
         },
         "penalty_rate": {
-          "value": 0.0047,
-          "reliability": 0.561
+          "value": 0.0045,
+          "reliability": 0.314
         }
       },
       "physical": {
@@ -6710,7 +6716,7 @@
           "reliability": 0.537
         },
         "run_blocking": {
-          "R": 1.469,
+          "R": 1.448,
           "ovr": 92,
           "reliability": 0.271
         },
@@ -6725,8 +6731,8 @@
           "reliability": 0.298
         },
         "penalty_rate": {
-          "value": 0.0048,
-          "reliability": 0.552
+          "value": 0.0046,
+          "reliability": 0.307
         }
       },
       "physical": {
@@ -6769,8 +6775,8 @@
           "reliability": 0.481
         },
         "run_blocking": {
-          "R": 2.716,
-          "ovr": 99,
+          "R": 2.491,
+          "ovr": 98,
           "reliability": 0.219
         },
         "anchor": {
@@ -6784,8 +6790,8 @@
           "reliability": 0.261
         },
         "penalty_rate": {
-          "value": 0.0048,
-          "reliability": 0.489
+          "value": 0.0046,
+          "reliability": 0.256
         }
       },
       "physical": {
@@ -6828,8 +6834,8 @@
           "reliability": 0.142
         },
         "run_blocking": {
-          "R": -1.019,
-          "ovr": 15,
+          "R": -0.9,
+          "ovr": 18,
           "reliability": 0.055
         },
         "anchor": {
@@ -6843,8 +6849,8 @@
           "reliability": 0.044
         },
         "penalty_rate": {
-          "value": 0.0058,
-          "reliability": 0.159
+          "value": 0.0049,
+          "reliability": 0.064
         }
       },
       "physical": {
@@ -6887,8 +6893,8 @@
           "reliability": 0.134
         },
         "run_blocking": {
-          "R": -0.925,
-          "ovr": 18,
+          "R": -0.781,
+          "ovr": 22,
           "reliability": 0.05
         },
         "anchor": {
@@ -6902,8 +6908,8 @@
           "reliability": 0.046
         },
         "penalty_rate": {
-          "value": 0.0037,
-          "reliability": 0.147
+          "value": 0.0041,
+          "reliability": 0.058
         }
       },
       "physical": {
@@ -6946,8 +6952,8 @@
           "reliability": 0.256
         },
         "run_blocking": {
-          "R": -1.28,
-          "ovr": 10,
+          "R": -1.176,
+          "ovr": 12,
           "reliability": 0.116
         },
         "anchor": {
@@ -6961,8 +6967,8 @@
           "reliability": 0.09
         },
         "penalty_rate": {
-          "value": 0.004,
-          "reliability": 0.283
+          "value": 0.0042,
+          "reliability": 0.124
         }
       },
       "physical": {
@@ -7005,8 +7011,8 @@
           "reliability": 0.543
         },
         "run_blocking": {
-          "R": -0.206,
-          "ovr": 41,
+          "R": -0.309,
+          "ovr": 37,
           "reliability": 0.278
         },
         "anchor": {
@@ -7020,8 +7026,8 @@
           "reliability": 0.298
         },
         "penalty_rate": {
-          "value": 0.0047,
-          "reliability": 0.557
+          "value": 0.0046,
+          "reliability": 0.311
         }
       },
       "physical": {
@@ -7064,7 +7070,7 @@
           "reliability": 0.556
         },
         "run_blocking": {
-          "R": 0.381,
+          "R": 0.379,
           "ovr": 64,
           "reliability": 0.277
         },
@@ -7079,8 +7085,8 @@
           "reliability": 0.307
         },
         "penalty_rate": {
-          "value": 0.003,
-          "reliability": 0.565
+          "value": 0.0036,
+          "reliability": 0.318
         }
       },
       "physical": {
@@ -7123,8 +7129,8 @@
           "reliability": 0.526
         },
         "run_blocking": {
-          "R": -0.032,
-          "ovr": 48,
+          "R": -0.005,
+          "ovr": 49,
           "reliability": 0.26
         },
         "anchor": {
@@ -7138,8 +7144,8 @@
           "reliability": 0.286
         },
         "penalty_rate": {
-          "value": 0.0032,
-          "reliability": 0.539
+          "value": 0.0037,
+          "reliability": 0.296
         }
       },
       "physical": {
@@ -7182,8 +7188,8 @@
           "reliability": 0.545
         },
         "run_blocking": {
-          "R": -0.553,
-          "ovr": 29,
+          "R": -0.632,
+          "ovr": 26,
           "reliability": 0.255
         },
         "anchor": {
@@ -7197,8 +7203,8 @@
           "reliability": 0.261
         },
         "penalty_rate": {
-          "value": 0.0042,
-          "reliability": 0.549
+          "value": 0.0043,
+          "reliability": 0.304
         }
       },
       "physical": {
@@ -7241,8 +7247,8 @@
           "reliability": 0.057
         },
         "run_blocking": {
-          "R": 0.641,
-          "ovr": 73,
+          "R": 0.708,
+          "ovr": 75,
           "reliability": 0.055
         },
         "anchor": {
@@ -7256,8 +7262,8 @@
           "reliability": 0.017
         },
         "penalty_rate": {
-          "value": 0.0072,
-          "reliability": 0.11
+          "value": 0.0055,
+          "reliability": 0.043
         }
       },
       "physical": {
@@ -7300,8 +7306,8 @@
           "reliability": 0.409
         },
         "run_blocking": {
-          "R": -0.527,
-          "ovr": 30,
+          "R": -0.44,
+          "ovr": 33,
           "reliability": 0.209
         },
         "anchor": {
@@ -7315,8 +7321,8 @@
           "reliability": 0.203
         },
         "penalty_rate": {
-          "value": 0.0052,
-          "reliability": 0.441
+          "value": 0.0048,
+          "reliability": 0.221
         }
       },
       "physical": {
@@ -7359,7 +7365,7 @@
           "reliability": 0.562
         },
         "run_blocking": {
-          "R": -0.479,
+          "R": -0.482,
           "ovr": 31,
           "reliability": 0.278
         },
@@ -7374,8 +7380,8 @@
           "reliability": 0.281
         },
         "penalty_rate": {
-          "value": 0.0024,
-          "reliability": 0.57
+          "value": 0.0033,
+          "reliability": 0.322
         }
       },
       "physical": {
@@ -7418,8 +7424,8 @@
           "reliability": 0.192
         },
         "run_blocking": {
-          "R": 0.01,
-          "ovr": 50,
+          "R": 0.072,
+          "ovr": 52,
           "reliability": 0.065
         },
         "anchor": {
@@ -7433,8 +7439,8 @@
           "reliability": 0.082
         },
         "penalty_rate": {
-          "value": 0.0035,
-          "reliability": 0.206
+          "value": 0.004,
+          "reliability": 0.085
         }
       },
       "physical": {
@@ -7477,8 +7483,8 @@
           "reliability": 0.512
         },
         "run_blocking": {
-          "R": 0.622,
-          "ovr": 73,
+          "R": 0.572,
+          "ovr": 71,
           "reliability": 0.244
         },
         "anchor": {
@@ -7492,8 +7498,8 @@
           "reliability": 0.226
         },
         "penalty_rate": {
-          "value": 0.0069,
-          "reliability": 0.521
+          "value": 0.0057,
+          "reliability": 0.281
         }
       },
       "physical": {
@@ -7536,7 +7542,7 @@
           "reliability": 0.531
         },
         "run_blocking": {
-          "R": -0.921,
+          "R": -0.922,
           "ovr": 18,
           "reliability": 0.265
         },
@@ -7551,8 +7557,8 @@
           "reliability": 0.247
         },
         "penalty_rate": {
-          "value": 0.0037,
-          "reliability": 0.543
+          "value": 0.004,
+          "reliability": 0.299
         }
       },
       "physical": {
@@ -7595,8 +7601,8 @@
           "reliability": 0.535
         },
         "run_blocking": {
-          "R": 0.695,
-          "ovr": 75,
+          "R": 0.676,
+          "ovr": 74,
           "reliability": 0.267
         },
         "anchor": {
@@ -7610,8 +7616,8 @@
           "reliability": 0.257
         },
         "penalty_rate": {
-          "value": 0.0059,
-          "reliability": 0.548
+          "value": 0.0052,
+          "reliability": 0.303
         }
       },
       "physical": {
@@ -7654,8 +7660,8 @@
           "reliability": 0.204
         },
         "run_blocking": {
-          "R": -0.123,
-          "ovr": 45,
+          "R": -0.136,
+          "ovr": 44,
           "reliability": 0.055
         },
         "anchor": {
@@ -7669,8 +7675,8 @@
           "reliability": 0.046
         },
         "penalty_rate": {
-          "value": 0.0066,
-          "reliability": 0.189
+          "value": 0.0053,
+          "reliability": 0.077
         }
       },
       "physical": {
@@ -7713,8 +7719,8 @@
           "reliability": 0.593
         },
         "run_blocking": {
-          "R": -1.211,
-          "ovr": 11,
+          "R": -1.076,
+          "ovr": 14,
           "reliability": 0.257
         },
         "anchor": {
@@ -7728,8 +7734,8 @@
           "reliability": 0.29
         },
         "penalty_rate": {
-          "value": 0.0024,
-          "reliability": 0.577
+          "value": 0.0032,
+          "reliability": 0.329
         }
       },
       "physical": {
@@ -7772,8 +7778,8 @@
           "reliability": 0.272
         },
         "run_blocking": {
-          "R": -0.535,
-          "ovr": 29,
+          "R": -0.498,
+          "ovr": 31,
           "reliability": 0.083
         },
         "anchor": {
@@ -7787,8 +7793,8 @@
           "reliability": 0.059
         },
         "penalty_rate": {
-          "value": 0.0061,
-          "reliability": 0.256
+          "value": 0.0051,
+          "reliability": 0.11
         }
       },
       "physical": {
@@ -7831,8 +7837,8 @@
           "reliability": 0.084
         },
         "run_blocking": {
-          "R": -0.529,
-          "ovr": 30,
+          "R": -0.501,
+          "ovr": 31,
           "reliability": 0.042
         },
         "anchor": {
@@ -7846,8 +7852,8 @@
           "reliability": 0.019
         },
         "penalty_rate": {
-          "value": 0.0039,
-          "reliability": 0.103
+          "value": 0.0042,
+          "reliability": 0.04
         }
       },
       "physical": {
@@ -7890,8 +7896,8 @@
           "reliability": 0.502
         },
         "run_blocking": {
-          "R": 1.647,
-          "ovr": 94,
+          "R": 1.574,
+          "ovr": 93,
           "reliability": 0.192
         },
         "anchor": {
@@ -7905,8 +7911,8 @@
           "reliability": 0.245
         },
         "penalty_rate": {
-          "value": 0.0061,
-          "reliability": 0.487
+          "value": 0.0053,
+          "reliability": 0.254
         }
       },
       "physical": {
@@ -7949,8 +7955,8 @@
           "reliability": 0.337
         },
         "run_blocking": {
-          "R": -0.683,
-          "ovr": 24,
+          "R": -0.641,
+          "ovr": 26,
           "reliability": 0.136
         },
         "anchor": {
@@ -7964,8 +7970,8 @@
           "reliability": 0.107
         },
         "penalty_rate": {
-          "value": 0.0029,
-          "reliability": 0.348
+          "value": 0.0037,
+          "reliability": 0.161
         }
       },
       "physical": {
@@ -8008,8 +8014,8 @@
           "reliability": 0.417
         },
         "run_blocking": {
-          "R": 0.864,
-          "ovr": 80,
+          "R": 0.802,
+          "ovr": 78,
           "reliability": 0.137
         },
         "anchor": {
@@ -8023,8 +8029,8 @@
           "reliability": 0.201
         },
         "penalty_rate": {
-          "value": 0.0079,
-          "reliability": 0.397
+          "value": 0.0061,
+          "reliability": 0.191
         }
       },
       "physical": {
@@ -8067,7 +8073,7 @@
           "reliability": 0.588
         },
         "run_blocking": {
-          "R": -1.402,
+          "R": -1.369,
           "ovr": 8,
           "reliability": 0.263
         },
@@ -8082,8 +8088,8 @@
           "reliability": 0.284
         },
         "penalty_rate": {
-          "value": 0.0034,
-          "reliability": 0.577
+          "value": 0.0038,
+          "reliability": 0.329
         }
       },
       "physical": {
@@ -8126,8 +8132,8 @@
           "reliability": 0.337
         },
         "run_blocking": {
-          "R": -0.105,
-          "ovr": 45,
+          "R": -0.134,
+          "ovr": 44,
           "reliability": 0.136
         },
         "anchor": {
@@ -8141,8 +8147,8 @@
           "reliability": 0.094
         },
         "penalty_rate": {
-          "value": 0.0053,
-          "reliability": 0.345
+          "value": 0.0048,
+          "reliability": 0.159
         }
       },
       "physical": {
@@ -8185,8 +8191,8 @@
           "reliability": 0.474
         },
         "run_blocking": {
-          "R": 0.609,
-          "ovr": 72,
+          "R": 0.529,
+          "ovr": 69,
           "reliability": 0.165
         },
         "anchor": {
@@ -8200,8 +8206,8 @@
           "reliability": 0.229
         },
         "penalty_rate": {
-          "value": 0.0038,
-          "reliability": 0.454
+          "value": 0.0041,
+          "reliability": 0.23
         }
       },
       "physical": {
@@ -8244,8 +8250,8 @@
           "reliability": 0.057
         },
         "run_blocking": {
-          "R": -0.185,
-          "ovr": 42,
+          "R": -0.212,
+          "ovr": 41,
           "reliability": 0.027
         },
         "anchor": {
@@ -8259,8 +8265,8 @@
           "reliability": 0.012
         },
         "penalty_rate": {
-          "value": 0.0064,
-          "reliability": 0.076
+          "value": 0.0051,
+          "reliability": 0.029
         }
       },
       "physical": {
@@ -8303,7 +8309,7 @@
           "reliability": 0.55
         },
         "run_blocking": {
-          "R": 2.877,
+          "R": 2.852,
           "ovr": 99,
           "reliability": 0.288
         },
@@ -8318,8 +8324,8 @@
           "reliability": 0.285
         },
         "penalty_rate": {
-          "value": 0.0035,
-          "reliability": 0.568
+          "value": 0.0039,
+          "reliability": 0.321
         }
       },
       "physical": {
@@ -8362,8 +8368,8 @@
           "reliability": 0.567
         },
         "run_blocking": {
-          "R": 0.24,
-          "ovr": 59,
+          "R": 0.297,
+          "ovr": 61,
           "reliability": 0.298
         },
         "anchor": {
@@ -8377,8 +8383,8 @@
           "reliability": 0.299
         },
         "penalty_rate": {
-          "value": 0.0034,
-          "reliability": 0.583
+          "value": 0.0038,
+          "reliability": 0.335
         }
       },
       "physical": {
@@ -8421,8 +8427,8 @@
           "reliability": 0.081
         },
         "run_blocking": {
-          "R": 0.382,
-          "ovr": 64,
+          "R": 0.395,
+          "ovr": 65,
           "reliability": 0.027
         },
         "anchor": {
@@ -8436,8 +8442,8 @@
           "reliability": 0.028
         },
         "penalty_rate": {
-          "value": 0.0051,
-          "reliability": 0.095
+          "value": 0.0047,
+          "reliability": 0.036
         }
       },
       "physical": {
@@ -8480,8 +8486,8 @@
           "reliability": 0.374
         },
         "run_blocking": {
-          "R": 0.234,
-          "ovr": 59,
+          "R": 0.166,
+          "ovr": 56,
           "reliability": 0.148
         },
         "anchor": {
@@ -8495,8 +8501,8 @@
           "reliability": 0.137
         },
         "penalty_rate": {
-          "value": 0.0027,
-          "reliability": 0.383
+          "value": 0.0036,
+          "reliability": 0.182
         }
       },
       "physical": {
@@ -8539,8 +8545,8 @@
           "reliability": 0.507
         },
         "run_blocking": {
-          "R": 1.111,
-          "ovr": 86,
+          "R": 1.238,
+          "ovr": 88,
           "reliability": 0.255
         },
         "anchor": {
@@ -8554,8 +8560,8 @@
           "reliability": 0.265
         },
         "penalty_rate": {
-          "value": 0.0033,
-          "reliability": 0.526
+          "value": 0.0038,
+          "reliability": 0.285
         }
       },
       "physical": {
@@ -8598,8 +8604,8 @@
           "reliability": 0.338
         },
         "run_blocking": {
-          "R": 0.874,
-          "ovr": 80,
+          "R": 1.056,
+          "ovr": 85,
           "reliability": 0.158
         },
         "anchor": {
@@ -8613,8 +8619,8 @@
           "reliability": 0.159
         },
         "penalty_rate": {
-          "value": 0.0036,
-          "reliability": 0.366
+          "value": 0.004,
+          "reliability": 0.172
         }
       },
       "physical": {
@@ -8657,8 +8663,8 @@
           "reliability": 0.484
         },
         "run_blocking": {
-          "R": 0.376,
-          "ovr": 64,
+          "R": 0.468,
+          "ovr": 67,
           "reliability": 0.246
         },
         "anchor": {
@@ -8672,8 +8678,8 @@
           "reliability": 0.239
         },
         "penalty_rate": {
-          "value": 0.0021,
-          "reliability": 0.511
+          "value": 0.0032,
+          "reliability": 0.273
         }
       },
       "physical": {
@@ -8716,8 +8722,8 @@
           "reliability": 0.445
         },
         "run_blocking": {
-          "R": 1.385,
-          "ovr": 91,
+          "R": 1.239,
+          "ovr": 88,
           "reliability": 0.196
         },
         "anchor": {
@@ -8731,8 +8737,8 @@
           "reliability": 0.192
         },
         "penalty_rate": {
-          "value": 0.0024,
-          "reliability": 0.455
+          "value": 0.0034,
+          "reliability": 0.231
         }
       },
       "physical": {
@@ -8775,8 +8781,8 @@
           "reliability": 0.115
         },
         "run_blocking": {
-          "R": -0.563,
-          "ovr": 28,
+          "R": -0.616,
+          "ovr": 27,
           "reliability": 0.02
         },
         "anchor": {
@@ -8790,8 +8796,8 @@
           "reliability": 0.041
         },
         "penalty_rate": {
-          "value": 0.004,
-          "reliability": 0.095
+          "value": 0.0042,
+          "reliability": 0.036
         }
       },
       "physical": {
@@ -8834,7 +8840,7 @@
           "reliability": 0.407
         },
         "run_blocking": {
-          "R": 2.542,
+          "R": 2.558,
           "ovr": 98,
           "reliability": 0.142
         },
@@ -8849,8 +8855,8 @@
           "reliability": 0.19
         },
         "penalty_rate": {
-          "value": 0.0049,
-          "reliability": 0.392
+          "value": 0.0047,
+          "reliability": 0.188
         }
       },
       "physical": {
@@ -8893,7 +8899,7 @@
           "reliability": 0.395
         },
         "run_blocking": {
-          "R": 0.415,
+          "R": 0.402,
           "ovr": 65,
           "reliability": 0.156
         },
@@ -8908,8 +8914,8 @@
           "reliability": 0.2
         },
         "penalty_rate": {
-          "value": 0.0065,
-          "reliability": 0.389
+          "value": 0.0054,
+          "reliability": 0.186
         }
       },
       "physical": {
@@ -8952,8 +8958,8 @@
           "reliability": 0.566
         },
         "run_blocking": {
-          "R": -1.92,
-          "ovr": 3,
+          "R": -2.056,
+          "ovr": 2,
           "reliability": 0.275
         },
         "anchor": {
@@ -8967,8 +8973,8 @@
           "reliability": 0.321
         },
         "penalty_rate": {
-          "value": 0.0024,
-          "reliability": 0.57
+          "value": 0.0033,
+          "reliability": 0.322
         }
       },
       "physical": {
@@ -9011,8 +9017,8 @@
           "reliability": 0.1
         },
         "run_blocking": {
-          "R": -0.071,
-          "ovr": 47,
+          "R": -0.106,
+          "ovr": 45,
           "reliability": 0.016
         },
         "anchor": {
@@ -9026,8 +9032,8 @@
           "reliability": 0.037
         },
         "penalty_rate": {
-          "value": 0.0052,
-          "reliability": 0.082
+          "value": 0.0047,
+          "reliability": 0.031
         }
       },
       "physical": {
@@ -9070,7 +9076,7 @@
           "reliability": 0.173
         },
         "run_blocking": {
-          "R": 0.98,
+          "R": 0.984,
           "ovr": 83,
           "reliability": 0.066
         },
@@ -9085,8 +9091,8 @@
           "reliability": 0.077
         },
         "penalty_rate": {
-          "value": 0.0036,
-          "reliability": 0.181
+          "value": 0.0041,
+          "reliability": 0.074
         }
       },
       "physical": {
@@ -9129,8 +9135,8 @@
           "reliability": 0.351
         },
         "run_blocking": {
-          "R": 0.711,
-          "ovr": 75,
+          "R": 0.794,
+          "ovr": 78,
           "reliability": 0.142
         },
         "anchor": {
@@ -9144,8 +9150,8 @@
           "reliability": 0.159
         },
         "penalty_rate": {
-          "value": 0.0076,
-          "reliability": 0.359
+          "value": 0.0059,
+          "reliability": 0.168
         }
       },
       "physical": {
@@ -9188,8 +9194,8 @@
           "reliability": 0.279
         },
         "run_blocking": {
-          "R": 0.141,
-          "ovr": 55,
+          "R": 0.064,
+          "ovr": 52,
           "reliability": 0.097
         },
         "anchor": {
@@ -9203,8 +9209,8 @@
           "reliability": 0.147
         },
         "penalty_rate": {
-          "value": 0.004,
-          "reliability": 0.281
+          "value": 0.0042,
+          "reliability": 0.123
         }
       },
       "physical": {
@@ -9247,8 +9253,8 @@
           "reliability": 0.47
         },
         "run_blocking": {
-          "R": -1.962,
-          "ovr": 2,
+          "R": -1.944,
+          "ovr": 3,
           "reliability": 0.214
         },
         "anchor": {
@@ -9262,8 +9268,8 @@
           "reliability": 0.229
         },
         "penalty_rate": {
-          "value": 0.0049,
-          "reliability": 0.478
+          "value": 0.0046,
+          "reliability": 0.248
         }
       },
       "physical": {
@@ -9306,8 +9312,8 @@
           "reliability": 0.406
         },
         "run_blocking": {
-          "R": -0.302,
-          "ovr": 38,
+          "R": -0.278,
+          "ovr": 39,
           "reliability": 0.166
         },
         "anchor": {
@@ -9321,8 +9327,8 @@
           "reliability": 0.192
         },
         "penalty_rate": {
-          "value": 0.0078,
-          "reliability": 0.408
+          "value": 0.006,
+          "reliability": 0.198
         }
       },
       "physical": {
@@ -9365,8 +9371,8 @@
           "reliability": 0.424
         },
         "run_blocking": {
-          "R": 0.949,
-          "ovr": 82,
+          "R": 1.062,
+          "ovr": 85,
           "reliability": 0.175
         },
         "anchor": {
@@ -9380,8 +9386,8 @@
           "reliability": 0.203
         },
         "penalty_rate": {
-          "value": 0.0068,
-          "reliability": 0.431
+          "value": 0.0056,
+          "reliability": 0.214
         }
       },
       "physical": {
@@ -9424,8 +9430,8 @@
           "reliability": 0.569
         },
         "run_blocking": {
-          "R": -1.582,
-          "ovr": 6,
+          "R": -1.611,
+          "ovr": 5,
           "reliability": 0.277
         },
         "anchor": {
@@ -9439,8 +9445,8 @@
           "reliability": 0.323
         },
         "penalty_rate": {
-          "value": 0.0035,
-          "reliability": 0.573
+          "value": 0.0039,
+          "reliability": 0.325
         }
       },
       "physical": {
@@ -9483,7 +9489,7 @@
           "reliability": 0.407
         },
         "run_blocking": {
-          "R": -1.729,
+          "R": -1.727,
           "ovr": 4,
           "reliability": 0.155
         },
@@ -9498,8 +9504,8 @@
           "reliability": 0.187
         },
         "penalty_rate": {
-          "value": 0.0049,
-          "reliability": 0.402
+          "value": 0.0046,
+          "reliability": 0.195
         }
       },
       "physical": {
@@ -9542,8 +9548,8 @@
           "reliability": 0.151
         },
         "run_blocking": {
-          "R": -1.089,
-          "ovr": 14,
+          "R": -0.96,
+          "ovr": 17,
           "reliability": 0.055
         },
         "anchor": {
@@ -9557,8 +9563,8 @@
           "reliability": 0.082
         },
         "penalty_rate": {
-          "value": 0.0058,
-          "reliability": 0.16
+          "value": 0.0049,
+          "reliability": 0.064
         }
       },
       "physical": {
@@ -9601,7 +9607,7 @@
           "reliability": 0.263
         },
         "run_blocking": {
-          "R": 0.179,
+          "R": 0.2,
           "ovr": 57,
           "reliability": 0.094
         },
@@ -9616,8 +9622,8 @@
           "reliability": 0.101
         },
         "penalty_rate": {
-          "value": 0.0042,
-          "reliability": 0.262
+          "value": 0.0043,
+          "reliability": 0.113
         }
       },
       "physical": {
@@ -9660,8 +9666,8 @@
           "reliability": 0.05
         },
         "run_blocking": {
-          "R": -0.356,
-          "ovr": 36,
+          "R": -0.476,
+          "ovr": 31,
           "reliability": 0.031
         },
         "anchor": {
@@ -9675,8 +9681,8 @@
           "reliability": 0.021
         },
         "penalty_rate": {
-          "value": 0.0041,
-          "reliability": 0.069
+          "value": 0.0043,
+          "reliability": 0.026
         }
       },
       "physical": {
@@ -9719,8 +9725,8 @@
           "reliability": 0.558
         },
         "run_blocking": {
-          "R": -1.054,
-          "ovr": 14,
+          "R": -1.124,
+          "ovr": 13,
           "reliability": 0.254
         },
         "anchor": {
@@ -9734,8 +9740,8 @@
           "reliability": 0.31
         },
         "penalty_rate": {
-          "value": 0.0036,
-          "reliability": 0.554
+          "value": 0.004,
+          "reliability": 0.308
         }
       },
       "physical": {
@@ -9778,8 +9784,8 @@
           "reliability": 0.521
         },
         "run_blocking": {
-          "R": -1.108,
-          "ovr": 13,
+          "R": -1.32,
+          "ovr": 9,
           "reliability": 0.219
         },
         "anchor": {
@@ -9793,8 +9799,8 @@
           "reliability": 0.272
         },
         "penalty_rate": {
-          "value": 0.0052,
-          "reliability": 0.513
+          "value": 0.0048,
+          "reliability": 0.274
         }
       },
       "physical": {
@@ -9837,7 +9843,7 @@
           "reliability": 0.293
         },
         "run_blocking": {
-          "R": -0.262,
+          "R": -0.28,
           "ovr": 39,
           "reliability": 0.12
         },
@@ -9852,8 +9858,8 @@
           "reliability": 0.139
         },
         "penalty_rate": {
-          "value": 0.0039,
-          "reliability": 0.307
+          "value": 0.0042,
+          "reliability": 0.137
         }
       },
       "physical": {
@@ -9896,7 +9902,7 @@
           "reliability": 0.464
         },
         "run_blocking": {
-          "R": -2.0,
+          "R": -2.051,
           "ovr": 2,
           "reliability": 0.185
         },
@@ -9911,8 +9917,8 @@
           "reliability": 0.239
         },
         "penalty_rate": {
-          "value": 0.0031,
-          "reliability": 0.458
+          "value": 0.0037,
+          "reliability": 0.233
         }
       },
       "physical": {
@@ -9955,7 +9961,7 @@
           "reliability": 0.234
         },
         "run_blocking": {
-          "R": 0.678,
+          "R": 0.67,
           "ovr": 74,
           "reliability": 0.088
         },
@@ -9970,8 +9976,8 @@
           "reliability": 0.111
         },
         "penalty_rate": {
-          "value": 0.0033,
-          "reliability": 0.238
+          "value": 0.0039,
+          "reliability": 0.101
         }
       },
       "physical": {
@@ -10014,8 +10020,8 @@
           "reliability": 0.477
         },
         "run_blocking": {
-          "R": -1.04,
-          "ovr": 15,
+          "R": -1.076,
+          "ovr": 14,
           "reliability": 0.186
         },
         "anchor": {
@@ -10029,8 +10035,8 @@
           "reliability": 0.234
         },
         "penalty_rate": {
-          "value": 0.0043,
-          "reliability": 0.468
+          "value": 0.0044,
+          "reliability": 0.24
         }
       },
       "physical": {
@@ -10073,8 +10079,8 @@
           "reliability": 0.171
         },
         "run_blocking": {
-          "R": -0.821,
-          "ovr": 20,
+          "R": -0.859,
+          "ovr": 19,
           "reliability": 0.036
         },
         "anchor": {
@@ -10088,8 +10094,8 @@
           "reliability": 0.061
         },
         "penalty_rate": {
-          "value": 0.0048,
-          "reliability": 0.148
+          "value": 0.0045,
+          "reliability": 0.059
         }
       },
       "physical": {
@@ -10132,8 +10138,8 @@
           "reliability": 0.515
         },
         "run_blocking": {
-          "R": -0.569,
-          "ovr": 28,
+          "R": -0.694,
+          "ovr": 24,
           "reliability": 0.271
         },
         "anchor": {
@@ -10147,8 +10153,8 @@
           "reliability": 0.251
         },
         "penalty_rate": {
-          "value": 0.005,
-          "reliability": 0.532
+          "value": 0.0047,
+          "reliability": 0.29
         }
       },
       "physical": {
@@ -10191,8 +10197,8 @@
           "reliability": 0.05
         },
         "run_blocking": {
-          "R": 0.392,
-          "ovr": 65,
+          "R": 0.45,
+          "ovr": 67,
           "reliability": 0.026
         },
         "anchor": {
@@ -10206,8 +10212,8 @@
           "reliability": 0.019
         },
         "penalty_rate": {
-          "value": 0.0053,
-          "reliability": 0.064
+          "value": 0.0047,
+          "reliability": 0.024
         }
       },
       "physical": {
@@ -10250,7 +10256,7 @@
           "reliability": 0.26
         },
         "run_blocking": {
-          "R": 2.766,
+          "R": 2.733,
           "ovr": 99,
           "reliability": 0.124
         },
@@ -10265,8 +10271,8 @@
           "reliability": 0.122
         },
         "penalty_rate": {
-          "value": 0.0058,
-          "reliability": 0.285
+          "value": 0.005,
+          "reliability": 0.125
         }
       },
       "physical": {
@@ -10309,8 +10315,8 @@
           "reliability": 0.47
         },
         "run_blocking": {
-          "R": -0.284,
-          "ovr": 38,
+          "R": -0.358,
+          "ovr": 36,
           "reliability": 0.261
         },
         "anchor": {
@@ -10324,8 +10330,8 @@
           "reliability": 0.225
         },
         "penalty_rate": {
-          "value": 0.0034,
-          "reliability": 0.502
+          "value": 0.0039,
+          "reliability": 0.266
         }
       },
       "physical": {
@@ -10368,8 +10374,8 @@
           "reliability": 0.105
         },
         "run_blocking": {
-          "R": -0.316,
-          "ovr": 37,
+          "R": -0.273,
+          "ovr": 39,
           "reliability": 0.101
         },
         "anchor": {
@@ -10383,8 +10389,8 @@
           "reliability": 0.037
         },
         "penalty_rate": {
-          "value": 0.0036,
-          "reliability": 0.18
+          "value": 0.0041,
+          "reliability": 0.073
         }
       },
       "physical": {
@@ -10427,7 +10433,7 @@
           "reliability": 0.002
         },
         "run_blocking": {
-          "R": -0.08,
+          "R": -0.086,
           "ovr": 46,
           "reliability": 0.002
         },
@@ -10443,7 +10449,7 @@
         },
         "penalty_rate": {
           "value": 0.0044,
-          "reliability": 0.004
+          "reliability": 0.001
         }
       },
       "physical": {
@@ -10486,7 +10492,7 @@
           "reliability": 0.528
         },
         "run_blocking": {
-          "R": -0.714,
+          "R": -0.712,
           "ovr": 24,
           "reliability": 0.29
         },
@@ -10501,8 +10507,8 @@
           "reliability": 0.263
         },
         "penalty_rate": {
-          "value": 0.0031,
-          "reliability": 0.551
+          "value": 0.0037,
+          "reliability": 0.306
         }
       },
       "physical": {
@@ -10545,8 +10551,8 @@
           "reliability": 0.166
         },
         "run_blocking": {
-          "R": 0.005,
-          "ovr": 50,
+          "R": 0.04,
+          "ovr": 51,
           "reliability": 0.041
         },
         "anchor": {
@@ -10560,8 +10566,8 @@
           "reliability": 0.054
         },
         "penalty_rate": {
-          "value": 0.0037,
-          "reliability": 0.155
+          "value": 0.0041,
+          "reliability": 0.062
         }
       },
       "physical": {
@@ -10604,8 +10610,8 @@
           "reliability": 0.434
         },
         "run_blocking": {
-          "R": -0.122,
-          "ovr": 45,
+          "R": -0.009,
+          "ovr": 49,
           "reliability": 0.211
         },
         "anchor": {
@@ -10620,7 +10626,7 @@
         },
         "penalty_rate": {
           "value": 0.0044,
-          "reliability": 0.453
+          "reliability": 0.229
         }
       },
       "physical": {
@@ -10663,7 +10669,7 @@
           "reliability": 0.527
         },
         "run_blocking": {
-          "R": 1.137,
+          "R": 1.134,
           "ovr": 86,
           "reliability": 0.287
         },
@@ -10678,8 +10684,8 @@
           "reliability": 0.262
         },
         "penalty_rate": {
-          "value": 0.0065,
-          "reliability": 0.549
+          "value": 0.0055,
+          "reliability": 0.304
         }
       },
       "physical": {
@@ -10722,7 +10728,7 @@
           "reliability": 0.437
         },
         "run_blocking": {
-          "R": 0.988,
+          "R": 0.985,
           "ovr": 83,
           "reliability": 0.166
         },
@@ -10737,8 +10743,8 @@
           "reliability": 0.194
         },
         "penalty_rate": {
-          "value": 0.0046,
-          "reliability": 0.43
+          "value": 0.0045,
+          "reliability": 0.213
         }
       },
       "physical": {
@@ -10781,8 +10787,8 @@
           "reliability": 0.465
         },
         "run_blocking": {
-          "R": 0.472,
-          "ovr": 67,
+          "R": 0.438,
+          "ovr": 66,
           "reliability": 0.217
         },
         "anchor": {
@@ -10796,8 +10802,8 @@
           "reliability": 0.204
         },
         "penalty_rate": {
-          "value": 0.0055,
-          "reliability": 0.478
+          "value": 0.005,
+          "reliability": 0.248
         }
       },
       "physical": {
@@ -10840,8 +10846,8 @@
           "reliability": 0.389
         },
         "run_blocking": {
-          "R": 1.147,
-          "ovr": 87,
+          "R": 1.2,
+          "ovr": 88,
           "reliability": 0.15
         },
         "anchor": {
@@ -10855,8 +10861,8 @@
           "reliability": 0.166
         },
         "penalty_rate": {
-          "value": 0.0081,
-          "reliability": 0.387
+          "value": 0.0061,
+          "reliability": 0.185
         }
       },
       "physical": {
@@ -10899,8 +10905,8 @@
           "reliability": 0.477
         },
         "run_blocking": {
-          "R": 0.086,
-          "ovr": 53,
+          "R": -0.077,
+          "ovr": 46,
           "reliability": 0.238
         },
         "anchor": {
@@ -10914,8 +10920,8 @@
           "reliability": 0.212
         },
         "penalty_rate": {
-          "value": 0.0041,
-          "reliability": 0.498
+          "value": 0.0042,
+          "reliability": 0.263
         }
       },
       "physical": {
@@ -10958,7 +10964,7 @@
           "reliability": 0.088
         },
         "run_blocking": {
-          "R": -0.071,
+          "R": -0.074,
           "ovr": 47,
           "reliability": 0.027
         },
@@ -10973,8 +10979,8 @@
           "reliability": 0.026
         },
         "penalty_rate": {
-          "value": 0.0074,
-          "reliability": 0.09
+          "value": 0.0055,
+          "reliability": 0.034
         }
       },
       "physical": {
@@ -11017,8 +11023,8 @@
           "reliability": 0.409
         },
         "run_blocking": {
-          "R": -1.965,
-          "ovr": 2,
+          "R": -1.93,
+          "ovr": 3,
           "reliability": 0.173
         },
         "anchor": {
@@ -11032,8 +11038,8 @@
           "reliability": 0.189
         },
         "penalty_rate": {
-          "value": 0.0047,
-          "reliability": 0.419
+          "value": 0.0045,
+          "reliability": 0.206
         }
       },
       "physical": {
@@ -11076,8 +11082,8 @@
           "reliability": 0.255
         },
         "run_blocking": {
-          "R": 1.45,
-          "ovr": 92,
+          "R": 1.326,
+          "ovr": 90,
           "reliability": 0.11
         },
         "anchor": {
@@ -11091,8 +11097,8 @@
           "reliability": 0.109
         },
         "penalty_rate": {
-          "value": 0.005,
-          "reliability": 0.279
+          "value": 0.0046,
+          "reliability": 0.122
         }
       },
       "physical": {
@@ -11135,8 +11141,8 @@
           "reliability": 0.273
         },
         "run_blocking": {
-          "R": -1.018,
-          "ovr": 15,
+          "R": -1.007,
+          "ovr": 16,
           "reliability": 0.117
         },
         "anchor": {
@@ -11150,8 +11156,8 @@
           "reliability": 0.105
         },
         "penalty_rate": {
-          "value": 0.004,
-          "reliability": 0.291
+          "value": 0.0042,
+          "reliability": 0.129
         }
       },
       "physical": {
@@ -11194,8 +11200,8 @@
           "reliability": 0.545
         },
         "run_blocking": {
-          "R": 0.192,
-          "ovr": 57,
+          "R": 0.14,
+          "ovr": 55,
           "reliability": 0.265
         },
         "anchor": {
@@ -11209,8 +11215,8 @@
           "reliability": 0.271
         },
         "penalty_rate": {
-          "value": 0.0025,
-          "reliability": 0.553
+          "value": 0.0033,
+          "reliability": 0.308
         }
       },
       "physical": {
@@ -11253,8 +11259,8 @@
           "reliability": 0.245
         },
         "run_blocking": {
-          "R": 0.054,
-          "ovr": 52,
+          "R": 0.008,
+          "ovr": 50,
           "reliability": 0.127
         },
         "anchor": {
@@ -11268,8 +11274,8 @@
           "reliability": 0.099
         },
         "penalty_rate": {
-          "value": 0.0049,
-          "reliability": 0.293
+          "value": 0.0046,
+          "reliability": 0.129
         }
       },
       "physical": {
@@ -11312,8 +11318,8 @@
           "reliability": 0.559
         },
         "run_blocking": {
-          "R": 0.003,
-          "ovr": 50,
+          "R": 0.039,
+          "ovr": 51,
           "reliability": 0.282
         },
         "anchor": {
@@ -11327,8 +11333,8 @@
           "reliability": 0.312
         },
         "penalty_rate": {
-          "value": 0.0019,
-          "reliability": 0.573
+          "value": 0.003,
+          "reliability": 0.325
         }
       },
       "physical": {
@@ -11371,7 +11377,7 @@
           "reliability": 0.491
         },
         "run_blocking": {
-          "R": -2.079,
+          "R": -2.008,
           "ovr": 2,
           "reliability": 0.213
         },
@@ -11386,8 +11392,8 @@
           "reliability": 0.261
         },
         "penalty_rate": {
-          "value": 0.0041,
-          "reliability": 0.495
+          "value": 0.0042,
+          "reliability": 0.261
         }
       },
       "physical": {
@@ -11430,8 +11436,8 @@
           "reliability": 0.561
         },
         "run_blocking": {
-          "R": 0.039,
-          "ovr": 51,
+          "R": -0.028,
+          "ovr": 48,
           "reliability": 0.284
         },
         "anchor": {
@@ -11445,8 +11451,8 @@
           "reliability": 0.315
         },
         "penalty_rate": {
-          "value": 0.0029,
-          "reliability": 0.575
+          "value": 0.0036,
+          "reliability": 0.327
         }
       },
       "physical": {
@@ -11489,8 +11495,8 @@
           "reliability": 0.551
         },
         "run_blocking": {
-          "R": 1.198,
-          "ovr": 88,
+          "R": 1.359,
+          "ovr": 90,
           "reliability": 0.276
         },
         "anchor": {
@@ -11504,8 +11510,8 @@
           "reliability": 0.31
         },
         "penalty_rate": {
-          "value": 0.0052,
-          "reliability": 0.564
+          "value": 0.0048,
+          "reliability": 0.317
         }
       },
       "physical": {
@@ -11548,8 +11554,8 @@
           "reliability": 0.059
         },
         "run_blocking": {
-          "R": 1.169,
-          "ovr": 87,
+          "R": 1.126,
+          "ovr": 86,
           "reliability": 0.059
         },
         "anchor": {
@@ -11563,8 +11569,8 @@
           "reliability": 0.017
         },
         "penalty_rate": {
-          "value": 0.0039,
-          "reliability": 0.111
+          "value": 0.0042,
+          "reliability": 0.043
         }
       },
       "physical": {
@@ -11607,8 +11613,8 @@
           "reliability": 0.259
         },
         "run_blocking": {
-          "R": 0.064,
-          "ovr": 52,
+          "R": 0.217,
+          "ovr": 58,
           "reliability": 0.11
         },
         "anchor": {
@@ -11622,8 +11628,8 @@
           "reliability": 0.103
         },
         "penalty_rate": {
-          "value": 0.0049,
-          "reliability": 0.284
+          "value": 0.0046,
+          "reliability": 0.125
         }
       },
       "physical": {
@@ -11666,8 +11672,8 @@
           "reliability": 0.484
         },
         "run_blocking": {
-          "R": 0.033,
-          "ovr": 51,
+          "R": -0.029,
+          "ovr": 48,
           "reliability": 0.222
         },
         "anchor": {
@@ -11681,8 +11687,8 @@
           "reliability": 0.257
         },
         "penalty_rate": {
-          "value": 0.0054,
-          "reliability": 0.495
+          "value": 0.0049,
+          "reliability": 0.26
         }
       },
       "physical": {
@@ -11725,8 +11731,8 @@
           "reliability": 0.305
         },
         "run_blocking": {
-          "R": 1.434,
-          "ovr": 92,
+          "R": 1.41,
+          "ovr": 91,
           "reliability": 0.123
         },
         "anchor": {
@@ -11740,8 +11746,8 @@
           "reliability": 0.101
         },
         "penalty_rate": {
-          "value": 0.0047,
-          "reliability": 0.312
+          "value": 0.0045,
+          "reliability": 0.14
         }
       },
       "physical": {
@@ -11784,8 +11790,8 @@
           "reliability": 0.52
         },
         "run_blocking": {
-          "R": -1.229,
-          "ovr": 11,
+          "R": -1.306,
+          "ovr": 9,
           "reliability": 0.231
         },
         "anchor": {
@@ -11799,8 +11805,8 @@
           "reliability": 0.258
         },
         "penalty_rate": {
-          "value": 0.0039,
-          "reliability": 0.517
+          "value": 0.0041,
+          "reliability": 0.278
         }
       },
       "physical": {
@@ -11843,8 +11849,8 @@
           "reliability": 0.465
         },
         "run_blocking": {
-          "R": -1.137,
-          "ovr": 13,
+          "R": -0.984,
+          "ovr": 16,
           "reliability": 0.2
         },
         "anchor": {
@@ -11858,8 +11864,8 @@
           "reliability": 0.194
         },
         "penalty_rate": {
-          "value": 0.0063,
-          "reliability": 0.466
+          "value": 0.0054,
+          "reliability": 0.239
         }
       },
       "physical": {
@@ -11902,8 +11908,8 @@
           "reliability": 0.349
         },
         "run_blocking": {
-          "R": -1.49,
-          "ovr": 7,
+          "R": -1.328,
+          "ovr": 9,
           "reliability": 0.144
         },
         "anchor": {
@@ -11918,7 +11924,7 @@
         },
         "penalty_rate": {
           "value": 0.0044,
-          "reliability": 0.359
+          "reliability": 0.168
         }
       },
       "physical": {
@@ -11961,8 +11967,8 @@
           "reliability": 0.575
         },
         "run_blocking": {
-          "R": 0.387,
-          "ovr": 64,
+          "R": 0.435,
+          "ovr": 66,
           "reliability": 0.271
         },
         "anchor": {
@@ -11976,8 +11982,8 @@
           "reliability": 0.293
         },
         "penalty_rate": {
-          "value": 0.0056,
-          "reliability": 0.571
+          "value": 0.0051,
+          "reliability": 0.324
         }
       },
       "physical": {
@@ -12020,7 +12026,7 @@
           "reliability": 0.471
         },
         "run_blocking": {
-          "R": -0.807,
+          "R": -0.816,
           "ovr": 21,
           "reliability": 0.185
         },
@@ -12036,7 +12042,7 @@
         },
         "penalty_rate": {
           "value": 0.0044,
-          "reliability": 0.459
+          "reliability": 0.233
         }
       },
       "physical": {
@@ -12079,7 +12085,7 @@
           "reliability": 0.512
         },
         "run_blocking": {
-          "R": -1.458,
+          "R": -1.441,
           "ovr": 7,
           "reliability": 0.216
         },
@@ -12094,8 +12100,8 @@
           "reliability": 0.254
         },
         "penalty_rate": {
-          "value": 0.0053,
-          "reliability": 0.504
+          "value": 0.0049,
+          "reliability": 0.268
         }
       },
       "physical": {
@@ -12138,8 +12144,8 @@
           "reliability": 0.174
         },
         "run_blocking": {
-          "R": -0.972,
-          "ovr": 16,
+          "R": -1.066,
+          "ovr": 14,
           "reliability": 0.065
         },
         "anchor": {
@@ -12153,8 +12159,8 @@
           "reliability": 0.063
         },
         "penalty_rate": {
-          "value": 0.0066,
-          "reliability": 0.183
+          "value": 0.0053,
+          "reliability": 0.074
         }
       },
       "physical": {
@@ -12197,8 +12203,8 @@
           "reliability": 0.196
         },
         "run_blocking": {
-          "R": -0.345,
-          "ovr": 36,
+          "R": -0.312,
+          "ovr": 37,
           "reliability": 0.054
         },
         "anchor": {
@@ -12212,8 +12218,8 @@
           "reliability": 0.057
         },
         "penalty_rate": {
-          "value": 0.0036,
-          "reliability": 0.185
+          "value": 0.0041,
+          "reliability": 0.075
         }
       },
       "physical": {
@@ -12256,8 +12262,8 @@
           "reliability": 0.038
         },
         "run_blocking": {
-          "R": 0.355,
-          "ovr": 63,
+          "R": 0.331,
+          "ovr": 62,
           "reliability": 0.033
         },
         "anchor": {
@@ -12271,8 +12277,8 @@
           "reliability": 0.026
         },
         "penalty_rate": {
-          "value": 0.0064,
-          "reliability": 0.07
+          "value": 0.0051,
+          "reliability": 0.026
         }
       },
       "physical": {
@@ -12315,8 +12321,8 @@
           "reliability": 0.467
         },
         "run_blocking": {
-          "R": -0.023,
-          "ovr": 49,
+          "R": 0.067,
+          "ovr": 52,
           "reliability": 0.253
         },
         "anchor": {
@@ -12330,8 +12336,8 @@
           "reliability": 0.241
         },
         "penalty_rate": {
-          "value": 0.0034,
-          "reliability": 0.501
+          "value": 0.0039,
+          "reliability": 0.265
         }
       },
       "physical": {
@@ -12374,8 +12380,8 @@
           "reliability": 0.29
         },
         "run_blocking": {
-          "R": 1.125,
-          "ovr": 86,
+          "R": 1.244,
+          "ovr": 88,
           "reliability": 0.124
         },
         "anchor": {
@@ -12389,8 +12395,8 @@
           "reliability": 0.122
         },
         "penalty_rate": {
-          "value": 0.0056,
-          "reliability": 0.312
+          "value": 0.0049,
+          "reliability": 0.14
         }
       },
       "physical": {
@@ -12433,8 +12439,8 @@
           "reliability": 0.568
         },
         "run_blocking": {
-          "R": -0.625,
-          "ovr": 26,
+          "R": -0.655,
+          "ovr": 25,
           "reliability": 0.311
         },
         "anchor": {
@@ -12448,8 +12454,8 @@
           "reliability": 0.305
         },
         "penalty_rate": {
-          "value": 0.0028,
-          "reliability": 0.59
+          "value": 0.0035,
+          "reliability": 0.341
         }
       },
       "physical": {
@@ -12492,8 +12498,8 @@
           "reliability": 0.103
         },
         "run_blocking": {
-          "R": -0.782,
-          "ovr": 21,
+          "R": -0.779,
+          "ovr": 22,
           "reliability": 0.022
         },
         "anchor": {
@@ -12507,8 +12513,8 @@
           "reliability": 0.033
         },
         "penalty_rate": {
-          "value": 0.0074,
-          "reliability": 0.096
+          "value": 0.0055,
+          "reliability": 0.037
         }
       },
       "physical": {
@@ -12551,8 +12557,8 @@
           "reliability": 0.552
         },
         "run_blocking": {
-          "R": 0.134,
-          "ovr": 55,
+          "R": 0.228,
+          "ovr": 58,
           "reliability": 0.303
         },
         "anchor": {
@@ -12566,8 +12572,8 @@
           "reliability": 0.3
         },
         "penalty_rate": {
-          "value": 0.0072,
-          "reliability": 0.576
+          "value": 0.006,
+          "reliability": 0.328
         }
       },
       "physical": {
@@ -12610,8 +12616,8 @@
           "reliability": 0.475
         },
         "run_blocking": {
-          "R": -0.93,
-          "ovr": 17,
+          "R": -1.125,
+          "ovr": 13,
           "reliability": 0.237
         },
         "anchor": {
@@ -12625,8 +12631,8 @@
           "reliability": 0.231
         },
         "penalty_rate": {
-          "value": 0.0035,
-          "reliability": 0.496
+          "value": 0.0039,
+          "reliability": 0.261
         }
       },
       "physical": {
@@ -12669,7 +12675,7 @@
           "reliability": 0.561
         },
         "run_blocking": {
-          "R": 0.166,
+          "R": 0.157,
           "ovr": 56,
           "reliability": 0.297
         },
@@ -12684,8 +12690,8 @@
           "reliability": 0.292
         },
         "penalty_rate": {
-          "value": 0.0034,
-          "reliability": 0.578
+          "value": 0.0038,
+          "reliability": 0.329
         }
       },
       "physical": {
@@ -12728,8 +12734,8 @@
           "reliability": 0.29
         },
         "run_blocking": {
-          "R": -0.019,
-          "ovr": 49,
+          "R": -0.138,
+          "ovr": 44,
           "reliability": 0.097
         },
         "anchor": {
@@ -12743,8 +12749,8 @@
           "reliability": 0.092
         },
         "penalty_rate": {
-          "value": 0.0049,
-          "reliability": 0.288
+          "value": 0.0046,
+          "reliability": 0.127
         }
       },
       "physical": {
@@ -12787,8 +12793,8 @@
           "reliability": 0.562
         },
         "run_blocking": {
-          "R": 0.419,
-          "ovr": 66,
+          "R": 0.463,
+          "ovr": 67,
           "reliability": 0.283
         },
         "anchor": {
@@ -12802,8 +12808,8 @@
           "reliability": 0.321
         },
         "penalty_rate": {
-          "value": 0.0057,
-          "reliability": 0.567
+          "value": 0.0051,
+          "reliability": 0.32
         }
       },
       "physical": {
@@ -12846,8 +12852,8 @@
           "reliability": 0.562
         },
         "run_blocking": {
-          "R": -0.116,
-          "ovr": 45,
+          "R": -0.203,
+          "ovr": 42,
           "reliability": 0.283
         },
         "anchor": {
@@ -12861,8 +12867,8 @@
           "reliability": 0.321
         },
         "penalty_rate": {
-          "value": 0.0051,
-          "reliability": 0.567
+          "value": 0.0048,
+          "reliability": 0.32
         }
       },
       "physical": {
@@ -12905,8 +12911,8 @@
           "reliability": 0.554
         },
         "run_blocking": {
-          "R": 0.129,
-          "ovr": 55,
+          "R": 0.081,
+          "ovr": 53,
           "reliability": 0.277
         },
         "anchor": {
@@ -12920,8 +12926,8 @@
           "reliability": 0.313
         },
         "penalty_rate": {
-          "value": 0.0052,
-          "reliability": 0.559
+          "value": 0.0049,
+          "reliability": 0.313
         }
       },
       "physical": {
@@ -12964,8 +12970,8 @@
           "reliability": 0.563
         },
         "run_blocking": {
-          "R": -0.116,
-          "ovr": 45,
+          "R": -0.203,
+          "ovr": 42,
           "reliability": 0.283
         },
         "anchor": {
@@ -12979,8 +12985,8 @@
           "reliability": 0.321
         },
         "penalty_rate": {
-          "value": 0.0041,
-          "reliability": 0.567
+          "value": 0.0042,
+          "reliability": 0.32
         }
       },
       "physical": {
@@ -13023,8 +13029,8 @@
           "reliability": 0.036
         },
         "run_blocking": {
-          "R": 0.367,
-          "ovr": 64,
+          "R": 0.399,
+          "ovr": 65,
           "reliability": 0.049
         },
         "anchor": {
@@ -13038,8 +13044,8 @@
           "reliability": 0.014
         },
         "penalty_rate": {
-          "value": 0.0052,
-          "reliability": 0.084
+          "value": 0.0047,
+          "reliability": 0.032
         }
       },
       "physical": {
@@ -13082,8 +13088,8 @@
           "reliability": 0.561
         },
         "run_blocking": {
-          "R": -0.317,
-          "ovr": 37,
+          "R": -0.337,
+          "ovr": 36,
           "reliability": 0.282
         },
         "anchor": {
@@ -13097,8 +13103,8 @@
           "reliability": 0.32
         },
         "penalty_rate": {
-          "value": 0.0035,
-          "reliability": 0.565
+          "value": 0.0039,
+          "reliability": 0.318
         }
       },
       "physical": {
@@ -13141,8 +13147,8 @@
           "reliability": 0.294
         },
         "run_blocking": {
-          "R": -1.455,
-          "ovr": 7,
+          "R": -1.41,
+          "ovr": 8,
           "reliability": 0.122
         },
         "anchor": {
@@ -13156,8 +13162,8 @@
           "reliability": 0.144
         },
         "penalty_rate": {
-          "value": 0.0056,
-          "reliability": 0.312
+          "value": 0.0049,
+          "reliability": 0.14
         }
       },
       "physical": {
@@ -13200,8 +13206,8 @@
           "reliability": 0.488
         },
         "run_blocking": {
-          "R": -1.822,
-          "ovr": 3,
+          "R": -1.779,
+          "ovr": 4,
           "reliability": 0.235
         },
         "anchor": {
@@ -13215,8 +13221,8 @@
           "reliability": 0.282
         },
         "penalty_rate": {
-          "value": 0.0041,
-          "reliability": 0.5
+          "value": 0.0042,
+          "reliability": 0.265
         }
       },
       "physical": {
@@ -13259,8 +13265,8 @@
           "reliability": 0.093
         },
         "run_blocking": {
-          "R": 0.404,
-          "ovr": 65,
+          "R": 0.372,
+          "ovr": 64,
           "reliability": 0.032
         },
         "anchor": {
@@ -13274,8 +13280,8 @@
           "reliability": 0.033
         },
         "penalty_rate": {
-          "value": 0.0039,
-          "reliability": 0.1
+          "value": 0.0042,
+          "reliability": 0.038
         }
       },
       "physical": {
@@ -13318,8 +13324,8 @@
           "reliability": 0.408
         },
         "run_blocking": {
-          "R": 1.59,
-          "ovr": 93,
+          "R": 1.617,
+          "ovr": 94,
           "reliability": 0.208
         },
         "anchor": {
@@ -13333,8 +13339,8 @@
           "reliability": 0.21
         },
         "penalty_rate": {
-          "value": 0.0053,
-          "reliability": 0.439
+          "value": 0.0048,
+          "reliability": 0.219
         }
       },
       "physical": {
@@ -13377,7 +13383,7 @@
           "reliability": 0.526
         },
         "run_blocking": {
-          "R": 1.583,
+          "R": 1.514,
           "ovr": 93,
           "reliability": 0.28
         },
@@ -13392,8 +13398,8 @@
           "reliability": 0.32
         },
         "penalty_rate": {
-          "value": 0.0054,
-          "reliability": 0.549
+          "value": 0.0049,
+          "reliability": 0.304
         }
       },
       "physical": {
@@ -13436,8 +13442,8 @@
           "reliability": 0.481
         },
         "run_blocking": {
-          "R": -1.019,
-          "ovr": 15,
+          "R": -0.941,
+          "ovr": 17,
           "reliability": 0.264
         },
         "anchor": {
@@ -13451,8 +13457,8 @@
           "reliability": 0.287
         },
         "penalty_rate": {
-          "value": 0.0052,
-          "reliability": 0.511
+          "value": 0.0048,
+          "reliability": 0.273
         }
       },
       "physical": {
@@ -13495,8 +13501,8 @@
           "reliability": 0.341
         },
         "run_blocking": {
-          "R": 1.729,
-          "ovr": 95,
+          "R": 1.585,
+          "ovr": 93,
           "reliability": 0.153
         },
         "anchor": {
@@ -13510,8 +13516,8 @@
           "reliability": 0.195
         },
         "penalty_rate": {
-          "value": 0.0052,
-          "reliability": 0.36
+          "value": 0.0048,
+          "reliability": 0.168
         }
       },
       "physical": {
@@ -13554,8 +13560,8 @@
           "reliability": 0.118
         },
         "run_blocking": {
-          "R": 0.232,
-          "ovr": 59,
+          "R": 0.186,
+          "ovr": 57,
           "reliability": 0.047
         },
         "anchor": {
@@ -13569,8 +13575,8 @@
           "reliability": 0.044
         },
         "penalty_rate": {
-          "value": 0.0038,
-          "reliability": 0.132
+          "value": 0.0042,
+          "reliability": 0.052
         }
       },
       "physical": {
@@ -13613,8 +13619,8 @@
           "reliability": 0.538
         },
         "run_blocking": {
-          "R": -1.092,
-          "ovr": 14,
+          "R": -1.012,
+          "ovr": 15,
           "reliability": 0.286
         },
         "anchor": {
@@ -13628,8 +13634,8 @@
           "reliability": 0.328
         },
         "penalty_rate": {
-          "value": 0.0053,
-          "reliability": 0.558
+          "value": 0.0049,
+          "reliability": 0.312
         }
       },
       "physical": {
@@ -13672,7 +13678,7 @@
           "reliability": 0.14
         },
         "run_blocking": {
-          "R": -0.097,
+          "R": -0.091,
           "ovr": 46,
           "reliability": 0.063
         },
@@ -13687,8 +13693,8 @@
           "reliability": 0.035
         },
         "penalty_rate": {
-          "value": 0.0069,
-          "reliability": 0.157
+          "value": 0.0054,
+          "reliability": 0.063
         }
       },
       "physical": {
@@ -13731,7 +13737,7 @@
           "reliability": 0.426
         },
         "run_blocking": {
-          "R": 0.191,
+          "R": 0.204,
           "ovr": 57,
           "reliability": 0.192
         },
@@ -13746,8 +13752,8 @@
           "reliability": 0.151
         },
         "penalty_rate": {
-          "value": 0.0031,
-          "reliability": 0.441
+          "value": 0.0038,
+          "reliability": 0.221
         }
       },
       "physical": {
@@ -13790,8 +13796,8 @@
           "reliability": 0.27
         },
         "run_blocking": {
-          "R": 1.942,
-          "ovr": 96,
+          "R": 1.769,
+          "ovr": 95,
           "reliability": 0.094
         },
         "anchor": {
@@ -13805,8 +13811,8 @@
           "reliability": 0.088
         },
         "penalty_rate": {
-          "value": 0.0041,
-          "reliability": 0.267
+          "value": 0.0043,
+          "reliability": 0.116
         }
       },
       "physical": {
@@ -13849,7 +13855,7 @@
           "reliability": 0.478
         },
         "run_blocking": {
-          "R": -1.962,
+          "R": -2.07,
           "ovr": 2,
           "reliability": 0.229
         },
@@ -13864,8 +13870,8 @@
           "reliability": 0.197
         },
         "penalty_rate": {
-          "value": 0.0022,
-          "reliability": 0.49
+          "value": 0.0033,
+          "reliability": 0.257
         }
       },
       "physical": {
@@ -13908,8 +13914,8 @@
           "reliability": 0.555
         },
         "run_blocking": {
-          "R": -0.414,
-          "ovr": 34,
+          "R": -0.267,
+          "ovr": 39,
           "reliability": 0.276
         },
         "anchor": {
@@ -13923,8 +13929,8 @@
           "reliability": 0.238
         },
         "penalty_rate": {
-          "value": 0.0025,
-          "reliability": 0.563
+          "value": 0.0033,
+          "reliability": 0.317
         }
       },
       "physical": {
@@ -13967,7 +13973,7 @@
           "reliability": 0.07
         },
         "run_blocking": {
-          "R": 0.181,
+          "R": 0.182,
           "ovr": 57,
           "reliability": 0.019
         },
@@ -13982,8 +13988,8 @@
           "reliability": 0.002
         },
         "penalty_rate": {
-          "value": 0.0041,
-          "reliability": 0.07
+          "value": 0.0043,
+          "reliability": 0.026
         }
       },
       "physical": {
@@ -14026,7 +14032,7 @@
           "reliability": 0.28
         },
         "run_blocking": {
-          "R": 1.134,
+          "R": 1.105,
           "ovr": 86,
           "reliability": 0.151
         },
@@ -14041,8 +14047,8 @@
           "reliability": 0.09
         },
         "penalty_rate": {
-          "value": 0.0038,
-          "reliability": 0.323
+          "value": 0.0041,
+          "reliability": 0.146
         }
       },
       "physical": {
@@ -14085,7 +14091,7 @@
           "reliability": 0.555
         },
         "run_blocking": {
-          "R": 1.662,
+          "R": 1.622,
           "ovr": 94,
           "reliability": 0.276
         },
@@ -14100,8 +14106,8 @@
           "reliability": 0.238
         },
         "penalty_rate": {
-          "value": 0.003,
-          "reliability": 0.563
+          "value": 0.0036,
+          "reliability": 0.317
         }
       },
       "physical": {
@@ -14144,7 +14150,7 @@
           "reliability": 0.541
         },
         "run_blocking": {
-          "R": -1.356,
+          "R": -1.323,
           "ovr": 9,
           "reliability": 0.268
         },
@@ -14159,8 +14165,8 @@
           "reliability": 0.236
         },
         "penalty_rate": {
-          "value": 0.0037,
-          "reliability": 0.55
+          "value": 0.004,
+          "reliability": 0.305
         }
       },
       "physical": {
@@ -14203,7 +14209,7 @@
           "reliability": 0.523
         },
         "run_blocking": {
-          "R": 1.846,
+          "R": 1.953,
           "ovr": 96,
           "reliability": 0.322
         },
@@ -14218,8 +14224,8 @@
           "reliability": 0.284
         },
         "penalty_rate": {
-          "value": 0.0035,
-          "reliability": 0.57
+          "value": 0.0039,
+          "reliability": 0.323
         }
       },
       "physical": {
@@ -14262,8 +14268,8 @@
           "reliability": 0.522
         },
         "run_blocking": {
-          "R": 0.659,
-          "ovr": 74,
+          "R": 0.702,
+          "ovr": 75,
           "reliability": 0.313
         },
         "anchor": {
@@ -14277,8 +14283,8 @@
           "reliability": 0.282
         },
         "penalty_rate": {
-          "value": 0.0041,
-          "reliability": 0.565
+          "value": 0.0042,
+          "reliability": 0.318
         }
       },
       "physical": {
@@ -14321,8 +14327,8 @@
           "reliability": 0.467
         },
         "run_blocking": {
-          "R": -1.044,
-          "ovr": 15,
+          "R": -1.059,
+          "ovr": 14,
           "reliability": 0.262
         },
         "anchor": {
@@ -14336,8 +14342,8 @@
           "reliability": 0.243
         },
         "penalty_rate": {
-          "value": 0.0052,
-          "reliability": 0.507
+          "value": 0.0048,
+          "reliability": 0.27
         }
       },
       "physical": {
@@ -14380,8 +14386,8 @@
           "reliability": 0.519
         },
         "run_blocking": {
-          "R": -0.684,
-          "ovr": 24,
+          "R": -0.729,
+          "ovr": 23,
           "reliability": 0.322
         },
         "anchor": {
@@ -14395,8 +14401,8 @@
           "reliability": 0.277
         },
         "penalty_rate": {
-          "value": 0.0046,
-          "reliability": 0.568
+          "value": 0.0045,
+          "reliability": 0.321
         }
       },
       "physical": {
@@ -14439,8 +14445,8 @@
           "reliability": 0.442
         },
         "run_blocking": {
-          "R": -0.902,
-          "ovr": 18,
+          "R": -0.821,
+          "ovr": 20,
           "reliability": 0.24
         },
         "anchor": {
@@ -14454,8 +14460,8 @@
           "reliability": 0.216
         },
         "penalty_rate": {
-          "value": 0.0036,
-          "reliability": 0.479
+          "value": 0.004,
+          "reliability": 0.248
         }
       },
       "physical": {
@@ -14498,7 +14504,7 @@
           "reliability": 0.188
         },
         "run_blocking": {
-          "R": 1.525,
+          "R": 1.524,
           "ovr": 93,
           "reliability": 0.117
         },
@@ -14513,8 +14519,8 @@
           "reliability": 0.077
         },
         "penalty_rate": {
-          "value": 0.0033,
-          "reliability": 0.244
+          "value": 0.0039,
+          "reliability": 0.104
         }
       },
       "physical": {
@@ -14557,8 +14563,8 @@
           "reliability": 0.234
         },
         "run_blocking": {
-          "R": 0.572,
-          "ovr": 71,
+          "R": 0.407,
+          "ovr": 65,
           "reliability": 0.129
         },
         "anchor": {
@@ -14572,8 +14578,8 @@
           "reliability": 0.107
         },
         "penalty_rate": {
-          "value": 0.0041,
-          "reliability": 0.281
+          "value": 0.0042,
+          "reliability": 0.123
         }
       },
       "physical": {
@@ -14616,8 +14622,8 @@
           "reliability": 0.126
         },
         "run_blocking": {
-          "R": 0.429,
-          "ovr": 66,
+          "R": 0.524,
+          "ovr": 69,
           "reliability": 0.043
         },
         "anchor": {
@@ -14631,8 +14637,8 @@
           "reliability": 0.039
         },
         "penalty_rate": {
-          "value": 0.0038,
-          "reliability": 0.135
+          "value": 0.0041,
+          "reliability": 0.053
         }
       },
       "physical": {
@@ -14675,8 +14681,8 @@
           "reliability": 0.163
         },
         "run_blocking": {
-          "R": -0.174,
-          "ovr": 43,
+          "R": -0.201,
+          "ovr": 42,
           "reliability": 0.084
         },
         "anchor": {
@@ -14690,8 +14696,8 @@
           "reliability": 0.052
         },
         "penalty_rate": {
-          "value": 0.0035,
-          "reliability": 0.2
+          "value": 0.004,
+          "reliability": 0.082
         }
       },
       "physical": {
@@ -14734,7 +14740,7 @@
           "reliability": 0.569
         },
         "run_blocking": {
-          "R": -1.398,
+          "R": -1.432,
           "ovr": 8,
           "reliability": 0.304
         },
@@ -14749,8 +14755,8 @@
           "reliability": 0.25
         },
         "penalty_rate": {
-          "value": 0.0039,
-          "reliability": 0.583
+          "value": 0.0041,
+          "reliability": 0.334
         }
       },
       "physical": {
@@ -14793,7 +14799,7 @@
           "reliability": 0.361
         },
         "run_blocking": {
-          "R": -0.638,
+          "R": -0.649,
           "ovr": 26,
           "reliability": 0.136
         },
@@ -14808,8 +14814,8 @@
           "reliability": 0.131
         },
         "penalty_rate": {
-          "value": 0.0052,
-          "reliability": 0.361
+          "value": 0.0048,
+          "reliability": 0.169
         }
       },
       "physical": {
@@ -14852,8 +14858,8 @@
           "reliability": 0.569
         },
         "run_blocking": {
-          "R": 0.079,
-          "ovr": 53,
+          "R": 0.144,
+          "ovr": 55,
           "reliability": 0.303
         },
         "anchor": {
@@ -14867,8 +14873,8 @@
           "reliability": 0.249
         },
         "penalty_rate": {
-          "value": 0.0039,
-          "reliability": 0.583
+          "value": 0.0041,
+          "reliability": 0.335
         }
       },
       "physical": {
@@ -14911,8 +14917,8 @@
           "reliability": 0.533
         },
         "run_blocking": {
-          "R": 0.241,
-          "ovr": 59,
+          "R": 0.212,
+          "ovr": 58,
           "reliability": 0.267
         },
         "anchor": {
@@ -14926,8 +14932,8 @@
           "reliability": 0.226
         },
         "penalty_rate": {
-          "value": 0.0037,
-          "reliability": 0.543
+          "value": 0.004,
+          "reliability": 0.299
         }
       },
       "physical": {
@@ -14970,8 +14976,8 @@
           "reliability": 0.152
         },
         "run_blocking": {
-          "R": 0.035,
-          "ovr": 51,
+          "R": 0.159,
+          "ovr": 56,
           "reliability": 0.067
         },
         "anchor": {
@@ -14985,8 +14991,8 @@
           "reliability": 0.039
         },
         "penalty_rate": {
-          "value": 0.0036,
-          "reliability": 0.178
+          "value": 0.0041,
+          "reliability": 0.072
         }
       },
       "physical": {
@@ -15029,8 +15035,8 @@
           "reliability": 0.346
         },
         "run_blocking": {
-          "R": 0.55,
-          "ovr": 70,
+          "R": 0.767,
+          "ovr": 77,
           "reliability": 0.155
         },
         "anchor": {
@@ -15044,8 +15050,8 @@
           "reliability": 0.115
         },
         "penalty_rate": {
-          "value": 0.0036,
-          "reliability": 0.364
+          "value": 0.004,
+          "reliability": 0.171
         }
       },
       "physical": {
@@ -15088,8 +15094,8 @@
           "reliability": 0.541
         },
         "run_blocking": {
-          "R": -1.115,
-          "ovr": 13,
+          "R": -1.066,
+          "ovr": 14,
           "reliability": 0.281
         },
         "anchor": {
@@ -15103,8 +15109,8 @@
           "reliability": 0.226
         },
         "penalty_rate": {
-          "value": 0.0031,
-          "reliability": 0.555
+          "value": 0.0036,
+          "reliability": 0.309
         }
       },
       "physical": {
@@ -15147,8 +15153,8 @@
           "reliability": 0.426
         },
         "run_blocking": {
-          "R": -0.966,
-          "ovr": 17,
+          "R": -0.846,
+          "ovr": 20,
           "reliability": 0.183
         },
         "anchor": {
@@ -15162,8 +15168,8 @@
           "reliability": 0.232
         },
         "penalty_rate": {
-          "value": 0.0046,
-          "reliability": 0.437
+          "value": 0.0045,
+          "reliability": 0.218
         }
       },
       "physical": {
@@ -15206,8 +15212,8 @@
           "reliability": 0.155
         },
         "run_blocking": {
-          "R": -0.591,
-          "ovr": 27,
+          "R": -0.572,
+          "ovr": 28,
           "reliability": 0.051
         },
         "anchor": {
@@ -15221,8 +15227,8 @@
           "reliability": 0.067
         },
         "penalty_rate": {
-          "value": 0.0037,
-          "reliability": 0.159
+          "value": 0.0041,
+          "reliability": 0.064
         }
       },
       "physical": {
@@ -15265,8 +15271,8 @@
           "reliability": 0.356
         },
         "run_blocking": {
-          "R": -0.946,
-          "ovr": 17,
+          "R": -0.912,
+          "ovr": 18,
           "reliability": 0.149
         },
         "anchor": {
@@ -15280,8 +15286,8 @@
           "reliability": 0.181
         },
         "penalty_rate": {
-          "value": 0.0043,
-          "reliability": 0.372
+          "value": 0.0044,
+          "reliability": 0.175
         }
       },
       "physical": {
@@ -15324,8 +15330,8 @@
           "reliability": 0.148
         },
         "run_blocking": {
-          "R": 1.053,
-          "ovr": 85,
+          "R": 1.014,
+          "ovr": 84,
           "reliability": 0.043
         },
         "anchor": {
@@ -15339,8 +15345,8 @@
           "reliability": 0.061
         },
         "penalty_rate": {
-          "value": 0.0037,
-          "reliability": 0.147
+          "value": 0.0041,
+          "reliability": 0.058
         }
       },
       "physical": {
@@ -15383,8 +15389,8 @@
           "reliability": 0.434
         },
         "run_blocking": {
-          "R": -0.005,
-          "ovr": 49,
+          "R": 0.029,
+          "ovr": 51,
           "reliability": 0.209
         },
         "anchor": {
@@ -15398,8 +15404,8 @@
           "reliability": 0.235
         },
         "penalty_rate": {
-          "value": 0.0024,
-          "reliability": 0.455
+          "value": 0.0034,
+          "reliability": 0.231
         }
       },
       "physical": {
@@ -15442,8 +15448,8 @@
           "reliability": 0.072
         },
         "run_blocking": {
-          "R": -1.106,
-          "ovr": 13,
+          "R": -1.177,
+          "ovr": 12,
           "reliability": 0.038
         },
         "anchor": {
@@ -15457,8 +15463,8 @@
           "reliability": 0.03
         },
         "penalty_rate": {
-          "value": 0.0062,
-          "reliability": 0.098
+          "value": 0.0051,
+          "reliability": 0.038
         }
       },
       "physical": {
@@ -15501,7 +15507,7 @@
           "reliability": 0.574
         },
         "run_blocking": {
-          "R": -1.309,
+          "R": -1.344,
           "ovr": 9,
           "reliability": 0.296
         },
@@ -15516,8 +15522,8 @@
           "reliability": 0.34
         },
         "penalty_rate": {
-          "value": 0.0034,
-          "reliability": 0.586
+          "value": 0.0038,
+          "reliability": 0.337
         }
       },
       "physical": {
@@ -15560,8 +15566,8 @@
           "reliability": 0.444
         },
         "run_blocking": {
-          "R": -0.762,
-          "ovr": 22,
+          "R": -0.822,
+          "ovr": 20,
           "reliability": 0.204
         },
         "anchor": {
@@ -15575,8 +15581,8 @@
           "reliability": 0.229
         },
         "penalty_rate": {
-          "value": 0.0064,
-          "reliability": 0.458
+          "value": 0.0054,
+          "reliability": 0.233
         }
       },
       "physical": {
@@ -15619,8 +15625,8 @@
           "reliability": 0.224
         },
         "run_blocking": {
-          "R": -0.312,
-          "ovr": 37,
+          "R": -0.283,
+          "ovr": 38,
           "reliability": 0.087
         },
         "anchor": {
@@ -15634,8 +15640,8 @@
           "reliability": 0.096
         },
         "penalty_rate": {
-          "value": 0.0052,
-          "reliability": 0.239
+          "value": 0.0047,
+          "reliability": 0.101
         }
       },
       "physical": {
@@ -15678,8 +15684,8 @@
           "reliability": 0.473
         },
         "run_blocking": {
-          "R": 1.464,
-          "ovr": 92,
+          "R": 1.345,
+          "ovr": 90,
           "reliability": 0.201
         },
         "anchor": {
@@ -15693,8 +15699,8 @@
           "reliability": 0.241
         },
         "penalty_rate": {
-          "value": 0.003,
-          "reliability": 0.473
+          "value": 0.0037,
+          "reliability": 0.244
         }
       },
       "physical": {
@@ -15737,8 +15743,8 @@
           "reliability": 0.481
         },
         "run_blocking": {
-          "R": 0.786,
-          "ovr": 78,
+          "R": 0.644,
+          "ovr": 73,
           "reliability": 0.228
         },
         "anchor": {
@@ -15752,8 +15758,8 @@
           "reliability": 0.259
         },
         "penalty_rate": {
-          "value": 0.0048,
-          "reliability": 0.493
+          "value": 0.0046,
+          "reliability": 0.259
         }
       },
       "physical": {
@@ -15796,8 +15802,8 @@
           "reliability": 0.111
         },
         "run_blocking": {
-          "R": -0.231,
-          "ovr": 40,
+          "R": -0.368,
+          "ovr": 35,
           "reliability": 0.023
         },
         "anchor": {
@@ -15811,8 +15817,8 @@
           "reliability": 0.041
         },
         "penalty_rate": {
-          "value": 0.0051,
-          "reliability": 0.1
+          "value": 0.0046,
+          "reliability": 0.038
         }
       },
       "physical": {
@@ -15855,8 +15861,8 @@
           "reliability": 0.01
         },
         "run_blocking": {
-          "R": 0.113,
-          "ovr": 54,
+          "R": 0.093,
+          "ovr": 53,
           "reliability": 0.009
         },
         "anchor": {
@@ -15871,7 +15877,7 @@
         },
         "penalty_rate": {
           "value": 0.0043,
-          "reliability": 0.022
+          "reliability": 0.008
         }
       },
       "physical": {
@@ -15914,8 +15920,8 @@
           "reliability": 0.178
         },
         "run_blocking": {
-          "R": 0.047,
-          "ovr": 51,
+          "R": 0.129,
+          "ovr": 55,
           "reliability": 0.077
         },
         "anchor": {
@@ -15929,8 +15935,8 @@
           "reliability": 0.071
         },
         "penalty_rate": {
-          "value": 0.0035,
-          "reliability": 0.196
+          "value": 0.004,
+          "reliability": 0.081
         }
       },
       "physical": {
@@ -15973,8 +15979,8 @@
           "reliability": 0.551
         },
         "run_blocking": {
-          "R": -1.157,
-          "ovr": 12,
+          "R": -1.345,
+          "ovr": 9,
           "reliability": 0.24
         },
         "anchor": {
@@ -15988,8 +15994,8 @@
           "reliability": 0.292
         },
         "penalty_rate": {
-          "value": 0.0037,
-          "reliability": 0.543
+          "value": 0.004,
+          "reliability": 0.299
         }
       },
       "physical": {
@@ -16032,7 +16038,7 @@
           "reliability": 0.502
         },
         "run_blocking": {
-          "R": 0.826,
+          "R": 0.848,
           "ovr": 79,
           "reliability": 0.213
         },
@@ -16047,8 +16053,8 @@
           "reliability": 0.259
         },
         "penalty_rate": {
-          "value": 0.0085,
-          "reliability": 0.497
+          "value": 0.0065,
+          "reliability": 0.262
         }
       },
       "physical": {
@@ -16091,8 +16097,8 @@
           "reliability": 0.113
         },
         "run_blocking": {
-          "R": 0.245,
-          "ovr": 59,
+          "R": 0.291,
+          "ovr": 61,
           "reliability": 0.032
         },
         "anchor": {
@@ -16106,8 +16112,8 @@
           "reliability": 0.035
         },
         "penalty_rate": {
-          "value": 0.0061,
-          "reliability": 0.108
+          "value": 0.0051,
+          "reliability": 0.042
         }
       },
       "physical": {
@@ -16150,8 +16156,8 @@
           "reliability": 0.536
         },
         "run_blocking": {
-          "R": -0.724,
-          "ovr": 23,
+          "R": -0.632,
+          "ovr": 26,
           "reliability": 0.235
         },
         "anchor": {
@@ -16165,8 +16171,8 @@
           "reliability": 0.282
         },
         "penalty_rate": {
-          "value": 0.0038,
-          "reliability": 0.532
+          "value": 0.0041,
+          "reliability": 0.29
         }
       },
       "physical": {
@@ -16209,8 +16215,8 @@
           "reliability": 0.544
         },
         "run_blocking": {
-          "R": -0.478,
-          "ovr": 31,
+          "R": -0.47,
+          "ovr": 32,
           "reliability": 0.231
         },
         "anchor": {
@@ -16224,8 +16230,8 @@
           "reliability": 0.284
         },
         "penalty_rate": {
-          "value": 0.0032,
-          "reliability": 0.535
+          "value": 0.0037,
+          "reliability": 0.293
         }
       },
       "physical": {
@@ -16268,8 +16274,8 @@
           "reliability": 0.284
         },
         "run_blocking": {
-          "R": 1.585,
-          "ovr": 93,
+          "R": 1.495,
+          "ovr": 92,
           "reliability": 0.11
         },
         "anchor": {
@@ -16283,8 +16289,8 @@
           "reliability": 0.113
         },
         "penalty_rate": {
-          "value": 0.0057,
-          "reliability": 0.299
+          "value": 0.005,
+          "reliability": 0.133
         }
       },
       "physical": {
@@ -16327,8 +16333,8 @@
           "reliability": 0.576
         },
         "run_blocking": {
-          "R": -0.272,
-          "ovr": 39,
+          "R": -0.347,
+          "ovr": 36,
           "reliability": 0.259
         },
         "anchor": {
@@ -16342,8 +16348,8 @@
           "reliability": 0.313
         },
         "penalty_rate": {
-          "value": 0.0035,
-          "reliability": 0.569
+          "value": 0.0039,
+          "reliability": 0.322
         }
       },
       "physical": {
@@ -16386,8 +16392,8 @@
           "reliability": 0.263
         },
         "run_blocking": {
-          "R": -0.17,
-          "ovr": 43,
+          "R": -0.012,
+          "ovr": 49,
           "reliability": 0.142
         },
         "anchor": {
@@ -16401,8 +16407,8 @@
           "reliability": 0.142
         },
         "penalty_rate": {
-          "value": 0.0039,
-          "reliability": 0.312
+          "value": 0.0042,
+          "reliability": 0.14
         }
       },
       "physical": {
@@ -16445,8 +16451,8 @@
           "reliability": 0.301
         },
         "run_blocking": {
-          "R": -0.618,
-          "ovr": 27,
+          "R": -0.549,
+          "ovr": 29,
           "reliability": 0.134
         },
         "anchor": {
@@ -16460,8 +16466,8 @@
           "reliability": 0.137
         },
         "penalty_rate": {
-          "value": 0.0063,
-          "reliability": 0.328
+          "value": 0.0053,
+          "reliability": 0.149
         }
       },
       "physical": {
@@ -16504,8 +16510,8 @@
           "reliability": 0.508
         },
         "run_blocking": {
-          "R": -0.936,
-          "ovr": 17,
+          "R": -0.921,
+          "ovr": 18,
           "reliability": 0.273
         },
         "anchor": {
@@ -16519,8 +16525,8 @@
           "reliability": 0.312
         },
         "penalty_rate": {
-          "value": 0.0026,
-          "reliability": 0.537
+          "value": 0.0034,
+          "reliability": 0.294
         }
       },
       "physical": {
@@ -16563,7 +16569,7 @@
           "reliability": 0.547
         },
         "run_blocking": {
-          "R": 1.509,
+          "R": 1.501,
           "ovr": 92,
           "reliability": 0.291
         },
@@ -16578,8 +16584,8 @@
           "reliability": 0.334
         },
         "penalty_rate": {
-          "value": 0.0067,
-          "reliability": 0.569
+          "value": 0.0057,
+          "reliability": 0.321
         }
       },
       "physical": {
@@ -16622,8 +16628,8 @@
           "reliability": 0.487
         },
         "run_blocking": {
-          "R": 1.19,
-          "ovr": 87,
+          "R": 1.293,
+          "ovr": 89,
           "reliability": 0.231
         },
         "anchor": {
@@ -16637,8 +16643,8 @@
           "reliability": 0.282
         },
         "penalty_rate": {
-          "value": 0.0047,
-          "reliability": 0.501
+          "value": 0.0045,
+          "reliability": 0.265
         }
       },
       "physical": {
@@ -16681,8 +16687,8 @@
           "reliability": 0.234
         },
         "run_blocking": {
-          "R": 0.619,
-          "ovr": 72,
+          "R": 0.588,
+          "ovr": 71,
           "reliability": 0.085
         },
         "anchor": {
@@ -16696,8 +16702,8 @@
           "reliability": 0.086
         },
         "penalty_rate": {
-          "value": 0.0052,
-          "reliability": 0.245
+          "value": 0.0047,
+          "reliability": 0.105
         }
       },
       "physical": {
@@ -16740,8 +16746,8 @@
           "reliability": 0.391
         },
         "run_blocking": {
-          "R": -0.46,
-          "ovr": 32,
+          "R": -0.533,
+          "ovr": 29,
           "reliability": 0.174
         },
         "anchor": {
@@ -16755,8 +16761,8 @@
           "reliability": 0.218
         },
         "penalty_rate": {
-          "value": 0.0034,
-          "reliability": 0.405
+          "value": 0.0039,
+          "reliability": 0.197
         }
       },
       "physical": {
@@ -16799,8 +16805,8 @@
           "reliability": 0.034
         },
         "run_blocking": {
-          "R": -0.664,
-          "ovr": 25,
+          "R": -0.692,
+          "ovr": 24,
           "reliability": 0.059
         },
         "anchor": {
@@ -16814,8 +16820,8 @@
           "reliability": 0.014
         },
         "penalty_rate": {
-          "value": 0.0051,
-          "reliability": 0.093
+          "value": 0.0047,
+          "reliability": 0.036
         }
       },
       "physical": {
@@ -16858,8 +16864,8 @@
           "reliability": 0.526
         },
         "run_blocking": {
-          "R": 0.175,
-          "ovr": 56,
+          "R": 0.146,
+          "ovr": 55,
           "reliability": 0.267
         },
         "anchor": {
@@ -16873,8 +16879,8 @@
           "reliability": 0.319
         },
         "penalty_rate": {
-          "value": 0.0026,
-          "reliability": 0.544
+          "value": 0.0034,
+          "reliability": 0.3
         }
       },
       "physical": {

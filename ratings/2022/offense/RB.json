@@ -4,22 +4,76 @@
   "season": 2022,
   "season_type": "REG",
   "population": "players who started at least one game (on field for the team's first offensive or defensive snap)",
-  "generated_at": "2026-12-04T03:02:13+00:00",
+  "generated_at": "2026-12-04T03:22:01+00:00",
   "scale": "R is a z-score within starters at this position (sim input); ovr = round(99·Φ(R)) for display, 50 = average starter",
-  "reliability": "n / (n + k) with the n and k from the shrinkage step: share of the rating from the player's own data (0 = position average, near 1 = fully data-driven). Blended ratings average their components' reliabilities with the blend weights; ridge components use plays on field and the ridge penalty as k; physical inputs are 1 if measured, 0 if position average; fallbacks with no skill data are 0.",
+  "reliability": "n / (n + k) with the n and k from the shrinkage step (k measured in 03_k_values.ipynb where available, see k_used; null k = no repeatable skill, reliability 0): share of the rating from the player's own data (0 = position average, near 1 = fully data-driven). Blended ratings average their components' reliabilities with the blend weights; ridge components use plays on field and the ridge penalty as k; physical inputs are 1 if measured, 0 if position average; fallbacks with no skill data are 0.",
   "attribution": "FTN Data via nflverse (CC-BY-SA 4.0); nflverse, Next Gen Stats, Pro Football Reference",
   "ratings_info": {
-    "vision": "0.6·Z(NGS RYOE per carry) + 0.4·Z(rush success rate over expected); k=150 car",
-    "elusiveness": "0.6·Z(broken tackles per touch) + 0.4·Z(YAC over expected per reception); k=120 touches",
-    "power": "0.5·Z(yards after contact residual on yards before contact) + 0.3·Z(3rd/4th & ≤2 conversion over expected) + 0.2·Z(weight); k=150 car",
-    "ball_security": "−Z(fumbles per touch, all fumbles); k=500 touches",
+    "vision": "0.6·Z(NGS RYOE per carry) + 0.4·Z(rush success rate over expected)",
+    "elusiveness": "0.6·Z(broken tackles per touch) + 0.4·Z(YAC over expected per reception)",
+    "power": "0.5·Z(yards after contact residual on yards before contact) + 0.3·Z(3rd/4th & ≤2 conversion over expected) + 0.2·Z(weight)",
+    "ball_security": "−Z(fumbles per touch, all fumbles)",
     "pass_protection": "free fallback: position average + 0.3·Z(weight) (not re-standardized)",
-    "receiving_route_running": "0.6·Z(NGS separation residual on cushion + depth) + 0.4·Z(targets per route run); k=80 tgt",
+    "receiving_route_running": "0.6·Z(NGS separation residual on cushion + depth) + 0.4·Z(targets per route run)",
     "receiving_release": "fallback (no press tracking): 0.7·route running + 0.3·Z(weight)",
-    "receiving_hands": "−Z(drops ÷ catchable targets); k=150 catchable",
-    "receiving_contested_catch": "0.7·Z(catch rate on contested targets) + 0.3·Z(height + vertical); k=40 contested",
-    "receiving_deep_threat": "0.5·Z(yards per route on 20+ air-yard targets) + 0.3·Z(top speed); deep-separation term dropped (no per-play separation), weights rescaled; k=30 deep tgt",
-    "receiving_yac": "0.7·Z(YAC over expected per reception) + 0.3·Z(broken tackles per reception); k=60 rec"
+    "receiving_hands": "−Z(drops ÷ catchable targets)",
+    "receiving_contested_catch": "0.7·Z(catch rate on contested targets) + 0.3·Z(height + vertical)",
+    "receiving_deep_threat": "0.5·Z(yards per route on 20+ air-yard targets) + 0.3·Z(top speed); deep-separation term dropped (no per-play separation), weights rescaled",
+    "receiving_yac": "0.7·Z(YAC over expected per reception) + 0.3·Z(broken tackles per reception)"
+  },
+  "k_used": {
+    "ngs_ryoe_att": {
+      "k": 654.5,
+      "source": "measured"
+    },
+    "success_oe": {
+      "k": 195.0,
+      "source": "measured"
+    },
+    "bt_per_touch": {
+      "k": 892.9,
+      "source": "measured"
+    },
+    "yacoe": {
+      "k": 239.1,
+      "source": "measured"
+    },
+    "pfr_yac_att": {
+      "k": 319.2,
+      "source": "measured"
+    },
+    "sy_oe": {
+      "k": 201.6,
+      "source": "measured"
+    },
+    "fumble_rate": {
+      "k": 352.6,
+      "source": "measured"
+    },
+    "ngs_separation": {
+      "k": 80.0,
+      "source": "spec"
+    },
+    "tprr": {
+      "k": 68.1,
+      "source": "measured"
+    },
+    "drop_rate": {
+      "k": 71.0,
+      "source": "measured"
+    },
+    "contested_rate": {
+      "k": 42.4,
+      "source": "measured"
+    },
+    "deep_yprr": {
+      "k": null,
+      "source": "measured"
+    },
+    "bt_per_rec": {
+      "k": null,
+      "source": "measured"
+    }
   },
   "physical_info": {
     "top_speed_yps": "v_max from combine 40 via d(t) = v_max(t − τ(1 − e^(−t/τ))), τ = 0.65 s fixed; −1%/season after 28; position average if no 40",
@@ -45,24 +99,24 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.101,
-          "ovr": 53,
-          "reliability": 0.036
-        },
-        "elusiveness": {
           "R": 0.075,
           "ovr": 52,
-          "reliability": 0.102
+          "reliability": 0.029
+        },
+        "elusiveness": {
+          "R": -0.119,
+          "ovr": 45,
+          "reliability": 0.021
         },
         "power": {
-          "R": -0.657,
-          "ovr": 25,
-          "reliability": 0.249
+          "R": -0.625,
+          "ovr": 26,
+          "reliability": 0.225
         },
         "ball_security": {
-          "R": 0.148,
-          "ovr": 55,
-          "reliability": 0.038
+          "R": 0.206,
+          "ovr": 58,
+          "reliability": 0.054
         },
         "pass_protection": {
           "R": -0.002,
@@ -70,34 +124,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -0.137,
-          "ovr": 44,
-          "reliability": 0.033
+          "R": -0.063,
+          "ovr": 47,
+          "reliability": 0.163
         },
         "receiving_release": {
-          "R": -0.14,
-          "ovr": 44,
-          "reliability": 0.323
+          "R": -0.067,
+          "ovr": 47,
+          "reliability": 0.414
         },
         "receiving_hands": {
-          "R": -0.815,
+          "R": -0.802,
           "ovr": 21,
-          "reliability": 0.038
+          "reliability": 0.078
         },
         "receiving_contested_catch": {
-          "R": -0.69,
+          "R": -0.692,
           "ovr": 24,
-          "reliability": 0.317
+          "reliability": 0.316
         },
         "receiving_deep_threat": {
-          "R": -0.997,
-          "ovr": 16,
-          "reliability": 0.377
+          "R": -1.569,
+          "ovr": 6,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": 0.742,
-          "ovr": 76,
-          "reliability": 0.077
+          "R": 0.183,
+          "ovr": 57,
+          "reliability": 0.014
         }
       },
       "physical": {
@@ -136,24 +190,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.307,
-          "ovr": 38,
-          "reliability": 0.529
+          "R": -0.35,
+          "ovr": 36,
+          "reliability": 0.312
         },
         "elusiveness": {
-          "R": -0.926,
-          "ovr": 18,
-          "reliability": 0.505
+          "R": -1.243,
+          "ovr": 11,
+          "reliability": 0.187
         },
         "power": {
-          "R": 1.085,
-          "ovr": 85,
-          "reliability": 0.512
+          "R": 1.099,
+          "ovr": 86,
+          "reliability": 0.411
         },
         "ball_security": {
-          "R": -0.796,
-          "ovr": 21,
-          "reliability": 0.314
+          "R": -0.742,
+          "ovr": 23,
+          "reliability": 0.394
         },
         "pass_protection": {
           "R": 0.211,
@@ -161,34 +215,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -0.477,
-          "ovr": 31,
-          "reliability": 0.176
+          "R": -0.302,
+          "ovr": 38,
+          "reliability": 0.343
         },
         "receiving_release": {
-          "R": -0.177,
-          "ovr": 43,
-          "reliability": 0.423
+          "R": -0.0,
+          "ovr": 49,
+          "reliability": 0.54
         },
         "receiving_hands": {
-          "R": -2.426,
-          "ovr": 1,
-          "reliability": 0.261
+          "R": -2.151,
+          "ovr": 2,
+          "reliability": 0.427
         },
         "receiving_contested_catch": {
-          "R": -2.332,
+          "R": -2.327,
           "ovr": 1,
-          "reliability": 0.333
+          "reliability": 0.332
         },
         "receiving_deep_threat": {
-          "R": -1.208,
+          "R": -1.239,
           "ovr": 11,
-          "reliability": 0.394
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": -0.104,
-          "ovr": 45,
-          "reliability": 0.434
+          "R": -0.769,
+          "ovr": 22,
+          "reliability": 0.113
         }
       },
       "physical": {
@@ -227,24 +281,24 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.128,
-          "ovr": 55,
-          "reliability": 0.051
+          "R": 0.101,
+          "ovr": 53,
+          "reliability": 0.041
         },
         "elusiveness": {
-          "R": -0.98,
-          "ovr": 16,
-          "reliability": 0.175
+          "R": -1.124,
+          "ovr": 13,
+          "reliability": 0.043
         },
         "power": {
-          "R": -0.851,
-          "ovr": 20,
-          "reliability": 0.264
+          "R": -0.87,
+          "ovr": 19,
+          "reliability": 0.232
         },
         "ball_security": {
-          "R": -0.799,
-          "ovr": 21,
-          "reliability": 0.065
+          "R": -0.818,
+          "ovr": 20,
+          "reliability": 0.09
         },
         "pass_protection": {
           "R": -0.411,
@@ -252,34 +306,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -0.035,
-          "ovr": 48,
-          "reliability": 0.057
+          "R": 0.103,
+          "ovr": 54,
+          "reliability": 0.224
         },
         "receiving_release": {
-          "R": -0.625,
-          "ovr": 26,
-          "reliability": 0.34
+          "R": -0.497,
+          "ovr": 31,
+          "reliability": 0.457
         },
         "receiving_hands": {
-          "R": 0.56,
-          "ovr": 71,
-          "reliability": 0.08
+          "R": 0.739,
+          "ovr": 76,
+          "reliability": 0.155
         },
         "receiving_contested_catch": {
-          "R": 0.014,
+          "R": 0.013,
           "ovr": 50,
-          "reliability": 0.317
+          "reliability": 0.316
         },
         "receiving_deep_threat": {
-          "R": 0.663,
-          "ovr": 74,
-          "reliability": 0.379
+          "R": 1.342,
+          "ovr": 90,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": -0.875,
-          "ovr": 19,
-          "reliability": 0.178
+          "R": -1.043,
+          "ovr": 15,
+          "reliability": 0.036
         }
       },
       "physical": {
@@ -318,24 +372,24 @@
       },
       "ratings": {
         "vision": {
-          "R": 2.361,
+          "R": 2.304,
           "ovr": 98,
-          "reliability": 0.447
+          "reliability": 0.255
         },
         "elusiveness": {
-          "R": -2.251,
+          "R": -2.459,
           "ovr": 1,
-          "reliability": 0.407
+          "reliability": 0.126
         },
         "power": {
-          "R": -0.06,
-          "ovr": 47,
-          "reliability": 0.462
+          "R": -0.13,
+          "ovr": 44,
+          "reliability": 0.368
         },
         "ball_security": {
-          "R": 0.377,
-          "ovr": 64,
-          "reliability": 0.248
+          "R": 0.418,
+          "ovr": 66,
+          "reliability": 0.319
         },
         "pass_protection": {
           "R": 0.293,
@@ -343,34 +397,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": 0.033,
-          "ovr": 51,
-          "reliability": 0.107
+          "R": 0.138,
+          "ovr": 55,
+          "reliability": 0.296
         },
         "receiving_release": {
-          "R": 0.454,
-          "ovr": 67,
-          "reliability": 0.375
+          "R": 0.572,
+          "ovr": 71,
+          "reliability": 0.507
         },
         "receiving_hands": {
-          "R": 0.136,
-          "ovr": 55,
-          "reliability": 0.133
+          "R": 0.257,
+          "ovr": 60,
+          "reliability": 0.245
         },
         "receiving_contested_catch": {
-          "R": 0.204,
+          "R": 0.206,
           "ovr": 58,
-          "reliability": 0.364
+          "reliability": 0.36
         },
         "receiving_deep_threat": {
-          "R": -0.338,
-          "ovr": 36,
-          "reliability": 0.384
+          "R": -0.163,
+          "ovr": 43,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": -2.057,
-          "ovr": 2,
-          "reliability": 0.259
+          "R": -1.816,
+          "ovr": 3,
+          "reliability": 0.057
         }
       },
       "physical": {
@@ -409,24 +463,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.197,
-          "ovr": 42,
-          "reliability": 0.005
+          "R": -0.233,
+          "ovr": 40,
+          "reliability": 0.004
         },
         "elusiveness": {
-          "R": -0.208,
-          "ovr": 41,
-          "reliability": 0.01
+          "R": -0.476,
+          "ovr": 31,
+          "reliability": 0.001
         },
         "power": {
-          "R": -0.123,
-          "ovr": 45,
-          "reliability": 0.207
+          "R": -0.151,
+          "ovr": 44,
+          "reliability": 0.203
         },
         "ball_security": {
-          "R": -0.034,
-          "ovr": 48,
-          "reliability": 0.004
+          "R": 0.008,
+          "ovr": 50,
+          "reliability": 0.006
         },
         "pass_protection": {
           "R": 0.064,
@@ -434,33 +488,33 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -0.117,
-          "ovr": 45,
-          "reliability": 0.005
+          "R": -0.025,
+          "ovr": 49,
+          "reliability": 0.032
         },
         "receiving_release": {
-          "R": -0.026,
-          "ovr": 48,
-          "reliability": 0.303
+          "R": 0.068,
+          "ovr": 52,
+          "reliability": 0.323
         },
         "receiving_hands": {
-          "R": -0.159,
-          "ovr": 43,
+          "R": -0.05,
+          "ovr": 48,
           "reliability": 0.0
         },
         "receiving_contested_catch": {
-          "R": 0.252,
+          "R": 0.253,
           "ovr": 59,
           "reliability": 0.3
         },
         "receiving_deep_threat": {
-          "R": -0.05,
+          "R": -0.032,
           "ovr": 48,
           "reliability": 0.375
         },
         "receiving_yac": {
-          "R": -0.084,
-          "ovr": 46,
+          "R": -0.38,
+          "ovr": 35,
           "reliability": 0.0
         }
       },
@@ -500,24 +554,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.011,
-          "ovr": 49,
-          "reliability": 0.003
+          "R": -0.043,
+          "ovr": 48,
+          "reliability": 0.002
         },
         "elusiveness": {
-          "R": -0.193,
-          "ovr": 42,
-          "reliability": 0.013
+          "R": -0.459,
+          "ovr": 32,
+          "reliability": 0.003
         },
         "power": {
-          "R": 0.375,
-          "ovr": 64,
-          "reliability": 0.205
+          "R": 0.345,
+          "ovr": 63,
+          "reliability": 0.203
         },
         "ball_security": {
-          "R": -0.034,
-          "ovr": 48,
-          "reliability": 0.004
+          "R": 0.008,
+          "ovr": 50,
+          "reliability": 0.006
         },
         "pass_protection": {
           "R": 0.326,
@@ -525,34 +579,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -1.094,
-          "ovr": 14,
-          "reliability": 0.046
+          "R": -1.695,
+          "ovr": 4,
+          "reliability": 0.201
         },
         "receiving_release": {
-          "R": -0.632,
-          "ovr": 26,
-          "reliability": 0.332
+          "R": -1.263,
+          "ovr": 10,
+          "reliability": 0.441
         },
         "receiving_hands": {
-          "R": -0.1,
-          "ovr": 46,
-          "reliability": 0.007
+          "R": 0.02,
+          "ovr": 50,
+          "reliability": 0.014
         },
         "receiving_contested_catch": {
-          "R": 0.236,
+          "R": 0.237,
           "ovr": 59,
           "reliability": 0.15
         },
         "receiving_deep_threat": {
-          "R": -1.452,
-          "ovr": 7,
-          "reliability": 0.378
+          "R": -2.303,
+          "ovr": 1,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": -0.088,
-          "ovr": 46,
-          "reliability": 0.016
+          "R": -0.355,
+          "ovr": 36,
+          "reliability": 0.003
         }
       },
       "physical": {
@@ -591,24 +645,24 @@
       },
       "ratings": {
         "vision": {
-          "R": 1.433,
-          "ovr": 91,
-          "reliability": 0.568
+          "R": 1.514,
+          "ovr": 93,
+          "reliability": 0.342
         },
         "elusiveness": {
-          "R": -1.057,
-          "ovr": 14,
-          "reliability": 0.44
+          "R": -1.144,
+          "ovr": 13,
+          "reliability": 0.147
         },
         "power": {
-          "R": 0.979,
+          "R": 0.977,
           "ovr": 83,
-          "reliability": 0.519
+          "reliability": 0.419
         },
         "ball_security": {
-          "R": 1.591,
-          "ovr": 93,
-          "reliability": 0.312
+          "R": 1.599,
+          "ovr": 94,
+          "reliability": 0.392
         },
         "pass_protection": {
           "R": -0.002,
@@ -616,34 +670,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -1.806,
+          "R": -1.694,
           "ovr": 4,
-          "reliability": 0.123
+          "reliability": 0.31
         },
         "receiving_release": {
-          "R": -1.818,
-          "ovr": 3,
-          "reliability": 0.386
+          "R": -1.743,
+          "ovr": 4,
+          "reliability": 0.517
         },
         "receiving_hands": {
-          "R": 0.758,
-          "ovr": 77,
-          "reliability": 0.102
+          "R": 0.936,
+          "ovr": 82,
+          "reliability": 0.193
         },
         "receiving_contested_catch": {
-          "R": 0.547,
+          "R": 0.545,
           "ovr": 70,
-          "reliability": 0.333
+          "reliability": 0.332
         },
         "receiving_deep_threat": {
-          "R": -0.685,
-          "ovr": 24,
-          "reliability": 0.386
+          "R": -0.677,
+          "ovr": 25,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": 0.644,
-          "ovr": 73,
-          "reliability": 0.211
+          "R": 0.466,
+          "ovr": 67,
+          "reliability": 0.044
         }
       },
       "physical": {
@@ -682,24 +736,24 @@
       },
       "ratings": {
         "vision": {
-          "R": 1.242,
-          "ovr": 88,
-          "reliability": 0.332
+          "R": 1.018,
+          "ovr": 84,
+          "reliability": 0.179
         },
         "elusiveness": {
-          "R": -0.01,
-          "ovr": 49,
-          "reliability": 0.252
+          "R": -0.366,
+          "ovr": 35,
+          "reliability": 0.053
         },
         "power": {
-          "R": 0.926,
-          "ovr": 81,
-          "reliability": 0.401
+          "R": 0.836,
+          "ovr": 79,
+          "reliability": 0.32
         },
         "ball_security": {
-          "R": -0.266,
-          "ovr": 39,
-          "reliability": 0.148
+          "R": -0.236,
+          "ovr": 40,
+          "reliability": 0.198
         },
         "pass_protection": {
           "R": 0.293,
@@ -707,33 +761,33 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -0.664,
-          "ovr": 25,
-          "reliability": 0.03
+          "R": -1.127,
+          "ovr": 13,
+          "reliability": 0.155
         },
         "receiving_release": {
-          "R": -0.246,
-          "ovr": 40,
-          "reliability": 0.321
+          "R": -0.728,
+          "ovr": 23,
+          "reliability": 0.408
         },
         "receiving_hands": {
-          "R": -0.159,
-          "ovr": 43,
+          "R": -0.05,
+          "ovr": 48,
           "reliability": 0.0
         },
         "receiving_contested_catch": {
-          "R": 0.412,
+          "R": 0.413,
           "ovr": 65,
           "reliability": 0.15
         },
         "receiving_deep_threat": {
-          "R": -0.17,
+          "R": -0.164,
           "ovr": 43,
-          "reliability": 0.002
+          "reliability": 0.0
         },
         "receiving_yac": {
-          "R": -0.084,
-          "ovr": 46,
+          "R": -0.38,
+          "ovr": 35,
           "reliability": 0.0
         }
       },
@@ -773,24 +827,24 @@
       },
       "ratings": {
         "vision": {
-          "R": 2.877,
+          "R": 2.635,
           "ovr": 99,
-          "reliability": 0.343
+          "reliability": 0.186
         },
         "elusiveness": {
-          "R": 0.759,
-          "ovr": 77,
-          "reliability": 0.293
+          "R": 0.1,
+          "ovr": 53,
+          "reliability": 0.071
         },
         "power": {
-          "R": 0.449,
-          "ovr": 67,
-          "reliability": 0.392
+          "R": 0.299,
+          "ovr": 61,
+          "reliability": 0.313
         },
         "ball_security": {
-          "R": 0.817,
-          "ovr": 78,
-          "reliability": 0.165
+          "R": 0.888,
+          "ovr": 80,
+          "reliability": 0.219
         },
         "pass_protection": {
           "R": -0.1,
@@ -798,19 +852,19 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -0.814,
-          "ovr": 21,
-          "reliability": 0.061
+          "R": -1.075,
+          "ovr": 14,
+          "reliability": 0.232
         },
         "receiving_release": {
-          "R": -0.962,
-          "ovr": 17,
-          "reliability": 0.342
+          "R": -1.25,
+          "ovr": 10,
+          "reliability": 0.462
         },
         "receiving_hands": {
-          "R": 0.243,
-          "ovr": 59,
-          "reliability": 0.045
+          "R": 0.408,
+          "ovr": 65,
+          "reliability": 0.09
         },
         "receiving_contested_catch": {
           "R": -0.116,
@@ -818,14 +872,14 @@
           "reliability": 0.15
         },
         "receiving_deep_threat": {
-          "R": -0.227,
-          "ovr": 41,
-          "reliability": 0.004
+          "R": -0.164,
+          "ovr": 43,
+          "reliability": 0.0
         },
         "receiving_yac": {
-          "R": -0.13,
-          "ovr": 44,
-          "reliability": 0.104
+          "R": -0.509,
+          "ovr": 30,
+          "reliability": 0.02
         }
       },
       "physical": {
@@ -864,24 +918,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.986,
+          "R": -0.975,
           "ovr": 16,
-          "reliability": 0.38
+          "reliability": 0.21
         },
         "elusiveness": {
-          "R": -1.854,
+          "R": -1.814,
           "ovr": 3,
-          "reliability": 0.357
+          "reliability": 0.101
         },
         "power": {
-          "R": -2.186,
+          "R": -2.2,
           "ovr": 1,
-          "reliability": 0.42
+          "reliability": 0.335
         },
         "ball_security": {
-          "R": 0.076,
-          "ovr": 52,
-          "reliability": 0.201
+          "R": 0.118,
+          "ovr": 54,
+          "reliability": 0.263
         },
         "pass_protection": {
           "R": -0.149,
@@ -889,34 +943,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -0.525,
-          "ovr": 30,
-          "reliability": 0.11
+          "R": -0.461,
+          "ovr": 32,
+          "reliability": 0.298
         },
         "receiving_release": {
-          "R": -0.742,
-          "ovr": 23,
-          "reliability": 0.377
+          "R": -0.692,
+          "ovr": 24,
+          "reliability": 0.509
         },
         "receiving_hands": {
-          "R": -0.938,
-          "ovr": 17,
-          "reliability": 0.118
+          "R": -0.874,
+          "ovr": 19,
+          "reliability": 0.22
         },
         "receiving_contested_catch": {
-          "R": 0.428,
+          "R": 0.429,
           "ovr": 66,
           "reliability": 0.3
         },
         "receiving_deep_threat": {
-          "R": 0.23,
-          "ovr": 58,
-          "reliability": 0.384
+          "R": 0.816,
+          "ovr": 78,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": -0.551,
-          "ovr": 29,
-          "reliability": 0.221
+          "R": -0.923,
+          "ovr": 18,
+          "reliability": 0.046
         }
       },
       "physical": {
@@ -955,24 +1009,24 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.021,
-          "ovr": 50,
-          "reliability": 0.018
+          "R": -0.046,
+          "ovr": 48,
+          "reliability": 0.014
         },
         "elusiveness": {
-          "R": -0.732,
-          "ovr": 23,
-          "reliability": 0.112
+          "R": -0.791,
+          "ovr": 21,
+          "reliability": 0.029
         },
         "power": {
-          "R": 1.415,
-          "ovr": 91,
-          "reliability": 0.234
+          "R": 1.492,
+          "ovr": 92,
+          "reliability": 0.219
         },
         "ball_security": {
-          "R": 0.128,
-          "ovr": 55,
-          "reliability": 0.035
+          "R": 0.185,
+          "ovr": 57,
+          "reliability": 0.049
         },
         "pass_protection": {
           "R": 1.488,
@@ -980,34 +1034,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -2.43,
+          "R": -2.207,
           "ovr": 1,
-          "reliability": 0.132
+          "reliability": 0.317
         },
         "receiving_release": {
-          "R": -0.306,
-          "ovr": 38,
-          "reliability": 0.393
+          "R": -0.084,
+          "ovr": 46,
+          "reliability": 0.522
         },
         "receiving_hands": {
-          "R": 0.457,
-          "ovr": 67,
-          "reliability": 0.068
+          "R": 0.634,
+          "ovr": 73,
+          "reliability": 0.134
         },
         "receiving_contested_catch": {
           "R": 1.231,
           "ovr": 88,
-          "reliability": 0.167
+          "reliability": 0.166
         },
         "receiving_deep_threat": {
-          "R": -0.412,
-          "ovr": 34,
-          "reliability": 0.012
+          "R": -0.164,
+          "ovr": 43,
+          "reliability": 0.0
         },
         "receiving_yac": {
-          "R": -0.612,
-          "ovr": 27,
-          "reliability": 0.155
+          "R": -0.568,
+          "ovr": 28,
+          "reliability": 0.031
         }
       },
       "physical": {
@@ -1046,24 +1100,24 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.016,
+          "R": 0.021,
           "ovr": 50,
-          "reliability": 0.489
+          "reliability": 0.287
         },
         "elusiveness": {
-          "R": -0.518,
-          "ovr": 30,
-          "reliability": 0.481
+          "R": -0.75,
+          "ovr": 22,
+          "reliability": 0.171
         },
         "power": {
-          "R": -0.445,
-          "ovr": 32,
-          "reliability": 0.491
+          "R": -0.503,
+          "ovr": 30,
+          "reliability": 0.394
         },
         "ball_security": {
-          "R": -0.914,
-          "ovr": 18,
-          "reliability": 0.301
+          "R": -0.861,
+          "ovr": 19,
+          "reliability": 0.379
         },
         "pass_protection": {
           "R": -0.28,
@@ -1071,34 +1125,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -1.23,
-          "ovr": 11,
-          "reliability": 0.183
+          "R": -0.854,
+          "ovr": 19,
+          "reliability": 0.347
         },
         "receiving_release": {
-          "R": -1.639,
-          "ovr": 5,
-          "reliability": 0.428
+          "R": -1.288,
+          "ovr": 10,
+          "reliability": 0.543
         },
         "receiving_hands": {
-          "R": -2.143,
-          "ovr": 2,
-          "reliability": 0.227
+          "R": -1.945,
+          "ovr": 3,
+          "reliability": 0.383
         },
         "receiving_contested_catch": {
-          "R": -0.541,
+          "R": -0.54,
           "ovr": 29,
           "reliability": 0.3
         },
         "receiving_deep_threat": {
-          "R": -1.308,
+          "R": -1.349,
           "ovr": 9,
-          "reliability": 0.395
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": -0.323,
-          "ovr": 37,
-          "reliability": 0.388
+          "R": -0.232,
+          "ovr": 40,
+          "reliability": 0.096
         }
       },
       "physical": {
@@ -1137,24 +1191,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -1.372,
-          "ovr": 8,
-          "reliability": 0.055
+          "R": -1.437,
+          "ovr": 7,
+          "reliability": 0.044
         },
         "elusiveness": {
-          "R": -0.375,
-          "ovr": 35,
-          "reliability": 0.266
+          "R": -0.637,
+          "ovr": 26,
+          "reliability": 0.079
         },
         "power": {
-          "R": -1.925,
-          "ovr": 3,
-          "reliability": 0.271
+          "R": -1.752,
+          "ovr": 4,
+          "reliability": 0.236
         },
         "ball_security": {
-          "R": -1.644,
-          "ovr": 5,
-          "reliability": 0.097
+          "R": -1.708,
+          "ovr": 4,
+          "reliability": 0.133
         },
         "pass_protection": {
           "R": -0.362,
@@ -1162,34 +1216,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": 1.434,
-          "ovr": 91,
-          "reliability": 0.085
+          "R": 1.911,
+          "ovr": 96,
+          "reliability": 0.271
         },
         "receiving_release": {
-          "R": 0.922,
-          "ovr": 81,
-          "reliability": 0.36
+          "R": 1.433,
+          "ovr": 91,
+          "reliability": 0.49
         },
         "receiving_hands": {
-          "R": -1.096,
-          "ovr": 14,
-          "reliability": 0.18
+          "R": -0.984,
+          "ovr": 16,
+          "reliability": 0.317
         },
         "receiving_contested_catch": {
-          "R": 0.811,
+          "R": 0.809,
           "ovr": 78,
-          "reliability": 0.333
+          "reliability": 0.332
         },
         "receiving_deep_threat": {
-          "R": 2.428,
-          "ovr": 98,
-          "reliability": 0.382
+          "R": 1.971,
+          "ovr": 97,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": -0.217,
-          "ovr": 41,
-          "reliability": 0.333
+          "R": -0.543,
+          "ovr": 29,
+          "reliability": 0.078
         }
       },
       "physical": {
@@ -1228,24 +1282,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.063,
-          "ovr": 47,
+          "R": -0.104,
+          "ovr": 45,
           "reliability": 0.0
         },
         "elusiveness": {
-          "R": 0.162,
-          "ovr": 56,
-          "reliability": 0.062
+          "R": -0.256,
+          "ovr": 39,
+          "reliability": 0.018
         },
         "power": {
-          "R": 0.549,
-          "ovr": 70,
+          "R": 0.527,
+          "ovr": 69,
           "reliability": 0.2
         },
         "ball_security": {
-          "R": 0.028,
-          "ovr": 51,
-          "reliability": 0.016
+          "R": 0.076,
+          "ovr": 52,
+          "reliability": 0.022
         },
         "pass_protection": {
           "R": 0.571,
@@ -1253,34 +1307,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -0.414,
-          "ovr": 34,
-          "reliability": 0.054
+          "R": -0.497,
+          "ovr": 31,
+          "reliability": 0.22
         },
         "receiving_release": {
-          "R": 0.404,
-          "ovr": 65,
-          "reliability": 0.338
+          "R": 0.328,
+          "ovr": 62,
+          "reliability": 0.454
         },
         "receiving_hands": {
-          "R": 0.297,
-          "ovr": 61,
-          "reliability": 0.051
+          "R": 0.466,
+          "ovr": 67,
+          "reliability": 0.101
         },
         "receiving_contested_catch": {
-          "R": 0.236,
+          "R": 0.237,
           "ovr": 59,
           "reliability": 0.15
         },
         "receiving_deep_threat": {
-          "R": -0.215,
-          "ovr": 41,
-          "reliability": 0.004
+          "R": -0.164,
+          "ovr": 43,
+          "reliability": 0.0
         },
         "receiving_yac": {
-          "R": 0.156,
-          "ovr": 56,
-          "reliability": 0.118
+          "R": -0.229,
+          "ovr": 41,
+          "reliability": 0.023
         }
       },
       "physical": {
@@ -1319,24 +1373,24 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.467,
-          "ovr": 67,
-          "reliability": 0.335
+          "R": 0.277,
+          "ovr": 60,
+          "reliability": 0.184
         },
         "elusiveness": {
-          "R": 0.068,
+          "R": 0.051,
           "ovr": 52,
-          "reliability": 0.327
+          "reliability": 0.087
         },
         "power": {
-          "R": 0.386,
-          "ovr": 64,
-          "reliability": 0.413
+          "R": 0.337,
+          "ovr": 63,
+          "reliability": 0.329
         },
         "ball_security": {
-          "R": -1.024,
+          "R": -1.016,
           "ovr": 15,
-          "reliability": 0.179
+          "reliability": 0.236
         },
         "pass_protection": {
           "R": -0.214,
@@ -1344,34 +1398,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -0.695,
-          "ovr": 24,
-          "reliability": 0.088
+          "R": -0.732,
+          "ovr": 23,
+          "reliability": 0.275
         },
         "receiving_release": {
-          "R": -1.007,
-          "ovr": 16,
-          "reliability": 0.362
+          "R": -1.067,
+          "ovr": 14,
+          "reliability": 0.492
         },
         "receiving_hands": {
-          "R": 0.66,
-          "ovr": 74,
-          "reliability": 0.091
+          "R": 0.84,
+          "ovr": 79,
+          "reliability": 0.174
         },
         "receiving_contested_catch": {
-          "R": 0.692,
+          "R": 0.694,
           "ovr": 75,
           "reliability": 0.3
         },
         "receiving_deep_threat": {
-          "R": 0.235,
-          "ovr": 59,
-          "reliability": 0.382
+          "R": 0.729,
+          "ovr": 76,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": 1.105,
-          "ovr": 86,
-          "reliability": 0.189
+          "R": 0.835,
+          "ovr": 79,
+          "reliability": 0.039
         }
       },
       "physical": {
@@ -1410,24 +1464,24 @@
       },
       "ratings": {
         "vision": {
-          "R": 1.398,
+          "R": 1.419,
           "ovr": 91,
-          "reliability": 0.561
+          "reliability": 0.336
         },
         "elusiveness": {
-          "R": -0.529,
-          "ovr": 30,
-          "reliability": 0.397
+          "R": -0.831,
+          "ovr": 20,
+          "reliability": 0.122
         },
         "power": {
-          "R": 0.707,
+          "R": 0.688,
           "ovr": 75,
-          "reliability": 0.505
+          "reliability": 0.407
         },
         "ball_security": {
-          "R": 0.678,
-          "ovr": 74,
-          "reliability": 0.295
+          "R": 0.707,
+          "ovr": 75,
+          "reliability": 0.372
         },
         "pass_protection": {
           "R": 0.211,
@@ -1435,34 +1489,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -1.084,
-          "ovr": 14,
-          "reliability": 0.074
+          "R": -1.338,
+          "ovr": 9,
+          "reliability": 0.254
         },
         "receiving_release": {
-          "R": -0.787,
-          "ovr": 21,
-          "reliability": 0.352
+          "R": -1.065,
+          "ovr": 14,
+          "reliability": 0.478
         },
         "receiving_hands": {
-          "R": 0.132,
-          "ovr": 55,
-          "reliability": 0.032
+          "R": 0.285,
+          "ovr": 61,
+          "reliability": 0.066
         },
         "receiving_contested_catch": {
-          "R": 1.323,
+          "R": 1.322,
           "ovr": 90,
-          "reliability": 0.183
+          "reliability": 0.182
         },
         "receiving_deep_threat": {
-          "R": -0.255,
-          "ovr": 40,
-          "reliability": 0.006
+          "R": -0.164,
+          "ovr": 43,
+          "reliability": 0.0
         },
         "receiving_yac": {
-          "R": 0.082,
-          "ovr": 53,
-          "reliability": 0.077
+          "R": -0.661,
+          "ovr": 25,
+          "reliability": 0.014
         }
       },
       "physical": {
@@ -1501,24 +1555,24 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.019,
-          "ovr": 50,
-          "reliability": 0.053
+          "R": -0.038,
+          "ovr": 48,
+          "reliability": 0.042
         },
         "elusiveness": {
-          "R": 0.293,
-          "ovr": 61,
-          "reliability": 0.16
+          "R": 0.088,
+          "ovr": 53,
+          "reliability": 0.037
         },
         "power": {
-          "R": -0.512,
-          "ovr": 30,
-          "reliability": 0.27
+          "R": -0.536,
+          "ovr": 29,
+          "reliability": 0.237
         },
         "ball_security": {
-          "R": -0.821,
+          "R": -0.844,
           "ovr": 20,
-          "reliability": 0.062
+          "reliability": 0.086
         },
         "pass_protection": {
           "R": -0.427,
@@ -1526,34 +1580,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": 0.459,
-          "ovr": 67,
-          "reliability": 0.033
+          "R": 1.105,
+          "ovr": 86,
+          "reliability": 0.163
         },
         "receiving_release": {
-          "R": -0.152,
-          "ovr": 44,
-          "reliability": 0.323
+          "R": 0.508,
+          "ovr": 69,
+          "reliability": 0.414
         },
         "receiving_hands": {
-          "R": 0.404,
-          "ovr": 65,
-          "reliability": 0.062
+          "R": 0.58,
+          "ovr": 71,
+          "reliability": 0.123
         },
         "receiving_contested_catch": {
-          "R": 0.174,
+          "R": 0.173,
           "ovr": 56,
-          "reliability": 0.167
+          "reliability": 0.166
         },
         "receiving_deep_threat": {
-          "R": -0.174,
+          "R": -0.164,
           "ovr": 43,
-          "reliability": 0.002
+          "reliability": 0.0
         },
         "receiving_yac": {
-          "R": 0.831,
-          "ovr": 79,
-          "reliability": 0.143
+          "R": 0.439,
+          "ovr": 66,
+          "reliability": 0.028
         }
       },
       "physical": {
@@ -1592,24 +1646,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -1.598,
-          "ovr": 5,
-          "reliability": 0.553
+          "R": -1.716,
+          "ovr": 4,
+          "reliability": 0.33
         },
         "elusiveness": {
-          "R": 2.085,
-          "ovr": 97,
-          "reliability": 0.485
+          "R": 1.762,
+          "ovr": 95,
+          "reliability": 0.175
         },
         "power": {
-          "R": 0.382,
-          "ovr": 64,
-          "reliability": 0.509
+          "R": 0.349,
+          "ovr": 63,
+          "reliability": 0.41
         },
         "ball_security": {
-          "R": 0.046,
-          "ovr": 51,
-          "reliability": 0.32
+          "R": 0.083,
+          "ovr": 53,
+          "reliability": 0.4
         },
         "pass_protection": {
           "R": 0.031,
@@ -1617,19 +1671,19 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -0.837,
-          "ovr": 20,
-          "reliability": 0.152
+          "R": -0.642,
+          "ovr": 26,
+          "reliability": 0.33
         },
         "receiving_release": {
-          "R": -0.797,
-          "ovr": 21,
-          "reliability": 0.406
+          "R": -0.614,
+          "ovr": 27,
+          "reliability": 0.531
         },
         "receiving_hands": {
-          "R": 1.546,
-          "ovr": 93,
-          "reliability": 0.189
+          "R": 1.635,
+          "ovr": 94,
+          "reliability": 0.33
         },
         "receiving_contested_catch": {
           "R": -0.981,
@@ -1637,14 +1691,14 @@
           "reliability": 0.3
         },
         "receiving_deep_threat": {
-          "R": 1.117,
-          "ovr": 86,
-          "reliability": 0.39
+          "R": -1.016,
+          "ovr": 15,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": 1.246,
-          "ovr": 88,
-          "reliability": 0.362
+          "R": 0.416,
+          "ovr": 65,
+          "reliability": 0.087
         }
       },
       "physical": {
@@ -1683,24 +1737,24 @@
       },
       "ratings": {
         "vision": {
-          "R": 1.29,
-          "ovr": 89,
-          "reliability": 0.405
+          "R": 1.007,
+          "ovr": 83,
+          "reliability": 0.23
         },
         "elusiveness": {
-          "R": -0.134,
-          "ovr": 44,
-          "reliability": 0.349
+          "R": -0.462,
+          "ovr": 32,
+          "reliability": 0.095
         },
         "power": {
-          "R": 1.231,
-          "ovr": 88,
-          "reliability": 0.439
+          "R": 1.093,
+          "ovr": 85,
+          "reliability": 0.35
         },
         "ball_security": {
-          "R": 1.086,
-          "ovr": 85,
-          "reliability": 0.216
+          "R": 1.144,
+          "ovr": 86,
+          "reliability": 0.281
         },
         "pass_protection": {
           "R": -0.133,
@@ -1708,34 +1762,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -1.046,
-          "ovr": 15,
-          "reliability": 0.083
+          "R": -1.204,
+          "ovr": 11,
+          "reliability": 0.268
         },
         "receiving_release": {
-          "R": -1.242,
-          "ovr": 11,
-          "reliability": 0.358
+          "R": -1.431,
+          "ovr": 8,
+          "reliability": 0.487
         },
         "receiving_hands": {
-          "R": -0.514,
-          "ovr": 30,
-          "reliability": 0.068
+          "R": -0.445,
+          "ovr": 32,
+          "reliability": 0.134
         },
         "receiving_contested_catch": {
-          "R": -0.541,
+          "R": -0.54,
           "ovr": 29,
           "reliability": 0.3
         },
         "receiving_deep_threat": {
-          "R": 0.389,
-          "ovr": 64,
-          "reliability": 0.381
+          "R": 0.972,
+          "ovr": 83,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": -0.444,
-          "ovr": 33,
-          "reliability": 0.13
+          "R": -0.459,
+          "ovr": 32,
+          "reliability": 0.025
         }
       },
       "physical": {
@@ -1774,23 +1828,23 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.063,
-          "ovr": 47,
+          "R": -0.104,
+          "ovr": 45,
           "reliability": 0.0
         },
         "elusiveness": {
-          "R": -0.148,
-          "ovr": 44,
+          "R": -0.452,
+          "ovr": 32,
           "reliability": 0.0
         },
         "power": {
-          "R": 0.132,
-          "ovr": 55,
+          "R": 0.09,
+          "ovr": 53,
           "reliability": 0.2
         },
         "ball_security": {
-          "R": -0.055,
-          "ovr": 47,
+          "R": -0.016,
+          "ovr": 49,
           "reliability": 0.0
         },
         "pass_protection": {
@@ -1799,33 +1853,33 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -0.935,
-          "ovr": 17,
-          "reliability": 0.036
+          "R": -1.576,
+          "ovr": 6,
+          "reliability": 0.173
         },
         "receiving_release": {
-          "R": -0.637,
-          "ovr": 26,
-          "reliability": 0.325
+          "R": -1.308,
+          "ovr": 9,
+          "reliability": 0.421
         },
         "receiving_hands": {
-          "R": -0.1,
-          "ovr": 46,
-          "reliability": 0.007
+          "R": 0.02,
+          "ovr": 50,
+          "reliability": 0.014
         },
         "receiving_contested_catch": {
-          "R": 0.236,
+          "R": 0.237,
           "ovr": 59,
           "reliability": 0.15
         },
         "receiving_deep_threat": {
-          "R": -0.18,
-          "ovr": 42,
-          "reliability": 0.002
+          "R": -0.164,
+          "ovr": 43,
+          "reliability": 0.0
         },
         "receiving_yac": {
-          "R": -0.084,
-          "ovr": 46,
+          "R": -0.38,
+          "ovr": 35,
           "reliability": 0.0
         }
       },
@@ -1865,24 +1919,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.119,
-          "ovr": 45,
-          "reliability": 0.566
+          "R": -0.148,
+          "ovr": 44,
+          "reliability": 0.341
         },
         "elusiveness": {
-          "R": -0.453,
-          "ovr": 32,
-          "reliability": 0.549
+          "R": -0.697,
+          "ovr": 24,
+          "reliability": 0.22
         },
         "power": {
-          "R": -0.719,
-          "ovr": 23,
-          "reliability": 0.516
+          "R": -0.806,
+          "ovr": 21,
+          "reliability": 0.417
         },
         "ball_security": {
-          "R": 1.794,
+          "R": 1.772,
           "ovr": 95,
-          "reliability": 0.351
+          "reliability": 0.434
         },
         "pass_protection": {
           "R": -0.002,
@@ -1890,34 +1944,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": 1.488,
-          "ovr": 92,
-          "reliability": 0.161
+          "R": 1.29,
+          "ovr": 89,
+          "reliability": 0.336
         },
         "receiving_release": {
-          "R": 1.494,
-          "ovr": 92,
-          "reliability": 0.413
+          "R": 1.322,
+          "ovr": 90,
+          "reliability": 0.535
         },
         "receiving_hands": {
-          "R": 1.148,
-          "ovr": 87,
-          "reliability": 0.306
+          "R": 1.117,
+          "ovr": 86,
+          "reliability": 0.482
         },
         "receiving_contested_catch": {
-          "R": -0.428,
+          "R": -0.427,
           "ovr": 33,
-          "reliability": 0.214
+          "reliability": 0.21
         },
         "receiving_deep_threat": {
-          "R": -0.517,
-          "ovr": 30,
-          "reliability": 0.016
+          "R": -0.164,
+          "ovr": 43,
+          "reliability": 0.0
         },
         "receiving_yac": {
-          "R": 0.178,
-          "ovr": 56,
-          "reliability": 0.5
+          "R": -0.079,
+          "ovr": 46,
+          "reliability": 0.14
         }
       },
       "physical": {
@@ -1956,24 +2010,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.181,
-          "ovr": 42,
-          "reliability": 0.304
+          "R": -0.156,
+          "ovr": 43,
+          "reliability": 0.174
         },
         "elusiveness": {
-          "R": 0.575,
-          "ovr": 71,
-          "reliability": 0.413
+          "R": 0.284,
+          "ovr": 61,
+          "reliability": 0.133
         },
         "power": {
-          "R": -0.185,
+          "R": -0.197,
           "ovr": 42,
-          "reliability": 0.398
+          "reliability": 0.318
         },
         "ball_security": {
-          "R": 1.059,
-          "ovr": 85,
-          "reliability": 0.211
+          "R": 1.119,
+          "ovr": 86,
+          "reliability": 0.275
         },
         "pass_protection": {
           "R": 0.326,
@@ -1981,34 +2035,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": 0.465,
-          "ovr": 67,
-          "reliability": 0.142
+          "R": 0.498,
+          "ovr": 68,
+          "reliability": 0.324
         },
         "receiving_release": {
-          "R": 0.935,
-          "ovr": 82,
-          "reliability": 0.399
+          "R": 0.99,
+          "ovr": 83,
+          "reliability": 0.527
         },
         "receiving_hands": {
-          "R": 0.958,
-          "ovr": 82,
-          "reliability": 0.215
+          "R": 1.028,
+          "ovr": 84,
+          "reliability": 0.366
         },
         "receiving_contested_catch": {
           "R": 0.262,
           "ovr": 60,
-          "reliability": 0.364
+          "reliability": 0.36
         },
         "receiving_deep_threat": {
-          "R": -1.074,
-          "ovr": 14,
-          "reliability": 0.388
+          "R": -1.239,
+          "ovr": 11,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": 0.827,
-          "ovr": 79,
-          "reliability": 0.388
+          "R": 0.334,
+          "ovr": 62,
+          "reliability": 0.096
         }
       },
       "physical": {
@@ -2047,24 +2101,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.138,
-          "ovr": 44,
-          "reliability": 0.003
+          "R": -0.178,
+          "ovr": 43,
+          "reliability": 0.002
         },
         "elusiveness": {
-          "R": -0.349,
-          "ovr": 36,
-          "reliability": 0.021
+          "R": -0.614,
+          "ovr": 27,
+          "reliability": 0.005
         },
         "power": {
-          "R": -0.876,
-          "ovr": 19,
-          "reliability": 0.203
+          "R": -0.936,
+          "ovr": 17,
+          "reliability": 0.202
         },
         "ball_security": {
-          "R": -1.181,
-          "ovr": 12,
-          "reliability": 0.006
+          "R": -1.262,
+          "ovr": 10,
+          "reliability": 0.008
         },
         "pass_protection": {
           "R": -0.575,
@@ -2072,34 +2126,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -0.094,
-          "ovr": 46,
-          "reliability": 0.018
+          "R": 0.03,
+          "ovr": 51,
+          "reliability": 0.107
         },
         "receiving_release": {
-          "R": -0.92,
-          "ovr": 18,
-          "reliability": 0.313
+          "R": -0.813,
+          "ovr": 21,
+          "reliability": 0.375
         },
         "receiving_hands": {
-          "R": 0.017,
-          "ovr": 50,
-          "reliability": 0.02
+          "R": 0.156,
+          "ovr": 56,
+          "reliability": 0.041
         },
         "receiving_contested_catch": {
-          "R": -0.293,
+          "R": -0.292,
           "ovr": 38,
           "reliability": 0.15
         },
         "receiving_deep_threat": {
-          "R": -0.112,
+          "R": -0.102,
           "ovr": 45,
-          "reliability": 0.376
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": -0.377,
-          "ovr": 35,
-          "reliability": 0.032
+          "R": -0.567,
+          "ovr": 28,
+          "reliability": 0.006
         }
       },
       "physical": {
@@ -2138,24 +2192,24 @@
       },
       "ratings": {
         "vision": {
-          "R": 2.205,
-          "ovr": 98,
-          "reliability": 0.668
+          "R": 2.67,
+          "ovr": 99,
+          "reliability": 0.433
         },
         "elusiveness": {
-          "R": 1.957,
-          "ovr": 97,
-          "reliability": 0.513
+          "R": 1.955,
+          "ovr": 96,
+          "reliability": 0.202
         },
         "power": {
-          "R": 1.648,
-          "ovr": 94,
-          "reliability": 0.556
+          "R": 1.789,
+          "ovr": 95,
+          "reliability": 0.46
         },
         "ball_security": {
-          "R": 1.339,
+          "R": 1.31,
           "ovr": 90,
-          "reliability": 0.398
+          "reliability": 0.483
         },
         "pass_protection": {
           "R": 0.08,
@@ -2163,34 +2217,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -0.885,
-          "ovr": 19,
-          "reliability": 0.146
+          "R": -0.7,
+          "ovr": 24,
+          "reliability": 0.327
         },
         "receiving_release": {
-          "R": -0.775,
-          "ovr": 22,
-          "reliability": 0.403
+          "R": -0.601,
+          "ovr": 27,
+          "reliability": 0.529
         },
         "receiving_hands": {
-          "R": 0.428,
-          "ovr": 66,
-          "reliability": 0.162
+          "R": 0.545,
+          "ovr": 70,
+          "reliability": 0.29
         },
         "receiving_contested_catch": {
           "R": 1.247,
           "ovr": 88,
-          "reliability": 0.317
+          "reliability": 0.316
         },
         "receiving_deep_threat": {
-          "R": -0.217,
-          "ovr": 41,
-          "reliability": 0.389
+          "R": 0.251,
+          "ovr": 59,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": 1.416,
-          "ovr": 91,
-          "reliability": 0.31
+          "R": 1.1,
+          "ovr": 86,
+          "reliability": 0.071
         }
       },
       "physical": {
@@ -2229,24 +2283,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -1.317,
-          "ovr": 9,
-          "reliability": 0.601
+          "R": -1.443,
+          "ovr": 7,
+          "reliability": 0.369
         },
         "elusiveness": {
-          "R": -1.578,
-          "ovr": 6,
-          "reliability": 0.454
+          "R": -1.945,
+          "ovr": 3,
+          "reliability": 0.157
         },
         "power": {
-          "R": -0.348,
-          "ovr": 36,
-          "reliability": 0.547
+          "R": -0.424,
+          "ovr": 33,
+          "reliability": 0.444
         },
         "ball_security": {
-          "R": 1.693,
-          "ovr": 95,
-          "reliability": 0.332
+          "R": 1.686,
+          "ovr": 94,
+          "reliability": 0.413
         },
         "pass_protection": {
           "R": 0.129,
@@ -2254,19 +2308,19 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -1.741,
-          "ovr": 4,
-          "reliability": 0.138
+          "R": -1.515,
+          "ovr": 6,
+          "reliability": 0.321
         },
         "receiving_release": {
-          "R": -1.564,
-          "ovr": 6,
-          "reliability": 0.396
+          "R": -1.366,
+          "ovr": 9,
+          "reliability": 0.525
         },
         "receiving_hands": {
-          "R": -0.124,
-          "ovr": 45,
-          "reliability": 0.107
+          "R": -0.013,
+          "ovr": 49,
+          "reliability": 0.202
         },
         "receiving_contested_catch": {
           "R": -0.1,
@@ -2274,14 +2328,14 @@
           "reliability": 0.3
         },
         "receiving_deep_threat": {
-          "R": 0.165,
-          "ovr": 56,
-          "reliability": 0.388
+          "R": 0.851,
+          "ovr": 79,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": -1.253,
-          "ovr": 10,
-          "reliability": 0.221
+          "R": -1.334,
+          "ovr": 9,
+          "reliability": 0.046
         }
       },
       "physical": {
@@ -2320,24 +2374,24 @@
       },
       "ratings": {
         "vision": {
-          "R": 2.199,
-          "ovr": 98,
-          "reliability": 0.521
+          "R": 2.098,
+          "ovr": 97,
+          "reliability": 0.308
         },
         "elusiveness": {
-          "R": 0.581,
+          "R": 0.584,
           "ovr": 71,
-          "reliability": 0.494
+          "reliability": 0.18
         },
         "power": {
-          "R": 2.135,
+          "R": 2.155,
           "ovr": 97,
-          "reliability": 0.505
+          "reliability": 0.407
         },
         "ball_security": {
-          "R": 1.616,
+          "R": 1.62,
           "ovr": 94,
-          "reliability": 0.317
+          "reliability": 0.397
         },
         "pass_protection": {
           "R": -0.182,
@@ -2345,34 +2399,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": 0.69,
+          "R": 0.692,
           "ovr": 75,
-          "reliability": 0.144
+          "reliability": 0.325
         },
         "receiving_release": {
-          "R": 0.433,
+          "R": 0.444,
           "ovr": 66,
-          "reliability": 0.401
+          "reliability": 0.528
         },
         "receiving_hands": {
-          "R": 0.318,
-          "ovr": 62,
-          "reliability": 0.231
+          "R": 0.404,
+          "ovr": 65,
+          "reliability": 0.388
         },
         "receiving_contested_catch": {
-          "R": 1.205,
+          "R": 1.207,
           "ovr": 88,
-          "reliability": 0.378
+          "reliability": 0.374
         },
         "receiving_deep_threat": {
-          "R": 4.25,
-          "ovr": 99,
-          "reliability": 0.389
+          "R": 0.251,
+          "ovr": 59,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": 1.191,
-          "ovr": 87,
-          "reliability": 0.394
+          "R": 1.52,
+          "ovr": 93,
+          "reliability": 0.098
         }
       },
       "physical": {
@@ -2411,24 +2465,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -2.093,
-          "ovr": 2,
-          "reliability": 0.169
+          "R": -1.809,
+          "ovr": 3,
+          "reliability": 0.114
         },
         "elusiveness": {
-          "R": -0.177,
-          "ovr": 43,
-          "reliability": 0.294
+          "R": -0.271,
+          "ovr": 39,
+          "reliability": 0.077
         },
         "power": {
-          "R": -1.622,
-          "ovr": 5,
-          "reliability": 0.366
+          "R": -1.589,
+          "ovr": 6,
+          "reliability": 0.295
         },
         "ball_security": {
-          "R": 0.704,
-          "ovr": 75,
-          "reliability": 0.144
+          "R": 0.777,
+          "ovr": 77,
+          "reliability": 0.192
         },
         "pass_protection": {
           "R": -0.165,
@@ -2436,34 +2490,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -0.604,
-          "ovr": 27,
-          "reliability": 0.107
+          "R": -0.556,
+          "ovr": 29,
+          "reliability": 0.295
         },
         "receiving_release": {
-          "R": -0.845,
-          "ovr": 20,
-          "reliability": 0.375
+          "R": -0.813,
+          "ovr": 21,
+          "reliability": 0.506
         },
         "receiving_hands": {
-          "R": -2.709,
+          "R": -2.733,
           "ovr": 0,
-          "reliability": 0.123
+          "reliability": 0.228
         },
         "receiving_contested_catch": {
-          "R": -1.282,
+          "R": -1.278,
           "ovr": 10,
-          "reliability": 0.317
+          "reliability": 0.316
         },
         "receiving_deep_threat": {
-          "R": -0.299,
-          "ovr": 38,
-          "reliability": 0.384
+          "R": -0.102,
+          "ovr": 45,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": 1.23,
-          "ovr": 88,
-          "reliability": 0.211
+          "R": 0.223,
+          "ovr": 58,
+          "reliability": 0.044
         }
       },
       "physical": {
@@ -2502,24 +2556,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.638,
-          "ovr": 26,
-          "reliability": 0.222
+          "R": -0.553,
+          "ovr": 29,
+          "reliability": 0.112
         },
         "elusiveness": {
-          "R": 0.676,
-          "ovr": 74,
-          "reliability": 0.254
+          "R": -0.265,
+          "ovr": 39,
+          "reliability": 0.065
         },
         "power": {
-          "R": 0.3,
-          "ovr": 61,
-          "reliability": 0.325
+          "R": 0.174,
+          "ovr": 56,
+          "reliability": 0.269
         },
         "ball_security": {
-          "R": -0.5,
+          "R": -0.487,
           "ovr": 31,
-          "reliability": 0.112
+          "reliability": 0.152
         },
         "pass_protection": {
           "R": -0.002,
@@ -2527,34 +2581,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": 1.062,
-          "ovr": 85,
-          "reliability": 0.054
+          "R": 1.856,
+          "ovr": 96,
+          "reliability": 0.219
         },
         "receiving_release": {
-          "R": 1.065,
-          "ovr": 85,
-          "reliability": 0.338
+          "R": 1.904,
+          "ovr": 96,
+          "reliability": 0.453
         },
         "receiving_hands": {
-          "R": -1.054,
-          "ovr": 14,
-          "reliability": 0.107
+          "R": -1.007,
+          "ovr": 16,
+          "reliability": 0.202
         },
         "receiving_contested_catch": {
-          "R": 0.164,
+          "R": 0.165,
           "ovr": 56,
           "reliability": 0.3
         },
         "receiving_deep_threat": {
-          "R": -0.177,
-          "ovr": 43,
-          "reliability": 0.379
+          "R": -0.102,
+          "ovr": 45,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": -0.77,
-          "ovr": 22,
-          "reliability": 0.211
+          "R": -1.155,
+          "ovr": 12,
+          "reliability": 0.044
         }
       },
       "physical": {
@@ -2593,24 +2647,24 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.179,
-          "ovr": 57,
-          "reliability": 0.501
+          "R": 0.293,
+          "ovr": 61,
+          "reliability": 0.292
         },
         "elusiveness": {
-          "R": -2.363,
-          "ovr": 1,
-          "reliability": 0.448
+          "R": -2.677,
+          "ovr": 0,
+          "reliability": 0.15
         },
         "power": {
-          "R": -0.764,
-          "ovr": 22,
-          "reliability": 0.492
+          "R": -0.834,
+          "ovr": 20,
+          "reliability": 0.394
         },
         "ball_security": {
-          "R": 0.613,
-          "ovr": 72,
-          "reliability": 0.285
+          "R": 0.646,
+          "ovr": 73,
+          "reliability": 0.361
         },
         "pass_protection": {
           "R": 0.162,
@@ -2618,34 +2672,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -0.177,
-          "ovr": 43,
-          "reliability": 0.123
+          "R": -0.084,
+          "ovr": 46,
+          "reliability": 0.31
         },
         "receiving_release": {
-          "R": 0.055,
-          "ovr": 52,
-          "reliability": 0.386
+          "R": 0.151,
+          "ovr": 55,
+          "reliability": 0.517
         },
         "receiving_hands": {
-          "R": 1.259,
-          "ovr": 89,
-          "reliability": 0.157
+          "R": 1.393,
+          "ovr": 91,
+          "reliability": 0.283
         },
         "receiving_contested_catch": {
           "R": 1.231,
           "ovr": 88,
-          "reliability": 0.167
+          "reliability": 0.166
         },
         "receiving_deep_threat": {
-          "R": -0.384,
-          "ovr": 35,
-          "reliability": 0.011
+          "R": -0.164,
+          "ovr": 43,
+          "reliability": 0.0
         },
         "receiving_yac": {
-          "R": -2.196,
-          "ovr": 1,
-          "reliability": 0.31
+          "R": -1.922,
+          "ovr": 3,
+          "reliability": 0.071
         }
       },
       "physical": {
@@ -2684,24 +2738,24 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.805,
-          "ovr": 78,
-          "reliability": 0.286
+          "R": 0.561,
+          "ovr": 71,
+          "reliability": 0.17
         },
         "elusiveness": {
-          "R": 0.226,
-          "ovr": 58,
-          "reliability": 0.446
+          "R": 0.202,
+          "ovr": 57,
+          "reliability": 0.152
         },
         "power": {
-          "R": -0.173,
-          "ovr": 43,
-          "reliability": 0.408
+          "R": -0.259,
+          "ovr": 39,
+          "reliability": 0.326
         },
         "ball_security": {
-          "R": 0.25,
-          "ovr": 59,
-          "reliability": 0.228
+          "R": 0.293,
+          "ovr": 61,
+          "reliability": 0.296
         },
         "pass_protection": {
           "R": -0.149,
@@ -2709,34 +2763,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": 2.521,
+          "R": 2.464,
           "ovr": 98,
-          "reliability": 0.132
+          "reliability": 0.317
         },
         "receiving_release": {
-          "R": 2.321,
+          "R": 2.312,
           "ovr": 98,
-          "reliability": 0.393
+          "reliability": 0.522
         },
         "receiving_hands": {
-          "R": -0.072,
-          "ovr": 47,
-          "reliability": 0.265
+          "R": 0.031,
+          "ovr": 51,
+          "reliability": 0.432
         },
         "receiving_contested_catch": {
           "R": -1.758,
           "ovr": 4,
-          "reliability": 0.378
+          "reliability": 0.374
         },
         "receiving_deep_threat": {
-          "R": 0.111,
-          "ovr": 54,
-          "reliability": 0.387
+          "R": 0.729,
+          "ovr": 76,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": 0.655,
-          "ovr": 74,
-          "reliability": 0.444
+          "R": 0.911,
+          "ovr": 81,
+          "reliability": 0.117
         }
       },
       "physical": {
@@ -2775,24 +2829,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.484,
-          "ovr": 31,
-          "reliability": 0.632
+          "R": -0.578,
+          "ovr": 28,
+          "reliability": 0.398
         },
         "elusiveness": {
-          "R": -0.759,
-          "ovr": 22,
-          "reliability": 0.454
+          "R": -1.108,
+          "ovr": 13,
+          "reliability": 0.16
         },
         "power": {
-          "R": -0.976,
-          "ovr": 16,
-          "reliability": 0.553
+          "R": -1.101,
+          "ovr": 13,
+          "reliability": 0.452
         },
         "ball_security": {
-          "R": -0.439,
-          "ovr": 33,
-          "reliability": 0.355
+          "R": -0.387,
+          "ovr": 35,
+          "reliability": 0.438
         },
         "pass_protection": {
           "R": -0.116,
@@ -2800,34 +2854,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -1.143,
-          "ovr": 13,
-          "reliability": 0.099
+          "R": -1.194,
+          "ovr": 12,
+          "reliability": 0.287
         },
         "receiving_release": {
-          "R": -1.317,
-          "ovr": 9,
-          "reliability": 0.37
+          "R": -1.396,
+          "ovr": 8,
+          "reliability": 0.501
         },
         "receiving_hands": {
-          "R": -2.182,
+          "R": -2.247,
           "ovr": 1,
-          "reliability": 0.091
+          "reliability": 0.174
         },
         "receiving_contested_catch": {
-          "R": 0.371,
+          "R": 0.369,
           "ovr": 64,
-          "reliability": 0.333
+          "reliability": 0.332
         },
         "receiving_deep_threat": {
-          "R": -0.551,
-          "ovr": 29,
-          "reliability": 0.383
+          "R": -0.563,
+          "ovr": 28,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": -0.331,
-          "ovr": 37,
-          "reliability": 0.167
+          "R": -0.834,
+          "ovr": 20,
+          "reliability": 0.033
         }
       },
       "physical": {
@@ -2866,24 +2920,24 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.008,
-          "ovr": 50,
-          "reliability": 0.003
+          "R": -0.037,
+          "ovr": 48,
+          "reliability": 0.002
         },
         "elusiveness": {
-          "R": -0.256,
-          "ovr": 39,
-          "reliability": 0.013
+          "R": -0.53,
+          "ovr": 29,
+          "reliability": 0.003
         },
         "power": {
-          "R": 0.121,
-          "ovr": 54,
-          "reliability": 0.203
+          "R": 0.094,
+          "ovr": 53,
+          "reliability": 0.202
         },
         "ball_security": {
-          "R": -0.034,
-          "ovr": 48,
-          "reliability": 0.004
+          "R": 0.008,
+          "ovr": 50,
+          "reliability": 0.006
         },
         "pass_protection": {
           "R": 0.244,
@@ -2891,34 +2945,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -0.316,
-          "ovr": 37,
-          "reliability": 0.026
+          "R": -0.444,
+          "ovr": 33,
+          "reliability": 0.141
         },
         "receiving_release": {
-          "R": 0.033,
-          "ovr": 51,
-          "reliability": 0.318
+          "R": -0.099,
+          "ovr": 46,
+          "reliability": 0.399
         },
         "receiving_hands": {
-          "R": -2.026,
-          "ovr": 2,
-          "reliability": 0.02
+          "R": -2.235,
+          "ovr": 1,
+          "reliability": 0.041
         },
         "receiving_contested_catch": {
-          "R": 0.412,
+          "R": 0.413,
           "ovr": 65,
           "reliability": 0.15
         },
         "receiving_deep_threat": {
-          "R": -0.163,
+          "R": -0.164,
           "ovr": 43,
-          "reliability": 0.002
+          "reliability": 0.0
         },
         "receiving_yac": {
-          "R": -0.217,
-          "ovr": 41,
-          "reliability": 0.016
+          "R": -0.46,
+          "ovr": 32,
+          "reliability": 0.003
         }
       },
       "physical": {
@@ -2957,24 +3011,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.325,
-          "ovr": 37,
-          "reliability": 0.524
+          "R": -0.268,
+          "ovr": 39,
+          "reliability": 0.309
         },
         "elusiveness": {
-          "R": -0.871,
-          "ovr": 19,
-          "reliability": 0.46
+          "R": -1.072,
+          "ovr": 14,
+          "reliability": 0.158
         },
         "power": {
-          "R": -0.217,
-          "ovr": 41,
-          "reliability": 0.502
+          "R": -0.265,
+          "ovr": 39,
+          "reliability": 0.404
         },
         "ball_security": {
-          "R": 0.709,
-          "ovr": 75,
-          "reliability": 0.3
+          "R": 0.737,
+          "ovr": 76,
+          "reliability": 0.378
         },
         "pass_protection": {
           "R": 0.489,
@@ -2982,34 +3036,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -0.293,
-          "ovr": 38,
-          "reliability": 0.144
+          "R": -0.181,
+          "ovr": 42,
+          "reliability": 0.325
         },
         "receiving_release": {
-          "R": 0.408,
-          "ovr": 65,
-          "reliability": 0.401
+          "R": 0.532,
+          "ovr": 70,
+          "reliability": 0.528
         },
         "receiving_hands": {
-          "R": -1.042,
-          "ovr": 15,
-          "reliability": 0.185
+          "R": -0.926,
+          "ovr": 18,
+          "reliability": 0.324
         },
         "receiving_contested_catch": {
-          "R": 1.412,
+          "R": 1.414,
           "ovr": 91,
-          "reliability": 0.349
+          "reliability": 0.346
         },
         "receiving_deep_threat": {
-          "R": -0.278,
-          "ovr": 39,
-          "reliability": 0.389
+          "R": 0.133,
+          "ovr": 55,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": 0.087,
-          "ovr": 53,
-          "reliability": 0.318
+          "R": -0.269,
+          "ovr": 39,
+          "reliability": 0.073
         }
       },
       "physical": {
@@ -3048,24 +3102,24 @@
       },
       "ratings": {
         "vision": {
-          "R": 1.717,
-          "ovr": 95,
-          "reliability": 0.551
+          "R": 1.815,
+          "ovr": 96,
+          "reliability": 0.331
         },
         "elusiveness": {
-          "R": -0.73,
-          "ovr": 23,
-          "reliability": 0.548
+          "R": -1.067,
+          "ovr": 14,
+          "reliability": 0.219
         },
         "power": {
-          "R": 0.903,
+          "R": 0.901,
           "ovr": 81,
-          "reliability": 0.521
+          "reliability": 0.421
         },
         "ball_security": {
-          "R": -1.97,
-          "ovr": 2,
-          "reliability": 0.352
+          "R": -1.866,
+          "ovr": 3,
+          "reliability": 0.435
         },
         "pass_protection": {
           "R": -0.198,
@@ -3073,34 +3127,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": 1.374,
-          "ovr": 91,
-          "reliability": 0.161
+          "R": 1.201,
+          "ovr": 88,
+          "reliability": 0.335
         },
         "receiving_release": {
-          "R": 1.097,
-          "ovr": 85,
-          "reliability": 0.412
+          "R": 0.943,
+          "ovr": 82,
+          "reliability": 0.535
         },
         "receiving_hands": {
-          "R": -0.299,
-          "ovr": 38,
-          "reliability": 0.306
+          "R": -0.175,
+          "ovr": 43,
+          "reliability": 0.482
         },
         "receiving_contested_catch": {
-          "R": -0.144,
+          "R": -0.143,
           "ovr": 44,
-          "reliability": 0.378
+          "reliability": 0.374
         },
         "receiving_deep_threat": {
-          "R": 2.328,
-          "ovr": 98,
-          "reliability": 0.391
+          "R": -0.218,
+          "ovr": 41,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": -1.103,
-          "ovr": 13,
-          "reliability": 0.496
+          "R": -0.598,
+          "ovr": 27,
+          "reliability": 0.139
         }
       },
       "physical": {
@@ -3139,24 +3193,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.391,
+          "R": -0.409,
           "ovr": 34,
-          "reliability": 0.591
+          "reliability": 0.36
         },
         "elusiveness": {
-          "R": 2.184,
-          "ovr": 98,
-          "reliability": 0.485
+          "R": 1.576,
+          "ovr": 93,
+          "reliability": 0.176
         },
         "power": {
-          "R": 0.938,
+          "R": 0.943,
           "ovr": 82,
-          "reliability": 0.528
+          "reliability": 0.427
         },
         "ball_security": {
-          "R": -1.404,
-          "ovr": 8,
-          "reliability": 0.333
+          "R": -1.329,
+          "ovr": 9,
+          "reliability": 0.415
         },
         "pass_protection": {
           "R": -0.083,
@@ -3164,34 +3218,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": 0.029,
-          "ovr": 51,
-          "reliability": 0.127
+          "R": 0.117,
+          "ovr": 54,
+          "reliability": 0.313
         },
         "receiving_release": {
-          "R": -0.09,
-          "ovr": 46,
-          "reliability": 0.389
+          "R": -0.002,
+          "ovr": 49,
+          "reliability": 0.519
         },
         "receiving_hands": {
-          "R": -0.192,
-          "ovr": 42,
-          "reliability": 0.185
+          "R": -0.083,
+          "ovr": 46,
+          "reliability": 0.324
         },
         "receiving_contested_catch": {
-          "R": -1.018,
+          "R": -1.013,
           "ovr": 15,
-          "reliability": 0.317
+          "reliability": 0.316
         },
         "receiving_deep_threat": {
-          "R": -0.63,
-          "ovr": 26,
-          "reliability": 0.386
+          "R": -0.563,
+          "ovr": 28,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": -0.006,
-          "ovr": 49,
-          "reliability": 0.333
+          "R": -1.587,
+          "ovr": 6,
+          "reliability": 0.078
         }
       },
       "physical": {
@@ -3230,24 +3284,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.905,
-          "ovr": 18,
-          "reliability": 0.13
+          "R": -0.757,
+          "ovr": 22,
+          "reliability": 0.082
         },
         "elusiveness": {
-          "R": -1.381,
-          "ovr": 8,
-          "reliability": 0.264
+          "R": -1.541,
+          "ovr": 6,
+          "reliability": 0.07
         },
         "power": {
-          "R": -1.348,
-          "ovr": 9,
-          "reliability": 0.319
+          "R": -1.207,
+          "ovr": 11,
+          "reliability": 0.265
         },
         "ball_security": {
-          "R": 0.535,
-          "ovr": 70,
-          "reliability": 0.112
+          "R": 0.609,
+          "ovr": 72,
+          "reliability": 0.152
         },
         "pass_protection": {
           "R": -0.247,
@@ -3255,34 +3309,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": 0.646,
-          "ovr": 73,
-          "reliability": 0.076
+          "R": 0.995,
+          "ovr": 83,
+          "reliability": 0.257
         },
         "receiving_release": {
-          "R": 0.294,
-          "ovr": 61,
-          "reliability": 0.353
+          "R": 0.66,
+          "ovr": 74,
+          "reliability": 0.48
         },
         "receiving_hands": {
-          "R": 0.901,
-          "ovr": 81,
-          "reliability": 0.118
+          "R": 1.071,
+          "ovr": 85,
+          "reliability": 0.22
         },
         "receiving_contested_catch": {
-          "R": 0.164,
+          "R": 0.165,
           "ovr": 56,
           "reliability": 0.3
         },
         "receiving_deep_threat": {
-          "R": -0.975,
-          "ovr": 16,
-          "reliability": 0.381
+          "R": -1.384,
+          "ovr": 8,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": -1.166,
-          "ovr": 12,
-          "reliability": 0.25
+          "R": -1.467,
+          "ovr": 7,
+          "reliability": 0.054
         }
       },
       "physical": {
@@ -3321,24 +3375,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -1.462,
-          "ovr": 7,
-          "reliability": 0.177
+          "R": -1.244,
+          "ovr": 11,
+          "reliability": 0.093
         },
         "elusiveness": {
-          "R": -0.312,
-          "ovr": 37,
-          "reliability": 0.188
+          "R": -0.647,
+          "ovr": 26,
+          "reliability": 0.04
         },
         "power": {
-          "R": -1.237,
-          "ovr": 11,
-          "reliability": 0.311
+          "R": -1.037,
+          "ovr": 15,
+          "reliability": 0.26
         },
         "ball_security": {
-          "R": -0.667,
+          "R": -0.671,
           "ovr": 25,
-          "reliability": 0.086
+          "reliability": 0.118
         },
         "pass_protection": {
           "R": 0.293,
@@ -3346,34 +3400,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -0.072,
-          "ovr": 47,
-          "reliability": 0.035
+          "R": 0.061,
+          "ovr": 52,
+          "reliability": 0.169
         },
         "receiving_release": {
-          "R": 0.348,
-          "ovr": 63,
-          "reliability": 0.324
+          "R": 0.493,
+          "ovr": 68,
+          "reliability": 0.419
         },
         "receiving_hands": {
-          "R": 0.187,
-          "ovr": 57,
-          "reliability": 0.038
+          "R": 0.347,
+          "ovr": 63,
+          "reliability": 0.078
         },
         "receiving_contested_catch": {
-          "R": 0.631,
+          "R": 0.63,
           "ovr": 73,
-          "reliability": 0.317
+          "reliability": 0.316
         },
         "receiving_deep_threat": {
-          "R": -0.072,
-          "ovr": 47,
-          "reliability": 0.377
+          "R": 0.015,
+          "ovr": 50,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": -0.291,
-          "ovr": 38,
-          "reliability": 0.091
+          "R": -0.675,
+          "ovr": 25,
+          "reliability": 0.017
         }
       },
       "physical": {
@@ -3412,24 +3466,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.063,
-          "ovr": 47,
+          "R": -0.104,
+          "ovr": 45,
           "reliability": 0.0
         },
         "elusiveness": {
-          "R": -0.647,
-          "ovr": 26,
-          "reliability": 0.04
+          "R": -0.917,
+          "ovr": 18,
+          "reliability": 0.012
         },
         "power": {
-          "R": 0.36,
-          "ovr": 63,
+          "R": 0.328,
+          "ovr": 62,
           "reliability": 0.2
         },
         "ball_security": {
-          "R": -0.003,
-          "ovr": 49,
-          "reliability": 0.01
+          "R": 0.042,
+          "ovr": 51,
+          "reliability": 0.014
         },
         "pass_protection": {
           "R": 0.408,
@@ -3437,34 +3491,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -0.162,
-          "ovr": 43,
-          "reliability": 0.038
+          "R": -0.109,
+          "ovr": 45,
+          "reliability": 0.179
         },
         "receiving_release": {
-          "R": 0.422,
-          "ovr": 66,
-          "reliability": 0.326
+          "R": 0.486,
+          "ovr": 68,
+          "reliability": 0.425
         },
         "receiving_hands": {
-          "R": -0.753,
-          "ovr": 22,
-          "reliability": 0.045
+          "R": -0.727,
+          "ovr": 23,
+          "reliability": 0.09
         },
         "receiving_contested_catch": {
-          "R": 0.06,
+          "R": 0.061,
           "ovr": 52,
           "reliability": 0.15
         },
         "receiving_deep_threat": {
-          "R": -0.183,
-          "ovr": 42,
-          "reliability": 0.003
+          "R": -0.164,
+          "ovr": 43,
+          "reliability": 0.0
         },
         "receiving_yac": {
-          "R": -0.943,
-          "ovr": 17,
-          "reliability": 0.077
+          "R": -0.978,
+          "ovr": 16,
+          "reliability": 0.014
         }
       },
       "physical": {
@@ -3503,24 +3557,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -1.468,
-          "ovr": 7,
-          "reliability": 0.273
+          "R": -1.29,
+          "ovr": 10,
+          "reliability": 0.145
         },
         "elusiveness": {
-          "R": -0.724,
-          "ovr": 23,
-          "reliability": 0.35
+          "R": -0.821,
+          "ovr": 20,
+          "reliability": 0.104
         },
         "power": {
-          "R": -1.143,
+          "R": -1.111,
           "ovr": 13,
-          "reliability": 0.364
+          "reliability": 0.294
         },
         "ball_security": {
-          "R": -0.165,
-          "ovr": 43,
-          "reliability": 0.164
+          "R": -0.13,
+          "ovr": 44,
+          "reliability": 0.217
         },
         "pass_protection": {
           "R": -0.002,
@@ -3528,34 +3582,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": 0.692,
-          "ovr": 75,
-          "reliability": 0.097
+          "R": 0.909,
+          "ovr": 81,
+          "reliability": 0.285
         },
         "receiving_release": {
-          "R": 0.694,
-          "ovr": 75,
-          "reliability": 0.368
+          "R": 0.932,
+          "ovr": 82,
+          "reliability": 0.5
         },
         "receiving_hands": {
-          "R": 0.567,
-          "ovr": 71,
-          "reliability": 0.176
+          "R": 0.676,
+          "ovr": 74,
+          "reliability": 0.311
         },
         "receiving_contested_catch": {
-          "R": 1.427,
+          "R": 1.426,
           "ovr": 91,
-          "reliability": 0.333
+          "reliability": 0.332
         },
         "receiving_deep_threat": {
-          "R": 0.717,
-          "ovr": 76,
-          "reliability": 0.383
+          "R": 1.591,
+          "ovr": 93,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": -0.055,
-          "ovr": 47,
-          "reliability": 0.333
+          "R": -0.369,
+          "ovr": 35,
+          "reliability": 0.078
         }
       },
       "physical": {
@@ -3594,24 +3648,24 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.235,
-          "ovr": 59,
-          "reliability": 0.554
+          "R": 0.119,
+          "ovr": 54,
+          "reliability": 0.33
         },
         "elusiveness": {
-          "R": 1.377,
-          "ovr": 91,
-          "reliability": 0.464
+          "R": 0.682,
+          "ovr": 75,
+          "reliability": 0.161
         },
         "power": {
-          "R": -0.356,
-          "ovr": 36,
-          "reliability": 0.511
+          "R": -0.428,
+          "ovr": 33,
+          "reliability": 0.411
         },
         "ball_security": {
-          "R": -0.871,
-          "ovr": 19,
-          "reliability": 0.306
+          "R": -0.818,
+          "ovr": 20,
+          "reliability": 0.384
         },
         "pass_protection": {
           "R": 0.015,
@@ -3619,34 +3673,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -0.376,
-          "ovr": 35,
-          "reliability": 0.144
+          "R": -0.255,
+          "ovr": 40,
+          "reliability": 0.325
         },
         "receiving_release": {
-          "R": -0.357,
-          "ovr": 36,
-          "reliability": 0.401
+          "R": -0.24,
+          "ovr": 40,
+          "reliability": 0.528
         },
         "receiving_hands": {
-          "R": 1.385,
-          "ovr": 91,
-          "reliability": 0.171
+          "R": 1.501,
+          "ovr": 92,
+          "reliability": 0.304
         },
         "receiving_contested_catch": {
-          "R": -0.276,
+          "R": -0.274,
           "ovr": 39,
-          "reliability": 0.333
+          "reliability": 0.332
         },
         "receiving_deep_threat": {
-          "R": 0.724,
-          "ovr": 76,
-          "reliability": 0.389
+          "R": 1.843,
+          "ovr": 96,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": -1.214,
-          "ovr": 11,
-          "reliability": 0.318
+          "R": -1.646,
+          "ovr": 5,
+          "reliability": 0.073
         }
       },
       "physical": {
@@ -3685,24 +3739,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.165,
+          "R": -0.169,
           "ovr": 43,
-          "reliability": 0.342
+          "reliability": 0.186
         },
         "elusiveness": {
-          "R": 0.053,
-          "ovr": 52,
-          "reliability": 0.312
+          "R": -0.667,
+          "ovr": 25,
+          "reliability": 0.08
         },
         "power": {
-          "R": -0.453,
-          "ovr": 32,
-          "reliability": 0.403
+          "R": -0.581,
+          "ovr": 28,
+          "reliability": 0.321
         },
         "ball_security": {
-          "R": -0.111,
-          "ovr": 45,
-          "reliability": 0.172
+          "R": -0.074,
+          "ovr": 47,
+          "reliability": 0.228
         },
         "pass_protection": {
           "R": -0.083,
@@ -3710,34 +3764,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -0.929,
-          "ovr": 17,
-          "reliability": 0.083
+          "R": -1.058,
+          "ovr": 14,
+          "reliability": 0.267
         },
         "receiving_release": {
-          "R": -1.054,
-          "ovr": 14,
-          "reliability": 0.358
+          "R": -1.21,
+          "ovr": 11,
+          "reliability": 0.487
         },
         "receiving_hands": {
-          "R": -0.456,
-          "ovr": 32,
-          "reliability": 0.074
+          "R": -0.379,
+          "ovr": 35,
+          "reliability": 0.145
         },
         "receiving_contested_catch": {
-          "R": 0.371,
+          "R": 0.369,
           "ovr": 64,
-          "reliability": 0.333
+          "reliability": 0.332
         },
         "receiving_deep_threat": {
-          "R": -0.905,
-          "ovr": 18,
-          "reliability": 0.381
+          "R": -1.239,
+          "ovr": 11,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": -1.094,
-          "ovr": 14,
-          "reliability": 0.155
+          "R": -1.555,
+          "ovr": 6,
+          "reliability": 0.031
         }
       },
       "physical": {
@@ -3776,24 +3830,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -1.182,
-          "ovr": 12,
-          "reliability": 0.27
+          "R": -1.196,
+          "ovr": 11,
+          "reliability": 0.146
         },
         "elusiveness": {
-          "R": -1.446,
+          "R": -1.445,
           "ovr": 7,
-          "reliability": 0.302
+          "reliability": 0.08
         },
         "power": {
-          "R": -0.941,
-          "ovr": 17,
-          "reliability": 0.369
+          "R": -0.923,
+          "ovr": 18,
+          "reliability": 0.297
         },
         "ball_security": {
-          "R": 0.727,
-          "ovr": 76,
-          "reliability": 0.148
+          "R": 0.8,
+          "ovr": 78,
+          "reliability": 0.198
         },
         "pass_protection": {
           "R": -0.329,
@@ -3801,34 +3855,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -1.405,
-          "ovr": 8,
-          "reliability": 0.125
+          "R": -1.288,
+          "ovr": 10,
+          "reliability": 0.311
         },
         "receiving_release": {
-          "R": -1.885,
-          "ovr": 3,
-          "reliability": 0.387
+          "R": -1.806,
+          "ovr": 4,
+          "reliability": 0.518
         },
         "receiving_hands": {
-          "R": 0.758,
-          "ovr": 77,
-          "reliability": 0.102
+          "R": 0.936,
+          "ovr": 82,
+          "reliability": 0.193
         },
         "receiving_contested_catch": {
-          "R": -1.546,
+          "R": -1.542,
           "ovr": 6,
-          "reliability": 0.317
+          "reliability": 0.316
         },
         "receiving_deep_threat": {
-          "R": 0.064,
-          "ovr": 52,
-          "reliability": 0.386
+          "R": 0.609,
+          "ovr": 72,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": -1.132,
-          "ovr": 13,
-          "reliability": 0.221
+          "R": -0.95,
+          "ovr": 17,
+          "reliability": 0.046
         }
       },
       "physical": {
@@ -3867,24 +3921,24 @@
       },
       "ratings": {
         "vision": {
-          "R": 1.354,
-          "ovr": 90,
-          "reliability": 0.566
+          "R": 1.411,
+          "ovr": 91,
+          "reliability": 0.342
         },
         "elusiveness": {
-          "R": 0.458,
-          "ovr": 67,
-          "reliability": 0.499
+          "R": 0.42,
+          "ovr": 66,
+          "reliability": 0.185
         },
         "power": {
-          "R": -0.42,
-          "ovr": 33,
-          "reliability": 0.518
+          "R": -0.488,
+          "ovr": 31,
+          "reliability": 0.42
         },
         "ball_security": {
-          "R": -2.122,
+          "R": -2.023,
           "ovr": 2,
-          "reliability": 0.339
+          "reliability": 0.421
         },
         "pass_protection": {
           "R": -0.329,
@@ -3892,34 +3946,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -1.143,
-          "ovr": 13,
-          "reliability": 0.169
+          "R": -0.837,
+          "ovr": 20,
+          "reliability": 0.34
         },
         "receiving_release": {
-          "R": -1.622,
-          "ovr": 5,
-          "reliability": 0.418
+          "R": -1.342,
+          "ovr": 9,
+          "reliability": 0.538
         },
         "receiving_hands": {
-          "R": -1.498,
-          "ovr": 7,
-          "reliability": 0.215
+          "R": -1.343,
+          "ovr": 9,
+          "reliability": 0.366
         },
         "receiving_contested_catch": {
-          "R": 1.059,
+          "R": 1.057,
           "ovr": 85,
-          "reliability": 0.349
+          "reliability": 0.346
         },
         "receiving_deep_threat": {
-          "R": 0.189,
-          "ovr": 57,
-          "reliability": 0.393
+          "R": 1.095,
+          "ovr": 85,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": 0.736,
-          "ovr": 76,
-          "reliability": 0.368
+          "R": 1.383,
+          "ovr": 91,
+          "reliability": 0.089
         }
       },
       "physical": {
@@ -3958,24 +4012,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.313,
-          "ovr": 37,
-          "reliability": 0.196
+          "R": -0.377,
+          "ovr": 35,
+          "reliability": 0.124
         },
         "elusiveness": {
-          "R": 0.725,
-          "ovr": 76,
-          "reliability": 0.303
+          "R": 0.528,
+          "ovr": 69,
+          "reliability": 0.08
         },
         "power": {
-          "R": 0.597,
-          "ovr": 72,
-          "reliability": 0.367
+          "R": 0.47,
+          "ovr": 67,
+          "reliability": 0.295
         },
         "ball_security": {
-          "R": 0.734,
-          "ovr": 76,
-          "reliability": 0.15
+          "R": 0.808,
+          "ovr": 78,
+          "reliability": 0.2
         },
         "pass_protection": {
           "R": -0.182,
@@ -3983,34 +4037,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": 0.149,
-          "ovr": 55,
-          "reliability": 0.081
+          "R": 0.318,
+          "ovr": 62,
+          "reliability": 0.265
         },
         "receiving_release": {
-          "R": -0.111,
-          "ovr": 45,
-          "reliability": 0.357
+          "R": 0.06,
+          "ovr": 52,
+          "reliability": 0.486
         },
         "receiving_hands": {
-          "R": 0.034,
-          "ovr": 51,
-          "reliability": 0.123
+          "R": 0.153,
+          "ovr": 56,
+          "reliability": 0.228
         },
         "receiving_contested_catch": {
-          "R": 0.719,
+          "R": 0.718,
           "ovr": 76,
-          "reliability": 0.317
+          "reliability": 0.316
         },
         "receiving_deep_threat": {
-          "R": -0.573,
-          "ovr": 28,
-          "reliability": 0.381
+          "R": -0.677,
+          "ovr": 25,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": 1.668,
-          "ovr": 94,
-          "reliability": 0.221
+          "R": 0.954,
+          "ovr": 82,
+          "reliability": 0.046
         }
       },
       "physical": {
@@ -4049,24 +4103,24 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.841,
-          "ovr": 79,
-          "reliability": 0.493
+          "R": 0.811,
+          "ovr": 78,
+          "reliability": 0.287
         },
         "elusiveness": {
-          "R": -0.67,
-          "ovr": 25,
-          "reliability": 0.401
+          "R": -0.626,
+          "ovr": 26,
+          "reliability": 0.123
         },
         "power": {
-          "R": -0.201,
-          "ovr": 42,
-          "reliability": 0.477
+          "R": -0.259,
+          "ovr": 39,
+          "reliability": 0.382
         },
         "ball_security": {
-          "R": -2.054,
+          "R": -2.008,
           "ovr": 2,
-          "reliability": 0.268
+          "reliability": 0.342
         },
         "pass_protection": {
           "R": -0.083,
@@ -4074,34 +4128,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -1.259,
-          "ovr": 10,
-          "reliability": 0.097
+          "R": -1.347,
+          "ovr": 9,
+          "reliability": 0.285
         },
         "receiving_release": {
-          "R": -1.386,
-          "ovr": 8,
-          "reliability": 0.368
+          "R": -1.506,
+          "ovr": 7,
+          "reliability": 0.499
         },
         "receiving_hands": {
-          "R": 0.56,
-          "ovr": 71,
-          "reliability": 0.08
+          "R": 0.739,
+          "ovr": 76,
+          "reliability": 0.155
         },
         "receiving_contested_catch": {
-          "R": -0.365,
+          "R": -0.364,
           "ovr": 35,
           "reliability": 0.3
         },
         "receiving_deep_threat": {
-          "R": 1.015,
-          "ovr": 84,
-          "reliability": 0.383
+          "R": 2.098,
+          "ovr": 97,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": 1.206,
-          "ovr": 88,
-          "reliability": 0.178
+          "R": 0.892,
+          "ovr": 81,
+          "reliability": 0.036
         }
       },
       "physical": {
@@ -4140,24 +4194,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -2.223,
-          "ovr": 1,
-          "reliability": 0.321
+          "R": -1.997,
+          "ovr": 2,
+          "reliability": 0.177
         },
         "elusiveness": {
-          "R": 0.082,
-          "ovr": 53,
-          "reliability": 0.363
+          "R": 0.002,
+          "ovr": 50,
+          "reliability": 0.106
         },
         "power": {
-          "R": -1.25,
+          "R": -1.269,
           "ovr": 10,
-          "reliability": 0.397
+          "reliability": 0.317
         },
         "ball_security": {
-          "R": -3.805,
+          "R": -3.872,
           "ovr": 0,
-          "reliability": 0.187
+          "reliability": 0.246
         },
         "pass_protection": {
           "R": -0.083,
@@ -4165,34 +4219,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": 0.448,
-          "ovr": 67,
-          "reliability": 0.099
+          "R": 0.623,
+          "ovr": 73,
+          "reliability": 0.287
         },
         "receiving_release": {
-          "R": 0.331,
-          "ovr": 62,
-          "reliability": 0.369
+          "R": 0.517,
+          "ovr": 69,
+          "reliability": 0.501
         },
         "receiving_hands": {
-          "R": -0.445,
-          "ovr": 32,
-          "reliability": 0.162
+          "R": -0.34,
+          "ovr": 36,
+          "reliability": 0.29
         },
         "receiving_contested_catch": {
-          "R": 0.516,
+          "R": 0.517,
           "ovr": 69,
           "reliability": 0.3
         },
         "receiving_deep_threat": {
-          "R": -0.444,
-          "ovr": 33,
-          "reliability": 0.383
+          "R": -0.385,
+          "ovr": 35,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": 0.511,
-          "ovr": 69,
-          "reliability": 0.294
+          "R": 0.606,
+          "ovr": 72,
+          "reliability": 0.066
         }
       },
       "physical": {
@@ -4231,24 +4285,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.19,
-          "ovr": 42,
-          "reliability": 0.53
+          "R": -0.251,
+          "ovr": 40,
+          "reliability": 0.313
         },
         "elusiveness": {
-          "R": 1.239,
-          "ovr": 88,
-          "reliability": 0.415
+          "R": 0.944,
+          "ovr": 82,
+          "reliability": 0.131
         },
         "power": {
-          "R": 0.883,
+          "R": 0.862,
           "ovr": 80,
-          "reliability": 0.502
+          "reliability": 0.404
         },
         "ball_security": {
-          "R": -0.205,
-          "ovr": 41,
-          "reliability": 0.287
+          "R": -0.164,
+          "ovr": 43,
+          "reliability": 0.363
         },
         "pass_protection": {
           "R": -0.133,
@@ -4256,34 +4310,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -1.291,
+          "R": -1.277,
           "ovr": 10,
-          "reliability": 0.11
+          "reliability": 0.298
         },
         "receiving_release": {
-          "R": -1.489,
+          "R": -1.506,
           "ovr": 7,
-          "reliability": 0.377
+          "reliability": 0.509
         },
         "receiving_hands": {
-          "R": 0.61,
-          "ovr": 72,
-          "reliability": 0.085
+          "R": 0.79,
+          "ovr": 78,
+          "reliability": 0.165
         },
         "receiving_contested_catch": {
-          "R": 0.543,
+          "R": 0.542,
           "ovr": 70,
-          "reliability": 0.317
+          "reliability": 0.316
         },
         "receiving_deep_threat": {
-          "R": 0.249,
-          "ovr": 59,
-          "reliability": 0.384
+          "R": 0.851,
+          "ovr": 79,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": 1.873,
-          "ovr": 96,
-          "reliability": 0.178
+          "R": 0.699,
+          "ovr": 75,
+          "reliability": 0.036
         }
       },
       "physical": {
@@ -4322,24 +4376,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.396,
-          "ovr": 34,
-          "reliability": 0.023
+          "R": -0.45,
+          "ovr": 32,
+          "reliability": 0.018
         },
         "elusiveness": {
-          "R": 0.335,
-          "ovr": 63,
-          "reliability": 0.079
+          "R": -0.238,
+          "ovr": 40,
+          "reliability": 0.017
         },
         "power": {
-          "R": -0.95,
+          "R": -0.932,
           "ovr": 17,
-          "reliability": 0.23
+          "reliability": 0.215
         },
         "ball_security": {
-          "R": 0.089,
-          "ovr": 53,
-          "reliability": 0.027
+          "R": 0.142,
+          "ovr": 55,
+          "reliability": 0.038
         },
         "pass_protection": {
           "R": -0.493,
@@ -4347,34 +4401,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": 0.265,
-          "ovr": 60,
-          "reliability": 0.01
+          "R": 0.976,
+          "ovr": 83,
+          "reliability": 0.064
         },
         "receiving_release": {
-          "R": -0.441,
-          "ovr": 33,
-          "reliability": 0.307
+          "R": 0.279,
+          "ovr": 60,
+          "reliability": 0.345
         },
         "receiving_hands": {
-          "R": 0.132,
-          "ovr": 55,
-          "reliability": 0.032
+          "R": 0.285,
+          "ovr": 61,
+          "reliability": 0.066
         },
         "receiving_contested_catch": {
-          "R": 0.076,
-          "ovr": 52,
+          "R": 0.077,
+          "ovr": 53,
           "reliability": 0.3
         },
         "receiving_deep_threat": {
-          "R": -0.436,
-          "ovr": 33,
-          "reliability": 0.376
+          "R": -0.677,
+          "ovr": 25,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": 0.42,
-          "ovr": 66,
-          "reliability": 0.077
+          "R": -0.372,
+          "ovr": 35,
+          "reliability": 0.014
         }
       },
       "physical": {
@@ -4413,24 +4467,24 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.36,
-          "ovr": 63,
-          "reliability": 0.558
+          "R": 0.379,
+          "ovr": 64,
+          "reliability": 0.334
         },
         "elusiveness": {
-          "R": -0.521,
-          "ovr": 30,
-          "reliability": 0.621
+          "R": -0.795,
+          "ovr": 21,
+          "reliability": 0.279
         },
         "power": {
-          "R": -0.594,
-          "ovr": 27,
-          "reliability": 0.527
+          "R": -0.675,
+          "ovr": 25,
+          "reliability": 0.424
         },
         "ball_security": {
-          "R": -1.624,
-          "ovr": 5,
-          "reliability": 0.383
+          "R": -1.515,
+          "ovr": 6,
+          "reliability": 0.469
         },
         "pass_protection": {
           "R": -0.329,
@@ -4438,34 +4492,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": 3.481,
-          "ovr": 99,
-          "reliability": 0.192
+          "R": 2.567,
+          "ovr": 98,
+          "reliability": 0.351
         },
         "receiving_release": {
-          "R": 3.027,
-          "ovr": 99,
-          "reliability": 0.434
+          "R": 2.154,
+          "ovr": 97,
+          "reliability": 0.545
         },
         "receiving_hands": {
-          "R": 2.644,
-          "ovr": 99,
-          "reliability": 0.44
+          "R": 2.2,
+          "ovr": 98,
+          "reliability": 0.624
         },
         "receiving_contested_catch": {
-          "R": -1.157,
+          "R": -1.164,
           "ovr": 12,
-          "reliability": 0.312
+          "reliability": 0.304
         },
         "receiving_deep_threat": {
-          "R": -0.655,
-          "ovr": 25,
-          "reliability": 0.022
+          "R": -0.164,
+          "ovr": 43,
+          "reliability": 0.0
         },
         "receiving_yac": {
-          "R": 0.157,
-          "ovr": 56,
-          "reliability": 0.641
+          "R": -0.122,
+          "ovr": 45,
+          "reliability": 0.216
         }
       },
       "physical": {
@@ -4504,24 +4558,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.013,
-          "ovr": 49,
-          "reliability": 0.197
+          "R": -0.037,
+          "ovr": 48,
+          "reliability": 0.122
         },
         "elusiveness": {
-          "R": -0.597,
-          "ovr": 27,
-          "reliability": 0.287
+          "R": -0.78,
+          "ovr": 22,
+          "reliability": 0.073
         },
         "power": {
-          "R": -0.32,
-          "ovr": 37,
-          "reliability": 0.369
+          "R": -0.353,
+          "ovr": 36,
+          "reliability": 0.298
         },
         "ball_security": {
-          "R": 0.696,
-          "ovr": 75,
-          "reliability": 0.142
+          "R": 0.77,
+          "ovr": 77,
+          "reliability": 0.191
         },
         "pass_protection": {
           "R": -0.018,
@@ -4529,34 +4583,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -0.396,
-          "ovr": 34,
-          "reliability": 0.103
+          "R": -0.335,
+          "ovr": 37,
+          "reliability": 0.292
         },
         "receiving_release": {
-          "R": -0.424,
-          "ovr": 33,
-          "reliability": 0.372
+          "R": -0.37,
+          "ovr": 35,
+          "reliability": 0.504
         },
         "receiving_hands": {
-          "R": -1.174,
+          "R": -1.146,
           "ovr": 12,
-          "reliability": 0.096
+          "reliability": 0.184
         },
         "receiving_contested_catch": {
-          "R": -2.332,
+          "R": -2.327,
           "ovr": 1,
-          "reliability": 0.333
+          "reliability": 0.332
         },
         "receiving_deep_threat": {
-          "R": 0.126,
-          "ovr": 54,
-          "reliability": 0.383
+          "R": 0.609,
+          "ovr": 72,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": -0.651,
-          "ovr": 26,
-          "reliability": 0.189
+          "R": -0.544,
+          "ovr": 29,
+          "reliability": 0.039
         }
       },
       "physical": {
@@ -4595,24 +4649,24 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.019,
-          "ovr": 50,
-          "reliability": 0.01
+          "R": -0.004,
+          "ovr": 49,
+          "reliability": 0.008
         },
         "elusiveness": {
-          "R": -0.894,
-          "ovr": 18,
-          "reliability": 0.058
+          "R": -1.124,
+          "ovr": 13,
+          "reliability": 0.014
         },
         "power": {
-          "R": -0.091,
+          "R": -0.085,
           "ovr": 46,
-          "reliability": 0.219
+          "reliability": 0.211
         },
         "ball_security": {
-          "R": 0.038,
-          "ovr": 51,
-          "reliability": 0.018
+          "R": 0.087,
+          "ovr": 53,
+          "reliability": 0.025
         },
         "pass_protection": {
           "R": 0.162,
@@ -4620,34 +4674,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": 0.131,
-          "ovr": 55,
-          "reliability": 0.028
+          "R": 0.491,
+          "ovr": 68,
+          "reliability": 0.146
         },
         "receiving_release": {
-          "R": 0.365,
-          "ovr": 64,
-          "reliability": 0.319
+          "R": 0.742,
+          "ovr": 76,
+          "reliability": 0.402
         },
         "receiving_hands": {
-          "R": -0.815,
+          "R": -0.802,
           "ovr": 21,
-          "reliability": 0.038
+          "reliability": 0.078
         },
         "receiving_contested_catch": {
           "R": 1.675,
           "ovr": 94,
-          "reliability": 0.183
+          "reliability": 0.182
         },
         "receiving_deep_threat": {
-          "R": -0.165,
+          "R": -0.164,
           "ovr": 43,
-          "reliability": 0.002
+          "reliability": 0.0
         },
         "receiving_yac": {
-          "R": -1.217,
+          "R": -1.212,
           "ovr": 11,
-          "reliability": 0.077
+          "reliability": 0.014
         }
       },
       "physical": {
@@ -4686,24 +4740,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.063,
-          "ovr": 47,
+          "R": -0.104,
+          "ovr": 45,
           "reliability": 0.0
         },
         "elusiveness": {
-          "R": -0.301,
-          "ovr": 38,
-          "reliability": 0.04
+          "R": -0.86,
+          "ovr": 19,
+          "reliability": 0.012
         },
         "power": {
-          "R": 0.549,
-          "ovr": 70,
+          "R": 0.527,
+          "ovr": 69,
           "reliability": 0.2
         },
         "ball_security": {
-          "R": -0.003,
-          "ovr": 49,
-          "reliability": 0.01
+          "R": 0.042,
+          "ovr": 51,
+          "reliability": 0.014
         },
         "pass_protection": {
           "R": 0.571,
@@ -4711,34 +4765,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -0.973,
-          "ovr": 16,
-          "reliability": 0.058
+          "R": -1.338,
+          "ovr": 9,
+          "reliability": 0.228
         },
         "receiving_release": {
-          "R": -0.157,
-          "ovr": 43,
-          "reliability": 0.341
+          "R": -0.536,
+          "ovr": 29,
+          "reliability": 0.459
         },
         "receiving_hands": {
-          "R": 0.187,
-          "ovr": 57,
-          "reliability": 0.038
+          "R": 0.347,
+          "ovr": 63,
+          "reliability": 0.078
         },
         "receiving_contested_catch": {
-          "R": 0.324,
+          "R": 0.327,
           "ovr": 62,
-          "reliability": 0.183
+          "reliability": 0.182
         },
         "receiving_deep_threat": {
-          "R": -0.223,
-          "ovr": 41,
-          "reliability": 0.004
+          "R": -0.164,
+          "ovr": 43,
+          "reliability": 0.0
         },
         "receiving_yac": {
-          "R": -0.843,
-          "ovr": 20,
-          "reliability": 0.077
+          "R": -1.173,
+          "ovr": 12,
+          "reliability": 0.014
         }
       },
       "physical": {
@@ -4777,24 +4831,24 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.852,
-          "ovr": 79,
-          "reliability": 0.694
+          "R": 1.039,
+          "ovr": 84,
+          "reliability": 0.46
         },
         "elusiveness": {
-          "R": 0.635,
-          "ovr": 73,
-          "reliability": 0.582
+          "R": 0.45,
+          "ovr": 67,
+          "reliability": 0.256
         },
         "power": {
-          "R": 1.279,
-          "ovr": 89,
-          "reliability": 0.587
+          "R": 1.459,
+          "ovr": 92,
+          "reliability": 0.489
         },
         "ball_security": {
-          "R": 0.314,
+          "R": 0.33,
           "ovr": 62,
-          "reliability": 0.441
+          "reliability": 0.528
         },
         "pass_protection": {
           "R": -0.002,
@@ -4802,34 +4856,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -0.151,
-          "ovr": 44,
-          "reliability": 0.178
+          "R": -0.051,
+          "ovr": 47,
+          "reliability": 0.345
         },
         "receiving_release": {
-          "R": -0.155,
-          "ovr": 43,
-          "reliability": 0.425
+          "R": -0.055,
+          "ovr": 47,
+          "reliability": 0.541
         },
         "receiving_hands": {
-          "R": 0.813,
-          "ovr": 78,
-          "reliability": 0.275
+          "R": 0.84,
+          "ovr": 79,
+          "reliability": 0.445
         },
         "receiving_contested_catch": {
-          "R": 1.219,
+          "R": 1.218,
           "ovr": 88,
-          "reliability": 0.199
+          "reliability": 0.196
         },
         "receiving_deep_threat": {
-          "R": -0.59,
-          "ovr": 27,
-          "reliability": 0.019
+          "R": -0.164,
+          "ovr": 43,
+          "reliability": 0.0
         },
         "receiving_yac": {
-          "R": -0.871,
-          "ovr": 19,
-          "reliability": 0.469
+          "R": -0.619,
+          "ovr": 27,
+          "reliability": 0.127
         }
       },
       "physical": {
@@ -4868,24 +4922,24 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.114,
-          "ovr": 54,
-          "reliability": 0.015
+          "R": 0.078,
+          "ovr": 53,
+          "reliability": 0.012
         },
         "elusiveness": {
-          "R": 0.443,
-          "ovr": 66,
-          "reliability": 0.134
+          "R": -0.251,
+          "ovr": 40,
+          "reliability": 0.037
         },
         "power": {
-          "R": 0.479,
-          "ovr": 68,
-          "reliability": 0.227
+          "R": 0.525,
+          "ovr": 69,
+          "reliability": 0.215
         },
         "ball_security": {
-          "R": 0.158,
-          "ovr": 56,
-          "reliability": 0.04
+          "R": 0.216,
+          "ovr": 58,
+          "reliability": 0.056
         },
         "pass_protection": {
           "R": 0.358,
@@ -4893,34 +4947,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -0.588,
-          "ovr": 28,
-          "reliability": 0.103
+          "R": -0.549,
+          "ovr": 29,
+          "reliability": 0.292
         },
         "receiving_release": {
-          "R": -0.077,
-          "ovr": 46,
-          "reliability": 0.372
+          "R": -0.038,
+          "ovr": 48,
+          "reliability": 0.504
         },
         "receiving_hands": {
-          "R": -1.857,
+          "R": -1.846,
           "ovr": 3,
-          "reliability": 0.118
+          "reliability": 0.22
         },
         "receiving_contested_catch": {
-          "R": -1.79,
+          "R": -1.788,
           "ovr": 4,
-          "reliability": 0.364
+          "reliability": 0.36
         },
         "receiving_deep_threat": {
-          "R": -2.427,
-          "ovr": 1,
-          "reliability": 0.383
+          "R": -3.749,
+          "ovr": 0,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": 0.183,
-          "ovr": 57,
-          "reliability": 0.2
+          "R": -0.541,
+          "ovr": 29,
+          "reliability": 0.041
         }
       },
       "physical": {
@@ -4959,24 +5013,24 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.204,
-          "ovr": 58,
-          "reliability": 0.49
+          "R": 0.086,
+          "ovr": 53,
+          "reliability": 0.287
         },
         "elusiveness": {
-          "R": -0.635,
-          "ovr": 26,
-          "reliability": 0.436
+          "R": -0.815,
+          "ovr": 21,
+          "reliability": 0.143
         },
         "power": {
-          "R": -1.483,
-          "ovr": 7,
-          "reliability": 0.485
+          "R": -1.587,
+          "ovr": 6,
+          "reliability": 0.389
         },
         "ball_security": {
-          "R": -1.063,
-          "ovr": 14,
-          "reliability": 0.284
+          "R": -1.015,
+          "ovr": 15,
+          "reliability": 0.36
         },
         "pass_protection": {
           "R": -0.427,
@@ -4984,34 +5038,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -0.623,
-          "ovr": 26,
-          "reliability": 0.14
+          "R": -0.485,
+          "ovr": 31,
+          "reliability": 0.322
         },
         "receiving_release": {
-          "R": -1.24,
-          "ovr": 11,
-          "reliability": 0.398
+          "R": -1.125,
+          "ovr": 13,
+          "reliability": 0.526
         },
         "receiving_hands": {
-          "R": -0.55,
-          "ovr": 29,
-          "reliability": 0.153
+          "R": -0.45,
+          "ovr": 32,
+          "reliability": 0.276
         },
         "receiving_contested_catch": {
-          "R": 0.251,
+          "R": 0.252,
           "ovr": 59,
-          "reliability": 0.199
+          "reliability": 0.196
         },
         "receiving_deep_threat": {
-          "R": -0.437,
-          "ovr": 33,
-          "reliability": 0.013
+          "R": -0.164,
+          "ovr": 43,
+          "reliability": 0.0
         },
         "receiving_yac": {
-          "R": -0.369,
-          "ovr": 35,
-          "reliability": 0.268
+          "R": -0.106,
+          "ovr": 45,
+          "reliability": 0.059
         }
       },
       "physical": {
@@ -5050,24 +5104,24 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.385,
-          "ovr": 64,
-          "reliability": 0.494
+          "R": 0.439,
+          "ovr": 66,
+          "reliability": 0.29
         },
         "elusiveness": {
-          "R": 1.365,
-          "ovr": 90,
-          "reliability": 0.465
+          "R": 0.766,
+          "ovr": 77,
+          "reliability": 0.161
         },
         "power": {
-          "R": -0.254,
-          "ovr": 40,
-          "reliability": 0.485
+          "R": -0.33,
+          "ovr": 37,
+          "reliability": 0.39
         },
         "ball_security": {
-          "R": 0.697,
-          "ovr": 75,
-          "reliability": 0.298
+          "R": 0.725,
+          "ovr": 76,
+          "reliability": 0.375
         },
         "pass_protection": {
           "R": -0.378,
@@ -5075,34 +5129,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -0.722,
-          "ovr": 23,
-          "reliability": 0.153
+          "R": -0.541,
+          "ovr": 29,
+          "reliability": 0.331
         },
         "receiving_release": {
-          "R": -1.269,
-          "ovr": 10,
-          "reliability": 0.407
+          "R": -1.11,
+          "ovr": 13,
+          "reliability": 0.531
         },
         "receiving_hands": {
-          "R": -0.192,
-          "ovr": 42,
-          "reliability": 0.185
+          "R": -0.083,
+          "ovr": 46,
+          "reliability": 0.324
         },
         "receiving_contested_catch": {
-          "R": 0.749,
+          "R": 0.75,
           "ovr": 77,
-          "reliability": 0.228
+          "reliability": 0.224
         },
         "receiving_deep_threat": {
-          "R": -0.484,
-          "ovr": 31,
-          "reliability": 0.015
+          "R": -0.164,
+          "ovr": 43,
+          "reliability": 0.0
         },
         "receiving_yac": {
-          "R": 0.528,
-          "ovr": 69,
-          "reliability": 0.341
+          "R": -0.979,
+          "ovr": 16,
+          "reliability": 0.08
         }
       },
       "physical": {
@@ -5141,24 +5195,24 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.048,
-          "ovr": 51,
-          "reliability": 0.01
+          "R": 0.002,
+          "ovr": 50,
+          "reliability": 0.008
         },
         "elusiveness": {
-          "R": 0.054,
-          "ovr": 52,
-          "reliability": 0.093
+          "R": -0.251,
+          "ovr": 40,
+          "reliability": 0.025
         },
         "power": {
-          "R": -0.133,
-          "ovr": 44,
-          "reliability": 0.217
+          "R": -0.124,
+          "ovr": 45,
+          "reliability": 0.209
         },
         "ball_security": {
-          "R": 0.089,
-          "ovr": 53,
-          "reliability": 0.027
+          "R": 0.142,
+          "ovr": 55,
+          "reliability": 0.038
         },
         "pass_protection": {
           "R": 0.244,
@@ -5166,34 +5220,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -0.0,
-          "ovr": 49,
-          "reliability": 0.048
+          "R": 0.172,
+          "ovr": 56,
+          "reliability": 0.206
         },
         "receiving_release": {
-          "R": 0.35,
-          "ovr": 63,
-          "reliability": 0.334
+          "R": 0.534,
+          "ovr": 70,
+          "reliability": 0.444
         },
         "receiving_hands": {
-          "R": 0.404,
-          "ovr": 65,
-          "reliability": 0.062
+          "R": 0.58,
+          "ovr": 71,
+          "reliability": 0.123
         },
         "receiving_contested_catch": {
-          "R": 0.06,
+          "R": 0.061,
           "ovr": 52,
           "reliability": 0.15
         },
         "receiving_deep_threat": {
-          "R": -0.202,
-          "ovr": 42,
-          "reliability": 0.003
+          "R": -0.164,
+          "ovr": 43,
+          "reliability": 0.0
         },
         "receiving_yac": {
-          "R": 0.217,
-          "ovr": 58,
-          "reliability": 0.143
+          "R": -0.115,
+          "ovr": 45,
+          "reliability": 0.028
         }
       },
       "physical": {
@@ -5232,24 +5286,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -1.601,
-          "ovr": 5,
-          "reliability": 0.63
+          "R": -1.879,
+          "ovr": 3,
+          "reliability": 0.395
         },
         "elusiveness": {
-          "R": -0.148,
-          "ovr": 44,
-          "reliability": 0.528
+          "R": -0.347,
+          "ovr": 36,
+          "reliability": 0.208
         },
         "power": {
-          "R": -0.775,
-          "ovr": 22,
-          "reliability": 0.53
+          "R": -0.859,
+          "ovr": 19,
+          "reliability": 0.435
         },
         "ball_security": {
-          "R": -0.967,
-          "ovr": 17,
-          "reliability": 0.377
+          "R": -0.889,
+          "ovr": 19,
+          "reliability": 0.462
         },
         "pass_protection": {
           "R": -0.165,
@@ -5257,34 +5311,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -1.661,
-          "ovr": 5,
-          "reliability": 0.199
+          "R": -1.104,
+          "ovr": 13,
+          "reliability": 0.354
         },
         "receiving_release": {
-          "R": -1.908,
-          "ovr": 3,
-          "reliability": 0.44
+          "R": -1.376,
+          "ovr": 8,
+          "reliability": 0.548
         },
         "receiving_hands": {
-          "R": -1.132,
-          "ovr": 13,
-          "reliability": 0.242
+          "R": -0.966,
+          "ovr": 17,
+          "reliability": 0.403
         },
         "receiving_contested_catch": {
-          "R": -3.993,
+          "R": -4.002,
           "ovr": 0,
-          "reliability": 0.404
-        },
-        "receiving_deep_threat": {
-          "R": -0.244,
-          "ovr": 40,
           "reliability": 0.399
         },
+        "receiving_deep_threat": {
+          "R": 0.609,
+          "ovr": 72,
+          "reliability": 0.375
+        },
         "receiving_yac": {
-          "R": 0.675,
-          "ovr": 74,
-          "reliability": 0.394
+          "R": 0.438,
+          "ovr": 66,
+          "reliability": 0.098
         }
       },
       "physical": {
@@ -5323,24 +5377,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.649,
-          "ovr": 26,
-          "reliability": 0.353
+          "R": -0.566,
+          "ovr": 28,
+          "reliability": 0.197
         },
         "elusiveness": {
-          "R": -0.471,
-          "ovr": 32,
-          "reliability": 0.353
+          "R": -0.865,
+          "ovr": 19,
+          "reliability": 0.099
         },
         "power": {
-          "R": -1.027,
+          "R": -1.05,
           "ovr": 15,
-          "reliability": 0.415
+          "reliability": 0.33
         },
         "ball_security": {
-          "R": 0.986,
-          "ovr": 83,
-          "reliability": 0.197
+          "R": 1.05,
+          "ovr": 84,
+          "reliability": 0.259
         },
         "pass_protection": {
           "R": -0.083,
@@ -5348,34 +5402,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": 0.465,
-          "ovr": 67,
-          "reliability": 0.072
+          "R": 0.778,
+          "ovr": 77,
+          "reliability": 0.251
         },
         "receiving_release": {
-          "R": 0.348,
-          "ovr": 63,
-          "reliability": 0.35
+          "R": 0.677,
+          "ovr": 74,
+          "reliability": 0.476
         },
         "receiving_hands": {
-          "R": -0.938,
-          "ovr": 17,
-          "reliability": 0.118
+          "R": -0.874,
+          "ovr": 19,
+          "reliability": 0.22
         },
         "receiving_contested_catch": {
-          "R": 1.427,
+          "R": 1.426,
           "ovr": 91,
-          "reliability": 0.333
+          "reliability": 0.332
         },
         "receiving_deep_threat": {
-          "R": -0.35,
-          "ovr": 36,
-          "reliability": 0.38
+          "R": -0.334,
+          "ovr": 37,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": -0.398,
-          "ovr": 34,
-          "reliability": 0.221
+          "R": -1.042,
+          "ovr": 15,
+          "reliability": 0.046
         }
       },
       "physical": {
@@ -5414,24 +5468,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.191,
-          "ovr": 42,
-          "reliability": 0.043
+          "R": -0.258,
+          "ovr": 39,
+          "reliability": 0.034
         },
         "elusiveness": {
-          "R": 0.629,
-          "ovr": 73,
-          "reliability": 0.078
+          "R": -0.105,
+          "ovr": 45,
+          "reliability": 0.012
         },
         "power": {
-          "R": -0.5,
-          "ovr": 31,
-          "reliability": 0.254
+          "R": -0.466,
+          "ovr": 32,
+          "reliability": 0.227
         },
         "ball_security": {
-          "R": 0.128,
-          "ovr": 55,
-          "reliability": 0.035
+          "R": 0.185,
+          "ovr": 57,
+          "reliability": 0.049
         },
         "pass_protection": {
           "R": -0.002,
@@ -5439,33 +5493,33 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -0.117,
-          "ovr": 45,
-          "reliability": 0.018
+          "R": -0.025,
+          "ovr": 49,
+          "reliability": 0.107
         },
         "receiving_release": {
-          "R": -0.12,
-          "ovr": 45,
-          "reliability": 0.313
+          "R": -0.028,
+          "ovr": 48,
+          "reliability": 0.375
         },
         "receiving_hands": {
-          "R": -0.159,
-          "ovr": 43,
+          "R": -0.05,
+          "ovr": 48,
           "reliability": 0.0
         },
         "receiving_contested_catch": {
-          "R": 0.604,
+          "R": 0.605,
           "ovr": 72,
           "reliability": 0.3
         },
         "receiving_deep_threat": {
-          "R": -0.149,
-          "ovr": 44,
-          "reliability": 0.001
+          "R": -0.164,
+          "ovr": 43,
+          "reliability": 0.0
         },
         "receiving_yac": {
-          "R": -0.084,
-          "ovr": 46,
+          "R": -0.38,
+          "ovr": 35,
           "reliability": 0.0
         }
       },
@@ -5505,24 +5559,24 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.728,
-          "ovr": 76,
-          "reliability": 0.551
+          "R": 0.583,
+          "ovr": 71,
+          "reliability": 0.331
         },
         "elusiveness": {
-          "R": 1.606,
-          "ovr": 94,
-          "reliability": 0.566
+          "R": 1.025,
+          "ovr": 84,
+          "reliability": 0.232
         },
         "power": {
-          "R": 1.357,
-          "ovr": 90,
-          "reliability": 0.507
+          "R": 1.372,
+          "ovr": 91,
+          "reliability": 0.41
         },
         "ball_security": {
-          "R": -1.158,
-          "ovr": 12,
-          "reliability": 0.358
+          "R": -1.079,
+          "ovr": 14,
+          "reliability": 0.442
         },
         "pass_protection": {
           "R": 0.424,
@@ -5530,34 +5584,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": 1.681,
-          "ovr": 94,
-          "reliability": 0.179
+          "R": 1.339,
+          "ovr": 90,
+          "reliability": 0.345
         },
         "receiving_release": {
-          "R": 2.299,
-          "ovr": 98,
-          "reliability": 0.425
+          "R": 1.998,
+          "ovr": 97,
+          "reliability": 0.541
         },
         "receiving_hands": {
-          "R": -0.628,
-          "ovr": 26,
-          "reliability": 0.333
+          "R": -0.459,
+          "ovr": 32,
+          "reliability": 0.514
         },
         "receiving_contested_catch": {
-          "R": 2.22,
+          "R": 2.226,
           "ovr": 98,
-          "reliability": 0.391
+          "reliability": 0.387
         },
         "receiving_deep_threat": {
-          "R": -1.157,
-          "ovr": 12,
-          "reliability": 0.394
+          "R": -1.127,
+          "ovr": 13,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": -0.51,
-          "ovr": 30,
-          "reliability": 0.535
+          "R": -1.904,
+          "ovr": 3,
+          "reliability": 0.157
         }
       },
       "physical": {
@@ -5596,24 +5650,24 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.216,
-          "ovr": 58,
-          "reliability": 0.01
+          "R": 0.166,
+          "ovr": 56,
+          "reliability": 0.008
         },
         "elusiveness": {
-          "R": -0.541,
-          "ovr": 29,
-          "reliability": 0.043
+          "R": -0.754,
+          "ovr": 22,
+          "reliability": 0.01
         },
         "power": {
-          "R": 0.649,
-          "ovr": 73,
-          "reliability": 0.219
+          "R": 0.651,
+          "ovr": 74,
+          "reliability": 0.211
         },
         "ball_security": {
-          "R": -1.131,
-          "ovr": 13,
-          "reliability": 0.014
+          "R": -1.202,
+          "ovr": 11,
+          "reliability": 0.019
         },
         "pass_protection": {
           "R": 0.408,
@@ -5621,34 +5675,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -0.383,
-          "ovr": 35,
-          "reliability": 0.024
+          "R": -0.6,
+          "ovr": 27,
+          "reliability": 0.133
         },
         "receiving_release": {
-          "R": 0.2,
-          "ovr": 57,
-          "reliability": 0.317
+          "R": -0.018,
+          "ovr": 49,
+          "reliability": 0.393
         },
         "receiving_hands": {
-          "R": 0.017,
-          "ovr": 50,
-          "reliability": 0.02
+          "R": 0.156,
+          "ovr": 56,
+          "reliability": 0.041
         },
         "receiving_contested_catch": {
-          "R": 0.236,
+          "R": 0.237,
           "ovr": 59,
           "reliability": 0.15
         },
         "receiving_deep_threat": {
-          "R": -0.159,
+          "R": -0.164,
           "ovr": 43,
-          "reliability": 0.002
+          "reliability": 0.0
         },
         "receiving_yac": {
-          "R": -0.568,
-          "ovr": 28,
-          "reliability": 0.048
+          "R": -0.702,
+          "ovr": 24,
+          "reliability": 0.009
         }
       },
       "physical": {
@@ -5687,24 +5741,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.898,
-          "ovr": 18,
-          "reliability": 0.574
+          "R": -1.039,
+          "ovr": 15,
+          "reliability": 0.348
         },
         "elusiveness": {
-          "R": -0.224,
+          "R": -0.227,
           "ovr": 41,
-          "reliability": 0.549
+          "reliability": 0.22
         },
         "power": {
-          "R": -0.064,
-          "ovr": 47,
-          "reliability": 0.523
+          "R": -0.115,
+          "ovr": 45,
+          "reliability": 0.424
         },
         "ball_security": {
-          "R": -1.15,
-          "ovr": 12,
-          "reliability": 0.359
+          "R": -1.071,
+          "ovr": 14,
+          "reliability": 0.443
         },
         "pass_protection": {
           "R": -0.083,
@@ -5712,34 +5766,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": 1.825,
-          "ovr": 96,
-          "reliability": 0.158
+          "R": 1.592,
+          "ovr": 93,
+          "reliability": 0.334
         },
         "receiving_release": {
-          "R": 1.715,
-          "ovr": 95,
-          "reliability": 0.41
+          "R": 1.512,
+          "ovr": 93,
+          "reliability": 0.534
         },
         "receiving_hands": {
-          "R": -0.299,
-          "ovr": 38,
-          "reliability": 0.306
+          "R": -0.175,
+          "ovr": 43,
+          "reliability": 0.482
         },
         "receiving_contested_catch": {
-          "R": -0.878,
+          "R": -0.877,
           "ovr": 19,
-          "reliability": 0.378
+          "reliability": 0.374
         },
         "receiving_deep_threat": {
-          "R": -0.535,
-          "ovr": 29,
-          "reliability": 0.391
+          "R": -0.218,
+          "ovr": 41,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": 1.023,
-          "ovr": 84,
-          "reliability": 0.487
+          "R": 1.383,
+          "ovr": 91,
+          "reliability": 0.135
         }
       },
       "physical": {
@@ -5778,24 +5832,24 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.154,
-          "ovr": 56,
-          "reliability": 0.228
+          "R": 0.061,
+          "ovr": 52,
+          "reliability": 0.138
         },
         "elusiveness": {
-          "R": 1.119,
-          "ovr": 86,
-          "reliability": 0.346
+          "R": 0.594,
+          "ovr": 72,
+          "reliability": 0.1
         },
         "power": {
-          "R": -0.158,
-          "ovr": 43,
-          "reliability": 0.372
+          "R": -0.226,
+          "ovr": 41,
+          "reliability": 0.299
         },
         "ball_security": {
-          "R": 0.846,
-          "ovr": 79,
-          "reliability": 0.171
+          "R": 0.916,
+          "ovr": 81,
+          "reliability": 0.226
         },
         "pass_protection": {
           "R": -0.165,
@@ -5803,34 +5857,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -0.06,
-          "ovr": 47,
-          "reliability": 0.118
+          "R": 0.033,
+          "ovr": 51,
+          "reliability": 0.305
         },
         "receiving_release": {
-          "R": -0.298,
-          "ovr": 38,
-          "reliability": 0.382
+          "R": -0.209,
+          "ovr": 41,
+          "reliability": 0.514
         },
         "receiving_hands": {
-          "R": -0.55,
-          "ovr": 29,
-          "reliability": 0.153
+          "R": -0.45,
+          "ovr": 32,
+          "reliability": 0.276
         },
         "receiving_contested_catch": {
-          "R": 0.076,
-          "ovr": 52,
-          "reliability": 0.333
+          "R": 0.078,
+          "ovr": 53,
+          "reliability": 0.332
         },
         "receiving_deep_threat": {
-          "R": -0.466,
-          "ovr": 32,
-          "reliability": 0.385
+          "R": -0.334,
+          "ovr": 37,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": 0.704,
-          "ovr": 75,
-          "reliability": 0.294
+          "R": 0.288,
+          "ovr": 61,
+          "reliability": 0.066
         }
       },
       "physical": {
@@ -5869,24 +5923,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.589,
+          "R": -0.562,
           "ovr": 28,
-          "reliability": 0.19
+          "reliability": 0.117
         },
         "elusiveness": {
-          "R": -0.818,
-          "ovr": 20,
-          "reliability": 0.287
+          "R": -1.242,
+          "ovr": 11,
+          "reliability": 0.074
         },
         "power": {
-          "R": -0.164,
-          "ovr": 43,
-          "reliability": 0.356
+          "R": -0.126,
+          "ovr": 45,
+          "reliability": 0.289
         },
         "ball_security": {
-          "R": -1.336,
+          "R": -1.359,
           "ovr": 9,
-          "reliability": 0.138
+          "reliability": 0.185
         },
         "pass_protection": {
           "R": -0.083,
@@ -5894,19 +5948,19 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -0.148,
-          "ovr": 44,
-          "reliability": 0.074
+          "R": -0.067,
+          "ovr": 47,
+          "reliability": 0.255
         },
         "receiving_release": {
-          "R": -0.269,
-          "ovr": 39,
-          "reliability": 0.352
+          "R": -0.191,
+          "ovr": 42,
+          "reliability": 0.479
         },
         "receiving_hands": {
-          "R": 0.71,
-          "ovr": 75,
-          "reliability": 0.096
+          "R": 0.888,
+          "ovr": 80,
+          "reliability": 0.184
         },
         "receiving_contested_catch": {
           "R": -0.805,
@@ -5914,14 +5968,14 @@
           "reliability": 0.3
         },
         "receiving_deep_threat": {
-          "R": -1.92,
-          "ovr": 3,
-          "reliability": 0.381
+          "R": -3.003,
+          "ovr": 0,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": -1.441,
-          "ovr": 7,
-          "reliability": 0.211
+          "R": -1.529,
+          "ovr": 6,
+          "reliability": 0.044
         }
       },
       "physical": {
@@ -5960,24 +6014,24 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.572,
-          "ovr": 71,
-          "reliability": 0.106
+          "R": 0.516,
+          "ovr": 69,
+          "reliability": 0.087
         },
         "elusiveness": {
-          "R": -1.279,
-          "ovr": 10,
-          "reliability": 0.286
+          "R": -1.513,
+          "ovr": 6,
+          "reliability": 0.077
         },
         "power": {
-          "R": -0.851,
-          "ovr": 20,
-          "reliability": 0.34
+          "R": -0.814,
+          "ovr": 21,
+          "reliability": 0.278
         },
         "ball_security": {
-          "R": 0.625,
-          "ovr": 73,
-          "reliability": 0.129
+          "R": 0.699,
+          "ovr": 75,
+          "reliability": 0.173
         },
         "pass_protection": {
           "R": -0.493,
@@ -5985,34 +6039,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": 0.083,
-          "ovr": 53,
-          "reliability": 0.089
+          "R": 0.218,
+          "ovr": 58,
+          "reliability": 0.276
         },
         "receiving_release": {
-          "R": -0.624,
-          "ovr": 26,
-          "reliability": 0.362
+          "R": -0.499,
+          "ovr": 31,
+          "reliability": 0.493
         },
         "receiving_hands": {
-          "R": 0.948,
-          "ovr": 82,
-          "reliability": 0.123
+          "R": 1.115,
+          "ovr": 86,
+          "reliability": 0.228
         },
         "receiving_contested_catch": {
-          "R": 0.795,
+          "R": 0.793,
           "ovr": 78,
-          "reliability": 0.183
+          "reliability": 0.182
         },
         "receiving_deep_threat": {
-          "R": -0.291,
-          "ovr": 38,
-          "reliability": 0.007
+          "R": -0.164,
+          "ovr": 43,
+          "reliability": 0.0
         },
         "receiving_yac": {
-          "R": -1.474,
+          "R": -1.509,
           "ovr": 7,
-          "reliability": 0.25
+          "reliability": 0.054
         }
       },
       "physical": {
@@ -6051,24 +6105,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.36,
-          "ovr": 36,
-          "reliability": 0.659
+          "R": -0.475,
+          "ovr": 31,
+          "reliability": 0.423
         },
         "elusiveness": {
-          "R": -1.704,
-          "ovr": 4,
-          "reliability": 0.576
+          "R": -2.339,
+          "ovr": 1,
+          "reliability": 0.247
         },
         "power": {
-          "R": -0.022,
-          "ovr": 49,
-          "reliability": 0.543
+          "R": -0.057,
+          "ovr": 47,
+          "reliability": 0.449
         },
         "ball_security": {
-          "R": 1.44,
-          "ovr": 92,
-          "reliability": 0.413
+          "R": 1.397,
+          "ovr": 91,
+          "reliability": 0.5
         },
         "pass_protection": {
           "R": 0.211,
@@ -6076,34 +6130,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": 0.404,
-          "ovr": 65,
-          "reliability": 0.186
+          "R": 0.359,
+          "ovr": 63,
+          "reliability": 0.348
         },
         "receiving_release": {
-          "R": 0.709,
-          "ovr": 75,
-          "reliability": 0.43
+          "R": 0.679,
+          "ovr": 74,
+          "reliability": 0.544
         },
         "receiving_hands": {
-          "R": -2.418,
-          "ovr": 1,
-          "reliability": 0.309
+          "R": -2.061,
+          "ovr": 2,
+          "reliability": 0.486
         },
         "receiving_contested_catch": {
-          "R": 0.956,
+          "R": 0.96,
           "ovr": 82,
-          "reliability": 0.333
+          "reliability": 0.332
         },
         "receiving_deep_threat": {
-          "R": 0.477,
-          "ovr": 68,
-          "reliability": 0.396
+          "R": 1.717,
+          "ovr": 95,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": -1.589,
-          "ovr": 6,
-          "reliability": 0.487
+          "R": -1.702,
+          "ovr": 4,
+          "reliability": 0.135
         }
       },
       "physical": {
@@ -6142,24 +6196,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -1.228,
-          "ovr": 11,
-          "reliability": 0.337
+          "R": -1.28,
+          "ovr": 10,
+          "reliability": 0.18
         },
         "elusiveness": {
-          "R": -0.126,
-          "ovr": 45,
-          "reliability": 0.309
+          "R": -0.255,
+          "ovr": 40,
+          "reliability": 0.08
         },
         "power": {
-          "R": -1.775,
-          "ovr": 4,
-          "reliability": 0.387
+          "R": -1.689,
+          "ovr": 5,
+          "reliability": 0.31
         },
         "ball_security": {
-          "R": -1.139,
+          "R": -1.141,
           "ovr": 13,
-          "reliability": 0.164
+          "reliability": 0.217
         },
         "pass_protection": {
           "R": -0.165,
@@ -6167,34 +6221,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -0.086,
-          "ovr": 46,
-          "reliability": 0.058
+          "R": 0.023,
+          "ovr": 50,
+          "reliability": 0.228
         },
         "receiving_release": {
-          "R": -0.324,
-          "ovr": 37,
-          "reliability": 0.341
+          "R": -0.219,
+          "ovr": 41,
+          "reliability": 0.459
         },
         "receiving_hands": {
-          "R": -0.343,
-          "ovr": 36,
-          "reliability": 0.085
+          "R": -0.251,
+          "ovr": 40,
+          "reliability": 0.165
         },
         "receiving_contested_catch": {
-          "R": -0.541,
+          "R": -0.54,
           "ovr": 29,
           "reliability": 0.3
         },
         "receiving_deep_threat": {
-          "R": -0.389,
-          "ovr": 35,
-          "reliability": 0.379
+          "R": -0.449,
+          "ovr": 32,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": 1.059,
-          "ovr": 85,
-          "reliability": 0.178
+          "R": 0.213,
+          "ovr": 58,
+          "reliability": 0.036
         }
       },
       "physical": {
@@ -6233,24 +6287,24 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.435,
-          "ovr": 66,
-          "reliability": 0.3
+          "R": 0.346,
+          "ovr": 63,
+          "reliability": 0.163
         },
         "elusiveness": {
-          "R": 0.47,
-          "ovr": 67,
-          "reliability": 0.326
+          "R": 0.481,
+          "ovr": 68,
+          "reliability": 0.089
         },
         "power": {
-          "R": 0.069,
-          "ovr": 52,
-          "reliability": 0.38
+          "R": -0.002,
+          "ovr": 49,
+          "reliability": 0.305
         },
         "ball_security": {
-          "R": -0.156,
-          "ovr": 43,
-          "reliability": 0.165
+          "R": -0.121,
+          "ovr": 45,
+          "reliability": 0.219
         },
         "pass_protection": {
           "R": -0.002,
@@ -6258,34 +6312,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": 1.064,
-          "ovr": 85,
-          "reliability": 0.079
+          "R": 1.522,
+          "ovr": 93,
+          "reliability": 0.262
         },
         "receiving_release": {
-          "R": 1.068,
-          "ovr": 85,
-          "reliability": 0.355
+          "R": 1.561,
+          "ovr": 93,
+          "reliability": 0.483
         },
         "receiving_hands": {
-          "R": -1.611,
-          "ovr": 5,
-          "reliability": 0.138
+          "R": -1.556,
+          "ovr": 6,
+          "reliability": 0.253
         },
         "receiving_contested_catch": {
-          "R": -0.734,
+          "R": -0.731,
           "ovr": 23,
-          "reliability": 0.364
+          "reliability": 0.36
         },
         "receiving_deep_threat": {
-          "R": 0.91,
-          "ovr": 81,
-          "reliability": 0.381
+          "R": 1.843,
+          "ovr": 96,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": 1.678,
-          "ovr": 94,
-          "reliability": 0.241
+          "R": 1.313,
+          "ovr": 90,
+          "reliability": 0.052
         }
       },
       "physical": {
@@ -6324,24 +6378,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -1.576,
-          "ovr": 6,
-          "reliability": 0.388
+          "R": -1.647,
+          "ovr": 5,
+          "reliability": 0.214
         },
         "elusiveness": {
-          "R": -0.881,
-          "ovr": 19,
-          "reliability": 0.335
+          "R": -1.125,
+          "ovr": 13,
+          "reliability": 0.089
         },
         "power": {
-          "R": -2.337,
+          "R": -2.353,
           "ovr": 1,
-          "reliability": 0.43
+          "reliability": 0.342
         },
         "ball_security": {
-          "R": 0.034,
-          "ovr": 51,
-          "reliability": 0.195
+          "R": 0.076,
+          "ovr": 52,
+          "reliability": 0.255
         },
         "pass_protection": {
           "R": -0.002,
@@ -6349,34 +6403,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -0.677,
-          "ovr": 25,
-          "reliability": 0.078
+          "R": -0.763,
+          "ovr": 22,
+          "reliability": 0.26
         },
         "receiving_release": {
-          "R": -0.683,
-          "ovr": 24,
-          "reliability": 0.354
+          "R": -0.786,
+          "ovr": 21,
+          "reliability": 0.482
         },
         "receiving_hands": {
-          "R": 0.457,
-          "ovr": 67,
-          "reliability": 0.068
+          "R": 0.634,
+          "ovr": 73,
+          "reliability": 0.134
         },
         "receiving_contested_catch": {
-          "R": 1.159,
+          "R": 1.158,
           "ovr": 87,
-          "reliability": 0.317
+          "reliability": 0.316
         },
         "receiving_deep_threat": {
-          "R": -0.829,
-          "ovr": 20,
-          "reliability": 0.381
+          "R": -1.127,
+          "ovr": 13,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": -1.047,
-          "ovr": 15,
-          "reliability": 0.155
+          "R": -0.965,
+          "ovr": 17,
+          "reliability": 0.031
         }
       },
       "physical": {
@@ -6415,24 +6469,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -1.35,
-          "ovr": 9,
-          "reliability": 0.336
+          "R": -1.37,
+          "ovr": 8,
+          "reliability": 0.195
         },
         "elusiveness": {
-          "R": -0.455,
-          "ovr": 32,
-          "reliability": 0.44
+          "R": -0.869,
+          "ovr": 19,
+          "reliability": 0.147
         },
         "power": {
-          "R": -2.275,
+          "R": -2.266,
           "ovr": 1,
-          "reliability": 0.424
+          "reliability": 0.337
         },
         "ball_security": {
-          "R": -0.586,
-          "ovr": 28,
-          "reliability": 0.237
+          "R": -0.551,
+          "ovr": 29,
+          "reliability": 0.305
         },
         "pass_protection": {
           "R": -0.329,
@@ -6440,34 +6494,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": 0.253,
-          "ovr": 59,
-          "reliability": 0.152
+          "R": 0.291,
+          "ovr": 61,
+          "reliability": 0.331
         },
         "receiving_release": {
-          "R": -0.218,
-          "ovr": 41,
-          "reliability": 0.407
+          "R": -0.183,
+          "ovr": 42,
+          "reliability": 0.531
         },
         "receiving_hands": {
-          "R": 1.039,
-          "ovr": 84,
-          "reliability": 0.223
+          "R": 1.099,
+          "ovr": 86,
+          "reliability": 0.377
         },
         "receiving_contested_catch": {
-          "R": -0.541,
+          "R": -0.54,
           "ovr": 29,
           "reliability": 0.3
         },
         "receiving_deep_threat": {
-          "R": -0.1,
-          "ovr": 46,
-          "reliability": 0.39
+          "R": 0.489,
+          "ovr": 68,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": -0.863,
-          "ovr": 19,
-          "reliability": 0.406
+          "R": -1.04,
+          "ovr": 15,
+          "reliability": 0.102
         }
       },
       "physical": {
@@ -6506,24 +6560,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.124,
-          "ovr": 45,
-          "reliability": 0.067
+          "R": -0.145,
+          "ovr": 44,
+          "reliability": 0.053
         },
         "elusiveness": {
-          "R": 1.651,
-          "ovr": 94,
-          "reliability": 0.192
+          "R": 0.398,
+          "ovr": 65,
+          "reliability": 0.046
         },
         "power": {
-          "R": 0.517,
-          "ovr": 69,
-          "reliability": 0.283
+          "R": 0.285,
+          "ovr": 61,
+          "reliability": 0.243
         },
         "ball_security": {
-          "R": 0.354,
-          "ovr": 63,
-          "reliability": 0.077
+          "R": 0.423,
+          "ovr": 66,
+          "reliability": 0.106
         },
         "pass_protection": {
           "R": -0.165,
@@ -6531,34 +6585,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": 0.368,
-          "ovr": 64,
-          "reliability": 0.078
+          "R": 0.615,
+          "ovr": 72,
+          "reliability": 0.26
         },
         "receiving_release": {
-          "R": 0.133,
-          "ovr": 55,
-          "reliability": 0.354
+          "R": 0.389,
+          "ovr": 64,
+          "reliability": 0.482
         },
         "receiving_hands": {
-          "R": -2.182,
+          "R": -2.247,
           "ovr": 1,
-          "reliability": 0.091
+          "reliability": 0.174
         },
         "receiving_contested_catch": {
-          "R": 0.35,
+          "R": 0.349,
           "ovr": 63,
-          "reliability": 0.167
+          "reliability": 0.166
         },
         "receiving_deep_threat": {
-          "R": -0.264,
-          "ovr": 39,
-          "reliability": 0.006
+          "R": -0.164,
+          "ovr": 43,
+          "reliability": 0.0
         },
         "receiving_yac": {
-          "R": -0.325,
-          "ovr": 37,
-          "reliability": 0.167
+          "R": -0.556,
+          "ovr": 29,
+          "reliability": 0.033
         }
       },
       "physical": {
@@ -6597,24 +6651,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.128,
-          "ovr": 44,
-          "reliability": 0.106
+          "R": -0.187,
+          "ovr": 42,
+          "reliability": 0.087
         },
         "elusiveness": {
-          "R": -1.096,
-          "ovr": 14,
-          "reliability": 0.214
+          "R": -1.208,
+          "ovr": 11,
+          "reliability": 0.045
         },
         "power": {
-          "R": -1.76,
-          "ovr": 4,
-          "reliability": 0.334
+          "R": -1.666,
+          "ovr": 5,
+          "reliability": 0.274
         },
         "ball_security": {
-          "R": 0.502,
-          "ovr": 69,
-          "reliability": 0.106
+          "R": 0.575,
+          "ovr": 71,
+          "reliability": 0.143
         },
         "pass_protection": {
           "R": -0.28,
@@ -6622,19 +6676,19 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -0.973,
-          "ovr": 16,
-          "reliability": 0.058
+          "R": -1.338,
+          "ovr": 9,
+          "reliability": 0.228
         },
         "receiving_release": {
-          "R": -1.38,
-          "ovr": 8,
-          "reliability": 0.341
+          "R": -1.785,
+          "ovr": 4,
+          "reliability": 0.459
         },
         "receiving_hands": {
-          "R": 0.132,
-          "ovr": 55,
-          "reliability": 0.032
+          "R": 0.285,
+          "ovr": 61,
+          "reliability": 0.066
         },
         "receiving_contested_catch": {
           "R": -0.821,
@@ -6642,14 +6696,14 @@
           "reliability": 0.15
         },
         "receiving_deep_threat": {
-          "R": -0.223,
-          "ovr": 41,
-          "reliability": 0.004
+          "R": -0.164,
+          "ovr": 43,
+          "reliability": 0.0
         },
         "receiving_yac": {
-          "R": -1.015,
+          "R": -1.04,
           "ovr": 15,
-          "reliability": 0.077
+          "reliability": 0.014
         }
       },
       "physical": {
@@ -6688,24 +6742,24 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.988,
-          "ovr": 83,
-          "reliability": 0.629
+          "R": 1.077,
+          "ovr": 85,
+          "reliability": 0.394
         },
         "elusiveness": {
-          "R": -1.424,
-          "ovr": 8,
-          "reliability": 0.477
+          "R": -1.918,
+          "ovr": 3,
+          "reliability": 0.174
         },
         "power": {
-          "R": -0.151,
-          "ovr": 44,
-          "reliability": 0.546
+          "R": -0.215,
+          "ovr": 41,
+          "reliability": 0.446
         },
         "ball_security": {
-          "R": 0.344,
-          "ovr": 63,
-          "reliability": 0.359
+          "R": 0.369,
+          "ovr": 64,
+          "reliability": 0.443
         },
         "pass_protection": {
           "R": -0.149,
@@ -6713,34 +6767,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -1.842,
-          "ovr": 3,
-          "reliability": 0.148
+          "R": -1.529,
+          "ovr": 6,
+          "reliability": 0.328
         },
         "receiving_release": {
-          "R": -2.066,
-          "ovr": 2,
-          "reliability": 0.404
+          "R": -1.789,
+          "ovr": 4,
+          "reliability": 0.529
         },
         "receiving_hands": {
-          "R": -0.768,
-          "ovr": 22,
-          "reliability": 0.133
+          "R": -0.685,
+          "ovr": 24,
+          "reliability": 0.245
         },
         "receiving_contested_catch": {
-          "R": -0.578,
+          "R": -0.573,
           "ovr": 28,
-          "reliability": 0.317
+          "reliability": 0.316
         },
         "receiving_deep_threat": {
-          "R": -0.013,
-          "ovr": 49,
-          "reliability": 0.389
+          "R": 0.609,
+          "ovr": 72,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": -1.665,
-          "ovr": 5,
-          "reliability": 0.25
+          "R": -1.962,
+          "ovr": 2,
+          "reliability": 0.054
         }
       },
       "physical": {
@@ -6779,24 +6833,24 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.348,
-          "ovr": 63,
-          "reliability": 0.023
+          "R": 0.283,
+          "ovr": 61,
+          "reliability": 0.018
         },
         "elusiveness": {
-          "R": -0.89,
-          "ovr": 18,
-          "reliability": 0.079
+          "R": -1.032,
+          "ovr": 15,
+          "reliability": 0.017
         },
         "power": {
-          "R": 0.492,
-          "ovr": 68,
-          "reliability": 0.243
+          "R": 0.547,
+          "ovr": 70,
+          "reliability": 0.225
         },
         "ball_security": {
-          "R": 0.089,
-          "ovr": 53,
-          "reliability": 0.027
+          "R": 0.142,
+          "ovr": 55,
+          "reliability": 0.038
         },
         "pass_protection": {
           "R": 0.228,
@@ -6804,34 +6858,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": 0.166,
-          "ovr": 56,
-          "reliability": 0.013
+          "R": 0.68,
+          "ovr": 74,
+          "reliability": 0.084
         },
         "receiving_release": {
-          "R": 0.494,
-          "ovr": 68,
-          "reliability": 0.309
+          "R": 1.032,
+          "ovr": 84,
+          "reliability": 0.359
         },
         "receiving_hands": {
-          "R": 0.132,
-          "ovr": 55,
-          "reliability": 0.032
+          "R": 0.285,
+          "ovr": 61,
+          "reliability": 0.066
         },
         "receiving_contested_catch": {
-          "R": 1.055,
+          "R": 1.054,
           "ovr": 85,
-          "reliability": 0.167
+          "reliability": 0.166
         },
         "receiving_deep_threat": {
-          "R": -0.141,
-          "ovr": 44,
-          "reliability": 0.001
+          "R": -0.164,
+          "ovr": 43,
+          "reliability": 0.0
         },
         "receiving_yac": {
-          "R": -0.958,
-          "ovr": 17,
-          "reliability": 0.077
+          "R": -0.991,
+          "ovr": 16,
+          "reliability": 0.014
         }
       },
       "physical": {
@@ -6870,24 +6924,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -1.711,
-          "ovr": 4,
-          "reliability": 0.64
+          "R": -2.025,
+          "ovr": 2,
+          "reliability": 0.405
         },
         "elusiveness": {
-          "R": -0.468,
-          "ovr": 32,
-          "reliability": 0.536
+          "R": -1.026,
+          "ovr": 15,
+          "reliability": 0.214
         },
         "power": {
-          "R": -1.093,
-          "ovr": 14,
-          "reliability": 0.534
+          "R": -1.231,
+          "ovr": 11,
+          "reliability": 0.439
         },
         "ball_security": {
-          "R": -0.175,
-          "ovr": 43,
-          "reliability": 0.385
+          "R": -0.13,
+          "ovr": 44,
+          "reliability": 0.47
         },
         "pass_protection": {
           "R": 0.162,
@@ -6895,34 +6949,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -0.619,
-          "ovr": 27,
-          "reliability": 0.171
+          "R": -0.419,
+          "ovr": 33,
+          "reliability": 0.341
         },
         "receiving_release": {
-          "R": -0.39,
-          "ovr": 34,
-          "reliability": 0.42
+          "R": -0.193,
+          "ovr": 42,
+          "reliability": 0.539
         },
         "receiving_hands": {
-          "R": -1.081,
-          "ovr": 14,
-          "reliability": 0.246
+          "R": -0.916,
+          "ovr": 18,
+          "reliability": 0.408
         },
         "receiving_contested_catch": {
-          "R": 0.016,
+          "R": 0.017,
           "ovr": 50,
-          "reliability": 0.228
+          "reliability": 0.224
         },
         "receiving_deep_threat": {
-          "R": -0.556,
-          "ovr": 29,
-          "reliability": 0.018
+          "R": -0.164,
+          "ovr": 43,
+          "reliability": 0.0
         },
         "receiving_yac": {
-          "R": -1.743,
-          "ovr": 4,
-          "reliability": 0.406
+          "R": -2.303,
+          "ovr": 1,
+          "reliability": 0.102
         }
       },
       "physical": {
@@ -6961,24 +7015,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -1.242,
-          "ovr": 11,
-          "reliability": 0.586
+          "R": -1.464,
+          "ovr": 7,
+          "reliability": 0.357
         },
         "elusiveness": {
-          "R": -0.604,
-          "ovr": 27,
-          "reliability": 0.481
+          "R": -0.969,
+          "ovr": 16,
+          "reliability": 0.174
         },
         "power": {
-          "R": -0.825,
-          "ovr": 20,
-          "reliability": 0.535
+          "R": -0.915,
+          "ovr": 18,
+          "reliability": 0.434
         },
         "ball_security": {
-          "R": 1.726,
+          "R": 1.714,
           "ovr": 95,
-          "reliability": 0.338
+          "reliability": 0.42
         },
         "pass_protection": {
           "R": -0.165,
@@ -6986,34 +7040,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -0.969,
-          "ovr": 16,
-          "reliability": 0.144
+          "R": -0.781,
+          "ovr": 22,
+          "reliability": 0.325
         },
         "receiving_release": {
-          "R": -1.212,
-          "ovr": 11,
-          "reliability": 0.401
+          "R": -1.045,
+          "ovr": 15,
+          "reliability": 0.528
         },
         "receiving_hands": {
-          "R": 0.428,
-          "ovr": 66,
-          "reliability": 0.162
+          "R": 0.545,
+          "ovr": 70,
+          "reliability": 0.29
         },
         "receiving_contested_catch": {
-          "R": 0.547,
+          "R": 0.545,
           "ovr": 70,
-          "reliability": 0.333
+          "reliability": 0.332
         },
         "receiving_deep_threat": {
-          "R": 0.798,
-          "ovr": 78,
-          "reliability": 0.389
+          "R": 1.971,
+          "ovr": 97,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": -0.484,
-          "ovr": 31,
-          "reliability": 0.31
+          "R": -0.895,
+          "ovr": 18,
+          "reliability": 0.071
         }
       },
       "physical": {
@@ -7052,24 +7106,24 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.362,
-          "ovr": 64,
-          "reliability": 0.244
+          "R": 0.22,
+          "ovr": 58,
+          "reliability": 0.127
         },
         "elusiveness": {
-          "R": -0.896,
-          "ovr": 18,
-          "reliability": 0.215
+          "R": -0.961,
+          "ovr": 17,
+          "reliability": 0.045
         },
         "power": {
-          "R": 1.841,
-          "ovr": 96,
-          "reliability": 0.342
+          "R": 1.53,
+          "ovr": 93,
+          "reliability": 0.279
         },
         "ball_security": {
-          "R": -0.52,
+          "R": -0.509,
           "ovr": 30,
-          "reliability": 0.109
+          "reliability": 0.147
         },
         "pass_protection": {
           "R": -0.002,
@@ -7077,34 +7131,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -1.099,
-          "ovr": 13,
-          "reliability": 0.059
+          "R": -1.524,
+          "ovr": 6,
+          "reliability": 0.229
         },
         "receiving_release": {
-          "R": -1.107,
-          "ovr": 13,
-          "reliability": 0.341
+          "R": -1.568,
+          "ovr": 6,
+          "reliability": 0.46
         },
         "receiving_hands": {
-          "R": 0.075,
-          "ovr": 52,
-          "reliability": 0.026
+          "R": 0.222,
+          "ovr": 58,
+          "reliability": 0.053
         },
         "receiving_contested_catch": {
-          "R": -0.277,
+          "R": -0.276,
           "ovr": 39,
           "reliability": 0.3
         },
         "receiving_deep_threat": {
-          "R": 0.442,
-          "ovr": 66,
-          "reliability": 0.379
+          "R": 0.972,
+          "ovr": 83,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": -0.526,
-          "ovr": 30,
-          "reliability": 0.062
+          "R": -0.643,
+          "ovr": 26,
+          "reliability": 0.012
         }
       },
       "physical": {
@@ -7143,24 +7197,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.224,
-          "ovr": 41,
-          "reliability": 0.045
+          "R": -0.272,
+          "ovr": 39,
+          "reliability": 0.036
         },
         "elusiveness": {
-          "R": -0.335,
+          "R": -0.358,
           "ovr": 36,
-          "reliability": 0.183
+          "reliability": 0.048
         },
         "power": {
-          "R": -0.486,
-          "ovr": 31,
-          "reliability": 0.258
+          "R": -0.526,
+          "ovr": 30,
+          "reliability": 0.23
         },
         "ball_security": {
-          "R": -0.799,
-          "ovr": 21,
-          "reliability": 0.065
+          "R": -0.818,
+          "ovr": 20,
+          "reliability": 0.09
         },
         "pass_protection": {
           "R": -0.296,
@@ -7168,34 +7222,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -0.259,
-          "ovr": 39,
-          "reliability": 0.078
+          "R": -0.212,
+          "ovr": 41,
+          "reliability": 0.26
         },
         "receiving_release": {
-          "R": -0.686,
-          "ovr": 24,
-          "reliability": 0.354
+          "R": -0.653,
+          "ovr": 25,
+          "reliability": 0.482
         },
         "receiving_hands": {
-          "R": 0.71,
-          "ovr": 75,
-          "reliability": 0.096
+          "R": 0.888,
+          "ovr": 80,
+          "reliability": 0.184
         },
         "receiving_contested_catch": {
-          "R": -0.138,
+          "R": -0.132,
           "ovr": 44,
-          "reliability": 0.317
+          "reliability": 0.316
         },
         "receiving_deep_threat": {
-          "R": 2.052,
-          "ovr": 97,
-          "reliability": 0.381
+          "R": 0.729,
+          "ovr": 76,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": -0.034,
-          "ovr": 48,
-          "reliability": 0.211
+          "R": 0.086,
+          "ovr": 53,
+          "reliability": 0.044
         }
       },
       "physical": {
@@ -7234,24 +7288,24 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.116,
-          "ovr": 54,
-          "reliability": 0.606
+          "R": 0.154,
+          "ovr": 56,
+          "reliability": 0.375
         },
         "elusiveness": {
-          "R": 0.431,
-          "ovr": 66,
-          "reliability": 0.606
+          "R": 0.496,
+          "ovr": 68,
+          "reliability": 0.267
         },
         "power": {
-          "R": -0.633,
-          "ovr": 26,
-          "reliability": 0.537
+          "R": -0.707,
+          "ovr": 24,
+          "reliability": 0.437
         },
         "ball_security": {
-          "R": 1.344,
+          "R": 1.314,
           "ovr": 90,
-          "reliability": 0.398
+          "reliability": 0.484
         },
         "pass_protection": {
           "R": -0.247,
@@ -7259,34 +7313,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": 2.626,
-          "ovr": 99,
-          "reliability": 0.185
+          "R": 2.008,
+          "ovr": 97,
+          "reliability": 0.348
         },
         "receiving_release": {
-          "R": 2.286,
-          "ovr": 98,
-          "reliability": 0.429
+          "R": 1.7,
+          "ovr": 95,
+          "reliability": 0.543
         },
         "receiving_hands": {
-          "R": 0.817,
-          "ovr": 79,
-          "reliability": 0.39
+          "R": 0.764,
+          "ovr": 77,
+          "reliability": 0.575
         },
         "receiving_contested_catch": {
-          "R": 0.311,
+          "R": 0.309,
           "ovr": 62,
-          "reliability": 0.481
+          "reliability": 0.474
         },
         "receiving_deep_threat": {
-          "R": 3.795,
-          "ovr": 99,
-          "reliability": 0.395
+          "R": 0.729,
+          "ovr": 76,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": 1.267,
-          "ovr": 89,
-          "reliability": 0.586
+          "R": 1.619,
+          "ovr": 94,
+          "reliability": 0.184
         }
       },
       "physical": {
@@ -7325,24 +7379,24 @@
       },
       "ratings": {
         "vision": {
-          "R": 1.475,
-          "ovr": 92,
-          "reliability": 0.157
+          "R": 1.411,
+          "ovr": 91,
+          "reliability": 0.091
         },
         "elusiveness": {
-          "R": -0.656,
-          "ovr": 25,
-          "reliability": 0.181
+          "R": -0.812,
+          "ovr": 21,
+          "reliability": 0.036
         },
         "power": {
-          "R": 0.701,
-          "ovr": 75,
-          "reliability": 0.319
+          "R": 0.492,
+          "ovr": 68,
+          "reliability": 0.265
         },
         "ball_security": {
-          "R": 0.407,
-          "ovr": 65,
-          "reliability": 0.088
+          "R": 0.478,
+          "ovr": 68,
+          "reliability": 0.12
         },
         "pass_protection": {
           "R": 0.015,
@@ -7350,34 +7404,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -0.075,
-          "ovr": 47,
-          "reliability": 0.017
+          "R": 0.075,
+          "ovr": 52,
+          "reliability": 0.104
         },
         "receiving_release": {
-          "R": -0.054,
-          "ovr": 47,
-          "reliability": 0.312
+          "R": 0.098,
+          "ovr": 53,
+          "reliability": 0.373
         },
         "receiving_hands": {
-          "R": 0.017,
-          "ovr": 50,
-          "reliability": 0.02
+          "R": 0.156,
+          "ovr": 56,
+          "reliability": 0.041
         },
         "receiving_contested_catch": {
-          "R": 0.428,
+          "R": 0.429,
           "ovr": 66,
           "reliability": 0.3
         },
         "receiving_deep_threat": {
-          "R": 1.103,
-          "ovr": 86,
-          "reliability": 0.376
+          "R": 1.971,
+          "ovr": 97,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": -0.489,
-          "ovr": 31,
-          "reliability": 0.048
+          "R": -0.635,
+          "ovr": 26,
+          "reliability": 0.009
         }
       },
       "physical": {
@@ -7416,24 +7470,24 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.074,
-          "ovr": 52,
-          "reliability": 0.018
+          "R": 0.043,
+          "ovr": 51,
+          "reliability": 0.014
         },
         "elusiveness": {
-          "R": 0.542,
-          "ovr": 70,
-          "reliability": 0.162
+          "R": 0.279,
+          "ovr": 60,
+          "reliability": 0.046
         },
         "power": {
-          "R": 0.432,
-          "ovr": 66,
-          "reliability": 0.224
+          "R": 0.401,
+          "ovr": 65,
+          "reliability": 0.212
         },
         "ball_security": {
-          "R": 0.206,
-          "ovr": 58,
-          "reliability": 0.049
+          "R": 0.267,
+          "ovr": 60,
+          "reliability": 0.069
         },
         "pass_protection": {
           "R": 0.326,
@@ -7441,34 +7495,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -1.206,
-          "ovr": 11,
-          "reliability": 0.122
+          "R": -1.113,
+          "ovr": 13,
+          "reliability": 0.309
         },
         "receiving_release": {
-          "R": -0.745,
-          "ovr": 23,
-          "reliability": 0.385
+          "R": -0.665,
+          "ovr": 25,
+          "reliability": 0.516
         },
         "receiving_hands": {
-          "R": 0.034,
-          "ovr": 51,
-          "reliability": 0.123
+          "R": 0.153,
+          "ovr": 56,
+          "reliability": 0.228
         },
         "receiving_contested_catch": {
-          "R": 1.851,
+          "R": 1.854,
           "ovr": 96,
-          "reliability": 0.241
+          "reliability": 0.237
         },
         "receiving_deep_threat": {
-          "R": 1.203,
-          "ovr": 88,
-          "reliability": 0.011
+          "R": -0.164,
+          "ovr": 43,
+          "reliability": 0.0
         },
         "receiving_yac": {
-          "R": 0.954,
-          "ovr": 82,
-          "reliability": 0.241
+          "R": 0.601,
+          "ovr": 72,
+          "reliability": 0.052
         }
       },
       "physical": {
@@ -7507,24 +7561,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -2.24,
+          "R": -2.313,
           "ovr": 1,
-          "reliability": 0.529
+          "reliability": 0.312
         },
         "elusiveness": {
-          "R": 0.178,
-          "ovr": 57,
-          "reliability": 0.563
+          "R": -0.025,
+          "ovr": 49,
+          "reliability": 0.23
         },
         "power": {
-          "R": -2.255,
+          "R": -2.401,
           "ovr": 1,
-          "reliability": 0.519
+          "reliability": 0.417
         },
         "ball_security": {
-          "R": 1.758,
+          "R": 1.741,
           "ovr": 95,
-          "reliability": 0.344
+          "reliability": 0.426
         },
         "pass_protection": {
           "R": 0.129,
@@ -7532,34 +7586,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": 0.902,
-          "ovr": 81,
-          "reliability": 0.184
+          "R": 0.732,
+          "ovr": 76,
+          "reliability": 0.347
         },
         "receiving_release": {
-          "R": 1.093,
-          "ovr": 85,
-          "reliability": 0.429
+          "R": 0.942,
+          "ovr": 82,
+          "reliability": 0.543
         },
         "receiving_hands": {
-          "R": 0.833,
-          "ovr": 79,
-          "reliability": 0.339
+          "R": 0.811,
+          "ovr": 78,
+          "reliability": 0.52
         },
         "receiving_contested_catch": {
-          "R": 1.322,
+          "R": 1.324,
           "ovr": 90,
-          "reliability": 0.378
+          "reliability": 0.374
         },
         "receiving_deep_threat": {
-          "R": -0.305,
-          "ovr": 38,
-          "reliability": 0.395
+          "R": 0.37,
+          "ovr": 64,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": 1.253,
-          "ovr": 89,
-          "reliability": 0.549
+          "R": 0.158,
+          "ovr": 56,
+          "reliability": 0.164
         }
       },
       "physical": {
@@ -7598,24 +7652,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.659,
-          "ovr": 25,
-          "reliability": 0.378
+          "R": -0.742,
+          "ovr": 23,
+          "reliability": 0.219
         },
         "elusiveness": {
-          "R": -1.862,
-          "ovr": 3,
-          "reliability": 0.478
+          "R": -2.296,
+          "ovr": 1,
+          "reliability": 0.17
         },
         "power": {
-          "R": -1.515,
+          "R": -1.523,
           "ovr": 6,
-          "reliability": 0.457
+          "reliability": 0.363
         },
         "ball_security": {
-          "R": -1.229,
-          "ovr": 11,
-          "reliability": 0.265
+          "R": -1.188,
+          "ovr": 12,
+          "reliability": 0.338
         },
         "pass_protection": {
           "R": -0.165,
@@ -7623,34 +7677,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": 0.883,
+          "R": 0.858,
           "ovr": 80,
-          "reliability": 0.146
+          "reliability": 0.326
         },
         "receiving_release": {
-          "R": 0.651,
+          "R": 0.639,
           "ovr": 73,
-          "reliability": 0.402
+          "reliability": 0.528
         },
         "receiving_hands": {
-          "R": 0.654,
-          "ovr": 74,
-          "reliability": 0.261
+          "R": 0.704,
+          "ovr": 75,
+          "reliability": 0.427
         },
         "receiving_contested_catch": {
-          "R": 0.868,
+          "R": 0.87,
           "ovr": 80,
           "reliability": 0.3
         },
         "receiving_deep_threat": {
-          "R": 0.066,
-          "ovr": 52,
-          "reliability": 0.389
+          "R": 0.729,
+          "ovr": 76,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": -1.832,
-          "ovr": 3,
-          "reliability": 0.455
+          "R": -2.075,
+          "ovr": 2,
+          "reliability": 0.121
         }
       },
       "physical": {
@@ -7689,24 +7743,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.392,
-          "ovr": 34,
-          "reliability": 0.699
+          "R": -0.451,
+          "ovr": 32,
+          "reliability": 0.465
         },
         "elusiveness": {
-          "R": 3.786,
+          "R": 4.361,
           "ovr": 99,
-          "reliability": 0.543
+          "reliability": 0.228
         },
         "power": {
-          "R": 2.668,
+          "R": 2.869,
           "ovr": 99,
-          "reliability": 0.582
+          "reliability": 0.486
         },
         "ball_security": {
-          "R": -1.734,
-          "ovr": 4,
-          "reliability": 0.433
+          "R": -1.592,
+          "ovr": 6,
+          "reliability": 0.52
         },
         "pass_protection": {
           "R": 0.44,
@@ -7714,34 +7768,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": 0.193,
-          "ovr": 57,
-          "reliability": 0.127
+          "R": 0.275,
+          "ovr": 60,
+          "reliability": 0.313
         },
         "receiving_release": {
-          "R": 0.826,
-          "ovr": 79,
-          "reliability": 0.389
+          "R": 0.929,
+          "ovr": 82,
+          "reliability": 0.519
         },
         "receiving_hands": {
-          "R": -2.494,
+          "R": -2.331,
           "ovr": 1,
-          "reliability": 0.202
-        },
-        "receiving_contested_catch": {
-          "R": 1.236,
-          "ovr": 88,
           "reliability": 0.349
         },
+        "receiving_contested_catch": {
+          "R": 1.238,
+          "ovr": 88,
+          "reliability": 0.346
+        },
         "receiving_deep_threat": {
-          "R": -0.467,
-          "ovr": 32,
-          "reliability": 0.386
+          "R": -0.285,
+          "ovr": 38,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": 3.809,
+          "R": 4.2,
           "ovr": 99,
-          "reliability": 0.355
+          "reliability": 0.085
         }
       },
       "physical": {
@@ -7780,24 +7834,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.089,
-          "ovr": 46,
-          "reliability": 0.051
+          "R": -0.139,
+          "ovr": 44,
+          "reliability": 0.041
         },
         "elusiveness": {
-          "R": -0.864,
-          "ovr": 19,
-          "reliability": 0.218
+          "R": -0.646,
+          "ovr": 26,
+          "reliability": 0.06
         },
         "power": {
-          "R": -0.304,
-          "ovr": 38,
-          "reliability": 0.264
+          "R": -0.409,
+          "ovr": 34,
+          "reliability": 0.232
         },
         "ball_security": {
-          "R": 0.363,
-          "ovr": 64,
-          "reliability": 0.079
+          "R": 0.432,
+          "ovr": 66,
+          "reliability": 0.109
         },
         "pass_protection": {
           "R": -0.296,
@@ -7805,34 +7859,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": 0.184,
-          "ovr": 57,
-          "reliability": 0.089
+          "R": 0.341,
+          "ovr": 63,
+          "reliability": 0.276
         },
         "receiving_release": {
-          "R": -0.241,
-          "ovr": 40,
-          "reliability": 0.362
+          "R": -0.084,
+          "ovr": 46,
+          "reliability": 0.493
         },
         "receiving_hands": {
-          "R": -0.658,
-          "ovr": 25,
-          "reliability": 0.143
+          "R": -0.565,
+          "ovr": 28,
+          "reliability": 0.26
         },
         "receiving_contested_catch": {
-          "R": -0.38,
+          "R": -0.378,
           "ovr": 35,
-          "reliability": 0.183
+          "reliability": 0.182
         },
         "receiving_deep_threat": {
-          "R": -0.291,
-          "ovr": 38,
-          "reliability": 0.007
+          "R": -0.164,
+          "ovr": 43,
+          "reliability": 0.0
         },
         "receiving_yac": {
-          "R": -0.181,
-          "ovr": 42,
-          "reliability": 0.259
+          "R": 0.061,
+          "ovr": 52,
+          "reliability": 0.057
         }
       },
       "physical": {
@@ -7871,24 +7925,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.833,
-          "ovr": 20,
-          "reliability": 0.102
+          "R": -0.654,
+          "ovr": 25,
+          "reliability": 0.056
         },
         "elusiveness": {
-          "R": -0.017,
-          "ovr": 49,
-          "reliability": 0.172
+          "R": -0.731,
+          "ovr": 23,
+          "reliability": 0.041
         },
         "power": {
-          "R": 0.52,
-          "ovr": 69,
-          "reliability": 0.277
+          "R": 0.423,
+          "ovr": 66,
+          "reliability": 0.241
         },
         "ball_security": {
-          "R": 0.299,
-          "ovr": 61,
-          "reliability": 0.067
+          "R": 0.366,
+          "ovr": 64,
+          "reliability": 0.093
         },
         "pass_protection": {
           "R": -0.002,
@@ -7896,34 +7950,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -0.66,
-          "ovr": 25,
-          "reliability": 0.07
+          "R": -0.782,
+          "ovr": 21,
+          "reliability": 0.249
         },
         "receiving_release": {
-          "R": -0.666,
-          "ovr": 25,
-          "reliability": 0.349
+          "R": -0.806,
+          "ovr": 21,
+          "reliability": 0.474
         },
         "receiving_hands": {
-          "R": -0.456,
-          "ovr": 32,
-          "reliability": 0.074
+          "R": -0.379,
+          "ovr": 35,
+          "reliability": 0.145
         },
         "receiving_contested_catch": {
-          "R": 1.055,
+          "R": 1.054,
           "ovr": 85,
-          "reliability": 0.167
+          "reliability": 0.166
         },
         "receiving_deep_threat": {
-          "R": -0.248,
-          "ovr": 40,
-          "reliability": 0.005
+          "R": -0.164,
+          "ovr": 43,
+          "reliability": 0.0
         },
         "receiving_yac": {
-          "R": -0.764,
-          "ovr": 22,
-          "reliability": 0.155
+          "R": -1.254,
+          "ovr": 10,
+          "reliability": 0.031
         }
       },
       "physical": {
@@ -7962,23 +8016,23 @@
       },
       "ratings": {
         "vision": {
-          "R": -0.063,
-          "ovr": 47,
+          "R": -0.104,
+          "ovr": 45,
           "reliability": 0.0
         },
         "elusiveness": {
-          "R": -0.148,
-          "ovr": 44,
+          "R": -0.452,
+          "ovr": 32,
           "reliability": 0.0
         },
         "power": {
-          "R": 0.341,
-          "ovr": 63,
+          "R": 0.308,
+          "ovr": 61,
           "reliability": 0.2
         },
         "ball_security": {
-          "R": -0.055,
-          "ovr": 47,
+          "R": -0.016,
+          "ovr": 49,
           "reliability": 0.0
         },
         "pass_protection": {
@@ -7987,33 +8041,33 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -0.117,
-          "ovr": 45,
-          "reliability": 0.014
+          "R": -0.025,
+          "ovr": 49,
+          "reliability": 0.087
         },
         "receiving_release": {
-          "R": 0.444,
-          "ovr": 66,
-          "reliability": 0.31
+          "R": 0.548,
+          "ovr": 70,
+          "reliability": 0.361
         },
         "receiving_hands": {
-          "R": -0.159,
-          "ovr": 43,
+          "R": -0.05,
+          "ovr": 48,
           "reliability": 0.0
         },
         "receiving_contested_catch": {
-          "R": 0.236,
+          "R": 0.237,
           "ovr": 59,
           "reliability": 0.15
         },
         "receiving_deep_threat": {
-          "R": -0.142,
-          "ovr": 44,
-          "reliability": 0.001
+          "R": -0.164,
+          "ovr": 43,
+          "reliability": 0.0
         },
         "receiving_yac": {
-          "R": -0.084,
-          "ovr": 46,
+          "R": -0.38,
+          "ovr": 35,
           "reliability": 0.0
         }
       },
@@ -8053,24 +8107,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -1.192,
-          "ovr": 12,
-          "reliability": 0.448
+          "R": -1.255,
+          "ovr": 10,
+          "reliability": 0.257
         },
         "elusiveness": {
-          "R": -0.749,
-          "ovr": 22,
-          "reliability": 0.482
+          "R": -1.042,
+          "ovr": 15,
+          "reliability": 0.172
         },
         "power": {
-          "R": -1.066,
-          "ovr": 14,
-          "reliability": 0.461
+          "R": -1.1,
+          "ovr": 13,
+          "reliability": 0.368
         },
         "ball_security": {
-          "R": 0.586,
-          "ovr": 71,
-          "reliability": 0.281
+          "R": 0.62,
+          "ovr": 73,
+          "reliability": 0.356
         },
         "pass_protection": {
           "R": 0.015,
@@ -8078,34 +8132,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": 1.195,
-          "ovr": 88,
-          "reliability": 0.139
+          "R": 1.174,
+          "ovr": 87,
+          "reliability": 0.322
         },
         "receiving_release": {
-          "R": 1.223,
+          "R": 1.227,
           "ovr": 88,
-          "reliability": 0.397
+          "reliability": 0.525
         },
         "receiving_hands": {
-          "R": 0.573,
-          "ovr": 71,
-          "reliability": 0.254
+          "R": 0.632,
+          "ovr": 73,
+          "reliability": 0.418
         },
         "receiving_contested_catch": {
-          "R": 1.142,
+          "R": 1.143,
           "ovr": 86,
-          "reliability": 0.364
+          "reliability": 0.36
         },
         "receiving_deep_threat": {
-          "R": 2.451,
-          "ovr": 98,
-          "reliability": 0.388
+          "R": 1.843,
+          "ovr": 96,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": -0.258,
-          "ovr": 39,
-          "reliability": 0.434
+          "R": -0.713,
+          "ovr": 24,
+          "reliability": 0.113
         }
       },
       "physical": {
@@ -8144,24 +8198,24 @@
       },
       "ratings": {
         "vision": {
-          "R": 0.007,
-          "ovr": 50,
-          "reliability": 0.565
+          "R": -0.045,
+          "ovr": 48,
+          "reliability": 0.339
         },
         "elusiveness": {
-          "R": -0.766,
-          "ovr": 22,
-          "reliability": 0.412
+          "R": -1.003,
+          "ovr": 16,
+          "reliability": 0.131
         },
         "power": {
-          "R": -0.381,
-          "ovr": 35,
-          "reliability": 0.527
+          "R": -0.443,
+          "ovr": 33,
+          "reliability": 0.425
         },
         "ball_security": {
-          "R": -0.106,
-          "ovr": 45,
-          "reliability": 0.3
+          "R": -0.066,
+          "ovr": 47,
+          "reliability": 0.378
         },
         "pass_protection": {
           "R": 0.129,
@@ -8169,34 +8223,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": -0.566,
-          "ovr": 28,
-          "reliability": 0.067
+          "R": -0.667,
+          "ovr": 25,
+          "reliability": 0.244
         },
         "receiving_release": {
-          "R": -0.384,
-          "ovr": 35,
-          "reliability": 0.347
+          "R": -0.495,
+          "ovr": 31,
+          "reliability": 0.47
         },
         "receiving_hands": {
-          "R": 0.404,
-          "ovr": 65,
-          "reliability": 0.062
+          "R": 0.58,
+          "ovr": 71,
+          "reliability": 0.123
         },
         "receiving_contested_catch": {
-          "R": -1.282,
+          "R": -1.278,
           "ovr": 10,
-          "reliability": 0.317
+          "reliability": 0.316
         },
         "receiving_deep_threat": {
-          "R": -0.067,
-          "ovr": 47,
-          "reliability": 0.38
+          "R": 0.133,
+          "ovr": 55,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": 0.248,
-          "ovr": 59,
-          "reliability": 0.13
+          "R": -0.393,
+          "ovr": 34,
+          "reliability": 0.025
         }
       },
       "physical": {
@@ -8235,24 +8289,24 @@
       },
       "ratings": {
         "vision": {
-          "R": -1.102,
-          "ovr": 13,
-          "reliability": 0.13
+          "R": -0.967,
+          "ovr": 17,
+          "reliability": 0.076
         },
         "elusiveness": {
-          "R": -0.982,
-          "ovr": 16,
-          "reliability": 0.183
+          "R": -1.015,
+          "ovr": 15,
+          "reliability": 0.04
         },
         "power": {
-          "R": -0.084,
-          "ovr": 46,
-          "reliability": 0.307
+          "R": -0.222,
+          "ovr": 41,
+          "reliability": 0.258
         },
         "ball_security": {
-          "R": 0.372,
-          "ovr": 64,
-          "reliability": 0.081
+          "R": 0.442,
+          "ovr": 66,
+          "reliability": 0.111
         },
         "pass_protection": {
           "R": -0.051,
@@ -8260,34 +8314,34 @@
           "reliability": 0.0
         },
         "receiving_route_running": {
-          "R": 0.0,
-          "ovr": 50,
-          "reliability": 0.04
+          "R": 0.188,
+          "ovr": 57,
+          "reliability": 0.186
         },
         "receiving_release": {
-          "R": -0.073,
-          "ovr": 47,
-          "reliability": 0.328
+          "R": 0.119,
+          "ovr": 54,
+          "reliability": 0.43
         },
         "receiving_hands": {
-          "R": -0.632,
-          "ovr": 26,
-          "reliability": 0.057
+          "R": -0.583,
+          "ovr": 28,
+          "reliability": 0.113
         },
         "receiving_contested_catch": {
-          "R": 0.236,
+          "R": 0.237,
           "ovr": 59,
           "reliability": 0.15
         },
         "receiving_deep_threat": {
-          "R": -0.373,
-          "ovr": 35,
-          "reliability": 0.378
+          "R": -0.48,
+          "ovr": 31,
+          "reliability": 0.375
         },
         "receiving_yac": {
-          "R": -0.705,
-          "ovr": 24,
-          "reliability": 0.104
+          "R": -0.734,
+          "ovr": 23,
+          "reliability": 0.02
         }
       },
       "physical": {

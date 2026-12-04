@@ -34,8 +34,11 @@ class Comp:
 
 
 def reliability(n: pd.Series, k: float) -> pd.Series:
-    """n / (n + k): how much of a shrunk estimate is the player's own data."""
+    """n / (n + k): how much of a shrunk estimate is the player's own data.
+    k = inf (a stat with no repeatable skill) gives 0 for everyone."""
     n = n.fillna(0).clip(lower=0)
+    if not np.isfinite(k):
+        return pd.Series(0.0, index=n.index)
     return n / (n + k)
 
 
@@ -63,6 +66,8 @@ def pool(rates: list[pd.Series], ns: list[pd.Series], weights=POOL_WEIGHTS):
 def shrink(x: pd.Series, n: pd.Series, k: float, mu: float) -> pd.Series:
     """(n·x + k·μ) / (n + k). Players with no data (n = 0) land exactly on μ."""
     n = n.fillna(0).clip(lower=0)
+    if not np.isfinite(k):
+        return pd.Series(mu, index=x.index, dtype=float)
     x = x.where(n > 0, mu).fillna(mu)
     return (n * x + k * mu) / (n + k)
 
@@ -101,8 +106,13 @@ def component_z(x: pd.Series, n: pd.Series, k: float, higher_is_better=True,
     μ is the sample-weighted mean of the group. σ comes from players with at least
     min_frac·k of sample, weighted by sample (the spec's "players above a minimum sample").
     Reliability is n / (n + k) with the same n and k used to shrink.
+    k = inf means the stat has no repeatable skill: everyone is shrunk all the way to the
+    mean, so the component is 0 (position average) with reliability 0.
     """
     n = n.reindex(x.index).fillna(0)
+    if not np.isfinite(k):
+        zero = pd.Series(0.0, index=x.index)
+        return Comp(zero, zero.copy())
     mu = weighted_mean(x, n)
     xhat = shrink(x, n, k, mu)
     qualified = n >= min_frac * k

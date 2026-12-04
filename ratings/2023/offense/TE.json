@@ -4,18 +4,48 @@
   "season": 2023,
   "season_type": "REG",
   "population": "players who started at least one game (on field for the team's first offensive or defensive snap)",
-  "generated_at": "2026-12-04T03:02:27+00:00",
+  "generated_at": "2026-12-04T03:22:14+00:00",
   "scale": "R is a z-score within starters at this position (sim input); ovr = round(99·Φ(R)) for display, 50 = average starter",
-  "reliability": "n / (n + k) with the n and k from the shrinkage step: share of the rating from the player's own data (0 = position average, near 1 = fully data-driven). Blended ratings average their components' reliabilities with the blend weights; ridge components use plays on field and the ridge penalty as k; physical inputs are 1 if measured, 0 if position average; fallbacks with no skill data are 0.",
+  "reliability": "n / (n + k) with the n and k from the shrinkage step (k measured in 03_k_values.ipynb where available, see k_used; null k = no repeatable skill, reliability 0): share of the rating from the player's own data (0 = position average, near 1 = fully data-driven). Blended ratings average their components' reliabilities with the blend weights; ridge components use plays on field and the ridge penalty as k; physical inputs are 1 if measured, 0 if position average; fallbacks with no skill data are 0.",
   "attribution": "FTN Data via nflverse (CC-BY-SA 4.0); nflverse, Next Gen Stats, Pro Football Reference",
   "ratings_info": {
-    "route_running": "0.6·Z(NGS separation residual on cushion + depth) + 0.4·Z(targets per route run); k=80 tgt",
+    "route_running": "0.6·Z(NGS separation residual on cushion + depth) + 0.4·Z(targets per route run)",
     "release": "fallback (no press tracking): 0.7·route running + 0.3·Z(weight)",
-    "hands": "−Z(drops ÷ catchable targets); k=150 catchable",
-    "contested_catch": "0.7·Z(catch rate on contested targets) + 0.3·Z(height + vertical); k=40 contested",
-    "deep_threat": "0.5·Z(yards per route on 20+ air-yard targets) + 0.3·Z(top speed); deep-separation term dropped (no per-play separation), weights rescaled; k=30 deep tgt",
-    "yac": "0.7·Z(YAC over expected per reception) + 0.3·Z(broken tackles per reception); k=60 rec",
+    "hands": "−Z(drops ÷ catchable targets)",
+    "contested_catch": "0.7·Z(catch rate on contested targets) + 0.3·Z(height + vertical)",
+    "deep_threat": "0.5·Z(yards per route on 20+ air-yard targets) + 0.3·Z(top speed); deep-separation term dropped (no per-play separation), weights rescaled",
+    "yac": "0.7·Z(YAC over expected per reception) + 0.3·Z(broken tackles per reception)",
     "run_blocking": "Z(run-block coefficient from the RYOE ridge regression, all 22 players)"
+  },
+  "k_used": {
+    "ngs_separation": {
+      "k": 59.0,
+      "source": "measured"
+    },
+    "tprr": {
+      "k": 60.3,
+      "source": "measured"
+    },
+    "drop_rate": {
+      "k": 61.8,
+      "source": "measured"
+    },
+    "contested_rate": {
+      "k": 169.2,
+      "source": "measured"
+    },
+    "deep_yprr": {
+      "k": null,
+      "source": "measured"
+    },
+    "yacoe": {
+      "k": 65.2,
+      "source": "measured"
+    },
+    "bt_per_rec": {
+      "k": 922.0,
+      "source": "measured"
+    }
   },
   "physical_info": {
     "top_speed_yps": "v_max from combine 40 via d(t) = v_max(t − τ(1 − e^(−t/τ))), τ = 0.65 s fixed; −1%/season after 28; position average if no 40",
@@ -41,38 +71,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": 0.333,
-          "ovr": 62,
-          "reliability": 0.059
+          "R": 0.717,
+          "ovr": 76,
+          "reliability": 0.242
         },
         "release": {
-          "R": -0.404,
-          "ovr": 34,
-          "reliability": 0.341
+          "R": -0.033,
+          "ovr": 48,
+          "reliability": 0.469
         },
         "hands": {
-          "R": -0.429,
-          "ovr": 33,
-          "reliability": 0.091
+          "R": -0.391,
+          "ovr": 34,
+          "reliability": 0.195
         },
         "contested_catch": {
-          "R": -0.29,
+          "R": -0.283,
           "ovr": 38,
           "reliability": 0.3
         },
         "deep_threat": {
-          "R": 1.14,
-          "ovr": 86,
-          "reliability": 0.393
+          "R": 1.619,
+          "ovr": 94,
+          "reliability": 0.375
         },
         "yac": {
-          "R": -0.11,
-          "ovr": 45,
-          "reliability": 0.189
+          "R": -0.033,
+          "ovr": 48,
+          "reliability": 0.128
         },
         "run_blocking": {
-          "R": 1.915,
-          "ovr": 96,
+          "R": 2.094,
+          "ovr": 97,
           "reliability": 0.077
         }
       },
@@ -112,38 +142,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.635,
-          "ovr": 26,
-          "reliability": 0.08
+          "R": -0.862,
+          "ovr": 19,
+          "reliability": 0.275
         },
         "release": {
-          "R": -0.217,
-          "ovr": 41,
-          "reliability": 0.356
+          "R": -0.447,
+          "ovr": 32,
+          "reliability": 0.493
         },
         "hands": {
-          "R": 0.338,
-          "ovr": 63,
-          "reliability": 0.057
+          "R": 0.525,
+          "ovr": 69,
+          "reliability": 0.127
         },
         "contested_catch": {
-          "R": 0.144,
-          "ovr": 55,
-          "reliability": 0.167
+          "R": 0.09,
+          "ovr": 53,
+          "reliability": 0.154
         },
         "deep_threat": {
-          "R": 0.147,
-          "ovr": 55,
-          "reliability": 0.025
+          "R": -0.072,
+          "ovr": 47,
+          "reliability": 0.0
         },
         "yac": {
-          "R": -0.705,
-          "ovr": 24,
-          "reliability": 0.143
+          "R": -0.635,
+          "ovr": 26,
+          "reliability": 0.096
         },
         "run_blocking": {
-          "R": -0.258,
-          "ovr": 39,
+          "R": -0.144,
+          "ovr": 44,
           "reliability": 0.154
         }
       },
@@ -183,38 +213,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": 2.649,
-          "ovr": 99,
-          "reliability": 0.506
+          "R": 2.392,
+          "ovr": 98,
+          "reliability": 0.722
         },
         "release": {
-          "R": 2.319,
-          "ovr": 98,
-          "reliability": 0.654
+          "R": 2.118,
+          "ovr": 97,
+          "reliability": 0.806
         },
         "hands": {
-          "R": 1.432,
-          "ovr": 91,
-          "reliability": 0.364
+          "R": 1.306,
+          "ovr": 90,
+          "reliability": 0.582
         },
         "contested_catch": {
-          "R": 0.92,
-          "ovr": 81,
-          "reliability": 0.562
+          "R": 1.178,
+          "ovr": 87,
+          "reliability": 0.387
         },
         "deep_threat": {
-          "R": 0.974,
-          "ovr": 83,
-          "reliability": 0.075
+          "R": -0.072,
+          "ovr": 47,
+          "reliability": 0.0
         },
         "yac": {
-          "R": 0.714,
-          "ovr": 75,
-          "reliability": 0.574
+          "R": 0.922,
+          "ovr": 81,
+          "reliability": 0.412
         },
         "run_blocking": {
-          "R": 1.395,
-          "ovr": 91,
+          "R": 1.135,
+          "ovr": 86,
           "reliability": 0.241
         }
       },
@@ -254,38 +284,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": 0.73,
+          "R": 0.743,
           "ovr": 76,
-          "reliability": 0.41
+          "reliability": 0.628
         },
         "release": {
-          "R": 0.587,
-          "ovr": 71,
-          "reliability": 0.587
+          "R": 0.615,
+          "ovr": 72,
+          "reliability": 0.74
         },
         "hands": {
-          "R": -0.439,
-          "ovr": 33,
-          "reliability": 0.268
+          "R": -0.338,
+          "ovr": 36,
+          "reliability": 0.471
         },
         "contested_catch": {
-          "R": 1.197,
-          "ovr": 88,
-          "reliability": 0.44
+          "R": 1.188,
+          "ovr": 87,
+          "reliability": 0.339
         },
         "deep_threat": {
-          "R": 0.556,
-          "ovr": 70,
-          "reliability": 0.449
+          "R": 0.851,
+          "ovr": 79,
+          "reliability": 0.375
         },
         "yac": {
-          "R": 2.442,
+          "R": 2.473,
           "ovr": 98,
-          "reliability": 0.455
+          "reliability": 0.319
         },
         "run_blocking": {
-          "R": 0.12,
-          "ovr": 54,
+          "R": 0.205,
+          "ovr": 58,
           "reliability": 0.171
         }
       },
@@ -325,38 +355,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -1.504,
-          "ovr": 7,
-          "reliability": 0.469
+          "R": -1.34,
+          "ovr": 9,
+          "reliability": 0.681
         },
         "release": {
-          "R": -1.493,
-          "ovr": 7,
-          "reliability": 0.628
+          "R": -1.365,
+          "ovr": 9,
+          "reliability": 0.777
         },
         "hands": {
-          "R": 1.323,
+          "R": 1.326,
           "ovr": 90,
-          "reliability": 0.275
+          "reliability": 0.48
         },
         "contested_catch": {
-          "R": 1.956,
-          "ovr": 96,
-          "reliability": 0.548
+          "R": 2.249,
+          "ovr": 98,
+          "reliability": 0.381
         },
         "deep_threat": {
-          "R": 2.615,
+          "R": 2.61,
           "ovr": 99,
-          "reliability": 0.457
+          "reliability": 0.375
         },
         "yac": {
-          "R": -2.121,
-          "ovr": 2,
-          "reliability": 0.469
+          "R": -2.182,
+          "ovr": 1,
+          "reliability": 0.33
         },
         "run_blocking": {
-          "R": -1.974,
-          "ovr": 2,
+          "R": -1.906,
+          "ovr": 3,
           "reliability": 0.184
         }
       },
@@ -396,38 +426,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.713,
-          "ovr": 24,
-          "reliability": 0.087
+          "R": -0.924,
+          "ovr": 18,
+          "reliability": 0.285
         },
         "release": {
-          "R": -1.029,
-          "ovr": 15,
-          "reliability": 0.361
+          "R": -1.262,
+          "ovr": 10,
+          "reliability": 0.499
         },
         "hands": {
-          "R": 0.338,
-          "ovr": 63,
-          "reliability": 0.057
+          "R": 0.525,
+          "ovr": 69,
+          "reliability": 0.127
         },
         "contested_catch": {
-          "R": 0.127,
+          "R": 0.129,
           "ovr": 55,
           "reliability": 0.3
         },
         "deep_threat": {
-          "R": -0.027,
+          "R": -0.044,
           "ovr": 48,
-          "reliability": 0.403
+          "reliability": 0.375
         },
         "yac": {
-          "R": 0.651,
-          "ovr": 74,
-          "reliability": 0.13
+          "R": 0.587,
+          "ovr": 71,
+          "reliability": 0.088
         },
         "run_blocking": {
-          "R": -1.175,
-          "ovr": 12,
+          "R": -1.203,
+          "ovr": 11,
           "reliability": 0.19
         }
       },
@@ -467,38 +497,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.207,
-          "ovr": 41,
-          "reliability": 0.015
+          "R": -0.469,
+          "ovr": 32,
+          "reliability": 0.103
         },
         "release": {
-          "R": 1.281,
-          "ovr": 89,
-          "reliability": 0.311
+          "R": 1.051,
+          "ovr": 84,
+          "reliability": 0.372
         },
         "hands": {
-          "R": -0.079,
-          "ovr": 46,
-          "reliability": 0.007
+          "R": 0.024,
+          "ovr": 50,
+          "reliability": 0.016
         },
         "contested_catch": {
-          "R": -0.267,
+          "R": -0.261,
           "ovr": 39,
           "reliability": 0.15
         },
         "deep_threat": {
-          "R": -0.175,
-          "ovr": 43,
-          "reliability": 0.004
+          "R": -0.072,
+          "ovr": 47,
+          "reliability": 0.0
         },
         "yac": {
-          "R": 0.039,
+          "R": 0.042,
           "ovr": 51,
-          "reliability": 0.016
+          "reliability": 0.011
         },
         "run_blocking": {
-          "R": 0.272,
-          "ovr": 60,
+          "R": 0.222,
+          "ovr": 58,
           "reliability": 0.045
         }
       },
@@ -538,38 +568,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.125,
-          "ovr": 45,
-          "reliability": 0.045
+          "R": -0.136,
+          "ovr": 44,
+          "reliability": 0.212
         },
         "release": {
-          "R": 0.062,
+          "R": 0.052,
           "ovr": 52,
-          "reliability": 0.332
+          "reliability": 0.448
         },
         "hands": {
-          "R": -1.847,
-          "ovr": 3,
-          "reliability": 0.057
+          "R": -2.131,
+          "ovr": 2,
+          "reliability": 0.127
         },
         "contested_catch": {
-          "R": 0.206,
-          "ovr": 58,
-          "reliability": 0.183
+          "R": 0.2,
+          "ovr": 57,
+          "reliability": 0.158
         },
         "deep_threat": {
-          "R": -0.306,
-          "ovr": 38,
-          "reliability": 0.013
+          "R": -0.072,
+          "ovr": 47,
+          "reliability": 0.0
         },
         "yac": {
-          "R": -0.302,
-          "ovr": 38,
-          "reliability": 0.104
+          "R": -0.25,
+          "ovr": 40,
+          "reliability": 0.07
         },
         "run_blocking": {
-          "R": -0.96,
-          "ovr": 17,
+          "R": -1.096,
+          "ovr": 14,
           "reliability": 0.128
         }
       },
@@ -609,38 +639,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": 1.817,
+          "R": 1.871,
           "ovr": 96,
-          "reliability": 0.256
+          "reliability": 0.477
         },
         "release": {
-          "R": 1.295,
-          "ovr": 89,
-          "reliability": 0.48
+          "R": 1.38,
+          "ovr": 91,
+          "reliability": 0.634
         },
         "hands": {
-          "R": -0.529,
-          "ovr": 30,
-          "reliability": 0.18
+          "R": -0.461,
+          "ovr": 32,
+          "reliability": 0.348
         },
         "contested_catch": {
-          "R": 0.574,
-          "ovr": 71,
-          "reliability": 0.349
+          "R": 0.524,
+          "ovr": 69,
+          "reliability": 0.312
         },
         "deep_threat": {
-          "R": 0.965,
-          "ovr": 82,
-          "reliability": 0.053
+          "R": -0.072,
+          "ovr": 47,
+          "reliability": 0.0
         },
         "yac": {
-          "R": 2.597,
-          "ovr": 99,
-          "reliability": 0.333
+          "R": 2.471,
+          "ovr": 98,
+          "reliability": 0.23
         },
         "run_blocking": {
-          "R": 0.743,
-          "ovr": 76,
+          "R": 0.557,
+          "ovr": 70,
           "reliability": 0.147
         }
       },
@@ -680,38 +710,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": 0.558,
-          "ovr": 70,
-          "reliability": 0.385
+          "R": 0.713,
+          "ovr": 75,
+          "reliability": 0.62
         },
         "release": {
-          "R": 0.724,
-          "ovr": 76,
-          "reliability": 0.569
+          "R": 0.895,
+          "ovr": 81,
+          "reliability": 0.734
         },
         "hands": {
-          "R": 0.133,
-          "ovr": 55,
-          "reliability": 0.242
+          "R": 0.212,
+          "ovr": 58,
+          "reliability": 0.437
         },
         "contested_catch": {
-          "R": -1.534,
-          "ovr": 6,
-          "reliability": 0.404
+          "R": -1.479,
+          "ovr": 7,
+          "reliability": 0.328
         },
         "deep_threat": {
-          "R": 0.261,
-          "ovr": 60,
-          "reliability": 0.427
+          "R": 0.403,
+          "ovr": 65,
+          "reliability": 0.375
         },
         "yac": {
-          "R": 1.138,
+          "R": 1.136,
           "ovr": 86,
-          "reliability": 0.429
+          "reliability": 0.3
         },
         "run_blocking": {
-          "R": -0.461,
-          "ovr": 32,
+          "R": -0.346,
+          "ovr": 36,
           "reliability": 0.138
         }
       },
@@ -751,38 +781,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": 2.12,
-          "ovr": 97,
-          "reliability": 0.486
+          "R": 1.927,
+          "ovr": 96,
+          "reliability": 0.698
         },
         "release": {
-          "R": 1.589,
-          "ovr": 93,
-          "reliability": 0.64
+          "R": 1.435,
+          "ovr": 92,
+          "reliability": 0.789
         },
         "hands": {
-          "R": 1.195,
-          "ovr": 88,
-          "reliability": 0.342
+          "R": 1.125,
+          "ovr": 86,
+          "reliability": 0.558
         },
         "contested_catch": {
-          "R": -0.427,
-          "ovr": 33,
-          "reliability": 0.254
+          "R": -0.412,
+          "ovr": 34,
+          "reliability": 0.178
         },
         "deep_threat": {
-          "R": 0.882,
-          "ovr": 80,
-          "reliability": 0.081
+          "R": -0.072,
+          "ovr": 47,
+          "reliability": 0.0
         },
         "yac": {
-          "R": -1.025,
-          "ovr": 15,
-          "reliability": 0.549
+          "R": -1.109,
+          "ovr": 13,
+          "reliability": 0.392
         },
         "run_blocking": {
-          "R": 0.351,
-          "ovr": 63,
+          "R": 0.252,
+          "ovr": 59,
           "reliability": 0.168
         }
       },
@@ -822,38 +852,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": 0.952,
-          "ovr": 82,
-          "reliability": 0.238
+          "R": 1.018,
+          "ovr": 84,
+          "reliability": 0.46
         },
         "release": {
-          "R": 1.063,
-          "ovr": 85,
-          "reliability": 0.466
+          "R": 1.153,
+          "ovr": 87,
+          "reliability": 0.622
         },
         "hands": {
-          "R": -0.825,
-          "ovr": 20,
-          "reliability": 0.153
+          "R": -0.794,
+          "ovr": 21,
+          "reliability": 0.304
         },
         "contested_catch": {
-          "R": -1.505,
-          "ovr": 7,
-          "reliability": 0.364
+          "R": -1.37,
+          "ovr": 8,
+          "reliability": 0.316
         },
         "deep_threat": {
-          "R": -0.812,
-          "ovr": 21,
-          "reliability": 0.048
+          "R": -0.072,
+          "ovr": 47,
+          "reliability": 0.0
         },
         "yac": {
-          "R": -0.36,
+          "R": -0.342,
           "ovr": 36,
-          "reliability": 0.268
+          "reliability": 0.184
         },
         "run_blocking": {
-          "R": -0.101,
-          "ovr": 46,
+          "R": 0.067,
+          "ovr": 52,
           "reliability": 0.169
         }
       },
@@ -893,38 +923,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.763,
-          "ovr": 22,
-          "reliability": 0.169
+          "R": -0.716,
+          "ovr": 23,
+          "reliability": 0.38
         },
         "release": {
-          "R": -0.991,
-          "ovr": 16,
-          "reliability": 0.418
+          "R": -0.967,
+          "ovr": 17,
+          "reliability": 0.566
         },
         "hands": {
-          "R": -0.126,
-          "ovr": 45,
-          "reliability": 0.123
+          "R": -0.039,
+          "ovr": 48,
+          "reliability": 0.254
         },
         "contested_catch": {
-          "R": -1.27,
-          "ovr": 10,
-          "reliability": 0.417
+          "R": -1.24,
+          "ovr": 11,
+          "reliability": 0.332
         },
         "deep_threat": {
-          "R": 0.261,
-          "ovr": 60,
-          "reliability": 0.417
+          "R": -0.332,
+          "ovr": 37,
+          "reliability": 0.375
         },
         "yac": {
-          "R": -0.249,
+          "R": -0.245,
           "ovr": 40,
-          "reliability": 0.231
+          "reliability": 0.157
         },
         "run_blocking": {
-          "R": 0.235,
-          "ovr": 59,
+          "R": 0.307,
+          "ovr": 61,
           "reliability": 0.062
         }
       },
@@ -964,38 +994,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.368,
-          "ovr": 35,
-          "reliability": 0.058
+          "R": -0.556,
+          "ovr": 29,
+          "reliability": 0.241
         },
         "release": {
-          "R": 0.042,
-          "ovr": 51,
-          "reliability": 0.341
+          "R": -0.143,
+          "ovr": 44,
+          "reliability": 0.468
         },
         "hands": {
-          "R": 0.187,
-          "ovr": 57,
-          "reliability": 0.038
+          "R": 0.351,
+          "ovr": 63,
+          "reliability": 0.088
         },
         "contested_catch": {
-          "R": -0.227,
-          "ovr": 41,
-          "reliability": 0.317
+          "R": -0.174,
+          "ovr": 43,
+          "reliability": 0.304
         },
         "deep_threat": {
-          "R": 0.238,
-          "ovr": 59,
-          "reliability": 0.393
+          "R": -0.219,
+          "ovr": 41,
+          "reliability": 0.375
         },
         "yac": {
-          "R": 0.248,
-          "ovr": 59,
-          "reliability": 0.077
+          "R": 0.145,
+          "ovr": 55,
+          "reliability": 0.051
         },
         "run_blocking": {
-          "R": -0.034,
-          "ovr": 48,
+          "R": 0.005,
+          "ovr": 50,
           "reliability": 0.109
         }
       },
@@ -1035,38 +1065,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.268,
-          "ovr": 39,
-          "reliability": 0.176
+          "R": -0.209,
+          "ovr": 41,
+          "reliability": 0.382
         },
         "release": {
-          "R": -0.38,
-          "ovr": 35,
-          "reliability": 0.424
+          "R": -0.331,
+          "ovr": 37,
+          "reliability": 0.568
         },
         "hands": {
-          "R": 1.016,
-          "ovr": 84,
-          "reliability": 0.138
+          "R": 1.214,
+          "ovr": 88,
+          "reliability": 0.28
         },
         "contested_catch": {
-          "R": 1.051,
-          "ovr": 84,
-          "reliability": 0.364
+          "R": 0.97,
+          "ovr": 83,
+          "reliability": 0.316
         },
         "deep_threat": {
-          "R": -0.231,
-          "ovr": 40,
-          "reliability": 0.424
+          "R": 1.048,
+          "ovr": 84,
+          "reliability": 0.375
         },
         "yac": {
-          "R": -0.013,
-          "ovr": 49,
-          "reliability": 0.277
+          "R": -0.119,
+          "ovr": 45,
+          "reliability": 0.19
         },
         "run_blocking": {
-          "R": -0.503,
-          "ovr": 30,
+          "R": -0.601,
+          "ovr": 27,
           "reliability": 0.209
         }
       },
@@ -1106,37 +1136,37 @@
       },
       "ratings": {
         "route_running": {
-          "R": 3.408,
+          "R": 3.09,
           "ovr": 99,
-          "reliability": 0.486
+          "reliability": 0.696
         },
         "release": {
-          "R": 3.619,
+          "R": 3.387,
           "ovr": 99,
-          "reliability": 0.64
+          "reliability": 0.787
         },
         "hands": {
-          "R": 2.595,
-          "ovr": 99,
-          "reliability": 0.327
+          "R": 2.396,
+          "ovr": 98,
+          "reliability": 0.542
         },
         "contested_catch": {
-          "R": 2.569,
+          "R": 2.518,
           "ovr": 98,
-          "reliability": 0.429
+          "reliability": 0.335
         },
         "deep_threat": {
-          "R": 1.63,
-          "ovr": 94,
-          "reliability": 0.459
+          "R": 0.134,
+          "ovr": 55,
+          "reliability": 0.375
         },
         "yac": {
-          "R": -1.077,
-          "ovr": 14,
-          "reliability": 0.549
+          "R": -1.132,
+          "ovr": 13,
+          "reliability": 0.392
         },
         "run_blocking": {
-          "R": 0.73,
+          "R": 0.742,
           "ovr": 76,
           "reliability": 0.258
         }
@@ -1177,38 +1207,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.768,
-          "ovr": 22,
-          "reliability": 0.065
+          "R": -1.209,
+          "ovr": 11,
+          "reliability": 0.252
         },
         "release": {
-          "R": -0.042,
-          "ovr": 48,
-          "reliability": 0.345
+          "R": -0.481,
+          "ovr": 31,
+          "reliability": 0.477
         },
         "hands": {
-          "R": 0.083,
-          "ovr": 53,
-          "reliability": 0.026
+          "R": 0.226,
+          "ovr": 58,
+          "reliability": 0.061
         },
         "contested_catch": {
-          "R": 0.753,
-          "ovr": 77,
+          "R": 0.748,
+          "ovr": 76,
           "reliability": 0.3
         },
         "deep_threat": {
-          "R": -2.872,
+          "R": -4.716,
           "ovr": 0,
-          "reliability": 0.395
+          "reliability": 0.375
         },
         "yac": {
-          "R": 0.182,
-          "ovr": 57,
-          "reliability": 0.062
+          "R": 0.207,
+          "ovr": 58,
+          "reliability": 0.042
         },
         "run_blocking": {
-          "R": -0.889,
-          "ovr": 19,
+          "R": -1.001,
+          "ovr": 16,
           "reliability": 0.18
         }
       },
@@ -1248,38 +1278,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.602,
-          "ovr": 27,
-          "reliability": 0.098
+          "R": -0.707,
+          "ovr": 24,
+          "reliability": 0.297
         },
         "release": {
-          "R": -1.181,
-          "ovr": 12,
-          "reliability": 0.369
+          "R": -1.313,
+          "ovr": 9,
+          "reliability": 0.508
         },
         "hands": {
-          "R": -0.589,
+          "R": -0.588,
           "ovr": 28,
-          "reliability": 0.074
+          "reliability": 0.163
         },
         "contested_catch": {
-          "R": -1.071,
-          "ovr": 14,
-          "reliability": 0.199
+          "R": -0.952,
+          "ovr": 17,
+          "reliability": 0.162
         },
         "deep_threat": {
-          "R": -0.584,
-          "ovr": 28,
-          "reliability": 0.032
+          "R": -0.072,
+          "ovr": 47,
+          "reliability": 0.0
         },
         "yac": {
-          "R": 0.321,
-          "ovr": 62,
-          "reliability": 0.155
+          "R": 0.278,
+          "ovr": 60,
+          "reliability": 0.105
         },
         "run_blocking": {
-          "R": 0.264,
-          "ovr": 60,
+          "R": 0.136,
+          "ovr": 55,
           "reliability": 0.11
         }
       },
@@ -1319,38 +1349,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.788,
-          "ovr": 21,
-          "reliability": 0.135
+          "R": -0.757,
+          "ovr": 22,
+          "reliability": 0.327
         },
         "release": {
-          "R": -0.408,
-          "ovr": 34,
-          "reliability": 0.394
+          "R": -0.387,
+          "ovr": 35,
+          "reliability": 0.529
         },
         "hands": {
-          "R": 0.018,
-          "ovr": 50,
-          "reliability": 0.138
+          "R": 0.118,
+          "ovr": 54,
+          "reliability": 0.28
         },
         "contested_catch": {
-          "R": 0.225,
-          "ovr": 58,
-          "reliability": 0.317
+          "R": 0.171,
+          "ovr": 56,
+          "reliability": 0.304
         },
         "deep_threat": {
-          "R": -0.765,
-          "ovr": 22,
-          "reliability": 0.424
+          "R": 0.045,
+          "ovr": 51,
+          "reliability": 0.375
         },
         "yac": {
-          "R": 0.026,
+          "R": 0.044,
           "ovr": 51,
-          "reliability": 0.268
+          "reliability": 0.184
         },
         "run_blocking": {
-          "R": -0.262,
-          "ovr": 39,
+          "R": -0.188,
+          "ovr": 42,
           "reliability": 0.167
         }
       },
@@ -1390,38 +1420,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.707,
+          "R": -0.706,
+          "ovr": 24,
+          "reliability": 0.365
+        },
+        "release": {
+          "R": -1.179,
+          "ovr": 12,
+          "reliability": 0.555
+        },
+        "hands": {
+          "R": -1.175,
+          "ovr": 12,
+          "reliability": 0.254
+        },
+        "contested_catch": {
+          "R": -0.307,
+          "ovr": 38,
+          "reliability": 0.308
+        },
+        "deep_threat": {
+          "R": 0.769,
+          "ovr": 77,
+          "reliability": 0.375
+        },
+        "yac": {
+          "R": -0.695,
           "ovr": 24,
           "reliability": 0.157
         },
-        "release": {
-          "R": -1.153,
-          "ovr": 12,
-          "reliability": 0.41
-        },
-        "hands": {
-          "R": -1.142,
-          "ovr": 13,
-          "reliability": 0.123
-        },
-        "contested_catch": {
-          "R": -0.218,
-          "ovr": 41,
-          "reliability": 0.333
-        },
-        "deep_threat": {
-          "R": -0.288,
-          "ovr": 38,
-          "reliability": 0.418
-        },
-        "yac": {
-          "R": -0.779,
-          "ovr": 22,
-          "reliability": 0.231
-        },
         "run_blocking": {
-          "R": 0.196,
-          "ovr": 57,
+          "R": 0.012,
+          "ovr": 50,
           "reliability": 0.077
         }
       },
@@ -1461,37 +1491,37 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.123,
+          "R": -0.112,
           "ovr": 45,
-          "reliability": 0.057
+          "reliability": 0.237
         },
         "release": {
-          "R": -0.369,
+          "R": -0.367,
           "ovr": 35,
-          "reliability": 0.34
+          "reliability": 0.466
         },
         "hands": {
-          "R": 0.387,
-          "ovr": 64,
-          "reliability": 0.062
+          "R": 0.58,
+          "ovr": 71,
+          "reliability": 0.139
         },
         "contested_catch": {
-          "R": -1.27,
-          "ovr": 10,
-          "reliability": 0.317
+          "R": -1.205,
+          "ovr": 11,
+          "reliability": 0.304
         },
         "deep_threat": {
-          "R": -1.068,
-          "ovr": 14,
-          "reliability": 0.392
+          "R": -1.403,
+          "ovr": 8,
+          "reliability": 0.375
         },
         "yac": {
-          "R": -0.388,
-          "ovr": 35,
-          "reliability": 0.13
+          "R": -0.326,
+          "ovr": 37,
+          "reliability": 0.088
         },
         "run_blocking": {
-          "R": -1.39,
+          "R": -1.397,
           "ovr": 8,
           "reliability": 0.11
         }
@@ -1532,38 +1562,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.254,
-          "ovr": 40,
-          "reliability": 0.28
+          "R": 0.023,
+          "ovr": 50,
+          "reliability": 0.514
         },
         "release": {
-          "R": -0.757,
-          "ovr": 22,
-          "reliability": 0.496
+          "R": -0.499,
+          "ovr": 31,
+          "reliability": 0.66
         },
         "hands": {
-          "R": 1.723,
+          "R": 1.804,
           "ovr": 95,
-          "reliability": 0.223
+          "reliability": 0.41
         },
         "contested_catch": {
-          "R": 1.116,
-          "ovr": 86,
-          "reliability": 0.279
+          "R": 1.092,
+          "ovr": 85,
+          "reliability": 0.185
         },
         "deep_threat": {
-          "R": -0.724,
-          "ovr": 23,
-          "reliability": 0.042
+          "R": -0.072,
+          "ovr": 47,
+          "reliability": 0.0
         },
         "yac": {
-          "R": -0.969,
+          "R": -0.978,
           "ovr": 16,
-          "reliability": 0.394
+          "reliability": 0.274
         },
         "run_blocking": {
-          "R": 0.454,
-          "ovr": 67,
+          "R": 0.474,
+          "ovr": 68,
           "reliability": 0.033
         }
       },
@@ -1603,38 +1633,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": 0.758,
-          "ovr": 77,
-          "reliability": 0.553
+          "R": 0.589,
+          "ovr": 71,
+          "reliability": 0.75
         },
         "release": {
-          "R": 0.528,
-          "ovr": 69,
-          "reliability": 0.687
+          "R": 0.373,
+          "ovr": 64,
+          "reliability": 0.825
         },
         "hands": {
-          "R": -1.31,
-          "ovr": 9,
-          "reliability": 0.378
+          "R": -1.052,
+          "ovr": 14,
+          "reliability": 0.596
         },
         "contested_catch": {
-          "R": 1.044,
-          "ovr": 84,
-          "reliability": 0.491
+          "R": 1.078,
+          "ovr": 85,
+          "reliability": 0.357
         },
         "deep_threat": {
-          "R": 0.052,
-          "ovr": 52,
-          "reliability": 0.472
+          "R": 0.677,
+          "ovr": 74,
+          "reliability": 0.375
         },
         "yac": {
-          "R": 3.07,
+          "R": 3.301,
           "ovr": 99,
-          "reliability": 0.574
+          "reliability": 0.412
         },
         "run_blocking": {
-          "R": -0.32,
-          "ovr": 37,
+          "R": -0.294,
+          "ovr": 38,
           "reliability": 0.258
         }
       },
@@ -1674,38 +1704,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.388,
-          "ovr": 35,
-          "reliability": 0.131
+          "R": -0.422,
+          "ovr": 33,
+          "reliability": 0.341
         },
         "release": {
-          "R": -0.843,
-          "ovr": 20,
-          "reliability": 0.392
+          "R": -0.896,
+          "ovr": 18,
+          "reliability": 0.539
         },
         "hands": {
-          "R": -0.429,
-          "ovr": 33,
-          "reliability": 0.091
+          "R": -0.391,
+          "ovr": 34,
+          "reliability": 0.195
         },
         "contested_catch": {
-          "R": 0.017,
-          "ovr": 50,
-          "reliability": 0.317
+          "R": -0.035,
+          "ovr": 48,
+          "reliability": 0.304
         },
         "deep_threat": {
-          "R": -0.603,
-          "ovr": 27,
-          "reliability": 0.407
+          "R": -0.132,
+          "ovr": 44,
+          "reliability": 0.375
         },
         "yac": {
-          "R": -0.673,
-          "ovr": 25,
-          "reliability": 0.178
+          "R": -0.694,
+          "ovr": 24,
+          "reliability": 0.121
         },
         "run_blocking": {
-          "R": -0.861,
-          "ovr": 19,
+          "R": -0.976,
+          "ovr": 16,
           "reliability": 0.179
         }
       },
@@ -1745,38 +1775,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": 0.441,
-          "ovr": 66,
-          "reliability": 0.116
+          "R": 0.716,
+          "ovr": 76,
+          "reliability": 0.323
         },
         "release": {
-          "R": 0.091,
-          "ovr": 53,
-          "reliability": 0.381
+          "R": 0.366,
+          "ovr": 64,
+          "reliability": 0.526
         },
         "hands": {
-          "R": -1.308,
-          "ovr": 9,
-          "reliability": 0.107
+          "R": -1.387,
+          "ovr": 8,
+          "reliability": 0.226
         },
         "contested_catch": {
-          "R": 0.908,
-          "ovr": 81,
-          "reliability": 0.199
+          "R": 0.781,
+          "ovr": 77,
+          "reliability": 0.162
         },
         "deep_threat": {
-          "R": 0.227,
-          "ovr": 58,
-          "reliability": 0.023
+          "R": -0.072,
+          "ovr": 47,
+          "reliability": 0.0
         },
         "yac": {
-          "R": 0.214,
-          "ovr": 58,
-          "reliability": 0.2
+          "R": 0.019,
+          "ovr": 50,
+          "reliability": 0.136
         },
         "run_blocking": {
-          "R": -1.073,
-          "ovr": 14,
+          "R": -1.233,
+          "ovr": 11,
           "reliability": 0.088
         }
       },
@@ -1816,38 +1846,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.026,
-          "ovr": 48,
-          "reliability": 0.517
+          "R": -0.024,
+          "ovr": 49,
+          "reliability": 0.718
         },
         "release": {
           "R": -0.059,
           "ovr": 47,
-          "reliability": 0.662
+          "reliability": 0.803
         },
         "hands": {
-          "R": -0.218,
-          "ovr": 41,
-          "reliability": 0.351
+          "R": -0.122,
+          "ovr": 45,
+          "reliability": 0.567
         },
         "contested_catch": {
-          "R": -2.212,
+          "R": -2.444,
           "ovr": 1,
-          "reliability": 0.548
+          "reliability": 0.381
         },
         "deep_threat": {
-          "R": -0.605,
-          "ovr": 27,
-          "reliability": 0.469
+          "R": -0.821,
+          "ovr": 20,
+          "reliability": 0.375
         },
         "yac": {
-          "R": 1.506,
-          "ovr": 92,
-          "reliability": 0.542
+          "R": 1.578,
+          "ovr": 93,
+          "reliability": 0.386
         },
         "run_blocking": {
-          "R": -0.231,
-          "ovr": 40,
+          "R": -0.214,
+          "ovr": 41,
           "reliability": 0.221
         }
       },
@@ -1887,38 +1917,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.316,
-          "ovr": 37,
-          "reliability": 0.048
+          "R": -0.516,
+          "ovr": 30,
+          "reliability": 0.218
         },
         "release": {
-          "R": -0.557,
-          "ovr": 29,
-          "reliability": 0.333
+          "R": -0.769,
+          "ovr": 22,
+          "reliability": 0.452
         },
         "hands": {
-          "R": -0.927,
-          "ovr": 18,
-          "reliability": 0.038
+          "R": -1.036,
+          "ovr": 15,
+          "reliability": 0.088
         },
         "contested_catch": {
-          "R": -1.294,
-          "ovr": 10,
-          "reliability": 0.333
+          "R": -1.194,
+          "ovr": 12,
+          "reliability": 0.308
         },
         "deep_threat": {
-          "R": -0.67,
-          "ovr": 25,
-          "reliability": 0.389
+          "R": -0.736,
+          "ovr": 23,
+          "reliability": 0.375
         },
         "yac": {
-          "R": 0.153,
-          "ovr": 56,
-          "reliability": 0.062
+          "R": 0.179,
+          "ovr": 57,
+          "reliability": 0.042
         },
         "run_blocking": {
-          "R": -0.052,
-          "ovr": 47,
+          "R": 0.089,
+          "ovr": 53,
           "reliability": 0.074
         }
       },
@@ -1958,38 +1988,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.293,
-          "ovr": 38,
-          "reliability": 0.24
+          "R": -0.048,
+          "ovr": 48,
+          "reliability": 0.436
         },
         "release": {
-          "R": -0.188,
-          "ovr": 42,
-          "reliability": 0.468
+          "R": 0.05,
+          "ovr": 51,
+          "reliability": 0.605
         },
         "hands": {
-          "R": -0.825,
-          "ovr": 20,
-          "reliability": 0.153
+          "R": -0.794,
+          "ovr": 21,
+          "reliability": 0.304
         },
         "contested_catch": {
-          "R": -1.59,
-          "ovr": 6,
-          "reliability": 0.378
+          "R": -1.452,
+          "ovr": 7,
+          "reliability": 0.32
         },
         "deep_threat": {
-          "R": -1.505,
-          "ovr": 7,
-          "reliability": 0.447
+          "R": -0.736,
+          "ovr": 23,
+          "reliability": 0.375
         },
         "yac": {
-          "R": 0.33,
-          "ovr": 62,
-          "reliability": 0.268
+          "R": 0.283,
+          "ovr": 61,
+          "reliability": 0.184
         },
         "run_blocking": {
-          "R": 0.317,
-          "ovr": 62,
+          "R": 0.249,
+          "ovr": 59,
           "reliability": 0.23
         }
       },
@@ -2029,37 +2059,37 @@
       },
       "ratings": {
         "route_running": {
-          "R": -1.086,
-          "ovr": 14,
-          "reliability": 0.079
+          "R": -1.559,
+          "ovr": 6,
+          "reliability": 0.274
         },
         "release": {
-          "R": -0.871,
-          "ovr": 19,
-          "reliability": 0.355
+          "R": -1.36,
+          "ovr": 9,
+          "reliability": 0.492
         },
         "hands": {
-          "R": -0.024,
-          "ovr": 49,
-          "reliability": 0.013
+          "R": 0.093,
+          "ovr": 53,
+          "reliability": 0.031
         },
         "contested_catch": {
-          "R": -0.204,
-          "ovr": 42,
-          "reliability": 0.167
+          "R": -0.151,
+          "ovr": 44,
+          "reliability": 0.154
         },
         "deep_threat": {
-          "R": -0.475,
-          "ovr": 31,
-          "reliability": 0.025
+          "R": -0.072,
+          "ovr": 47,
+          "reliability": 0.0
         },
         "yac": {
-          "R": -0.013,
+          "R": -0.001,
           "ovr": 49,
-          "reliability": 0.032
+          "reliability": 0.021
         },
         "run_blocking": {
-          "R": -2.339,
+          "R": -2.263,
           "ovr": 1,
           "reliability": 0.18
         }
@@ -2100,37 +2130,37 @@
       },
       "ratings": {
         "route_running": {
-          "R": 0.021,
-          "ovr": 50,
-          "reliability": 0.016
+          "R": 0.216,
+          "ovr": 58,
+          "reliability": 0.107
         },
         "release": {
-          "R": -0.013,
-          "ovr": 49,
-          "reliability": 0.311
+          "R": 0.18,
+          "ovr": 57,
+          "reliability": 0.375
         },
         "hands": {
-          "R": 0.029,
-          "ovr": 51,
-          "reliability": 0.02
+          "R": 0.161,
+          "ovr": 56,
+          "reliability": 0.046
         },
         "contested_catch": {
-          "R": 0.121,
-          "ovr": 54,
-          "reliability": 0.317
+          "R": 0.068,
+          "ovr": 52,
+          "reliability": 0.304
         },
         "deep_threat": {
-          "R": -0.02,
-          "ovr": 49,
-          "reliability": 0.379
+          "R": 0.223,
+          "ovr": 58,
+          "reliability": 0.375
         },
         "yac": {
-          "R": -0.321,
-          "ovr": 37,
-          "reliability": 0.048
+          "R": -0.296,
+          "ovr": 38,
+          "reliability": 0.032
         },
         "run_blocking": {
-          "R": 0.216,
+          "R": 0.228,
           "ovr": 58,
           "reliability": 0.008
         }
@@ -2171,38 +2201,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.412,
-          "ovr": 34,
-          "reliability": 0.116
+          "R": -0.538,
+          "ovr": 29,
+          "reliability": 0.323
         },
         "release": {
-          "R": -0.0,
-          "ovr": 49,
-          "reliability": 0.381
+          "R": -0.126,
+          "ovr": 45,
+          "reliability": 0.526
         },
         "hands": {
-          "R": 0.338,
-          "ovr": 63,
-          "reliability": 0.057
+          "R": 0.525,
+          "ovr": 69,
+          "reliability": 0.127
         },
         "contested_catch": {
-          "R": -0.133,
-          "ovr": 44,
-          "reliability": 0.199
+          "R": -0.1,
+          "ovr": 46,
+          "reliability": 0.162
         },
         "deep_threat": {
-          "R": 0.359,
-          "ovr": 63,
-          "reliability": 0.026
+          "R": -0.072,
+          "ovr": 47,
+          "reliability": 0.0
         },
         "yac": {
-          "R": -0.005,
-          "ovr": 49,
-          "reliability": 0.118
+          "R": 0.049,
+          "ovr": 51,
+          "reliability": 0.079
         },
         "run_blocking": {
-          "R": 0.89,
-          "ovr": 81,
+          "R": 0.945,
+          "ovr": 82,
           "reliability": 0.021
         }
       },
@@ -2242,38 +2272,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.007,
-          "ovr": 49,
-          "reliability": 0.022
+          "R": 0.124,
+          "ovr": 54,
+          "reliability": 0.136
         },
         "release": {
-          "R": 0.046,
-          "ovr": 51,
-          "reliability": 0.315
+          "R": 0.177,
+          "ovr": 56,
+          "reliability": 0.395
         },
         "hands": {
-          "R": 0.135,
-          "ovr": 55,
-          "reliability": 0.032
+          "R": 0.29,
+          "ovr": 61,
+          "reliability": 0.075
         },
         "contested_catch": {
-          "R": -0.83,
-          "ovr": 20,
-          "reliability": 0.167
+          "R": -0.77,
+          "ovr": 22,
+          "reliability": 0.154
         },
         "deep_threat": {
-          "R": -0.203,
-          "ovr": 42,
-          "reliability": 0.006
+          "R": -0.072,
+          "ovr": 47,
+          "reliability": 0.0
         },
         "yac": {
-          "R": -0.252,
-          "ovr": 40,
-          "reliability": 0.062
+          "R": -0.22,
+          "ovr": 41,
+          "reliability": 0.042
         },
         "run_blocking": {
-          "R": -0.032,
-          "ovr": 48,
+          "R": -0.006,
+          "ovr": 49,
           "reliability": 0.024
         }
       },
@@ -2313,38 +2343,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.866,
-          "ovr": 19,
-          "reliability": 0.102
+          "R": -1.031,
+          "ovr": 15,
+          "reliability": 0.3
         },
         "release": {
-          "R": -0.657,
-          "ovr": 25,
-          "reliability": 0.371
+          "R": -0.837,
+          "ovr": 20,
+          "reliability": 0.51
         },
         "hands": {
-          "R": -0.481,
-          "ovr": 31,
-          "reliability": 0.085
+          "R": -0.455,
+          "ovr": 32,
+          "reliability": 0.185
         },
         "contested_catch": {
-          "R": 0.352,
-          "ovr": 63,
-          "reliability": 0.167
+          "R": 0.297,
+          "ovr": 61,
+          "reliability": 0.154
         },
         "deep_threat": {
-          "R": -0.608,
-          "ovr": 27,
-          "reliability": 0.034
+          "R": -0.072,
+          "ovr": 47,
+          "reliability": 0.0
         },
         "yac": {
-          "R": -0.871,
-          "ovr": 19,
-          "reliability": 0.178
+          "R": -0.792,
+          "ovr": 21,
+          "reliability": 0.121
         },
         "run_blocking": {
-          "R": -0.395,
-          "ovr": 34,
+          "R": -0.608,
+          "ovr": 27,
           "reliability": 0.174
         }
       },
@@ -2384,38 +2414,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.559,
-          "ovr": 29,
-          "reliability": 0.045
+          "R": -1.039,
+          "ovr": 15,
+          "reliability": 0.211
         },
         "release": {
-          "R": -0.359,
-          "ovr": 36,
-          "reliability": 0.331
+          "R": -0.844,
+          "ovr": 20,
+          "reliability": 0.447
         },
         "hands": {
-          "R": -0.024,
-          "ovr": 49,
-          "reliability": 0.013
+          "R": 0.093,
+          "ovr": 53,
+          "reliability": 0.031
         },
         "contested_catch": {
-          "R": -0.267,
+          "R": -0.261,
           "ovr": 39,
           "reliability": 0.15
         },
         "deep_threat": {
-          "R": -0.303,
-          "ovr": 38,
-          "reliability": 0.013
+          "R": -0.072,
+          "ovr": 47,
+          "reliability": 0.0
         },
         "yac": {
-          "R": 0.044,
-          "ovr": 51,
-          "reliability": 0.032
+          "R": 0.055,
+          "ovr": 52,
+          "reliability": 0.021
         },
         "run_blocking": {
-          "R": -0.617,
-          "ovr": 27,
+          "R": -0.679,
+          "ovr": 25,
           "reliability": 0.072
         }
       },
@@ -2455,37 +2485,37 @@
       },
       "ratings": {
         "route_running": {
-          "R": 1.461,
-          "ovr": 92,
-          "reliability": 0.556
+          "R": 1.21,
+          "ovr": 88,
+          "reliability": 0.755
         },
         "release": {
-          "R": 1.34,
-          "ovr": 90,
-          "reliability": 0.689
+          "R": 1.122,
+          "ovr": 86,
+          "reliability": 0.829
         },
         "hands": {
-          "R": -0.411,
-          "ovr": 34,
-          "reliability": 0.39
+          "R": -0.282,
+          "ovr": 39,
+          "reliability": 0.608
         },
         "contested_catch": {
-          "R": 1.643,
-          "ovr": 94,
-          "reliability": 0.548
+          "R": 1.94,
+          "ovr": 96,
+          "reliability": 0.381
         },
         "deep_threat": {
-          "R": 1.697,
-          "ovr": 95,
-          "reliability": 0.469
+          "R": 1.142,
+          "ovr": 86,
+          "reliability": 0.375
         },
         "yac": {
-          "R": 0.03,
-          "ovr": 51,
-          "reliability": 0.589
+          "R": 0.139,
+          "ovr": 55,
+          "reliability": 0.424
         },
         "run_blocking": {
-          "R": 2.712,
+          "R": 2.769,
           "ovr": 99,
           "reliability": 0.271
         }
@@ -2526,38 +2556,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.498,
-          "ovr": 31,
-          "reliability": 0.28
+          "R": -0.104,
+          "ovr": 45,
+          "reliability": 0.518
         },
         "release": {
-          "R": -0.517,
-          "ovr": 30,
-          "reliability": 0.496
+          "R": -0.138,
+          "ovr": 44,
+          "reliability": 0.663
         },
         "hands": {
-          "R": -2.427,
+          "R": -2.444,
           "ovr": 1,
-          "reliability": 0.18
+          "reliability": 0.348
         },
         "contested_catch": {
-          "R": -1.482,
+          "R": -1.472,
           "ovr": 7,
-          "reliability": 0.451
+          "reliability": 0.343
         },
         "deep_threat": {
-          "R": -1.708,
-          "ovr": 4,
-          "reliability": 0.41
+          "R": -2.105,
+          "ovr": 2,
+          "reliability": 0.375
         },
         "yac": {
-          "R": -2.396,
+          "R": -2.327,
           "ovr": 1,
-          "reliability": 0.31
+          "reliability": 0.214
         },
         "run_blocking": {
-          "R": 0.066,
-          "ovr": 52,
+          "R": 0.141,
+          "ovr": 55,
           "reliability": 0.083
         }
       },
@@ -2597,38 +2627,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.357,
-          "ovr": 36,
-          "reliability": 0.046
+          "R": -0.613,
+          "ovr": 27,
+          "reliability": 0.213
         },
         "release": {
-          "R": -0.034,
-          "ovr": 48,
-          "reliability": 0.332
+          "R": -0.288,
+          "ovr": 38,
+          "reliability": 0.449
         },
         "hands": {
-          "R": 0.083,
-          "ovr": 53,
-          "reliability": 0.026
+          "R": 0.226,
+          "ovr": 58,
+          "reliability": 0.061
         },
         "contested_catch": {
-          "R": -0.059,
+          "R": -0.055,
           "ovr": 47,
           "reliability": 0.15
         },
         "deep_threat": {
-          "R": -0.308,
-          "ovr": 38,
-          "reliability": 0.013
+          "R": -0.072,
+          "ovr": 47,
+          "reliability": 0.0
         },
         "yac": {
-          "R": -0.09,
-          "ovr": 46,
-          "reliability": 0.062
+          "R": -0.061,
+          "ovr": 47,
+          "reliability": 0.042
         },
         "run_blocking": {
-          "R": -0.339,
-          "ovr": 36,
+          "R": -0.324,
+          "ovr": 37,
           "reliability": 0.094
         }
       },
@@ -2668,38 +2698,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.399,
-          "ovr": 34,
-          "reliability": 0.056
+          "R": -0.626,
+          "ovr": 26,
+          "reliability": 0.236
         },
         "release": {
-          "R": -0.854,
-          "ovr": 19,
-          "reliability": 0.339
+          "R": -1.099,
+          "ovr": 13,
+          "reliability": 0.465
         },
         "hands": {
-          "R": 0.288,
-          "ovr": 61,
-          "reliability": 0.051
+          "R": 0.469,
+          "ovr": 67,
+          "reliability": 0.115
         },
         "contested_catch": {
-          "R": -0.394,
-          "ovr": 34,
+          "R": -0.387,
+          "ovr": 35,
           "reliability": 0.3
         },
         "deep_threat": {
-          "R": -0.342,
-          "ovr": 36,
-          "reliability": 0.392
+          "R": -0.044,
+          "ovr": 48,
+          "reliability": 0.375
         },
         "yac": {
-          "R": -0.272,
-          "ovr": 39,
-          "reliability": 0.118
+          "R": -0.215,
+          "ovr": 41,
+          "reliability": 0.079
         },
         "run_blocking": {
-          "R": 0.888,
-          "ovr": 80,
+          "R": 1.058,
+          "ovr": 85,
           "reliability": 0.085
         }
       },
@@ -2739,38 +2769,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": 1.513,
+          "R": 1.556,
           "ovr": 93,
-          "reliability": 0.291
+          "reliability": 0.516
         },
         "release": {
-          "R": 1.52,
-          "ovr": 93,
-          "reliability": 0.504
+          "R": 1.599,
+          "ovr": 94,
+          "reliability": 0.661
         },
         "hands": {
-          "R": -0.252,
-          "ovr": 40,
-          "reliability": 0.206
+          "R": -0.168,
+          "ovr": 43,
+          "reliability": 0.387
         },
         "contested_catch": {
-          "R": 0.015,
-          "ovr": 50,
-          "reliability": 0.391
+          "R": 0.048,
+          "ovr": 51,
+          "reliability": 0.324
         },
         "deep_threat": {
-          "R": 2.545,
-          "ovr": 98,
-          "reliability": 0.429
+          "R": 0.954,
+          "ovr": 82,
+          "reliability": 0.375
         },
         "yac": {
-          "R": -1.463,
-          "ovr": 7,
-          "reliability": 0.362
+          "R": -1.412,
+          "ovr": 8,
+          "reliability": 0.251
         },
         "run_blocking": {
-          "R": -0.948,
-          "ovr": 17,
+          "R": -1.132,
+          "ovr": 13,
           "reliability": 0.127
         }
       },
@@ -2810,38 +2840,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": 0.259,
-          "ovr": 60,
-          "reliability": 0.293
+          "R": 0.341,
+          "ovr": 63,
+          "reliability": 0.512
         },
         "release": {
-          "R": 0.434,
-          "ovr": 66,
-          "reliability": 0.505
+          "R": 0.526,
+          "ovr": 69,
+          "reliability": 0.659
         },
         "hands": {
-          "R": 0.42,
-          "ovr": 66,
-          "reliability": 0.18
+          "R": 0.531,
+          "ovr": 70,
+          "reliability": 0.348
         },
         "contested_catch": {
-          "R": -0.772,
-          "ovr": 22,
-          "reliability": 0.333
+          "R": -0.679,
+          "ovr": 25,
+          "reliability": 0.308
         },
         "deep_threat": {
-          "R": 0.972,
-          "ovr": 83,
-          "reliability": 0.435
+          "R": 0.223,
+          "ovr": 58,
+          "reliability": 0.375
         },
         "yac": {
-          "R": 2.397,
+          "R": 2.323,
           "ovr": 98,
-          "reliability": 0.341
+          "reliability": 0.235
         },
         "run_blocking": {
-          "R": 1.365,
-          "ovr": 90,
+          "R": 1.512,
+          "ovr": 93,
           "reliability": 0.209
         }
       },
@@ -2881,38 +2911,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": 0.536,
-          "ovr": 70,
-          "reliability": 0.128
+          "R": 0.569,
+          "ovr": 71,
+          "reliability": 0.338
         },
         "release": {
-          "R": 0.269,
-          "ovr": 60,
-          "reliability": 0.39
+          "R": 0.308,
+          "ovr": 61,
+          "reliability": 0.537
         },
         "hands": {
-          "R": -0.224,
-          "ovr": 41,
-          "reliability": 0.112
+          "R": -0.151,
+          "ovr": 44,
+          "reliability": 0.235
         },
         "contested_catch": {
-          "R": -1.125,
+          "R": -1.108,
           "ovr": 13,
           "reliability": 0.3
         },
         "deep_threat": {
-          "R": -0.155,
-          "ovr": 43,
-          "reliability": 0.405
+          "R": 0.677,
+          "ovr": 74,
+          "reliability": 0.375
         },
         "yac": {
-          "R": 1.281,
+          "R": 1.277,
           "ovr": 89,
-          "reliability": 0.221
+          "reliability": 0.15
         },
         "run_blocking": {
-          "R": 1.189,
-          "ovr": 87,
+          "R": 1.355,
+          "ovr": 90,
           "reliability": 0.098
         }
       },
@@ -2952,38 +2982,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": 1.222,
-          "ovr": 88,
-          "reliability": 0.466
+          "R": 1.131,
+          "ovr": 86,
+          "reliability": 0.678
         },
         "release": {
-          "R": 0.805,
-          "ovr": 78,
-          "reliability": 0.626
+          "R": 0.734,
+          "ovr": 76,
+          "reliability": 0.775
         },
         "hands": {
-          "R": 1.579,
+          "R": 1.524,
           "ovr": 93,
-          "reliability": 0.302
+          "reliability": 0.513
         },
         "contested_catch": {
-          "R": -1.692,
+          "R": -1.721,
           "ovr": 4,
-          "reliability": 0.472
+          "reliability": 0.35
         },
         "deep_threat": {
-          "R": -0.192,
-          "ovr": 42,
-          "reliability": 0.456
+          "R": -0.307,
+          "ovr": 38,
+          "reliability": 0.375
         },
         "yac": {
-          "R": 0.597,
-          "ovr": 72,
-          "reliability": 0.496
+          "R": 0.659,
+          "ovr": 74,
+          "reliability": 0.351
         },
         "run_blocking": {
-          "R": 0.441,
-          "ovr": 66,
+          "R": 0.511,
+          "ovr": 69,
           "reliability": 0.192
         }
       },
@@ -3023,38 +3053,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.246,
-          "ovr": 40,
-          "reliability": 0.027
+          "R": -0.49,
+          "ovr": 31,
+          "reliability": 0.155
         },
         "release": {
-          "R": -0.142,
-          "ovr": 44,
-          "reliability": 0.319
+          "R": -0.388,
+          "ovr": 35,
+          "reliability": 0.408
         },
         "hands": {
-          "R": 0.029,
-          "ovr": 51,
-          "reliability": 0.02
+          "R": 0.161,
+          "ovr": 56,
+          "reliability": 0.046
         },
         "contested_catch": {
-          "R": -0.29,
+          "R": -0.283,
           "ovr": 38,
           "reliability": 0.3
         },
         "deep_threat": {
-          "R": -0.222,
-          "ovr": 41,
-          "reliability": 0.007
+          "R": -0.072,
+          "ovr": 47,
+          "reliability": 0.0
         },
         "yac": {
-          "R": -0.414,
-          "ovr": 34,
-          "reliability": 0.048
+          "R": -0.387,
+          "ovr": 35,
+          "reliability": 0.032
         },
         "run_blocking": {
-          "R": -1.041,
-          "ovr": 15,
+          "R": -1.119,
+          "ovr": 13,
           "reliability": 0.069
         }
       },
@@ -3094,38 +3124,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.39,
-          "ovr": 34,
-          "reliability": 0.035
+          "R": -0.772,
+          "ovr": 22,
+          "reliability": 0.183
         },
         "release": {
-          "R": -0.022,
-          "ovr": 49,
-          "reliability": 0.324
+          "R": -0.402,
+          "ovr": 34,
+          "reliability": 0.428
         },
         "hands": {
-          "R": -0.024,
-          "ovr": 49,
-          "reliability": 0.013
+          "R": 0.093,
+          "ovr": 53,
+          "reliability": 0.031
         },
         "contested_catch": {
-          "R": 0.15,
+          "R": 0.151,
           "ovr": 55,
           "reliability": 0.15
         },
         "deep_threat": {
-          "R": -0.259,
-          "ovr": 39,
-          "reliability": 0.01
+          "R": -0.072,
+          "ovr": 47,
+          "reliability": 0.0
         },
         "yac": {
-          "R": 0.626,
-          "ovr": 73,
-          "reliability": 0.032
+          "R": 0.477,
+          "ovr": 68,
+          "reliability": 0.021
         },
         "run_blocking": {
-          "R": -0.746,
-          "ovr": 23,
+          "R": -0.617,
+          "ovr": 27,
           "reliability": 0.091
         }
       },
@@ -3165,38 +3195,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.126,
-          "ovr": 45,
-          "reliability": 0.087
+          "R": -0.081,
+          "ovr": 46,
+          "reliability": 0.285
         },
         "release": {
-          "R": -0.156,
-          "ovr": 43,
-          "reliability": 0.361
+          "R": -0.115,
+          "ovr": 45,
+          "reliability": 0.499
         },
         "hands": {
-          "R": -1.722,
-          "ovr": 4,
-          "reliability": 0.068
+          "R": -1.949,
+          "ovr": 3,
+          "reliability": 0.151
         },
         "contested_catch": {
-          "R": -0.665,
-          "ovr": 25,
-          "reliability": 0.214
+          "R": -0.602,
+          "ovr": 27,
+          "reliability": 0.166
         },
         "deep_threat": {
-          "R": 0.27,
-          "ovr": 60,
-          "reliability": 0.028
+          "R": -0.072,
+          "ovr": 47,
+          "reliability": 0.0
         },
         "yac": {
-          "R": 0.121,
-          "ovr": 54,
-          "reliability": 0.13
+          "R": 0.062,
+          "ovr": 52,
+          "reliability": 0.088
         },
         "run_blocking": {
-          "R": 0.142,
-          "ovr": 55,
+          "R": 0.21,
+          "ovr": 58,
           "reliability": 0.144
         }
       },
@@ -3236,38 +3266,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": 0.745,
-          "ovr": 76,
-          "reliability": 0.256
+          "R": 0.827,
+          "ovr": 79,
+          "reliability": 0.475
         },
         "release": {
-          "R": 0.039,
-          "ovr": 51,
-          "reliability": 0.48
+          "R": 0.121,
+          "ovr": 54,
+          "reliability": 0.632
         },
         "hands": {
-          "R": -0.529,
-          "ovr": 30,
-          "reliability": 0.18
+          "R": -0.461,
+          "ovr": 32,
+          "reliability": 0.348
         },
         "contested_catch": {
-          "R": -1.146,
-          "ovr": 12,
-          "reliability": 0.301
+          "R": -1.141,
+          "ovr": 13,
+          "reliability": 0.193
         },
         "deep_threat": {
-          "R": 2.271,
-          "ovr": 98,
-          "reliability": 0.055
+          "R": -0.072,
+          "ovr": 47,
+          "reliability": 0.0
         },
         "yac": {
-          "R": -1.237,
-          "ovr": 11,
-          "reliability": 0.333
+          "R": -1.171,
+          "ovr": 12,
+          "reliability": 0.23
         },
         "run_blocking": {
-          "R": -1.596,
-          "ovr": 5,
+          "R": -1.538,
+          "ovr": 6,
           "reliability": 0.139
         }
       },
@@ -3307,38 +3337,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.403,
+          "R": -0.415,
           "ovr": 34,
-          "reliability": 0.106
+          "reliability": 0.305
         },
         "release": {
-          "R": 0.311,
-          "ovr": 62,
-          "reliability": 0.374
+          "R": 0.307,
+          "ovr": 61,
+          "reliability": 0.513
         },
         "hands": {
-          "R": -1.365,
-          "ovr": 9,
-          "reliability": 0.102
+          "R": -1.461,
+          "ovr": 7,
+          "reliability": 0.216
         },
         "contested_catch": {
-          "R": 0.094,
+          "R": 0.087,
           "ovr": 53,
-          "reliability": 0.241
+          "reliability": 0.174
         },
         "deep_threat": {
-          "R": -0.636,
-          "ovr": 26,
-          "reliability": 0.036
+          "R": -0.072,
+          "ovr": 47,
+          "reliability": 0.0
         },
         "yac": {
-          "R": 0.669,
-          "ovr": 74,
-          "reliability": 0.178
+          "R": 0.639,
+          "ovr": 73,
+          "reliability": 0.121
         },
         "run_blocking": {
-          "R": -0.186,
-          "ovr": 42,
+          "R": -0.365,
+          "ovr": 35,
           "reliability": 0.176
         }
       },
@@ -3378,38 +3408,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": 0.085,
-          "ovr": 53,
-          "reliability": 0.113
+          "R": 0.4,
+          "ovr": 65,
+          "reliability": 0.319
         },
         "release": {
-          "R": -0.168,
-          "ovr": 43,
-          "reliability": 0.379
+          "R": 0.141,
+          "ovr": 55,
+          "reliability": 0.524
         },
         "hands": {
-          "R": 0.759,
-          "ovr": 77,
-          "reliability": 0.107
+          "R": 0.97,
+          "ovr": 83,
+          "reliability": 0.226
         },
         "contested_catch": {
-          "R": -0.375,
-          "ovr": 35,
-          "reliability": 0.364
+          "R": -0.315,
+          "ovr": 37,
+          "reliability": 0.316
         },
         "deep_threat": {
-          "R": 1.47,
-          "ovr": 92,
-          "reliability": 0.4
+          "R": 1.619,
+          "ovr": 94,
+          "reliability": 0.375
         },
         "yac": {
-          "R": -0.306,
-          "ovr": 38,
-          "reliability": 0.231
+          "R": -0.222,
+          "ovr": 41,
+          "reliability": 0.157
         },
         "run_blocking": {
-          "R": 1.022,
-          "ovr": 84,
+          "R": 1.069,
+          "ovr": 85,
           "reliability": 0.02
         }
       },
@@ -3449,38 +3479,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.604,
-          "ovr": 27,
-          "reliability": 0.071
+          "R": -0.877,
+          "ovr": 19,
+          "reliability": 0.262
         },
         "release": {
-          "R": -0.749,
-          "ovr": 22,
-          "reliability": 0.35
+          "R": -1.038,
+          "ovr": 15,
+          "reliability": 0.484
         },
         "hands": {
-          "R": 0.187,
-          "ovr": 57,
-          "reliability": 0.038
+          "R": 0.351,
+          "ovr": 63,
+          "reliability": 0.088
         },
         "contested_catch": {
-          "R": -0.435,
-          "ovr": 33,
-          "reliability": 0.317
+          "R": -0.38,
+          "ovr": 35,
+          "reliability": 0.304
         },
         "deep_threat": {
-          "R": -0.323,
-          "ovr": 37,
-          "reliability": 0.397
+          "R": 0.134,
+          "ovr": 55,
+          "reliability": 0.375
         },
         "yac": {
-          "R": 0.0,
-          "ovr": 50,
-          "reliability": 0.077
+          "R": 0.036,
+          "ovr": 51,
+          "reliability": 0.051
         },
         "run_blocking": {
-          "R": -0.957,
-          "ovr": 17,
+          "R": -0.859,
+          "ovr": 19,
           "reliability": 0.142
         }
       },
@@ -3520,38 +3550,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": 0.378,
-          "ovr": 64,
-          "reliability": 0.603
+          "R": 0.188,
+          "ovr": 57,
+          "reliability": 0.79
         },
         "release": {
-          "R": -0.1,
-          "ovr": 46,
-          "reliability": 0.722
+          "R": -0.291,
+          "ovr": 38,
+          "reliability": 0.853
         },
         "hands": {
-          "R": -1.432,
-          "ovr": 8,
-          "reliability": 0.453
+          "R": -1.085,
+          "ovr": 14,
+          "reliability": 0.667
         },
         "contested_catch": {
-          "R": 0.803,
-          "ovr": 78,
-          "reliability": 0.481
+          "R": 0.847,
+          "ovr": 79,
+          "reliability": 0.353
         },
         "deep_threat": {
-          "R": 1.164,
-          "ovr": 87,
-          "reliability": 0.48
+          "R": 2.428,
+          "ovr": 98,
+          "reliability": 0.375
         },
         "yac": {
-          "R": -1.281,
-          "ovr": 10,
-          "reliability": 0.655
+          "R": -1.479,
+          "ovr": 7,
+          "reliability": 0.478
         },
         "run_blocking": {
-          "R": 0.815,
-          "ovr": 78,
+          "R": 0.952,
+          "ovr": 82,
           "reliability": 0.193
         }
       },
@@ -3591,38 +3621,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.967,
-          "ovr": 17,
-          "reliability": 0.128
+          "R": -1.119,
+          "ovr": 13,
+          "reliability": 0.337
         },
         "release": {
-          "R": -0.625,
-          "ovr": 26,
-          "reliability": 0.389
+          "R": -0.79,
+          "ovr": 21,
+          "reliability": 0.536
         },
         "hands": {
-          "R": 0.578,
-          "ovr": 71,
-          "reliability": 0.085
+          "R": 0.785,
+          "ovr": 78,
+          "reliability": 0.185
         },
         "contested_catch": {
-          "R": 0.496,
+          "R": 0.487,
           "ovr": 68,
-          "reliability": 0.333
+          "reliability": 0.308
         },
         "deep_threat": {
-          "R": -0.189,
-          "ovr": 42,
-          "reliability": 0.405
+          "R": -0.651,
+          "ovr": 25,
+          "reliability": 0.375
         },
         "yac": {
-          "R": 0.953,
-          "ovr": 82,
-          "reliability": 0.178
+          "R": 0.922,
+          "ovr": 81,
+          "reliability": 0.121
         },
         "run_blocking": {
-          "R": 0.294,
-          "ovr": 61,
+          "R": 0.233,
+          "ovr": 59,
           "reliability": 0.182
         }
       },
@@ -3662,38 +3692,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.419,
-          "ovr": 33,
-          "reliability": 0.061
+          "R": -0.631,
+          "ovr": 26,
+          "reliability": 0.246
         },
         "release": {
-          "R": -0.353,
-          "ovr": 36,
-          "reliability": 0.343
+          "R": -0.572,
+          "ovr": 28,
+          "reliability": 0.472
         },
         "hands": {
-          "R": -0.869,
-          "ovr": 19,
-          "reliability": 0.045
+          "R": -0.956,
+          "ovr": 17,
+          "reliability": 0.102
         },
         "contested_catch": {
-          "R": -0.435,
-          "ovr": 33,
-          "reliability": 0.317
+          "R": -0.38,
+          "ovr": 35,
+          "reliability": 0.304
         },
         "deep_threat": {
-          "R": -1.499,
-          "ovr": 7,
-          "reliability": 0.393
+          "R": -2.171,
+          "ovr": 1,
+          "reliability": 0.375
         },
         "yac": {
-          "R": -0.347,
-          "ovr": 36,
-          "reliability": 0.077
+          "R": -0.307,
+          "ovr": 38,
+          "reliability": 0.051
         },
         "run_blocking": {
-          "R": -0.62,
-          "ovr": 26,
+          "R": -0.507,
+          "ovr": 30,
           "reliability": 0.11
         }
       },
@@ -3733,38 +3763,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -1.426,
-          "ovr": 8,
-          "reliability": 0.193
+          "R": -1.341,
+          "ovr": 9,
+          "reliability": 0.388
         },
         "release": {
-          "R": -1.85,
+          "R": -1.809,
           "ovr": 3,
-          "reliability": 0.435
+          "reliability": 0.571
         },
         "hands": {
-          "R": 0.334,
-          "ovr": 62,
-          "reliability": 0.171
+          "R": 0.446,
+          "ovr": 67,
+          "reliability": 0.334
         },
         "contested_catch": {
-          "R": -0.45,
-          "ovr": 32,
-          "reliability": 0.404
+          "R": -0.434,
+          "ovr": 33,
+          "reliability": 0.328
         },
         "deep_threat": {
-          "R": 1.131,
-          "ovr": 86,
-          "reliability": 0.437
+          "R": 1.522,
+          "ovr": 93,
+          "reliability": 0.375
         },
         "yac": {
-          "R": 0.5,
-          "ovr": 68,
-          "reliability": 0.318
+          "R": 0.385,
+          "ovr": 64,
+          "reliability": 0.219
         },
         "run_blocking": {
-          "R": -1.691,
-          "ovr": 4,
+          "R": -1.669,
+          "ovr": 5,
           "reliability": 0.168
         }
       },
@@ -3804,38 +3834,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": 2.511,
-          "ovr": 98,
-          "reliability": 0.552
+          "R": 2.136,
+          "ovr": 97,
+          "reliability": 0.754
         },
         "release": {
-          "R": 2.835,
-          "ovr": 99,
-          "reliability": 0.686
+          "R": 2.529,
+          "ovr": 98,
+          "reliability": 0.828
         },
         "hands": {
-          "R": -0.788,
-          "ovr": 21,
-          "reliability": 0.412
+          "R": -0.589,
+          "ovr": 28,
+          "reliability": 0.629
         },
         "contested_catch": {
-          "R": -2.186,
+          "R": -2.366,
           "ovr": 1,
-          "reliability": 0.359
+          "reliability": 0.214
         },
         "deep_threat": {
-          "R": -1.059,
-          "ovr": 14,
-          "reliability": 0.466
+          "R": -1.403,
+          "ovr": 8,
+          "reliability": 0.375
         },
         "yac": {
-          "R": 0.122,
-          "ovr": 54,
-          "reliability": 0.608
+          "R": 0.021,
+          "ovr": 50,
+          "reliability": 0.439
         },
         "run_blocking": {
-          "R": 1.242,
-          "ovr": 88,
+          "R": 1.11,
+          "ovr": 86,
           "reliability": 0.168
         }
       },
@@ -3875,38 +3905,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": 0.928,
+          "R": 0.923,
           "ovr": 81,
-          "reliability": 0.091
+          "reliability": 0.283
         },
         "release": {
-          "R": 0.866,
+          "R": 0.882,
           "ovr": 80,
-          "reliability": 0.364
+          "reliability": 0.498
         },
         "hands": {
-          "R": -0.643,
-          "ovr": 26,
-          "reliability": 0.068
+          "R": -0.658,
+          "ovr": 25,
+          "reliability": 0.151
         },
         "contested_catch": {
-          "R": 1.067,
+          "R": 1.057,
           "ovr": 85,
           "reliability": 0.3
         },
         "deep_threat": {
-          "R": -0.89,
-          "ovr": 18,
-          "reliability": 0.392
+          "R": -1.073,
+          "ovr": 14,
+          "reliability": 0.375
         },
         "yac": {
-          "R": 0.195,
-          "ovr": 57,
-          "reliability": 0.143
+          "R": 0.256,
+          "ovr": 60,
+          "reliability": 0.096
         },
         "run_blocking": {
-          "R": -1.042,
-          "ovr": 15,
+          "R": -1.0,
+          "ovr": 16,
           "reliability": 0.086
         }
       },
@@ -3946,38 +3976,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.034,
-          "ovr": 48,
-          "reliability": 0.017
+          "R": 0.052,
+          "ovr": 52,
+          "reliability": 0.11
         },
         "release": {
-          "R": 0.063,
-          "ovr": 52,
-          "reliability": 0.312
+          "R": 0.15,
+          "ovr": 55,
+          "reliability": 0.377
         },
         "hands": {
-          "R": -0.134,
-          "ovr": 44,
+          "R": -0.048,
+          "ovr": 48,
           "reliability": 0.0
         },
         "contested_catch": {
-          "R": -0.059,
+          "R": -0.055,
           "ovr": 47,
           "reliability": 0.15
         },
         "deep_threat": {
-          "R": -0.18,
-          "ovr": 42,
-          "reliability": 0.005
+          "R": -0.072,
+          "ovr": 47,
+          "reliability": 0.0
         },
         "yac": {
-          "R": 0.028,
-          "ovr": 51,
+          "R": 0.021,
+          "ovr": 50,
           "reliability": 0.0
         },
         "run_blocking": {
-          "R": 0.439,
-          "ovr": 66,
+          "R": 0.304,
+          "ovr": 61,
           "reliability": 0.029
         }
       },
@@ -4017,37 +4047,37 @@
       },
       "ratings": {
         "route_running": {
-          "R": 0.298,
-          "ovr": 61,
-          "reliability": 0.415
+          "R": 0.385,
+          "ovr": 64,
+          "reliability": 0.623
         },
         "release": {
-          "R": 0.558,
-          "ovr": 70,
-          "reliability": 0.591
+          "R": 0.658,
+          "ovr": 74,
+          "reliability": 0.736
         },
         "hands": {
-          "R": -2.034,
-          "ovr": 2,
-          "reliability": 0.275
+          "R": -1.84,
+          "ovr": 3,
+          "reliability": 0.48
         },
         "contested_catch": {
-          "R": 1.639,
+          "R": 1.625,
           "ovr": 94,
-          "reliability": 0.29
+          "reliability": 0.189
         },
         "deep_threat": {
-          "R": -2.065,
-          "ovr": 2,
-          "reliability": 0.46
+          "R": -1.426,
+          "ovr": 8,
+          "reliability": 0.375
         },
         "yac": {
-          "R": 0.314,
+          "R": 0.317,
           "ovr": 62,
-          "reliability": 0.439
+          "reliability": 0.308
         },
         "run_blocking": {
-          "R": 1.312,
+          "R": 1.326,
           "ovr": 90,
           "reliability": 0.248
         }
@@ -4088,38 +4118,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.105,
-          "ovr": 45,
-          "reliability": 0.243
+          "R": -0.023,
+          "ovr": 49,
+          "reliability": 0.464
         },
         "release": {
-          "R": -0.698,
-          "ovr": 24,
-          "reliability": 0.47
+          "R": -0.633,
+          "ovr": 26,
+          "reliability": 0.624
         },
         "hands": {
-          "R": -0.674,
-          "ovr": 25,
-          "reliability": 0.167
+          "R": -0.622,
+          "ovr": 26,
+          "reliability": 0.327
         },
         "contested_catch": {
-          "R": -0.545,
-          "ovr": 29,
-          "reliability": 0.267
+          "R": -0.505,
+          "ovr": 30,
+          "reliability": 0.182
         },
         "deep_threat": {
-          "R": -0.368,
-          "ovr": 35,
-          "reliability": 0.051
+          "R": -0.072,
+          "ovr": 47,
+          "reliability": 0.0
         },
         "yac": {
-          "R": 0.223,
-          "ovr": 58,
-          "reliability": 0.31
+          "R": 0.252,
+          "ovr": 59,
+          "reliability": 0.214
         },
         "run_blocking": {
-          "R": -0.269,
-          "ovr": 39,
+          "R": -0.353,
+          "ovr": 36,
           "reliability": 0.132
         }
       },
@@ -4159,38 +4189,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": 0.764,
-          "ovr": 77,
-          "reliability": 0.387
+          "R": 0.81,
+          "ovr": 78,
+          "reliability": 0.614
         },
         "release": {
-          "R": 0.274,
-          "ovr": 60,
-          "reliability": 0.571
+          "R": 0.326,
+          "ovr": 62,
+          "reliability": 0.73
         },
         "hands": {
-          "R": -1.149,
-          "ovr": 12,
-          "reliability": 0.279
+          "R": -1.003,
+          "ovr": 16,
+          "reliability": 0.484
         },
         "contested_catch": {
-          "R": 0.466,
+          "R": 0.463,
           "ovr": 67,
-          "reliability": 0.44
+          "reliability": 0.339
         },
         "deep_threat": {
-          "R": -0.053,
-          "ovr": 47,
-          "reliability": 0.438
+          "R": 0.424,
+          "ovr": 66,
+          "reliability": 0.375
         },
         "yac": {
-          "R": 0.966,
-          "ovr": 82,
-          "reliability": 0.459
+          "R": 0.98,
+          "ovr": 83,
+          "reliability": 0.323
         },
         "run_blocking": {
-          "R": 0.024,
-          "ovr": 50,
+          "R": 0.156,
+          "ovr": 56,
           "reliability": 0.157
         }
       },
@@ -4230,38 +4260,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.456,
-          "ovr": 32,
-          "reliability": 0.03
+          "R": -0.987,
+          "ovr": 16,
+          "reliability": 0.167
         },
         "release": {
-          "R": 0.0,
-          "ovr": 50,
-          "reliability": 0.321
+          "R": -0.526,
+          "ovr": 30,
+          "reliability": 0.417
         },
         "hands": {
-          "R": -0.079,
-          "ovr": 46,
-          "reliability": 0.007
+          "R": 0.024,
+          "ovr": 50,
+          "reliability": 0.016
         },
         "contested_catch": {
-          "R": -0.603,
+          "R": -0.593,
           "ovr": 27,
           "reliability": 0.3
         },
         "deep_threat": {
-          "R": -0.879,
-          "ovr": 19,
-          "reliability": 0.383
+          "R": -1.28,
+          "ovr": 10,
+          "reliability": 0.375
         },
         "yac": {
-          "R": -0.164,
+          "R": -0.158,
           "ovr": 43,
-          "reliability": 0.016
+          "reliability": 0.011
         },
         "run_blocking": {
-          "R": 0.492,
-          "ovr": 68,
+          "R": 0.39,
+          "ovr": 65,
           "reliability": 0.071
         }
       },
@@ -4301,38 +4331,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.287,
+          "R": -0.292,
           "ovr": 38,
-          "reliability": 0.095
+          "reliability": 0.293
         },
         "release": {
-          "R": -1.091,
-          "ovr": 14,
-          "reliability": 0.367
+          "R": -1.123,
+          "ovr": 13,
+          "reliability": 0.505
         },
         "hands": {
-          "R": -0.481,
-          "ovr": 31,
-          "reliability": 0.085
+          "R": -0.455,
+          "ovr": 32,
+          "reliability": 0.185
         },
         "contested_catch": {
-          "R": -1.28,
-          "ovr": 10,
-          "reliability": 0.199
+          "R": -1.158,
+          "ovr": 12,
+          "reliability": 0.162
         },
         "deep_threat": {
-          "R": 0.557,
-          "ovr": 70,
-          "reliability": 0.031
+          "R": -0.072,
+          "ovr": 47,
+          "reliability": 0.0
         },
         "yac": {
-          "R": 0.303,
-          "ovr": 61,
-          "reliability": 0.155
+          "R": 0.26,
+          "ovr": 60,
+          "reliability": 0.105
         },
         "run_blocking": {
-          "R": -0.59,
-          "ovr": 27,
+          "R": -0.408,
+          "ovr": 34,
           "reliability": 0.108
         }
       },
@@ -4372,38 +4402,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.791,
-          "ovr": 21,
-          "reliability": 0.184
+          "R": -0.699,
+          "ovr": 24,
+          "reliability": 0.383
         },
         "release": {
-          "R": -0.628,
-          "ovr": 26,
-          "reliability": 0.429
+          "R": -0.551,
+          "ovr": 29,
+          "reliability": 0.568
         },
         "hands": {
-          "R": 0.156,
-          "ovr": 56,
-          "reliability": 0.153
+          "R": 0.265,
+          "ovr": 60,
+          "reliability": 0.304
         },
         "contested_catch": {
-          "R": -1.19,
-          "ovr": 12,
-          "reliability": 0.333
+          "R": -1.091,
+          "ovr": 14,
+          "reliability": 0.308
         },
         "deep_threat": {
-          "R": -1.083,
-          "ovr": 14,
-          "reliability": 0.432
+          "R": -0.346,
+          "ovr": 36,
+          "reliability": 0.375
         },
         "yac": {
-          "R": 0.627,
-          "ovr": 73,
-          "reliability": 0.294
+          "R": 0.597,
+          "ovr": 72,
+          "reliability": 0.202
         },
         "run_blocking": {
-          "R": -0.438,
-          "ovr": 33,
+          "R": -0.385,
+          "ovr": 35,
           "reliability": 0.172
         }
       },
@@ -4443,38 +4473,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.302,
-          "ovr": 38,
-          "reliability": 0.278
+          "R": -0.208,
+          "ovr": 41,
+          "reliability": 0.496
         },
         "release": {
-          "R": 0.323,
-          "ovr": 62,
-          "reliability": 0.494
+          "R": 0.423,
+          "ovr": 66,
+          "reliability": 0.647
         },
         "hands": {
-          "R": -0.625,
-          "ovr": 26,
-          "reliability": 0.171
+          "R": -0.567,
+          "ovr": 28,
+          "reliability": 0.334
         },
         "contested_catch": {
-          "R": 0.899,
-          "ovr": 81,
-          "reliability": 0.417
+          "R": 0.851,
+          "ovr": 79,
+          "reliability": 0.332
         },
         "deep_threat": {
-          "R": -0.132,
-          "ovr": 44,
-          "reliability": 0.434
+          "R": 0.134,
+          "ovr": 55,
+          "reliability": 0.375
         },
         "yac": {
-          "R": 1.316,
-          "ovr": 90,
-          "reliability": 0.31
+          "R": 1.248,
+          "ovr": 89,
+          "reliability": 0.214
         },
         "run_blocking": {
-          "R": -0.334,
-          "ovr": 37,
+          "R": -0.373,
+          "ovr": 35,
           "reliability": 0.197
         }
       },
@@ -4514,38 +4544,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.962,
-          "ovr": 17,
-          "reliability": 0.266
-        },
-        "release": {
-          "R": -0.534,
-          "ovr": 29,
-          "reliability": 0.486
-        },
-        "hands": {
-          "R": 0.587,
-          "ovr": 71,
-          "reliability": 0.198
-        },
-        "contested_catch": {
-          "R": -0.265,
-          "ovr": 39,
-          "reliability": 0.44
-        },
-        "deep_threat": {
-          "R": -1.701,
-          "ovr": 4,
+          "R": -0.666,
+          "ovr": 25,
           "reliability": 0.456
         },
+        "release": {
+          "R": -0.253,
+          "ovr": 40,
+          "reliability": 0.619
+        },
+        "hands": {
+          "R": 0.69,
+          "ovr": 75,
+          "reliability": 0.374
+        },
+        "contested_catch": {
+          "R": -0.258,
+          "ovr": 39,
+          "reliability": 0.339
+        },
+        "deep_threat": {
+          "R": -0.843,
+          "ovr": 20,
+          "reliability": 0.375
+        },
         "yac": {
-          "R": -0.899,
-          "ovr": 18,
-          "reliability": 0.368
+          "R": -0.847,
+          "ovr": 20,
+          "reliability": 0.255
         },
         "run_blocking": {
-          "R": 0.325,
-          "ovr": 62,
+          "R": 0.279,
+          "ovr": 60,
           "reliability": 0.219
         }
       },
@@ -4585,37 +4615,37 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.756,
-          "ovr": 22,
-          "reliability": 0.083
+          "R": -1.022,
+          "ovr": 15,
+          "reliability": 0.279
         },
         "release": {
-          "R": -0.767,
-          "ovr": 22,
-          "reliability": 0.358
+          "R": -1.049,
+          "ovr": 15,
+          "reliability": 0.495
         },
         "hands": {
-          "R": 0.187,
-          "ovr": 57,
-          "reliability": 0.038
+          "R": 0.351,
+          "ovr": 63,
+          "reliability": 0.088
         },
         "contested_catch": {
-          "R": -0.621,
-          "ovr": 26,
-          "reliability": 0.167
+          "R": -0.564,
+          "ovr": 28,
+          "reliability": 0.154
         },
         "deep_threat": {
-          "R": -0.496,
-          "ovr": 31,
-          "reliability": 0.026
+          "R": -0.072,
+          "ovr": 47,
+          "reliability": 0.0
         },
         "yac": {
-          "R": -0.173,
-          "ovr": 43,
-          "reliability": 0.091
+          "R": -0.128,
+          "ovr": 44,
+          "reliability": 0.061
         },
         "run_blocking": {
-          "R": 3.431,
+          "R": 3.315,
           "ovr": 99,
           "reliability": 0.147
         }
@@ -4656,38 +4686,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.222,
-          "ovr": 41,
-          "reliability": 0.112
+          "R": -0.178,
+          "ovr": 42,
+          "reliability": 0.31
         },
         "release": {
-          "R": -0.25,
-          "ovr": 40,
-          "reliability": 0.378
+          "R": -0.212,
+          "ovr": 41,
+          "reliability": 0.517
         },
         "hands": {
-          "R": -0.077,
-          "ovr": 46,
-          "reliability": 0.128
+          "R": 0.015,
+          "ovr": 50,
+          "reliability": 0.263
         },
         "contested_catch": {
-          "R": 0.33,
-          "ovr": 62,
-          "reliability": 0.317
+          "R": 0.274,
+          "ovr": 60,
+          "reliability": 0.304
         },
         "deep_threat": {
-          "R": 0.461,
-          "ovr": 67,
-          "reliability": 0.413
+          "R": 0.769,
+          "ovr": 77,
+          "reliability": 0.375
         },
         "yac": {
-          "R": 0.982,
+          "R": 1.002,
           "ovr": 83,
-          "reliability": 0.268
+          "reliability": 0.184
         },
         "run_blocking": {
-          "R": 1.251,
-          "ovr": 89,
+          "R": 1.238,
+          "ovr": 88,
           "reliability": 0.187
         }
       },
@@ -4727,38 +4757,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": 0.368,
-          "ovr": 64,
-          "reliability": 0.56
+          "R": 0.251,
+          "ovr": 59,
+          "reliability": 0.762
         },
         "release": {
-          "R": 0.236,
-          "ovr": 59,
-          "reliability": 0.692
+          "R": 0.125,
+          "ovr": 54,
+          "reliability": 0.833
         },
         "hands": {
-          "R": 1.887,
-          "ovr": 96,
-          "reliability": 0.407
+          "R": 1.631,
+          "ovr": 94,
+          "reliability": 0.625
         },
         "contested_catch": {
-          "R": 0.939,
-          "ovr": 82,
-          "reliability": 0.606
+          "R": 1.009,
+          "ovr": 83,
+          "reliability": 0.408
         },
         "deep_threat": {
-          "R": 0.928,
-          "ovr": 82,
-          "reliability": 0.465
+          "R": 0.134,
+          "ovr": 55,
+          "reliability": 0.375
         },
         "yac": {
-          "R": -1.467,
-          "ovr": 7,
-          "reliability": 0.613
+          "R": -1.625,
+          "ovr": 5,
+          "reliability": 0.443
         },
         "run_blocking": {
-          "R": 0.3,
-          "ovr": 61,
+          "R": 0.363,
+          "ovr": 64,
           "reliability": 0.182
         }
       },
@@ -4798,38 +4828,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -2.836,
+          "R": -2.582,
           "ovr": 0,
-          "reliability": 0.381
+          "reliability": 0.6
         },
         "release": {
-          "R": -2.785,
+          "R": -2.597,
           "ovr": 0,
-          "reliability": 0.566
+          "reliability": 0.72
         },
         "hands": {
-          "R": -1.672,
-          "ovr": 5,
-          "reliability": 0.239
+          "R": -1.555,
+          "ovr": 6,
+          "reliability": 0.432
         },
         "contested_catch": {
-          "R": 0.584,
-          "ovr": 71,
-          "reliability": 0.375
+          "R": 0.66,
+          "ovr": 74,
+          "reliability": 0.221
         },
         "deep_threat": {
-          "R": -1.034,
-          "ovr": 15,
-          "reliability": 0.445
+          "R": -0.911,
+          "ovr": 18,
+          "reliability": 0.375
         },
         "yac": {
-          "R": -2.39,
+          "R": -2.404,
           "ovr": 1,
-          "reliability": 0.412
+          "reliability": 0.287
         },
         "run_blocking": {
-          "R": 0.327,
-          "ovr": 62,
+          "R": 0.225,
+          "ovr": 58,
           "reliability": 0.195
         }
       },
@@ -4869,38 +4899,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.034,
-          "ovr": 48,
-          "reliability": 0.001
+          "R": 0.052,
+          "ovr": 52,
+          "reliability": 0.013
         },
         "release": {
-          "R": 0.366,
-          "ovr": 64,
-          "reliability": 0.301
+          "R": 0.46,
+          "ovr": 67,
+          "reliability": 0.309
         },
         "hands": {
-          "R": -0.134,
-          "ovr": 44,
+          "R": -0.048,
+          "ovr": 48,
           "reliability": 0.0
         },
         "contested_catch": {
-          "R": -0.059,
+          "R": -0.055,
           "ovr": 47,
           "reliability": 0.15
         },
         "deep_threat": {
-          "R": -0.121,
-          "ovr": 45,
+          "R": -0.072,
+          "ovr": 47,
           "reliability": 0.0
         },
         "yac": {
-          "R": 0.028,
-          "ovr": 51,
+          "R": 0.021,
+          "ovr": 50,
           "reliability": 0.0
         },
         "run_blocking": {
-          "R": -0.098,
-          "ovr": 46,
+          "R": -0.127,
+          "ovr": 44,
           "reliability": 0.012
         }
       },
@@ -4940,38 +4970,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.512,
-          "ovr": 30,
-          "reliability": 0.236
+          "R": -0.414,
+          "ovr": 34,
+          "reliability": 0.442
         },
         "release": {
-          "R": -0.444,
-          "ovr": 33,
-          "reliability": 0.465
+          "R": -0.357,
+          "ovr": 36,
+          "reliability": 0.609
         },
         "hands": {
-          "R": 1.369,
-          "ovr": 91,
-          "reliability": 0.18
+          "R": 1.523,
+          "ovr": 93,
+          "reliability": 0.348
         },
         "contested_catch": {
-          "R": 1.092,
+          "R": 1.055,
           "ovr": 85,
-          "reliability": 0.472
+          "reliability": 0.35
         },
         "deep_threat": {
-          "R": -0.108,
-          "ovr": 45,
-          "reliability": 0.437
+          "R": 1.619,
+          "ovr": 94,
+          "reliability": 0.375
         },
         "yac": {
-          "R": -1.374,
-          "ovr": 8,
-          "reliability": 0.326
+          "R": -1.306,
+          "ovr": 9,
+          "reliability": 0.225
         },
         "run_blocking": {
-          "R": 0.071,
-          "ovr": 52,
+          "R": -0.008,
+          "ovr": 49,
           "reliability": 0.144
         }
       },
@@ -5011,38 +5041,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.554,
-          "ovr": 29,
-          "reliability": 0.089
+          "R": -0.685,
+          "ovr": 24,
+          "reliability": 0.287
         },
         "release": {
-          "R": -0.224,
-          "ovr": 41,
-          "reliability": 0.362
+          "R": -0.36,
+          "ovr": 36,
+          "reliability": 0.501
         },
         "hands": {
-          "R": 0.624,
-          "ovr": 73,
-          "reliability": 0.091
+          "R": 0.833,
+          "ovr": 79,
+          "reliability": 0.195
         },
         "contested_catch": {
-          "R": 0.606,
-          "ovr": 72,
-          "reliability": 0.378
+          "R": 0.567,
+          "ovr": 71,
+          "reliability": 0.32
         },
         "deep_threat": {
-          "R": -0.533,
-          "ovr": 29,
-          "reliability": 0.029
+          "R": -0.072,
+          "ovr": 47,
+          "reliability": 0.0
         },
         "yac": {
-          "R": 1.927,
-          "ovr": 96,
-          "reliability": 0.178
+          "R": 1.792,
+          "ovr": 95,
+          "reliability": 0.121
         },
         "run_blocking": {
-          "R": -0.145,
-          "ovr": 44,
+          "R": -0.184,
+          "ovr": 42,
           "reliability": 0.189
         }
       },
@@ -5082,38 +5112,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.552,
+          "R": -0.548,
           "ovr": 29,
-          "reliability": 0.145
+          "reliability": 0.354
         },
         "release": {
-          "R": -0.57,
+          "R": -0.579,
           "ovr": 28,
-          "reliability": 0.401
+          "reliability": 0.548
         },
         "hands": {
-          "R": -0.077,
-          "ovr": 46,
-          "reliability": 0.128
+          "R": 0.015,
+          "ovr": 50,
+          "reliability": 0.263
         },
         "contested_catch": {
-          "R": -0.459,
-          "ovr": 32,
-          "reliability": 0.333
+          "R": -0.37,
+          "ovr": 35,
+          "reliability": 0.308
         },
         "deep_threat": {
-          "R": -0.352,
-          "ovr": 36,
-          "reliability": 0.412
+          "R": 0.494,
+          "ovr": 68,
+          "reliability": 0.375
         },
         "yac": {
-          "R": -0.567,
-          "ovr": 28,
-          "reliability": 0.259
+          "R": -0.482,
+          "ovr": 31,
+          "reliability": 0.177
         },
         "run_blocking": {
-          "R": 1.351,
-          "ovr": 90,
+          "R": 1.181,
+          "ovr": 87,
           "reliability": 0.238
         }
       },
@@ -5153,38 +5183,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.368,
-          "ovr": 35,
-          "reliability": 0.051
+          "R": -0.603,
+          "ovr": 27,
+          "reliability": 0.224
         },
         "release": {
-          "R": 0.259,
-          "ovr": 60,
-          "reliability": 0.335
+          "R": 0.032,
+          "ovr": 51,
+          "reliability": 0.457
         },
         "hands": {
-          "R": 0.187,
-          "ovr": 57,
-          "reliability": 0.038
+          "R": 0.351,
+          "ovr": 63,
+          "reliability": 0.088
         },
         "contested_catch": {
-          "R": 1.686,
+          "R": 1.614,
           "ovr": 94,
-          "reliability": 0.317
+          "reliability": 0.304
         },
         "deep_threat": {
-          "R": -1.139,
-          "ovr": 13,
-          "reliability": 0.39
+          "R": -1.592,
+          "ovr": 6,
+          "reliability": 0.375
         },
         "yac": {
-          "R": -0.402,
-          "ovr": 34,
-          "reliability": 0.091
+          "R": -0.355,
+          "ovr": 36,
+          "reliability": 0.061
         },
         "run_blocking": {
-          "R": -0.488,
-          "ovr": 31,
+          "R": -0.365,
+          "ovr": 35,
           "reliability": 0.077
         }
       },
@@ -5224,37 +5254,37 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.163,
-          "ovr": 43,
-          "reliability": 0.341
+          "R": -0.063,
+          "ovr": 47,
+          "reliability": 0.567
         },
         "release": {
-          "R": -1.015,
-          "ovr": 15,
-          "reliability": 0.539
+          "R": -0.94,
+          "ovr": 17,
+          "reliability": 0.697
         },
         "hands": {
-          "R": -1.824,
-          "ovr": 3,
-          "reliability": 0.227
+          "R": -1.726,
+          "ovr": 4,
+          "reliability": 0.416
         },
         "contested_catch": {
-          "R": 0.676,
-          "ovr": 74,
-          "reliability": 0.451
+          "R": 0.69,
+          "ovr": 75,
+          "reliability": 0.343
         },
         "deep_threat": {
-          "R": 0.963,
-          "ovr": 82,
-          "reliability": 0.435
+          "R": 1.236,
+          "ovr": 88,
+          "reliability": 0.375
         },
         "yac": {
-          "R": -0.121,
-          "ovr": 45,
-          "reliability": 0.381
+          "R": -0.148,
+          "ovr": 44,
+          "reliability": 0.265
         },
         "run_blocking": {
-          "R": -2.609,
+          "R": -2.62,
           "ovr": 0,
           "reliability": 0.159
         }
@@ -5295,38 +5325,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.555,
-          "ovr": 29,
-          "reliability": 0.199
+          "R": -0.344,
+          "ovr": 36,
+          "reliability": 0.391
         },
         "release": {
-          "R": -0.355,
-          "ovr": 36,
-          "reliability": 0.439
+          "R": -0.154,
+          "ovr": 43,
+          "reliability": 0.573
         },
         "hands": {
-          "R": 0.065,
-          "ovr": 52,
-          "reliability": 0.143
+          "R": 0.168,
+          "ovr": 56,
+          "reliability": 0.288
         },
         "contested_catch": {
-          "R": -0.331,
-          "ovr": 37,
-          "reliability": 0.317
+          "R": -0.277,
+          "ovr": 39,
+          "reliability": 0.304
         },
         "deep_threat": {
-          "R": -0.611,
-          "ovr": 27,
-          "reliability": 0.44
+          "R": 0.769,
+          "ovr": 77,
+          "reliability": 0.375
         },
         "yac": {
-          "R": 0.221,
-          "ovr": 58,
-          "reliability": 0.294
+          "R": 0.19,
+          "ovr": 57,
+          "reliability": 0.202
         },
         "run_blocking": {
-          "R": -0.412,
-          "ovr": 34,
+          "R": -0.462,
+          "ovr": 32,
           "reliability": 0.227
         }
       },
@@ -5366,37 +5396,37 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.457,
-          "ovr": 32,
-          "reliability": 0.445
+          "R": -0.328,
+          "ovr": 37,
+          "reliability": 0.669
         },
         "release": {
-          "R": -0.26,
-          "ovr": 39,
-          "reliability": 0.612
+          "R": -0.139,
+          "ovr": 44,
+          "reliability": 0.768
         },
         "hands": {
-          "R": 0.484,
-          "ovr": 68,
-          "reliability": 0.275
+          "R": 0.534,
+          "ovr": 70,
+          "reliability": 0.48
         },
         "contested_catch": {
-          "R": -0.686,
-          "ovr": 24,
-          "reliability": 0.481
+          "R": -0.758,
+          "ovr": 22,
+          "reliability": 0.353
         },
         "deep_threat": {
-          "R": 1.189,
-          "ovr": 87,
-          "reliability": 0.443
+          "R": 1.269,
+          "ovr": 89,
+          "reliability": 0.375
         },
         "yac": {
-          "R": -1.149,
+          "R": -1.186,
           "ovr": 12,
-          "reliability": 0.464
+          "reliability": 0.327
         },
         "run_blocking": {
-          "R": -2.273,
+          "R": -2.207,
           "ovr": 1,
           "reliability": 0.142
         }
@@ -5437,38 +5467,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.034,
-          "ovr": 48,
-          "reliability": 0.004
+          "R": 0.052,
+          "ovr": 52,
+          "reliability": 0.036
         },
         "release": {
-          "R": -0.11,
-          "ovr": 45,
-          "reliability": 0.303
+          "R": -0.028,
+          "ovr": 48,
+          "reliability": 0.325
         },
         "hands": {
-          "R": -0.134,
-          "ovr": 44,
+          "R": -0.048,
+          "ovr": 48,
           "reliability": 0.0
         },
         "contested_catch": {
-          "R": 0.44,
+          "R": 0.438,
           "ovr": 66,
           "reliability": 0.3
         },
         "deep_threat": {
-          "R": 0.514,
-          "ovr": 69,
-          "reliability": 0.376
+          "R": 1.142,
+          "ovr": 86,
+          "reliability": 0.375
         },
         "yac": {
-          "R": 0.028,
-          "ovr": 51,
+          "R": 0.021,
+          "ovr": 50,
           "reliability": 0.0
         },
         "run_blocking": {
-          "R": 0.114,
-          "ovr": 54,
+          "R": 0.03,
+          "ovr": 51,
           "reliability": 0.012
         }
       },
@@ -5508,37 +5538,37 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.234,
-          "ovr": 40,
-          "reliability": 0.112
+          "R": -0.402,
+          "ovr": 34,
+          "reliability": 0.317
         },
         "release": {
-          "R": 0.172,
-          "ovr": 56,
-          "reliability": 0.378
+          "R": 0.009,
+          "ovr": 50,
+          "reliability": 0.522
         },
         "hands": {
-          "R": -0.754,
-          "ovr": 22,
-          "reliability": 0.057
+          "R": -0.803,
+          "ovr": 21,
+          "reliability": 0.127
         },
         "contested_catch": {
-          "R": 0.596,
-          "ovr": 72,
-          "reliability": 0.199
+          "R": 0.547,
+          "ovr": 70,
+          "reliability": 0.162
         },
         "deep_threat": {
-          "R": -0.462,
-          "ovr": 32,
-          "reliability": 0.024
+          "R": -0.072,
+          "ovr": 47,
+          "reliability": 0.0
         },
         "yac": {
-          "R": 0.584,
-          "ovr": 71,
-          "reliability": 0.118
+          "R": 0.391,
+          "ovr": 65,
+          "reliability": 0.079
         },
         "run_blocking": {
-          "R": -1.576,
+          "R": -1.574,
           "ovr": 6,
           "reliability": 0.093
         }
@@ -5579,38 +5609,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.185,
-          "ovr": 42,
-          "reliability": 0.093
+          "R": -0.157,
+          "ovr": 43,
+          "reliability": 0.291
         },
         "release": {
-          "R": -0.214,
-          "ovr": 41,
-          "reliability": 0.365
+          "R": -0.191,
+          "ovr": 42,
+          "reliability": 0.504
         },
         "hands": {
-          "R": -0.325,
-          "ovr": 37,
-          "reliability": 0.102
+          "R": -0.268,
+          "ovr": 39,
+          "reliability": 0.216
         },
         "contested_catch": {
-          "R": 0.048,
+          "R": 0.041,
           "ovr": 51,
-          "reliability": 0.214
+          "reliability": 0.166
         },
         "deep_threat": {
-          "R": -0.006,
-          "ovr": 49,
-          "reliability": 0.031
+          "R": -0.072,
+          "ovr": 47,
+          "reliability": 0.0
         },
         "yac": {
-          "R": -1.054,
-          "ovr": 14,
-          "reliability": 0.211
+          "R": -0.97,
+          "ovr": 16,
+          "reliability": 0.143
         },
         "run_blocking": {
-          "R": 0.256,
-          "ovr": 60,
+          "R": 0.387,
+          "ovr": 64,
           "reliability": 0.121
         }
       },
@@ -5650,38 +5680,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.225,
-          "ovr": 41,
-          "reliability": 0.03
+          "R": -0.417,
+          "ovr": 33,
+          "reliability": 0.167
         },
         "release": {
-          "R": -0.685,
-          "ovr": 24,
-          "reliability": 0.321
+          "R": -0.892,
+          "ovr": 18,
+          "reliability": 0.417
         },
         "hands": {
-          "R": 0.029,
-          "ovr": 51,
-          "reliability": 0.02
+          "R": 0.161,
+          "ovr": 56,
+          "reliability": 0.046
         },
         "contested_catch": {
-          "R": -0.644,
-          "ovr": 26,
-          "reliability": 0.317
+          "R": -0.586,
+          "ovr": 28,
+          "reliability": 0.304
         },
         "deep_threat": {
-          "R": -0.236,
-          "ovr": 40,
-          "reliability": 0.008
+          "R": -0.072,
+          "ovr": 47,
+          "reliability": 0.0
         },
         "yac": {
-          "R": 0.646,
-          "ovr": 73,
-          "reliability": 0.032
+          "R": 0.496,
+          "ovr": 68,
+          "reliability": 0.021
         },
         "run_blocking": {
-          "R": 0.968,
-          "ovr": 83,
+          "R": 0.867,
+          "ovr": 80,
           "reliability": 0.071
         }
       },
@@ -5721,38 +5751,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": 0.833,
-          "ovr": 79,
-          "reliability": 0.484
+          "R": 0.793,
+          "ovr": 78,
+          "reliability": 0.692
         },
         "release": {
-          "R": 0.948,
+          "R": 0.93,
           "ovr": 82,
-          "reliability": 0.639
+          "reliability": 0.784
         },
         "hands": {
-          "R": 2.386,
+          "R": 2.265,
           "ovr": 98,
-          "reliability": 0.302
+          "reliability": 0.513
         },
         "contested_catch": {
-          "R": -0.141,
-          "ovr": 44,
-          "reliability": 0.509
+          "R": -0.183,
+          "ovr": 42,
+          "reliability": 0.364
         },
         "deep_threat": {
-          "R": 0.526,
-          "ovr": 69,
-          "reliability": 0.462
+          "R": -0.768,
+          "ovr": 22,
+          "reliability": 0.375
         },
         "yac": {
-          "R": -1.772,
-          "ovr": 4,
-          "reliability": 0.504
+          "R": -1.864,
+          "ovr": 3,
+          "reliability": 0.357
         },
         "run_blocking": {
-          "R": -0.403,
-          "ovr": 34,
+          "R": -0.544,
+          "ovr": 29,
           "reliability": 0.184
         }
       },
@@ -5792,38 +5822,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -1.638,
-          "ovr": 5,
-          "reliability": 0.458
+          "R": -1.446,
+          "ovr": 7,
+          "reliability": 0.672
         },
         "release": {
-          "R": -1.363,
-          "ovr": 9,
-          "reliability": 0.621
+          "R": -1.204,
+          "ovr": 11,
+          "reliability": 0.771
         },
         "hands": {
-          "R": 1.548,
-          "ovr": 93,
-          "reliability": 0.299
+          "R": 1.5,
+          "ovr": 92,
+          "reliability": 0.509
         },
         "contested_catch": {
-          "R": 0.175,
+          "R": 0.177,
           "ovr": 56,
-          "reliability": 0.29
+          "reliability": 0.189
         },
         "deep_threat": {
-          "R": -0.181,
-          "ovr": 42,
-          "reliability": 0.079
+          "R": -0.072,
+          "ovr": 47,
+          "reliability": 0.0
         },
         "yac": {
-          "R": -0.114,
-          "ovr": 45,
-          "reliability": 0.496
+          "R": -0.148,
+          "ovr": 44,
+          "reliability": 0.351
         },
         "run_blocking": {
-          "R": 0.615,
-          "ovr": 72,
+          "R": 0.834,
+          "ovr": 79,
           "reliability": 0.242
         }
       },
@@ -5863,37 +5893,37 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.346,
-          "ovr": 36,
-          "reliability": 0.037
+          "R": -0.656,
+          "ovr": 25,
+          "reliability": 0.189
         },
         "release": {
-          "R": -1.626,
-          "ovr": 5,
-          "reliability": 0.326
+          "R": -1.971,
+          "ovr": 2,
+          "reliability": 0.432
         },
         "hands": {
-          "R": 0.083,
-          "ovr": 53,
-          "reliability": 0.026
+          "R": 0.226,
+          "ovr": 58,
+          "reliability": 0.061
         },
         "contested_catch": {
-          "R": -0.267,
+          "R": -0.261,
           "ovr": 39,
           "reliability": 0.15
         },
         "deep_threat": {
-          "R": 0.23,
-          "ovr": 59,
-          "reliability": 0.386
+          "R": 0.861,
+          "ovr": 80,
+          "reliability": 0.375
         },
         "yac": {
-          "R": 0.674,
-          "ovr": 74,
-          "reliability": 0.062
+          "R": 0.552,
+          "ovr": 70,
+          "reliability": 0.042
         },
         "run_blocking": {
-          "R": -1.163,
+          "R": -1.175,
           "ovr": 12,
           "reliability": 0.057
         }
@@ -5934,38 +5964,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -1.185,
-          "ovr": 12,
-          "reliability": 0.099
+          "R": -1.476,
+          "ovr": 7,
+          "reliability": 0.297
         },
         "release": {
-          "R": -0.75,
-          "ovr": 22,
-          "reliability": 0.369
+          "R": -1.056,
+          "ovr": 14,
+          "reliability": 0.508
         },
         "hands": {
-          "R": 0.187,
-          "ovr": 57,
-          "reliability": 0.038
+          "R": 0.351,
+          "ovr": 63,
+          "reliability": 0.088
         },
         "contested_catch": {
-          "R": -1.166,
-          "ovr": 12,
-          "reliability": 0.317
+          "R": -1.102,
+          "ovr": 13,
+          "reliability": 0.304
         },
         "deep_threat": {
-          "R": 0.007,
-          "ovr": 50,
-          "reliability": 0.408
+          "R": 1.048,
+          "ovr": 84,
+          "reliability": 0.375
         },
         "yac": {
-          "R": 0.215,
-          "ovr": 58,
-          "reliability": 0.077
+          "R": 0.113,
+          "ovr": 54,
+          "reliability": 0.051
         },
         "run_blocking": {
-          "R": -0.236,
-          "ovr": 40,
+          "R": -0.158,
+          "ovr": 43,
           "reliability": 0.198
         }
       },
@@ -6005,37 +6035,37 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.224,
-          "ovr": 41,
-          "reliability": 0.154
+          "R": -0.111,
+          "ovr": 45,
+          "reliability": 0.365
         },
         "release": {
-          "R": -1.118,
-          "ovr": 13,
-          "reliability": 0.408
+          "R": -1.032,
+          "ovr": 15,
+          "reliability": 0.556
         },
         "hands": {
-          "R": -0.825,
-          "ovr": 20,
-          "reliability": 0.153
+          "R": -0.794,
+          "ovr": 21,
+          "reliability": 0.304
         },
         "contested_catch": {
-          "R": -2.265,
+          "R": -2.2,
           "ovr": 1,
-          "reliability": 0.404
+          "reliability": 0.328
         },
         "deep_threat": {
-          "R": -0.656,
-          "ovr": 25,
-          "reliability": 0.413
+          "R": -0.044,
+          "ovr": 48,
+          "reliability": 0.375
         },
         "yac": {
-          "R": -0.774,
+          "R": -0.755,
           "ovr": 22,
-          "reliability": 0.277
+          "reliability": 0.19
         },
         "run_blocking": {
-          "R": 1.229,
+          "R": 1.246,
           "ovr": 88,
           "reliability": 0.134
         }
@@ -6076,38 +6106,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -1.067,
-          "ovr": 14,
-          "reliability": 0.099
+          "R": -1.316,
+          "ovr": 9,
+          "reliability": 0.298
         },
         "release": {
-          "R": -0.419,
-          "ovr": 33,
-          "reliability": 0.37
+          "R": -0.676,
+          "ovr": 25,
+          "reliability": 0.509
         },
         "hands": {
-          "R": 0.238,
-          "ovr": 59,
-          "reliability": 0.045
+          "R": 0.411,
+          "ovr": 65,
+          "reliability": 0.102
         },
         "contested_catch": {
-          "R": -0.981,
-          "ovr": 16,
-          "reliability": 0.333
+          "R": -0.885,
+          "ovr": 19,
+          "reliability": 0.308
         },
         "deep_threat": {
-          "R": -0.194,
-          "ovr": 42,
-          "reliability": 0.408
+          "R": 0.677,
+          "ovr": 74,
+          "reliability": 0.375
         },
         "yac": {
-          "R": 0.548,
-          "ovr": 70,
-          "reliability": 0.104
+          "R": 0.465,
+          "ovr": 67,
+          "reliability": 0.07
         },
         "run_blocking": {
-          "R": -1.275,
-          "ovr": 10,
+          "R": -1.183,
+          "ovr": 12,
           "reliability": 0.232
         }
       },
@@ -6147,38 +6177,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -1.229,
-          "ovr": 11,
-          "reliability": 0.276
+          "R": -1.104,
+          "ovr": 13,
+          "reliability": 0.5
         },
         "release": {
-          "R": -0.879,
-          "ovr": 19,
-          "reliability": 0.493
+          "R": -0.776,
+          "ovr": 22,
+          "reliability": 0.65
         },
         "hands": {
-          "R": 1.443,
-          "ovr": 92,
-          "reliability": 0.189
+          "R": 1.584,
+          "ovr": 93,
+          "reliability": 0.362
         },
         "contested_catch": {
-          "R": -1.08,
+          "R": -1.066,
           "ovr": 14,
-          "reliability": 0.29
+          "reliability": 0.189
         },
         "deep_threat": {
-          "R": -0.88,
-          "ovr": 19,
-          "reliability": 0.053
+          "R": -0.072,
+          "ovr": 47,
+          "reliability": 0.0
         },
         "yac": {
-          "R": -0.067,
+          "R": -0.075,
           "ovr": 47,
-          "reliability": 0.348
+          "reliability": 0.241
         },
         "run_blocking": {
-          "R": 1.258,
-          "ovr": 89,
+          "R": 1.41,
+          "ovr": 91,
           "reliability": 0.139
         }
       },
@@ -6218,38 +6248,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.957,
-          "ovr": 17,
-          "reliability": 0.168
-        },
-        "release": {
           "R": -0.919,
           "ovr": 18,
-          "reliability": 0.418
+          "reliability": 0.373
+        },
+        "release": {
+          "R": -0.902,
+          "ovr": 18,
+          "reliability": 0.561
         },
         "hands": {
-          "R": -0.825,
-          "ovr": 20,
-          "reliability": 0.153
+          "R": -0.794,
+          "ovr": 21,
+          "reliability": 0.304
         },
         "contested_catch": {
-          "R": 1.199,
-          "ovr": 88,
-          "reliability": 0.378
+          "R": 1.103,
+          "ovr": 86,
+          "reliability": 0.32
         },
         "deep_threat": {
-          "R": -0.405,
-          "ovr": 34,
-          "reliability": 0.423
+          "R": -0.48,
+          "ovr": 31,
+          "reliability": 0.375
         },
         "yac": {
-          "R": -0.442,
+          "R": -0.418,
           "ovr": 33,
-          "reliability": 0.294
+          "reliability": 0.202
         },
         "run_blocking": {
-          "R": 1.119,
-          "ovr": 86,
+          "R": 1.206,
+          "ovr": 88,
           "reliability": 0.169
         }
       },
@@ -6289,38 +6319,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": 0.457,
-          "ovr": 67,
-          "reliability": 0.259
+          "R": 0.566,
+          "ovr": 71,
+          "reliability": 0.469
         },
         "release": {
-          "R": 0.366,
-          "ovr": 64,
-          "reliability": 0.481
+          "R": 0.483,
+          "ovr": 68,
+          "reliability": 0.629
         },
         "hands": {
-          "R": 0.463,
-          "ovr": 67,
-          "reliability": 0.185
+          "R": 0.572,
+          "ovr": 71,
+          "reliability": 0.355
         },
         "contested_catch": {
-          "R": 1.677,
-          "ovr": 94,
-          "reliability": 0.364
+          "R": 1.589,
+          "ovr": 93,
+          "reliability": 0.316
         },
         "deep_threat": {
-          "R": 1.92,
-          "ovr": 96,
-          "reliability": 0.438
+          "R": 2.009,
+          "ovr": 97,
+          "reliability": 0.375
         },
         "yac": {
-          "R": 0.419,
-          "ovr": 66,
-          "reliability": 0.348
+          "R": 0.454,
+          "ovr": 67,
+          "reliability": 0.241
         },
         "run_blocking": {
-          "R": 0.02,
-          "ovr": 50,
+          "R": 0.087,
+          "ovr": 53,
           "reliability": 0.16
         }
       },
@@ -6360,38 +6390,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.368,
+          "R": -0.383,
           "ovr": 35,
-          "reliability": 0.102
+          "reliability": 0.3
         },
         "release": {
-          "R": 0.345,
+          "R": 0.338,
           "ovr": 63,
-          "reliability": 0.371
+          "reliability": 0.51
         },
         "hands": {
-          "R": -0.275,
-          "ovr": 39,
-          "reliability": 0.107
+          "R": -0.208,
+          "ovr": 41,
+          "reliability": 0.226
         },
         "contested_catch": {
-          "R": -1.131,
-          "ovr": 13,
-          "reliability": 0.317
+          "R": -1.169,
+          "ovr": 12,
+          "reliability": 0.304
         },
         "deep_threat": {
-          "R": -1.272,
-          "ovr": 10,
-          "reliability": 0.409
+          "R": -1.321,
+          "ovr": 9,
+          "reliability": 0.375
         },
         "yac": {
-          "R": 1.007,
-          "ovr": 83,
-          "reliability": 0.221
+          "R": 0.92,
+          "ovr": 81,
+          "reliability": 0.15
         },
         "run_blocking": {
-          "R": 0.602,
-          "ovr": 72,
+          "R": 0.477,
+          "ovr": 68,
           "reliability": 0.155
         }
       },
@@ -6431,38 +6461,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.989,
-          "ovr": 16,
-          "reliability": 0.07
+          "R": -1.525,
+          "ovr": 6,
+          "reliability": 0.26
         },
         "release": {
-          "R": -1.21,
-          "ovr": 11,
-          "reliability": 0.349
+          "R": -1.77,
+          "ovr": 4,
+          "reliability": 0.482
         },
         "hands": {
-          "R": 0.029,
-          "ovr": 51,
-          "reliability": 0.02
+          "R": 0.161,
+          "ovr": 56,
+          "reliability": 0.046
         },
         "contested_catch": {
-          "R": 0.023,
-          "ovr": 50,
+          "R": 0.026,
+          "ovr": 51,
           "reliability": 0.3
         },
         "deep_threat": {
-          "R": -0.687,
-          "ovr": 24,
-          "reliability": 0.396
+          "R": -0.566,
+          "ovr": 28,
+          "reliability": 0.375
         },
         "yac": {
-          "R": 0.105,
+          "R": 0.124,
           "ovr": 54,
-          "reliability": 0.048
+          "reliability": 0.032
         },
         "run_blocking": {
-          "R": 0.802,
-          "ovr": 78,
+          "R": 0.678,
+          "ovr": 74,
           "reliability": 0.144
         }
       },
@@ -6502,38 +6532,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": 2.819,
+          "R": 2.578,
           "ovr": 99,
-          "reliability": 0.467
+          "reliability": 0.677
         },
         "release": {
-          "R": 2.7,
-          "ovr": 99,
-          "reliability": 0.627
+          "R": 2.524,
+          "ovr": 98,
+          "reliability": 0.774
         },
         "hands": {
-          "R": -0.52,
-          "ovr": 30,
-          "reliability": 0.327
+          "R": -0.394,
+          "ovr": 34,
+          "reliability": 0.542
         },
         "contested_catch": {
-          "R": -2.209,
+          "R": -2.388,
           "ovr": 1,
-          "reliability": 0.509
+          "reliability": 0.364
         },
         "deep_threat": {
-          "R": 3.247,
-          "ovr": 99,
-          "reliability": 0.458
+          "R": 1.096,
+          "ovr": 85,
+          "reliability": 0.375
         },
         "yac": {
-          "R": 3.223,
+          "R": 3.284,
           "ovr": 99,
-          "reliability": 0.52
+          "reliability": 0.369
         },
         "run_blocking": {
-          "R": 1.208,
-          "ovr": 88,
+          "R": 1.269,
+          "ovr": 89,
           "reliability": 0.269
         }
       },
@@ -6573,38 +6603,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -1.996,
-          "ovr": 2,
-          "reliability": 0.425
+          "R": -1.6,
+          "ovr": 5,
+          "reliability": 0.618
         },
         "release": {
-          "R": -1.97,
-          "ovr": 2,
-          "reliability": 0.598
+          "R": -1.623,
+          "ovr": 5,
+          "reliability": 0.732
         },
         "hands": {
-          "R": -2.287,
-          "ovr": 1,
-          "reliability": 0.257
+          "R": -2.117,
+          "ovr": 2,
+          "reliability": 0.457
         },
         "contested_catch": {
-          "R": 0.501,
-          "ovr": 68,
-          "reliability": 0.301
+          "R": 0.507,
+          "ovr": 69,
+          "reliability": 0.193
         },
         "deep_threat": {
-          "R": -1.604,
-          "ovr": 5,
-          "reliability": 0.103
+          "R": -0.072,
+          "ovr": 47,
+          "reliability": 0.0
         },
         "yac": {
-          "R": 0.598,
+          "R": 0.593,
           "ovr": 72,
-          "reliability": 0.439
+          "reliability": 0.308
         },
         "run_blocking": {
-          "R": -0.552,
-          "ovr": 29,
+          "R": -0.499,
+          "ovr": 31,
           "reliability": 0.271
         }
       },
@@ -6644,38 +6674,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.442,
-          "ovr": 33,
-          "reliability": 0.046
+          "R": -0.781,
+          "ovr": 22,
+          "reliability": 0.215
         },
         "release": {
-          "R": 0.187,
-          "ovr": 57,
-          "reliability": 0.333
+          "R": -0.145,
+          "ovr": 44,
+          "reliability": 0.45
         },
         "hands": {
-          "R": 0.029,
-          "ovr": 51,
-          "reliability": 0.02
+          "R": 0.161,
+          "ovr": 56,
+          "reliability": 0.046
         },
         "contested_catch": {
-          "R": -0.413,
-          "ovr": 34,
-          "reliability": 0.167
+          "R": -0.357,
+          "ovr": 36,
+          "reliability": 0.154
         },
         "deep_threat": {
-          "R": -0.311,
-          "ovr": 37,
-          "reliability": 0.014
+          "R": -0.072,
+          "ovr": 47,
+          "reliability": 0.0
         },
         "yac": {
-          "R": 0.021,
+          "R": 0.023,
           "ovr": 50,
-          "reliability": 0.016
+          "reliability": 0.011
         },
         "run_blocking": {
-          "R": -0.701,
-          "ovr": 24,
+          "R": -0.559,
+          "ovr": 29,
           "reliability": 0.1
         }
       },
@@ -6715,37 +6745,37 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.197,
-          "ovr": 42,
-          "reliability": 0.041
+          "R": -0.3,
+          "ovr": 38,
+          "reliability": 0.201
         },
         "release": {
-          "R": -0.008,
-          "ovr": 49,
-          "reliability": 0.329
+          "R": -0.111,
+          "ovr": 45,
+          "reliability": 0.441
         },
         "hands": {
-          "R": -0.927,
-          "ovr": 18,
-          "reliability": 0.038
+          "R": -1.036,
+          "ovr": 15,
+          "reliability": 0.088
         },
         "contested_catch": {
-          "R": 0.287,
-          "ovr": 61,
-          "reliability": 0.333
+          "R": 0.281,
+          "ovr": 60,
+          "reliability": 0.308
         },
         "deep_threat": {
-          "R": -0.334,
-          "ovr": 37,
-          "reliability": 0.387
+          "R": -1.321,
+          "ovr": 9,
+          "reliability": 0.375
         },
         "yac": {
-          "R": -0.109,
-          "ovr": 45,
-          "reliability": 0.077
+          "R": -0.072,
+          "ovr": 47,
+          "reliability": 0.051
         },
         "run_blocking": {
-          "R": 0.409,
+          "R": 0.398,
           "ovr": 65,
           "reliability": 0.048
         }
@@ -6786,38 +6816,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": 2.446,
+          "R": 2.338,
           "ovr": 98,
-          "reliability": 0.395
+          "reliability": 0.609
         },
         "release": {
-          "R": 2.339,
+          "R": 2.286,
           "ovr": 98,
-          "reliability": 0.576
+          "reliability": 0.726
         },
         "hands": {
-          "R": -3.376,
+          "R": -3.044,
           "ovr": 0,
-          "reliability": 0.296
+          "reliability": 0.505
         },
         "contested_catch": {
-          "R": 0.048,
-          "ovr": 51,
-          "reliability": 0.44
+          "R": 0.051,
+          "ovr": 52,
+          "reliability": 0.339
         },
         "deep_threat": {
-          "R": 1.117,
-          "ovr": 86,
-          "reliability": 0.452
+          "R": 1.813,
+          "ovr": 96,
+          "reliability": 0.375
         },
         "yac": {
-          "R": 0.006,
+          "R": 0.007,
           "ovr": 50,
-          "reliability": 0.474
+          "reliability": 0.334
         },
         "run_blocking": {
-          "R": 0.427,
-          "ovr": 66,
+          "R": 0.341,
+          "ovr": 63,
           "reliability": 0.167
         }
       },
@@ -6857,37 +6887,37 @@
       },
       "ratings": {
         "route_running": {
-          "R": 0.646,
-          "ovr": 73,
-          "reliability": 0.087
+          "R": 0.96,
+          "ovr": 82,
+          "reliability": 0.274
         },
         "release": {
-          "R": 0.593,
-          "ovr": 72,
-          "reliability": 0.361
+          "R": 0.918,
+          "ovr": 81,
+          "reliability": 0.492
         },
         "hands": {
-          "R": 0.338,
-          "ovr": 63,
-          "reliability": 0.057
+          "R": 0.525,
+          "ovr": 69,
+          "reliability": 0.127
         },
         "contested_catch": {
-          "R": 0.338,
-          "ovr": 63,
-          "reliability": 0.364
+          "R": 0.328,
+          "ovr": 62,
+          "reliability": 0.316
         },
         "deep_threat": {
-          "R": -0.178,
-          "ovr": 42,
-          "reliability": 0.39
+          "R": 0.223,
+          "ovr": 58,
+          "reliability": 0.375
         },
         "yac": {
-          "R": 0.314,
-          "ovr": 62,
-          "reliability": 0.13
+          "R": 0.254,
+          "ovr": 59,
+          "reliability": 0.088
         },
         "run_blocking": {
-          "R": -0.816,
+          "R": -0.81,
           "ovr": 21,
           "reliability": 0.068
         }
@@ -6928,38 +6958,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -1.26,
-          "ovr": 10,
-          "reliability": 0.085
+          "R": -1.74,
+          "ovr": 4,
+          "reliability": 0.282
         },
         "release": {
-          "R": -0.52,
-          "ovr": 30,
-          "reliability": 0.36
+          "R": -1.008,
+          "ovr": 16,
+          "reliability": 0.497
         },
         "hands": {
-          "R": -0.024,
-          "ovr": 49,
-          "reliability": 0.013
+          "R": 0.093,
+          "ovr": 53,
+          "reliability": 0.031
         },
         "contested_catch": {
-          "R": -1.125,
+          "R": -1.108,
           "ovr": 13,
           "reliability": 0.3
         },
         "deep_threat": {
-          "R": -1.261,
-          "ovr": 10,
-          "reliability": 0.402
+          "R": -1.484,
+          "ovr": 7,
+          "reliability": 0.375
         },
         "yac": {
-          "R": 0.259,
+          "R": 0.257,
           "ovr": 60,
-          "reliability": 0.016
+          "reliability": 0.011
         },
         "run_blocking": {
-          "R": 0.569,
-          "ovr": 71,
+          "R": 0.46,
+          "ovr": 67,
           "reliability": 0.198
         }
       },
@@ -6999,38 +7029,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": -0.594,
-          "ovr": 27,
-          "reliability": 0.103
+          "R": -0.387,
+          "ovr": 35,
+          "reliability": 0.298
         },
         "release": {
-          "R": -1.043,
-          "ovr": 15,
-          "reliability": 0.372
+          "R": -0.863,
+          "ovr": 19,
+          "reliability": 0.508
         },
         "hands": {
-          "R": 0.484,
-          "ovr": 68,
-          "reliability": 0.074
+          "R": 0.686,
+          "ovr": 75,
+          "reliability": 0.163
         },
         "contested_catch": {
-          "R": -1.94,
+          "R": -1.861,
           "ovr": 3,
-          "reliability": 0.364
+          "reliability": 0.316
         },
         "deep_threat": {
-          "R": -0.523,
-          "ovr": 30,
-          "reliability": 0.391
+          "R": -0.393,
+          "ovr": 34,
+          "reliability": 0.375
         },
         "yac": {
-          "R": -0.213,
-          "ovr": 41,
-          "reliability": 0.155
+          "R": -0.145,
+          "ovr": 44,
+          "reliability": 0.105
         },
         "run_blocking": {
-          "R": 1.207,
-          "ovr": 88,
+          "R": 1.107,
+          "ovr": 86,
           "reliability": 0.046
         }
       },
@@ -7070,38 +7100,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": 0.7,
-          "ovr": 75,
-          "reliability": 0.2
+          "R": 0.754,
+          "ovr": 77,
+          "reliability": 0.413
         },
         "release": {
-          "R": 0.905,
-          "ovr": 81,
-          "reliability": 0.44
+          "R": 0.98,
+          "ovr": 83,
+          "reliability": 0.589
         },
         "hands": {
-          "R": -2.097,
-          "ovr": 2,
-          "reliability": 0.128
+          "R": -2.229,
+          "ovr": 1,
+          "reliability": 0.263
         },
         "contested_catch": {
-          "R": 1.682,
-          "ovr": 94,
-          "reliability": 0.214
+          "R": 1.532,
+          "ovr": 93,
+          "reliability": 0.166
         },
         "deep_threat": {
-          "R": -0.005,
-          "ovr": 49,
-          "reliability": 0.049
+          "R": -0.072,
+          "ovr": 47,
+          "reliability": 0.0
         },
         "yac": {
-          "R": -1.087,
+          "R": -1.078,
           "ovr": 14,
-          "reliability": 0.241
+          "reliability": 0.164
         },
         "run_blocking": {
-          "R": -0.639,
-          "ovr": 26,
+          "R": -0.521,
+          "ovr": 30,
           "reliability": 0.176
         }
       },
@@ -7141,38 +7171,38 @@
       },
       "ratings": {
         "route_running": {
-          "R": 0.285,
-          "ovr": 61,
-          "reliability": 0.451
+          "R": 0.357,
+          "ovr": 63,
+          "reliability": 0.655
         },
         "release": {
-          "R": 0.243,
-          "ovr": 59,
-          "reliability": 0.616
+          "R": 0.32,
+          "ovr": 62,
+          "reliability": 0.758
         },
         "hands": {
-          "R": 0.666,
-          "ovr": 74,
-          "reliability": 0.292
+          "R": 0.693,
+          "ovr": 75,
+          "reliability": 0.501
         },
         "contested_catch": {
-          "R": 1.044,
-          "ovr": 84,
-          "reliability": 0.491
+          "R": 1.078,
+          "ovr": 85,
+          "reliability": 0.357
         },
         "deep_threat": {
-          "R": -1.129,
-          "ovr": 13,
-          "reliability": 0.466
+          "R": -0.587,
+          "ovr": 28,
+          "reliability": 0.375
         },
         "yac": {
-          "R": -0.869,
-          "ovr": 19,
-          "reliability": 0.478
+          "R": -0.912,
+          "ovr": 18,
+          "reliability": 0.337
         },
         "run_blocking": {
-          "R": -0.29,
-          "ovr": 38,
+          "R": -0.408,
+          "ovr": 34,
           "reliability": 0.14
         }
       },

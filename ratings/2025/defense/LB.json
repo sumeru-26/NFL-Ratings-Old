@@ -4,18 +4,52 @@
   "season": 2025,
   "season_type": "REG",
   "population": "players who started at least one game (on field for the team's first offensive or defensive snap)",
-  "generated_at": "2026-12-04T03:02:55+00:00",
+  "generated_at": "2026-12-04T03:22:43+00:00",
   "scale": "R is a z-score within starters at this position (sim input); ovr = round(99·Φ(R)) for display, 50 = average starter",
-  "reliability": "n / (n + k) with the n and k from the shrinkage step: share of the rating from the player's own data (0 = position average, near 1 = fully data-driven). Blended ratings average their components' reliabilities with the blend weights; ridge components use plays on field and the ridge penalty as k; physical inputs are 1 if measured, 0 if position average; fallbacks with no skill data are 0.",
+  "reliability": "n / (n + k) with the n and k from the shrinkage step (k measured in 03_k_values.ipynb where available, see k_used; null k = no repeatable skill, reliability 0): share of the rating from the player's own data (0 = position average, near 1 = fully data-driven). Blended ratings average their components' reliabilities with the blend weights; ridge components use plays on field and the ridge penalty as k; physical inputs are 1 if measured, 0 if position average; fallbacks with no skill data are 0.",
   "attribution": "FTN Data via nflverse (CC-BY-SA 4.0); nflverse, Next Gen Stats, Pro Football Reference",
   "ratings_info": {
-    "run_fit": "0.5·Z(run stops per run snap) + 0.5·Z(run-defense coefficient); k=250",
-    "pursuit": "0.6·Z(top speed) + 0.4·Z(tackles on plays of 10+ yards per snap); k=300",
-    "zone_coverage": "0.6·(−Z(yards allowed per coverage snap)) + 0.4·(−Z(completion % over expected)); n × team zone share; k=200",
-    "man_coverage": "same formula, n × team man share; target-type split (RB/TE) not available; k=120",
-    "blitz": "0.7·Z(pressures ÷ times blitzed) + 0.3·Z(acceleration, standing in for the 10-yd split); k=50",
-    "tackling": "−Z(missed tackle %); k=40 attempts",
+    "run_fit": "0.5·Z(run stops per run snap) + 0.5·Z(run-defense coefficient)",
+    "pursuit": "0.6·Z(top speed) + 0.4·Z(tackles on plays of 10+ yards per snap)",
+    "zone_coverage": "0.6·(−Z(yards allowed per coverage snap)) + 0.4·(−Z(completion % over expected)); n × team zone share",
+    "man_coverage": "same formula, n × team man share; target-type split (RB/TE) not available",
+    "blitz": "0.7·Z(pressures ÷ times blitzed) + 0.3·Z(acceleration, standing in for the 10-yd split)",
+    "tackling": "−Z(missed tackle %)",
     "play_recognition": "needs Big Data Bowl tracking: position average (R = 0)"
+  },
+  "k_used": {
+    "run_stop_rate": {
+      "k": 238.8,
+      "source": "measured"
+    },
+    "pursuit_rate": {
+      "k": 879.9,
+      "source": "measured"
+    },
+    "targets_per_cov": {
+      "k": 186.5,
+      "source": "measured"
+    },
+    "yds_per_cov": {
+      "k": 457.7,
+      "source": "measured"
+    },
+    "comp_rate_allowed": {
+      "k": 179.2,
+      "source": "measured"
+    },
+    "air_per_target": {
+      "k": 14.1,
+      "source": "spec"
+    },
+    "pressure_per_blitz": {
+      "k": 106.2,
+      "source": "measured"
+    },
+    "missed_tackle_pct": {
+      "k": 159.3,
+      "source": "measured"
+    }
   },
   "physical_info": {
     "top_speed_yps": "v_max from combine 40 via d(t) = v_max(t − τ(1 − e^(−t/τ))), τ = 0.65 s fixed; −1%/season after 28; position average if no 40",
@@ -42,34 +76,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 1.335,
+          "R": 1.31,
           "ovr": 90,
-          "reliability": 0.398
+          "reliability": 0.403
         },
         "pursuit": {
-          "R": 0.375,
+          "R": 0.376,
           "ovr": 64,
-          "reliability": 0.281
+          "reliability": 0.179
         },
         "zone_coverage": {
-          "R": -1.727,
-          "ovr": 4,
-          "reliability": 0.598
+          "R": -1.615,
+          "ovr": 5,
+          "reliability": 0.297
         },
         "man_coverage": {
-          "R": -1.712,
-          "ovr": 4,
-          "reliability": 0.49
+          "R": -1.661,
+          "ovr": 5,
+          "reliability": 0.144
         },
         "blitz": {
-          "R": -0.014,
-          "ovr": 49,
-          "reliability": 0.227
+          "R": 0.138,
+          "ovr": 55,
+          "reliability": 0.129
         },
         "tackling": {
-          "R": 0.921,
-          "ovr": 81,
-          "reliability": 0.758
+          "R": 1.04,
+          "ovr": 84,
+          "reliability": 0.44
         },
         "play_recognition": {
           "R": 0.0,
@@ -114,34 +148,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.404,
-          "ovr": 34,
-          "reliability": 0.296
+          "R": -0.52,
+          "ovr": 30,
+          "reliability": 0.301
         },
         "pursuit": {
-          "R": -0.717,
-          "ovr": 23,
-          "reliability": 0.847
+          "R": -0.62,
+          "ovr": 26,
+          "reliability": 0.742
         },
         "zone_coverage": {
-          "R": 1.88,
-          "ovr": 96,
-          "reliability": 0.436
+          "R": 1.971,
+          "ovr": 97,
+          "reliability": 0.207
         },
         "man_coverage": {
-          "R": 1.632,
-          "ovr": 94,
-          "reliability": 0.334
+          "R": 1.316,
+          "ovr": 90,
+          "reliability": 0.096
         },
         "blitz": {
-          "R": 1.739,
-          "ovr": 95,
-          "reliability": 0.5
+          "R": 1.877,
+          "ovr": 96,
+          "reliability": 0.411
         },
         "tackling": {
-          "R": -0.956,
-          "ovr": 17,
-          "reliability": 0.481
+          "R": -0.799,
+          "ovr": 21,
+          "reliability": 0.188
         },
         "play_recognition": {
           "R": 0.0,
@@ -186,34 +220,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -1.238,
-          "ovr": 11,
-          "reliability": 0.338
+          "R": -1.262,
+          "ovr": 10,
+          "reliability": 0.344
         },
         "pursuit": {
-          "R": -0.305,
+          "R": -0.296,
           "ovr": 38,
-          "reliability": 0.253
+          "reliability": 0.148
         },
         "zone_coverage": {
-          "R": -0.161,
-          "ovr": 43,
-          "reliability": 0.516
+          "R": 0.128,
+          "ovr": 55,
+          "reliability": 0.233
         },
         "man_coverage": {
-          "R": -0.188,
-          "ovr": 42,
-          "reliability": 0.407
+          "R": -0.133,
+          "ovr": 44,
+          "reliability": 0.107
         },
         "blitz": {
-          "R": 0.081,
-          "ovr": 53,
-          "reliability": 0.178
+          "R": 0.233,
+          "ovr": 59,
+          "reliability": 0.097
         },
         "tackling": {
-          "R": -1.922,
-          "ovr": 3,
-          "reliability": 0.675
+          "R": -2.005,
+          "ovr": 2,
+          "reliability": 0.343
         },
         "play_recognition": {
           "R": 0.0,
@@ -258,34 +292,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.053,
-          "ovr": 52,
-          "reliability": 0.273
+          "R": 0.096,
+          "ovr": 53,
+          "reliability": 0.278
         },
         "pursuit": {
-          "R": 0.745,
-          "ovr": 76,
-          "reliability": 0.247
+          "R": 0.671,
+          "ovr": 74,
+          "reliability": 0.142
         },
         "zone_coverage": {
-          "R": 0.018,
-          "ovr": 50,
-          "reliability": 0.521
+          "R": 0.232,
+          "ovr": 59,
+          "reliability": 0.245
         },
         "man_coverage": {
-          "R": -0.067,
-          "ovr": 47,
-          "reliability": 0.412
+          "R": -0.109,
+          "ovr": 45,
+          "reliability": 0.115
         },
         "blitz": {
-          "R": 0.771,
-          "ovr": 77,
-          "reliability": 0.107
+          "R": 0.857,
+          "ovr": 80,
+          "reliability": 0.055
         },
         "tackling": {
-          "R": -0.804,
+          "R": -0.81,
           "ovr": 21,
-          "reliability": 0.63
+          "reliability": 0.299
         },
         "play_recognition": {
           "R": 0.0,
@@ -330,34 +364,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.011,
-          "ovr": 50,
-          "reliability": 0.36
+          "R": 0.052,
+          "ovr": 52,
+          "reliability": 0.365
         },
         "pursuit": {
-          "R": 1.27,
-          "ovr": 89,
-          "reliability": 0.881
+          "R": 1.307,
+          "ovr": 90,
+          "reliability": 0.778
         },
         "zone_coverage": {
-          "R": 0.975,
-          "ovr": 83,
-          "reliability": 0.549
+          "R": 1.25,
+          "ovr": 89,
+          "reliability": 0.276
         },
         "man_coverage": {
-          "R": 0.949,
-          "ovr": 82,
-          "reliability": 0.495
+          "R": 0.923,
+          "ovr": 81,
+          "reliability": 0.163
         },
         "blitz": {
-          "R": 1.178,
-          "ovr": 87,
-          "reliability": 0.514
+          "R": 1.404,
+          "ovr": 91,
+          "reliability": 0.42
         },
         "tackling": {
-          "R": 0.585,
-          "ovr": 71,
-          "reliability": 0.661
+          "R": 0.547,
+          "ovr": 70,
+          "reliability": 0.329
         },
         "play_recognition": {
           "R": 0.0,
@@ -402,34 +436,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.158,
-          "ovr": 56,
-          "reliability": 0.19
+          "R": 0.201,
+          "ovr": 57,
+          "reliability": 0.194
         },
         "pursuit": {
-          "R": -0.053,
+          "R": -0.067,
           "ovr": 47,
-          "reliability": 0.154
+          "reliability": 0.07
         },
         "zone_coverage": {
-          "R": -1.293,
-          "ovr": 10,
-          "reliability": 0.257
+          "R": -0.797,
+          "ovr": 21,
+          "reliability": 0.088
         },
         "man_coverage": {
-          "R": -1.311,
-          "ovr": 9,
-          "reliability": 0.218
+          "R": -0.956,
+          "ovr": 17,
+          "reliability": 0.045
         },
         "blitz": {
-          "R": -0.197,
-          "ovr": 42,
-          "reliability": 0.04
+          "R": -0.003,
+          "ovr": 49,
+          "reliability": 0.019
         },
         "tackling": {
-          "R": -0.537,
-          "ovr": 29,
-          "reliability": 0.467
+          "R": -0.46,
+          "ovr": 32,
+          "reliability": 0.18
         },
         "play_recognition": {
           "R": 0.0,
@@ -474,34 +508,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.988,
+          "R": -1.001,
           "ovr": 16,
-          "reliability": 0.46
+          "reliability": 0.465
         },
         "pursuit": {
-          "R": -0.858,
-          "ovr": 19,
-          "reliability": 0.311
+          "R": -0.955,
+          "ovr": 17,
+          "reliability": 0.217
         },
         "zone_coverage": {
-          "R": 1.135,
-          "ovr": 86,
-          "reliability": 0.65
+          "R": 1.648,
+          "ovr": 94,
+          "reliability": 0.345
         },
         "man_coverage": {
-          "R": 1.168,
-          "ovr": 87,
-          "reliability": 0.598
+          "R": 1.438,
+          "ovr": 92,
+          "reliability": 0.209
         },
         "blitz": {
-          "R": 0.199,
-          "ovr": 57,
-          "reliability": 0.464
+          "R": 0.381,
+          "ovr": 64,
+          "reliability": 0.336
         },
         "tackling": {
-          "R": 0.72,
-          "ovr": 76,
-          "reliability": 0.739
+          "R": 0.777,
+          "ovr": 77,
+          "reliability": 0.415
         },
         "play_recognition": {
           "R": 0.0,
@@ -546,34 +580,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.756,
-          "ovr": 77,
-          "reliability": 0.202
+          "R": 0.714,
+          "ovr": 75,
+          "reliability": 0.207
         },
         "pursuit": {
-          "R": -0.74,
-          "ovr": 23,
-          "reliability": 0.186
+          "R": -0.605,
+          "ovr": 27,
+          "reliability": 0.092
         },
         "zone_coverage": {
-          "R": 0.531,
-          "ovr": 70,
-          "reliability": 0.29
+          "R": 0.669,
+          "ovr": 74,
+          "reliability": 0.117
         },
         "man_coverage": {
-          "R": 0.477,
-          "ovr": 68,
-          "reliability": 0.248
+          "R": 0.325,
+          "ovr": 62,
+          "reliability": 0.061
         },
         "blitz": {
-          "R": 0.849,
-          "ovr": 79,
-          "reliability": 0.185
+          "R": 0.975,
+          "ovr": 83,
+          "reliability": 0.101
         },
         "tackling": {
-          "R": -1.682,
-          "ovr": 5,
-          "reliability": 0.459
+          "R": -1.34,
+          "ovr": 9,
+          "reliability": 0.176
         },
         "play_recognition": {
           "R": 0.0,
@@ -618,34 +652,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.116,
-          "ovr": 54,
-          "reliability": 0.392
+          "R": 0.213,
+          "ovr": 58,
+          "reliability": 0.398
         },
         "pursuit": {
-          "R": 0.934,
+          "R": 0.955,
           "ovr": 82,
-          "reliability": 0.901
+          "reliability": 0.803
         },
         "zone_coverage": {
-          "R": 1.057,
-          "ovr": 85,
-          "reliability": 0.647
+          "R": 1.471,
+          "ovr": 92,
+          "reliability": 0.346
         },
         "man_coverage": {
-          "R": 1.057,
-          "ovr": 85,
-          "reliability": 0.592
+          "R": 1.203,
+          "ovr": 88,
+          "reliability": 0.208
         },
         "blitz": {
-          "R": -0.035,
-          "ovr": 48,
-          "reliability": 0.657
+          "R": 0.067,
+          "ovr": 52,
+          "reliability": 0.53
         },
         "tackling": {
-          "R": 0.486,
-          "ovr": 68,
-          "reliability": 0.762
+          "R": 0.536,
+          "ovr": 70,
+          "reliability": 0.446
         },
         "play_recognition": {
           "R": 0.0,
@@ -690,34 +724,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.82,
-          "ovr": 20,
-          "reliability": 0.373
+          "R": -0.803,
+          "ovr": 21,
+          "reliability": 0.378
         },
         "pursuit": {
-          "R": -0.029,
-          "ovr": 48,
-          "reliability": 0.87
+          "R": -0.023,
+          "ovr": 49,
+          "reliability": 0.766
         },
         "zone_coverage": {
-          "R": 0.294,
-          "ovr": 61,
-          "reliability": 0.503
+          "R": 0.517,
+          "ovr": 69,
+          "reliability": 0.234
         },
         "man_coverage": {
-          "R": 0.227,
-          "ovr": 58,
-          "reliability": 0.445
+          "R": 0.173,
+          "ovr": 56,
+          "reliability": 0.13
         },
         "blitz": {
-          "R": -0.126,
-          "ovr": 45,
-          "reliability": 0.583
+          "R": 0.016,
+          "ovr": 50,
+          "reliability": 0.47
         },
         "tackling": {
-          "R": 0.587,
+          "R": 0.582,
           "ovr": 71,
-          "reliability": 0.697
+          "reliability": 0.366
         },
         "play_recognition": {
           "R": 0.0,
@@ -762,34 +796,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.273,
+          "R": 0.261,
           "ovr": 60,
-          "reliability": 0.246
+          "reliability": 0.251
         },
         "pursuit": {
-          "R": 1.108,
-          "ovr": 86,
-          "reliability": 0.824
+          "R": 1.259,
+          "ovr": 89,
+          "reliability": 0.721
         },
         "zone_coverage": {
-          "R": 0.308,
-          "ovr": 61,
-          "reliability": 0.433
+          "R": 0.51,
+          "ovr": 69,
+          "reliability": 0.186
         },
         "man_coverage": {
-          "R": 0.237,
-          "ovr": 59,
-          "reliability": 0.377
+          "R": 0.153,
+          "ovr": 56,
+          "reliability": 0.1
         },
         "blitz": {
-          "R": 2.026,
-          "ovr": 97,
-          "reliability": 0.47
+          "R": 2.204,
+          "ovr": 98,
+          "reliability": 0.392
         },
         "tackling": {
-          "R": 0.923,
-          "ovr": 81,
-          "reliability": 0.608
+          "R": 0.816,
+          "ovr": 78,
+          "reliability": 0.28
         },
         "play_recognition": {
           "R": 0.0,
@@ -834,34 +868,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.543,
-          "ovr": 70,
-          "reliability": 0.315
+          "R": 0.507,
+          "ovr": 69,
+          "reliability": 0.321
         },
         "pursuit": {
-          "R": 0.72,
-          "ovr": 76,
-          "reliability": 0.833
+          "R": 0.812,
+          "ovr": 78,
+          "reliability": 0.729
         },
         "zone_coverage": {
-          "R": 1.434,
-          "ovr": 91,
-          "reliability": 0.379
+          "R": 1.471,
+          "ovr": 92,
+          "reliability": 0.16
         },
         "man_coverage": {
-          "R": 1.359,
-          "ovr": 90,
-          "reliability": 0.315
+          "R": 1.069,
+          "ovr": 85,
+          "reliability": 0.081
         },
         "blitz": {
-          "R": 0.55,
-          "ovr": 70,
-          "reliability": 0.5
+          "R": 0.756,
+          "ovr": 77,
+          "reliability": 0.411
         },
         "tackling": {
-          "R": -0.157,
-          "ovr": 43,
-          "reliability": 0.619
+          "R": -0.189,
+          "ovr": 42,
+          "reliability": 0.29
         },
         "play_recognition": {
           "R": 0.0,
@@ -906,34 +940,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.805,
-          "ovr": 78,
-          "reliability": 0.105
+          "R": 0.752,
+          "ovr": 77,
+          "reliability": 0.108
         },
         "pursuit": {
-          "R": -0.341,
-          "ovr": 36,
-          "reliability": 0.095
+          "R": -0.255,
+          "ovr": 40,
+          "reliability": 0.039
         },
         "zone_coverage": {
-          "R": 0.384,
-          "ovr": 64,
-          "reliability": 0.119
+          "R": 0.487,
+          "ovr": 68,
+          "reliability": 0.043
         },
         "man_coverage": {
-          "R": 0.318,
-          "ovr": 62,
-          "reliability": 0.093
+          "R": 0.169,
+          "ovr": 56,
+          "reliability": 0.02
         },
         "blitz": {
-          "R": 0.998,
-          "ovr": 83,
-          "reliability": 0.027
+          "R": 1.012,
+          "ovr": 84,
+          "reliability": 0.013
         },
         "tackling": {
-          "R": 0.526,
-          "ovr": 69,
-          "reliability": 0.344
+          "R": 0.314,
+          "ovr": 62,
+          "reliability": 0.116
         },
         "play_recognition": {
           "R": 0.0,
@@ -978,34 +1012,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.973,
-          "ovr": 16,
-          "reliability": 0.349
+          "R": -0.952,
+          "ovr": 17,
+          "reliability": 0.355
         },
         "pursuit": {
-          "R": -1.851,
+          "R": -1.875,
           "ovr": 3,
-          "reliability": 0.845
+          "reliability": 0.74
         },
         "zone_coverage": {
-          "R": 0.51,
-          "ovr": 69,
-          "reliability": 0.461
+          "R": 0.814,
+          "ovr": 78,
+          "reliability": 0.194
         },
         "man_coverage": {
-          "R": 0.495,
-          "ovr": 68,
-          "reliability": 0.392
+          "R": 0.538,
+          "ovr": 70,
+          "reliability": 0.099
         },
         "blitz": {
-          "R": 1.138,
-          "ovr": 86,
-          "reliability": 0.5
+          "R": 1.196,
+          "ovr": 88,
+          "reliability": 0.411
         },
         "tackling": {
-          "R": 0.691,
-          "ovr": 75,
-          "reliability": 0.63
+          "R": 0.621,
+          "ovr": 73,
+          "reliability": 0.299
         },
         "play_recognition": {
           "R": 0.0,
@@ -1050,34 +1084,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.025,
-          "ovr": 50,
-          "reliability": 0.287
+          "R": -0.07,
+          "ovr": 47,
+          "reliability": 0.292
         },
         "pursuit": {
-          "R": -1.784,
+          "R": -1.78,
           "ovr": 4,
-          "reliability": 0.829
+          "reliability": 0.725
         },
         "zone_coverage": {
-          "R": -0.493,
-          "ovr": 31,
-          "reliability": 0.418
+          "R": -0.225,
+          "ovr": 41,
+          "reliability": 0.177
         },
         "man_coverage": {
-          "R": -0.578,
-          "ovr": 28,
-          "reliability": 0.35
+          "R": -0.549,
+          "ovr": 29,
+          "reliability": 0.09
         },
         "blitz": {
-          "R": -0.529,
-          "ovr": 30,
-          "reliability": 0.47
+          "R": -0.428,
+          "ovr": 33,
+          "reliability": 0.392
         },
         "tackling": {
-          "R": 0.437,
-          "ovr": 66,
-          "reliability": 0.596
+          "R": 0.358,
+          "ovr": 63,
+          "reliability": 0.27
         },
         "play_recognition": {
           "R": 0.0,
@@ -1122,34 +1156,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -1.867,
-          "ovr": 3,
-          "reliability": 0.363
+          "R": -1.801,
+          "ovr": 4,
+          "reliability": 0.369
         },
         "pursuit": {
-          "R": -0.497,
+          "R": -0.491,
           "ovr": 31,
-          "reliability": 0.267
+          "reliability": 0.162
         },
         "zone_coverage": {
-          "R": 0.129,
-          "ovr": 55,
-          "reliability": 0.488
+          "R": 0.359,
+          "ovr": 63,
+          "reliability": 0.23
         },
         "man_coverage": {
-          "R": 0.06,
-          "ovr": 52,
-          "reliability": 0.418
+          "R": 0.029,
+          "ovr": 51,
+          "reliability": 0.123
         },
         "blitz": {
-          "R": 0.374,
-          "ovr": 64,
-          "reliability": 0.227
+          "R": 0.526,
+          "ovr": 69,
+          "reliability": 0.129
         },
         "tackling": {
-          "R": 0.1,
-          "ovr": 53,
-          "reliability": 0.646
+          "R": 0.058,
+          "ovr": 52,
+          "reliability": 0.314
         },
         "play_recognition": {
           "R": 0.0,
@@ -1194,34 +1228,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.514,
+          "R": 0.509,
           "ovr": 69,
-          "reliability": 0.43
+          "reliability": 0.435
         },
         "pursuit": {
-          "R": 0.611,
-          "ovr": 72,
-          "reliability": 0.289
+          "R": 0.631,
+          "ovr": 73,
+          "reliability": 0.188
         },
         "zone_coverage": {
-          "R": -1.052,
-          "ovr": 14,
-          "reliability": 0.642
+          "R": -0.803,
+          "ovr": 21,
+          "reliability": 0.334
         },
         "man_coverage": {
-          "R": -0.876,
-          "ovr": 19,
-          "reliability": 0.451
+          "R": -0.742,
+          "ovr": 23,
+          "reliability": 0.123
         },
         "blitz": {
-          "R": -0.389,
-          "ovr": 35,
-          "reliability": 0.262
+          "R": -0.254,
+          "ovr": 40,
+          "reliability": 0.154
         },
         "tackling": {
-          "R": -1.108,
-          "ovr": 13,
-          "reliability": 0.778
+          "R": -1.379,
+          "ovr": 8,
+          "reliability": 0.468
         },
         "play_recognition": {
           "R": 0.0,
@@ -1266,34 +1300,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.527,
+          "R": 0.507,
           "ovr": 69,
-          "reliability": 0.205
+          "reliability": 0.21
         },
         "pursuit": {
-          "R": -0.533,
-          "ovr": 29,
-          "reliability": 0.159
+          "R": -0.421,
+          "ovr": 33,
+          "reliability": 0.073
         },
         "zone_coverage": {
-          "R": -2.037,
-          "ovr": 2,
-          "reliability": 0.287
+          "R": -1.418,
+          "ovr": 8,
+          "reliability": 0.099
         },
         "man_coverage": {
-          "R": -1.3,
-          "ovr": 10,
-          "reliability": 0.156
+          "R": -0.909,
+          "ovr": 18,
+          "reliability": 0.029
         },
         "blitz": {
-          "R": -0.535,
-          "ovr": 29,
-          "reliability": 0.086
+          "R": -0.313,
+          "ovr": 37,
+          "reliability": 0.043
         },
         "tackling": {
-          "R": -0.95,
-          "ovr": 17,
-          "reliability": 0.412
+          "R": -0.739,
+          "ovr": 23,
+          "reliability": 0.149
         },
         "play_recognition": {
           "R": 0.0,
@@ -1338,34 +1372,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.381,
-          "ovr": 35,
-          "reliability": 0.144
+          "R": -0.352,
+          "ovr": 36,
+          "reliability": 0.148
         },
         "pursuit": {
-          "R": 0.188,
-          "ovr": 57,
-          "reliability": 0.127
+          "R": 0.098,
+          "ovr": 53,
+          "reliability": 0.055
         },
         "zone_coverage": {
-          "R": -0.188,
-          "ovr": 42,
-          "reliability": 0.189
+          "R": 0.105,
+          "ovr": 54,
+          "reliability": 0.071
         },
         "man_coverage": {
-          "R": -0.16,
-          "ovr": 43,
-          "reliability": 0.096
+          "R": -0.14,
+          "ovr": 44,
+          "reliability": 0.021
         },
         "blitz": {
-          "R": 0.245,
-          "ovr": 59,
-          "reliability": 0.052
+          "R": 0.376,
+          "ovr": 64,
+          "reliability": 0.025
         },
         "tackling": {
-          "R": -0.077,
+          "R": -0.098,
           "ovr": 46,
-          "reliability": 0.355
+          "reliability": 0.121
         },
         "play_recognition": {
           "R": 0.0,
@@ -1410,34 +1444,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -2.205,
+          "R": -2.237,
           "ovr": 1,
-          "reliability": 0.339
+          "reliability": 0.345
         },
         "pursuit": {
-          "R": 1.659,
+          "R": 1.663,
           "ovr": 94,
-          "reliability": 0.865
+          "reliability": 0.76
         },
         "zone_coverage": {
-          "R": -0.299,
-          "ovr": 38,
-          "reliability": 0.579
+          "R": -0.054,
+          "ovr": 47,
+          "reliability": 0.281
         },
         "man_coverage": {
-          "R": -0.287,
-          "ovr": 38,
-          "reliability": 0.384
+          "R": -0.257,
+          "ovr": 39,
+          "reliability": 0.099
         },
         "blitz": {
-          "R": 0.319,
-          "ovr": 62,
-          "reliability": 0.583
+          "R": 0.492,
+          "ovr": 68,
+          "reliability": 0.47
         },
         "tackling": {
-          "R": -0.467,
-          "ovr": 32,
-          "reliability": 0.626
+          "R": -0.485,
+          "ovr": 31,
+          "reliability": 0.296
         },
         "play_recognition": {
           "R": 0.0,
@@ -1482,34 +1516,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.091,
-          "ovr": 46,
-          "reliability": 0.098
+          "R": -0.005,
+          "ovr": 49,
+          "reliability": 0.101
         },
         "pursuit": {
-          "R": -0.546,
-          "ovr": 29,
-          "reliability": 0.683
+          "R": -0.492,
+          "ovr": 31,
+          "reliability": 0.633
         },
         "zone_coverage": {
-          "R": -0.39,
-          "ovr": 34,
-          "reliability": 0.084
+          "R": -0.029,
+          "ovr": 48,
+          "reliability": 0.027
         },
         "man_coverage": {
-          "R": -0.586,
-          "ovr": 28,
-          "reliability": 0.099
+          "R": -0.421,
+          "ovr": 33,
+          "reliability": 0.02
         },
         "blitz": {
-          "R": -0.43,
-          "ovr": 33,
-          "reliability": 0.352
+          "R": -0.237,
+          "ovr": 40,
+          "reliability": 0.325
         },
         "tackling": {
-          "R": 0.204,
-          "ovr": 58,
-          "reliability": 0.273
+          "R": 0.084,
+          "ovr": 53,
+          "reliability": 0.086
         },
         "play_recognition": {
           "R": 0.0,
@@ -1554,34 +1588,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.082,
-          "ovr": 46,
-          "reliability": 0.202
+          "R": 0.051,
+          "ovr": 51,
+          "reliability": 0.207
         },
         "pursuit": {
-          "R": 0.249,
-          "ovr": 59,
-          "reliability": 0.782
+          "R": 0.358,
+          "ovr": 63,
+          "reliability": 0.689
         },
         "zone_coverage": {
-          "R": 1.284,
+          "R": 1.259,
           "ovr": 89,
-          "reliability": 0.264
+          "reliability": 0.105
         },
         "man_coverage": {
-          "R": 1.666,
-          "ovr": 94,
-          "reliability": 0.301
+          "R": 1.286,
+          "ovr": 89,
+          "reliability": 0.079
         },
         "blitz": {
-          "R": 1.057,
-          "ovr": 85,
-          "reliability": 0.364
+          "R": 1.162,
+          "ovr": 87,
+          "reliability": 0.331
         },
         "tackling": {
-          "R": 1.393,
-          "ovr": 91,
-          "reliability": 0.403
+          "R": 0.965,
+          "ovr": 82,
+          "reliability": 0.145
         },
         "play_recognition": {
           "R": 0.0,
@@ -1626,34 +1660,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.53,
+          "R": -0.511,
           "ovr": 30,
-          "reliability": 0.282
+          "reliability": 0.288
         },
         "pursuit": {
-          "R": -0.818,
-          "ovr": 20,
-          "reliability": 0.826
+          "R": -0.742,
+          "ovr": 23,
+          "reliability": 0.723
         },
         "zone_coverage": {
-          "R": -1.68,
-          "ovr": 5,
-          "reliability": 0.405
+          "R": -1.294,
+          "ovr": 10,
+          "reliability": 0.162
         },
         "man_coverage": {
-          "R": -2.264,
+          "R": -2.172,
           "ovr": 1,
-          "reliability": 0.45
+          "reliability": 0.123
         },
         "blitz": {
-          "R": -0.254,
-          "ovr": 40,
-          "reliability": 0.462
+          "R": -0.089,
+          "ovr": 46,
+          "reliability": 0.387
         },
         "tackling": {
-          "R": -1.653,
-          "ovr": 5,
-          "reliability": 0.592
+          "R": -1.543,
+          "ovr": 6,
+          "reliability": 0.267
         },
         "play_recognition": {
           "R": 0.0,
@@ -1698,34 +1732,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.274,
-          "ovr": 39,
-          "reliability": 0.042
+          "R": -0.213,
+          "ovr": 41,
+          "reliability": 0.044
         },
         "pursuit": {
-          "R": -0.279,
-          "ovr": 39,
-          "reliability": 0.035
+          "R": -0.202,
+          "ovr": 42,
+          "reliability": 0.013
         },
         "zone_coverage": {
-          "R": 0.096,
-          "ovr": 53,
-          "reliability": 0.015
+          "R": 0.295,
+          "ovr": 61,
+          "reliability": 0.007
         },
         "man_coverage": {
-          "R": 0.108,
-          "ovr": 54,
-          "reliability": 0.018
+          "R": 0.028,
+          "ovr": 51,
+          "reliability": 0.005
         },
         "blitz": {
-          "R": -0.104,
-          "ovr": 45,
-          "reliability": 0.027
+          "R": 0.078,
+          "ovr": 53,
+          "reliability": 0.013
         },
         "tackling": {
-          "R": 0.151,
-          "ovr": 55,
-          "reliability": 0.048
+          "R": 0.032,
+          "ovr": 51,
+          "reliability": 0.012
         },
         "play_recognition": {
           "R": 0.0,
@@ -1770,34 +1804,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.788,
-          "ovr": 78,
-          "reliability": 0.328
+          "R": 0.669,
+          "ovr": 74,
+          "reliability": 0.334
         },
         "pursuit": {
-          "R": -0.752,
-          "ovr": 22,
-          "reliability": 0.257
+          "R": -0.722,
+          "ovr": 23,
+          "reliability": 0.152
         },
         "zone_coverage": {
-          "R": 0.164,
-          "ovr": 56,
-          "reliability": 0.484
+          "R": 0.454,
+          "ovr": 67,
+          "reliability": 0.213
         },
         "man_coverage": {
-          "R": 0.168,
-          "ovr": 56,
-          "reliability": 0.53
+          "R": 0.348,
+          "ovr": 63,
+          "reliability": 0.164
         },
         "blitz": {
-          "R": 0.302,
-          "ovr": 61,
-          "reliability": 0.233
+          "R": 0.456,
+          "ovr": 67,
+          "reliability": 0.133
         },
         "tackling": {
-          "R": 0.766,
-          "ovr": 77,
-          "reliability": 0.64
+          "R": 0.704,
+          "ovr": 75,
+          "reliability": 0.308
         },
         "play_recognition": {
           "R": 0.0,
@@ -1842,34 +1876,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.799,
-          "ovr": 21,
-          "reliability": 0.401
+          "R": -0.876,
+          "ovr": 19,
+          "reliability": 0.407
         },
         "pursuit": {
-          "R": 1.377,
+          "R": 1.415,
           "ovr": 91,
-          "reliability": 0.888
+          "reliability": 0.787
         },
         "zone_coverage": {
-          "R": -0.873,
-          "ovr": 19,
-          "reliability": 0.572
+          "R": -0.705,
+          "ovr": 24,
+          "reliability": 0.276
         },
         "man_coverage": {
-          "R": -1.188,
-          "ovr": 12,
-          "reliability": 0.617
+          "R": -1.438,
+          "ovr": 7,
+          "reliability": 0.217
         },
         "blitz": {
-          "R": -0.373,
-          "ovr": 35,
-          "reliability": 0.602
+          "R": -0.259,
+          "ovr": 39,
+          "reliability": 0.484
         },
         "tackling": {
-          "R": 0.824,
-          "ovr": 79,
-          "reliability": 0.748
+          "R": 0.911,
+          "ovr": 81,
+          "reliability": 0.428
         },
         "play_recognition": {
           "R": 0.0,
@@ -1914,34 +1948,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -1.732,
-          "ovr": 4,
-          "reliability": 0.401
+          "R": -1.679,
+          "ovr": 5,
+          "reliability": 0.406
         },
         "pursuit": {
-          "R": 0.388,
-          "ovr": 64,
-          "reliability": 0.285
+          "R": 0.395,
+          "ovr": 65,
+          "reliability": 0.184
         },
         "zone_coverage": {
-          "R": -2.833,
+          "R": -2.789,
           "ovr": 0,
-          "reliability": 0.597
+          "reliability": 0.294
         },
         "man_coverage": {
-          "R": -3.287,
+          "R": -3.556,
           "ovr": 0,
-          "reliability": 0.58
+          "reliability": 0.192
         },
         "blitz": {
-          "R": -0.731,
-          "ovr": 23,
-          "reliability": 0.221
+          "R": -0.576,
+          "ovr": 28,
+          "reliability": 0.125
         },
         "tackling": {
-          "R": -1.747,
-          "ovr": 4,
-          "reliability": 0.747
+          "R": -2.042,
+          "ovr": 2,
+          "reliability": 0.426
         },
         "play_recognition": {
           "R": 0.0,
@@ -1986,34 +2020,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -1.37,
+          "R": -1.43,
           "ovr": 8,
-          "reliability": 0.397
+          "reliability": 0.403
         },
         "pursuit": {
-          "R": 0.928,
+          "R": 0.951,
           "ovr": 82,
-          "reliability": 0.887
+          "reliability": 0.785
         },
         "zone_coverage": {
-          "R": 0.09,
-          "ovr": 53,
-          "reliability": 0.568
+          "R": 0.321,
+          "ovr": 62,
+          "reliability": 0.281
         },
         "man_coverage": {
-          "R": 0.02,
-          "ovr": 50,
-          "reliability": 0.551
+          "R": -0.009,
+          "ovr": 49,
+          "reliability": 0.184
         },
         "blitz": {
-          "R": 1.603,
-          "ovr": 94,
-          "reliability": 0.478
+          "R": 1.719,
+          "ovr": 95,
+          "reliability": 0.397
         },
         "tackling": {
-          "R": -1.422,
-          "ovr": 8,
-          "reliability": 0.737
+          "R": -1.643,
+          "ovr": 5,
+          "reliability": 0.413
         },
         "play_recognition": {
           "R": 0.0,
@@ -2058,34 +2092,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -1.67,
-          "ovr": 5,
-          "reliability": 0.285
+          "R": -1.454,
+          "ovr": 7,
+          "reliability": 0.29
         },
         "pursuit": {
-          "R": -0.753,
+          "R": -0.752,
           "ovr": 22,
-          "reliability": 0.808
+          "reliability": 0.708
         },
         "zone_coverage": {
-          "R": -1.28,
-          "ovr": 10,
-          "reliability": 0.327
+          "R": -0.846,
+          "ovr": 20,
+          "reliability": 0.125
         },
         "man_coverage": {
-          "R": -1.487,
-          "ovr": 7,
-          "reliability": 0.312
+          "R": -1.21,
+          "ovr": 11,
+          "reliability": 0.075
         },
         "blitz": {
-          "R": -0.652,
-          "ovr": 25,
-          "reliability": 0.364
+          "R": -0.46,
+          "ovr": 32,
+          "reliability": 0.331
         },
         "tackling": {
-          "R": -2.426,
+          "R": -2.17,
           "ovr": 1,
-          "reliability": 0.565
+          "reliability": 0.246
         },
         "play_recognition": {
           "R": 0.0,
@@ -2130,34 +2164,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 1.719,
+          "R": 1.738,
           "ovr": 95,
-          "reliability": 0.448
+          "reliability": 0.454
         },
         "pursuit": {
-          "R": 0.389,
-          "ovr": 64,
-          "reliability": 0.3
+          "R": 0.42,
+          "ovr": 66,
+          "reliability": 0.203
         },
         "zone_coverage": {
-          "R": 0.295,
-          "ovr": 61,
-          "reliability": 0.565
+          "R": 0.545,
+          "ovr": 70,
+          "reliability": 0.278
         },
         "man_coverage": {
-          "R": 0.287,
-          "ovr": 61,
-          "reliability": 0.599
+          "R": 0.319,
+          "ovr": 62,
+          "reliability": 0.213
         },
         "blitz": {
-          "R": -0.171,
-          "ovr": 43,
-          "reliability": 0.37
+          "R": -0.058,
+          "ovr": 47,
+          "reliability": 0.242
         },
         "tackling": {
-          "R": 0.83,
-          "ovr": 79,
-          "reliability": 0.805
+          "R": 1.021,
+          "ovr": 84,
+          "reliability": 0.509
         },
         "play_recognition": {
           "R": 0.0,
@@ -2202,34 +2236,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.986,
-          "ovr": 83,
-          "reliability": 0.453
+          "R": 0.949,
+          "ovr": 82,
+          "reliability": 0.458
         },
         "pursuit": {
-          "R": 1.877,
+          "R": 1.921,
           "ovr": 96,
-          "reliability": 0.893
+          "reliability": 0.793
         },
         "zone_coverage": {
-          "R": 0.703,
-          "ovr": 75,
-          "reliability": 0.527
+          "R": 0.942,
+          "ovr": 82,
+          "reliability": 0.247
         },
         "man_coverage": {
-          "R": 0.801,
-          "ovr": 78,
-          "reliability": 0.561
+          "R": 0.847,
+          "ovr": 79,
+          "reliability": 0.187
         },
         "blitz": {
-          "R": 0.532,
-          "ovr": 70,
-          "reliability": 0.628
+          "R": 0.697,
+          "ovr": 75,
+          "reliability": 0.505
         },
         "tackling": {
-          "R": 0.606,
-          "ovr": 72,
-          "reliability": 0.771
+          "R": 0.689,
+          "ovr": 75,
+          "reliability": 0.459
         },
         "play_recognition": {
           "R": 0.0,
@@ -2274,33 +2308,33 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.032,
-          "ovr": 51,
+          "R": -0.032,
+          "ovr": 48,
           "reliability": 0.015
         },
         "pursuit": {
-          "R": -0.125,
+          "R": -0.112,
           "ovr": 45,
-          "reliability": 0.008
+          "reliability": 0.003
         },
         "zone_coverage": {
-          "R": -0.017,
-          "ovr": 49,
+          "R": 0.216,
+          "ovr": 58,
           "reliability": 0.0
         },
         "man_coverage": {
-          "R": -0.046,
-          "ovr": 48,
+          "R": -0.066,
+          "ovr": 47,
           "reliability": 0.0
         },
         "blitz": {
-          "R": 0.092,
-          "ovr": 53,
+          "R": 0.244,
+          "ovr": 59,
           "reliability": 0.0
         },
         "tackling": {
-          "R": -0.016,
-          "ovr": 49,
+          "R": -0.056,
+          "ovr": 47,
           "reliability": 0.0
         },
         "play_recognition": {
@@ -2346,34 +2380,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -1.044,
-          "ovr": 15,
-          "reliability": 0.244
+          "R": -1.122,
+          "ovr": 13,
+          "reliability": 0.25
         },
         "pursuit": {
-          "R": 0.621,
+          "R": 0.63,
           "ovr": 73,
-          "reliability": 0.777
+          "reliability": 0.685
         },
         "zone_coverage": {
-          "R": -0.249,
-          "ovr": 40,
-          "reliability": 0.174
+          "R": 0.085,
+          "ovr": 53,
+          "reliability": 0.068
         },
         "man_coverage": {
-          "R": -0.4,
-          "ovr": 34,
-          "reliability": 0.195
+          "R": -0.304,
+          "ovr": 38,
+          "reliability": 0.048
         },
         "blitz": {
-          "R": 0.55,
-          "ovr": 70,
-          "reliability": 0.417
+          "R": 0.717,
+          "ovr": 76,
+          "reliability": 0.36
         },
         "tackling": {
-          "R": -1.155,
-          "ovr": 12,
-          "reliability": 0.385
+          "R": -0.865,
+          "ovr": 19,
+          "reliability": 0.136
         },
         "play_recognition": {
           "R": 0.0,
@@ -2418,34 +2452,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.22,
-          "ovr": 41,
-          "reliability": 0.257
+          "R": -0.309,
+          "ovr": 37,
+          "reliability": 0.263
         },
         "pursuit": {
-          "R": 0.539,
-          "ovr": 70,
-          "reliability": 0.191
+          "R": 0.406,
+          "ovr": 65,
+          "reliability": 0.095
         },
         "zone_coverage": {
-          "R": 0.167,
-          "ovr": 56,
-          "reliability": 0.2
+          "R": 0.412,
+          "ovr": 65,
+          "reliability": 0.083
         },
         "man_coverage": {
-          "R": 0.136,
-          "ovr": 55,
-          "reliability": 0.222
+          "R": 0.098,
+          "ovr": 53,
+          "reliability": 0.059
         },
         "blitz": {
-          "R": -0.359,
-          "ovr": 36,
-          "reliability": 0.126
+          "R": -0.169,
+          "ovr": 43,
+          "reliability": 0.066
         },
         "tackling": {
-          "R": -1.355,
-          "ovr": 9,
-          "reliability": 0.494
+          "R": -1.13,
+          "ovr": 13,
+          "reliability": 0.197
         },
         "play_recognition": {
           "R": 0.0,
@@ -2490,34 +2524,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.097,
-          "ovr": 46,
-          "reliability": 0.135
+          "R": -0.058,
+          "ovr": 47,
+          "reliability": 0.139
         },
         "pursuit": {
-          "R": 0.975,
-          "ovr": 83,
-          "reliability": 0.76
+          "R": 0.884,
+          "ovr": 80,
+          "reliability": 0.674
         },
         "zone_coverage": {
-          "R": 0.33,
-          "ovr": 62,
-          "reliability": 0.329
+          "R": 0.519,
+          "ovr": 69,
+          "reliability": 0.131
         },
         "man_coverage": {
-          "R": 0.189,
-          "ovr": 57,
-          "reliability": 0.214
+          "R": 0.098,
+          "ovr": 53,
+          "reliability": 0.049
         },
         "blitz": {
-          "R": 0.14,
-          "ovr": 55,
-          "reliability": 0.34
+          "R": 0.357,
+          "ovr": 63,
+          "reliability": 0.319
         },
         "tackling": {
-          "R": -0.534,
-          "ovr": 29,
-          "reliability": 0.385
+          "R": -0.423,
+          "ovr": 33,
+          "reliability": 0.136
         },
         "play_recognition": {
           "R": 0.0,
@@ -2562,34 +2596,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.255,
-          "ovr": 59,
-          "reliability": 0.19
+          "R": 0.222,
+          "ovr": 58,
+          "reliability": 0.194
         },
         "pursuit": {
-          "R": -0.051,
-          "ovr": 47,
-          "reliability": 0.767
+          "R": -0.315,
+          "ovr": 37,
+          "reliability": 0.679
         },
         "zone_coverage": {
-          "R": -2.22,
-          "ovr": 1,
-          "reliability": 0.327
+          "R": -1.639,
+          "ovr": 5,
+          "reliability": 0.123
         },
         "man_coverage": {
-          "R": -1.75,
-          "ovr": 4,
-          "reliability": 0.213
+          "R": -1.302,
+          "ovr": 10,
+          "reliability": 0.045
         },
         "blitz": {
-          "R": -0.475,
-          "ovr": 31,
-          "reliability": 0.314
+          "R": -0.34,
+          "ovr": 36,
+          "reliability": 0.307
         },
         "tackling": {
-          "R": -1.294,
-          "ovr": 10,
-          "reliability": 0.5
+          "R": -1.089,
+          "ovr": 14,
+          "reliability": 0.201
         },
         "play_recognition": {
           "R": 0.0,
@@ -2634,34 +2668,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -2.143,
-          "ovr": 2,
-          "reliability": 0.398
+          "R": -2.215,
+          "ovr": 1,
+          "reliability": 0.403
         },
         "pursuit": {
-          "R": 0.697,
+          "R": 0.705,
           "ovr": 75,
-          "reliability": 0.892
+          "reliability": 0.792
         },
         "zone_coverage": {
-          "R": -0.505,
-          "ovr": 30,
-          "reliability": 0.615
+          "R": -0.357,
+          "ovr": 36,
+          "reliability": 0.324
         },
         "man_coverage": {
-          "R": -0.536,
+          "R": -0.549,
           "ovr": 29,
-          "reliability": 0.471
+          "reliability": 0.147
         },
         "blitz": {
-          "R": 0.733,
-          "ovr": 76,
-          "reliability": 0.507
+          "R": 0.922,
+          "ovr": 81,
+          "reliability": 0.416
         },
         "tackling": {
-          "R": 0.129,
-          "ovr": 55,
-          "reliability": 0.683
+          "R": 0.094,
+          "ovr": 53,
+          "reliability": 0.351
         },
         "play_recognition": {
           "R": 0.0,
@@ -2706,34 +2740,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -1.314,
-          "ovr": 9,
-          "reliability": 0.33
+          "R": -1.25,
+          "ovr": 10,
+          "reliability": 0.335
         },
         "pursuit": {
-          "R": 0.184,
-          "ovr": 57,
-          "reliability": 0.859
+          "R": 0.133,
+          "ovr": 55,
+          "reliability": 0.755
         },
         "zone_coverage": {
-          "R": -1.339,
-          "ovr": 9,
-          "reliability": 0.562
+          "R": -1.198,
+          "ovr": 11,
+          "reliability": 0.269
         },
         "man_coverage": {
-          "R": -1.236,
-          "ovr": 11,
-          "reliability": 0.416
+          "R": -1.147,
+          "ovr": 12,
+          "reliability": 0.112
         },
         "blitz": {
-          "R": -0.579,
-          "ovr": 28,
-          "reliability": 0.426
+          "R": -0.405,
+          "ovr": 34,
+          "reliability": 0.366
         },
         "tackling": {
-          "R": -0.614,
-          "ovr": 27,
-          "reliability": 0.646
+          "R": -0.642,
+          "ovr": 26,
+          "reliability": 0.314
         },
         "play_recognition": {
           "R": 0.0,
@@ -2778,34 +2812,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.511,
+          "R": -0.503,
           "ovr": 30,
-          "reliability": 0.194
+          "reliability": 0.199
         },
         "pursuit": {
-          "R": 0.314,
-          "ovr": 62,
-          "reliability": 0.752
+          "R": 0.17,
+          "ovr": 56,
+          "reliability": 0.669
         },
         "zone_coverage": {
-          "R": -1.143,
-          "ovr": 13,
-          "reliability": 0.227
+          "R": -0.653,
+          "ovr": 25,
+          "reliability": 0.079
         },
         "man_coverage": {
-          "R": -0.883,
-          "ovr": 19,
-          "reliability": 0.141
+          "R": -0.635,
+          "ovr": 26,
+          "reliability": 0.028
         },
         "blitz": {
-          "R": 0.625,
-          "ovr": 73,
-          "reliability": 0.417
+          "R": 0.721,
+          "ovr": 76,
+          "reliability": 0.36
         },
         "tackling": {
-          "R": -1.331,
-          "ovr": 9,
-          "reliability": 0.437
+          "R": -1.044,
+          "ovr": 15,
+          "reliability": 0.163
         },
         "play_recognition": {
           "R": 0.0,
@@ -2850,34 +2884,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -3.215,
+          "R": -3.282,
           "ovr": 0,
-          "reliability": 0.301
+          "reliability": 0.306
         },
         "pursuit": {
-          "R": -0.147,
-          "ovr": 44,
-          "reliability": 0.85
+          "R": -0.204,
+          "ovr": 42,
+          "reliability": 0.745
         },
         "zone_coverage": {
-          "R": -0.944,
-          "ovr": 17,
-          "reliability": 0.515
+          "R": -0.736,
+          "ovr": 23,
+          "reliability": 0.238
         },
         "man_coverage": {
-          "R": -0.878,
-          "ovr": 19,
-          "reliability": 0.371
+          "R": -0.795,
+          "ovr": 21,
+          "reliability": 0.097
         },
         "blitz": {
-          "R": 0.549,
-          "ovr": 70,
-          "reliability": 0.551
+          "R": 0.699,
+          "ovr": 75,
+          "reliability": 0.446
         },
         "tackling": {
-          "R": 0.873,
+          "R": 0.881,
           "ovr": 80,
-          "reliability": 0.695
+          "reliability": 0.364
         },
         "play_recognition": {
           "R": 0.0,
@@ -2922,34 +2956,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 1.927,
+          "R": 1.893,
           "ovr": 96,
-          "reliability": 0.417
+          "reliability": 0.422
         },
         "pursuit": {
-          "R": -0.176,
-          "ovr": 43,
-          "reliability": 0.306
+          "R": -0.191,
+          "ovr": 42,
+          "reliability": 0.21
         },
         "zone_coverage": {
-          "R": -1.342,
-          "ovr": 9,
-          "reliability": 0.618
+          "R": -1.278,
+          "ovr": 10,
+          "reliability": 0.318
         },
         "man_coverage": {
-          "R": -1.839,
-          "ovr": 3,
-          "reliability": 0.686
+          "R": -2.485,
+          "ovr": 1,
+          "reliability": 0.276
         },
         "blitz": {
-          "R": 0.422,
-          "ovr": 66,
-          "reliability": 0.367
+          "R": 0.623,
+          "ovr": 73,
+          "reliability": 0.239
         },
         "tackling": {
-          "R": 0.125,
+          "R": 0.117,
           "ovr": 54,
-          "reliability": 0.785
+          "reliability": 0.478
         },
         "play_recognition": {
           "R": 0.0,
@@ -2994,34 +3028,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.787,
-          "ovr": 78,
-          "reliability": 0.21
+          "R": 0.876,
+          "ovr": 80,
+          "reliability": 0.215
         },
         "pursuit": {
-          "R": 0.021,
-          "ovr": 50,
-          "reliability": 0.203
+          "R": -0.004,
+          "ovr": 49,
+          "reliability": 0.104
         },
         "zone_coverage": {
-          "R": 0.087,
-          "ovr": 53,
-          "reliability": 0.333
+          "R": 0.299,
+          "ovr": 61,
+          "reliability": 0.131
         },
         "man_coverage": {
-          "R": 0.079,
-          "ovr": 53,
-          "reliability": 0.402
+          "R": 0.074,
+          "ovr": 52,
+          "reliability": 0.109
         },
         "blitz": {
-          "R": -0.483,
-          "ovr": 31,
-          "reliability": 0.193
+          "R": -0.314,
+          "ovr": 37,
+          "reliability": 0.106
         },
         "tackling": {
-          "R": 1.335,
-          "ovr": 90,
-          "reliability": 0.524
+          "R": 1.069,
+          "ovr": 85,
+          "reliability": 0.216
         },
         "play_recognition": {
           "R": 0.0,
@@ -3066,34 +3100,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.239,
-          "ovr": 59,
-          "reliability": 0.294
+          "R": 0.156,
+          "ovr": 56,
+          "reliability": 0.299
         },
         "pursuit": {
-          "R": -2.241,
+          "R": -2.237,
           "ovr": 1,
-          "reliability": 0.856
+          "reliability": 0.751
         },
         "zone_coverage": {
-          "R": 1.17,
-          "ovr": 87,
-          "reliability": 0.406
+          "R": 1.313,
+          "ovr": 90,
+          "reliability": 0.188
         },
         "man_coverage": {
-          "R": 1.52,
-          "ovr": 93,
-          "reliability": 0.478
+          "R": 1.48,
+          "ovr": 92,
+          "reliability": 0.16
         },
         "blitz": {
-          "R": 0.515,
-          "ovr": 69,
-          "reliability": 0.598
+          "R": 0.697,
+          "ovr": 75,
+          "reliability": 0.481
         },
         "tackling": {
-          "R": 0.498,
-          "ovr": 68,
-          "reliability": 0.604
+          "R": 0.419,
+          "ovr": 66,
+          "reliability": 0.277
         },
         "play_recognition": {
           "R": 0.0,
@@ -3138,34 +3172,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -1.105,
-          "ovr": 13,
-          "reliability": 0.424
+          "R": -0.991,
+          "ovr": 16,
+          "reliability": 0.429
         },
         "pursuit": {
-          "R": -1.66,
-          "ovr": 5,
-          "reliability": 0.903
+          "R": -1.737,
+          "ovr": 4,
+          "reliability": 0.807
         },
         "zone_coverage": {
-          "R": 1.785,
-          "ovr": 95,
-          "reliability": 0.596
+          "R": 2.2,
+          "ovr": 98,
+          "reliability": 0.306
         },
         "man_coverage": {
-          "R": 2.158,
-          "ovr": 97,
-          "reliability": 0.631
+          "R": 2.67,
+          "ovr": 99,
+          "reliability": 0.239
         },
         "blitz": {
-          "R": 0.433,
-          "ovr": 66,
-          "reliability": 0.632
+          "R": 0.643,
+          "ovr": 73,
+          "reliability": 0.508
         },
         "tackling": {
-          "R": 0.873,
+          "R": 0.881,
           "ovr": 80,
-          "reliability": 0.695
+          "reliability": 0.364
         },
         "play_recognition": {
           "R": 0.0,
@@ -3210,34 +3244,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.265,
-          "ovr": 39,
-          "reliability": 0.432
+          "R": -0.175,
+          "ovr": 43,
+          "reliability": 0.437
         },
         "pursuit": {
-          "R": -0.281,
-          "ovr": 39,
-          "reliability": 0.899
+          "R": -0.329,
+          "ovr": 37,
+          "reliability": 0.801
         },
         "zone_coverage": {
-          "R": 0.488,
-          "ovr": 68,
-          "reliability": 0.511
+          "R": 0.822,
+          "ovr": 79,
+          "reliability": 0.259
         },
         "man_coverage": {
-          "R": 0.454,
-          "ovr": 67,
-          "reliability": 0.546
+          "R": 0.567,
+          "ovr": 71,
+          "reliability": 0.201
         },
         "blitz": {
-          "R": -0.537,
-          "ovr": 29,
-          "reliability": 0.657
+          "R": -0.489,
+          "ovr": 31,
+          "reliability": 0.53
         },
         "tackling": {
-          "R": 0.535,
-          "ovr": 70,
-          "reliability": 0.655
+          "R": 0.492,
+          "ovr": 68,
+          "reliability": 0.323
         },
         "play_recognition": {
           "R": 0.0,
@@ -3282,34 +3316,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 1.831,
+          "R": 1.88,
           "ovr": 96,
-          "reliability": 0.448
+          "reliability": 0.453
         },
         "pursuit": {
-          "R": -0.303,
-          "ovr": 38,
-          "reliability": 0.91
+          "R": -0.317,
+          "ovr": 37,
+          "reliability": 0.816
         },
         "zone_coverage": {
-          "R": 1.116,
-          "ovr": 86,
-          "reliability": 0.619
+          "R": 1.491,
+          "ovr": 92,
+          "reliability": 0.323
         },
         "man_coverage": {
-          "R": 1.302,
-          "ovr": 89,
-          "reliability": 0.653
+          "R": 1.647,
+          "ovr": 94,
+          "reliability": 0.253
         },
         "blitz": {
-          "R": 0.338,
-          "ovr": 63,
-          "reliability": 0.682
+          "R": 0.541,
+          "ovr": 70,
+          "reliability": 0.553
         },
         "tackling": {
-          "R": 1.498,
-          "ovr": 92,
-          "reliability": 0.812
+          "R": 1.899,
+          "ovr": 96,
+          "reliability": 0.521
         },
         "play_recognition": {
           "R": 0.0,
@@ -3354,34 +3388,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.694,
-          "ovr": 75,
-          "reliability": 0.072
+          "R": 0.673,
+          "ovr": 74,
+          "reliability": 0.075
         },
         "pursuit": {
-          "R": 0.84,
-          "ovr": 79,
-          "reliability": 0.676
+          "R": 0.91,
+          "ovr": 81,
+          "reliability": 0.629
         },
         "zone_coverage": {
-          "R": -1.362,
-          "ovr": 9,
-          "reliability": 0.125
+          "R": -0.743,
+          "ovr": 23,
+          "reliability": 0.037
         },
         "man_coverage": {
-          "R": -1.863,
-          "ovr": 3,
-          "reliability": 0.141
+          "R": -1.306,
+          "ovr": 9,
+          "reliability": 0.026
         },
         "blitz": {
-          "R": 0.431,
-          "ovr": 66,
-          "reliability": 0.327
+          "R": 0.651,
+          "ovr": 74,
+          "reliability": 0.313
         },
         "tackling": {
-          "R": -1.443,
-          "ovr": 7,
-          "reliability": 0.245
+          "R": -0.94,
+          "ovr": 17,
+          "reliability": 0.075
         },
         "play_recognition": {
           "R": 0.0,
@@ -3426,34 +3460,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.449,
-          "ovr": 32,
-          "reliability": 0.458
+          "R": -0.432,
+          "ovr": 33,
+          "reliability": 0.463
         },
         "pursuit": {
-          "R": 0.026,
-          "ovr": 51,
-          "reliability": 0.907
+          "R": -0.056,
+          "ovr": 47,
+          "reliability": 0.811
         },
         "zone_coverage": {
-          "R": 0.693,
-          "ovr": 75,
-          "reliability": 0.69
+          "R": 0.977,
+          "ovr": 83,
+          "reliability": 0.386
         },
         "man_coverage": {
-          "R": 0.463,
-          "ovr": 67,
-          "reliability": 0.473
+          "R": 0.383,
+          "ovr": 64,
+          "reliability": 0.139
         },
         "blitz": {
-          "R": 0.103,
-          "ovr": 54,
-          "reliability": 0.602
+          "R": 0.253,
+          "ovr": 59,
+          "reliability": 0.484
         },
         "tackling": {
-          "R": -0.372,
-          "ovr": 35,
-          "reliability": 0.753
+          "R": -0.469,
+          "ovr": 32,
+          "reliability": 0.434
         },
         "play_recognition": {
           "R": 0.0,
@@ -3498,34 +3532,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.34,
-          "ovr": 36,
-          "reliability": 0.359
+          "R": -0.374,
+          "ovr": 35,
+          "reliability": 0.365
         },
         "pursuit": {
-          "R": 0.342,
-          "ovr": 63,
-          "reliability": 0.246
+          "R": 0.3,
+          "ovr": 61,
+          "reliability": 0.141
         },
         "zone_coverage": {
-          "R": 0.327,
-          "ovr": 62,
-          "reliability": 0.473
+          "R": 0.57,
+          "ovr": 71,
+          "reliability": 0.207
         },
         "man_coverage": {
-          "R": 0.172,
-          "ovr": 56,
-          "reliability": 0.266
+          "R": 0.113,
+          "ovr": 54,
+          "reliability": 0.061
         },
         "blitz": {
-          "R": 0.582,
-          "ovr": 71,
-          "reliability": 0.126
+          "R": 0.693,
+          "ovr": 75,
+          "reliability": 0.066
         },
         "tackling": {
-          "R": 0.375,
-          "ovr": 64,
-          "reliability": 0.675
+          "R": 0.344,
+          "ovr": 63,
+          "reliability": 0.343
         },
         "play_recognition": {
           "R": 0.0,
@@ -3570,34 +3604,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.212,
+          "R": -0.227,
           "ovr": 41,
-          "reliability": 0.068
+          "reliability": 0.07
         },
         "pursuit": {
-          "R": 0.415,
-          "ovr": 65,
-          "reliability": 0.07
+          "R": 0.218,
+          "ovr": 58,
+          "reliability": 0.027
         },
         "zone_coverage": {
-          "R": -0.698,
-          "ovr": 24,
-          "reliability": 0.157
+          "R": -0.293,
+          "ovr": 38,
+          "reliability": 0.047
         },
         "man_coverage": {
-          "R": -0.387,
-          "ovr": 35,
-          "reliability": 0.07
+          "R": -0.278,
+          "ovr": 39,
+          "reliability": 0.012
         },
         "blitz": {
-          "R": -0.008,
-          "ovr": 49,
-          "reliability": 0.014
+          "R": 0.16,
+          "ovr": 56,
+          "reliability": 0.007
         },
         "tackling": {
-          "R": 0.683,
-          "ovr": 75,
-          "reliability": 0.2
+          "R": 0.36,
+          "ovr": 63,
+          "reliability": 0.059
         },
         "play_recognition": {
           "R": 0.0,
@@ -3642,34 +3676,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.519,
-          "ovr": 30,
-          "reliability": 0.419
+          "R": -0.477,
+          "ovr": 31,
+          "reliability": 0.424
         },
         "pursuit": {
-          "R": 1.02,
+          "R": 1.044,
           "ovr": 84,
-          "reliability": 0.895
+          "reliability": 0.796
         },
         "zone_coverage": {
-          "R": -0.872,
-          "ovr": 19,
-          "reliability": 0.665
+          "R": -0.929,
+          "ovr": 17,
+          "reliability": 0.358
         },
         "man_coverage": {
-          "R": -0.781,
-          "ovr": 22,
-          "reliability": 0.445
+          "R": -0.799,
+          "ovr": 21,
+          "reliability": 0.124
         },
         "blitz": {
-          "R": 1.169,
-          "ovr": 87,
-          "reliability": 0.635
+          "R": 1.419,
+          "ovr": 91,
+          "reliability": 0.512
         },
         "tackling": {
-          "R": 1.506,
-          "ovr": 92,
-          "reliability": 0.769
+          "R": 1.759,
+          "ovr": 95,
+          "reliability": 0.455
         },
         "play_recognition": {
           "R": 0.0,
@@ -3714,34 +3748,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.784,
+          "R": -0.803,
           "ovr": 21,
-          "reliability": 0.142
+          "reliability": 0.146
         },
         "pursuit": {
-          "R": 0.045,
-          "ovr": 51,
-          "reliability": 0.115
+          "R": -0.003,
+          "ovr": 49,
+          "reliability": 0.048
         },
         "zone_coverage": {
-          "R": 1.647,
-          "ovr": 94,
-          "reliability": 0.14
+          "R": 1.372,
+          "ovr": 91,
+          "reliability": 0.051
         },
         "man_coverage": {
-          "R": 0.818,
-          "ovr": 79,
-          "reliability": 0.062
+          "R": 0.477,
+          "ovr": 68,
+          "reliability": 0.013
         },
         "blitz": {
-          "R": 0.057,
-          "ovr": 52,
-          "reliability": 0.075
+          "R": 0.213,
+          "ovr": 58,
+          "reliability": 0.037
         },
         "tackling": {
-          "R": -0.124,
+          "R": -0.12,
           "ovr": 45,
-          "reliability": 0.2
+          "reliability": 0.059
         },
         "play_recognition": {
           "R": 0.0,
@@ -3786,34 +3820,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 1.395,
-          "ovr": 91,
-          "reliability": 0.391
+          "R": 1.322,
+          "ovr": 90,
+          "reliability": 0.397
         },
         "pursuit": {
-          "R": -0.452,
-          "ovr": 32,
-          "reliability": 0.297
+          "R": -0.484,
+          "ovr": 31,
+          "reliability": 0.199
         },
         "zone_coverage": {
-          "R": 1.254,
-          "ovr": 89,
-          "reliability": 0.637
+          "R": 1.64,
+          "ovr": 94,
+          "reliability": 0.339
         },
         "man_coverage": {
-          "R": 1.238,
-          "ovr": 88,
-          "reliability": 0.573
+          "R": 1.326,
+          "ovr": 90,
+          "reliability": 0.199
         },
         "blitz": {
-          "R": -0.61,
-          "ovr": 27,
-          "reliability": 0.207
+          "R": -0.447,
+          "ovr": 32,
+          "reliability": 0.116
         },
         "tackling": {
-          "R": 0.193,
+          "R": 0.18,
           "ovr": 57,
-          "reliability": 0.739
+          "reliability": 0.415
         },
         "play_recognition": {
           "R": 0.0,
@@ -3858,34 +3892,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.379,
-          "ovr": 35,
-          "reliability": 0.096
+          "R": -0.259,
+          "ovr": 39,
+          "reliability": 0.099
         },
         "pursuit": {
-          "R": 1.267,
-          "ovr": 89,
-          "reliability": 0.692
+          "R": 1.492,
+          "ovr": 92,
+          "reliability": 0.637
         },
         "zone_coverage": {
-          "R": 0.495,
-          "ovr": 68,
-          "reliability": 0.112
+          "R": 0.596,
+          "ovr": 72,
+          "reliability": 0.042
         },
         "man_coverage": {
-          "R": 0.414,
-          "ovr": 65,
-          "reliability": 0.088
+          "R": 0.233,
+          "ovr": 59,
+          "reliability": 0.02
         },
         "blitz": {
-          "R": 0.939,
-          "ovr": 82,
-          "reliability": 0.314
+          "R": 1.174,
+          "ovr": 87,
+          "reliability": 0.307
         },
         "tackling": {
-          "R": -0.615,
-          "ovr": 27,
-          "reliability": 0.091
+          "R": -0.381,
+          "ovr": 35,
+          "reliability": 0.024
         },
         "play_recognition": {
           "R": 0.0,
@@ -3930,34 +3964,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.499,
-          "ovr": 31,
-          "reliability": 0.084
+          "R": -0.545,
+          "ovr": 29,
+          "reliability": 0.087
         },
         "pursuit": {
-          "R": 1.032,
-          "ovr": 84,
-          "reliability": 0.697
+          "R": 0.847,
+          "ovr": 79,
+          "reliability": 0.639
         },
         "zone_coverage": {
-          "R": 0.109,
-          "ovr": 54,
-          "reliability": 0.145
+          "R": 0.328,
+          "ovr": 62,
+          "reliability": 0.052
         },
         "man_coverage": {
-          "R": 0.051,
-          "ovr": 52,
-          "reliability": 0.115
+          "R": -0.001,
+          "ovr": 49,
+          "reliability": 0.025
         },
         "blitz": {
-          "R": 0.001,
-          "ovr": 50,
-          "reliability": 0.352
+          "R": 0.225,
+          "ovr": 58,
+          "reliability": 0.325
         },
         "tackling": {
-          "R": 0.62,
-          "ovr": 73,
-          "reliability": 0.365
+          "R": 0.387,
+          "ovr": 64,
+          "reliability": 0.126
         },
         "play_recognition": {
           "R": 0.0,
@@ -4002,34 +4036,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 1.213,
-          "ovr": 88,
-          "reliability": 0.258
+          "R": 1.293,
+          "ovr": 89,
+          "reliability": 0.264
         },
         "pursuit": {
-          "R": -0.608,
-          "ovr": 27,
-          "reliability": 0.231
+          "R": -0.55,
+          "ovr": 29,
+          "reliability": 0.127
         },
         "zone_coverage": {
-          "R": 1.239,
-          "ovr": 88,
-          "reliability": 0.441
+          "R": 1.39,
+          "ovr": 91,
+          "reliability": 0.192
         },
         "man_coverage": {
-          "R": 1.203,
-          "ovr": 88,
-          "reliability": 0.377
+          "R": 1.036,
+          "ovr": 84,
+          "reliability": 0.1
         },
         "blitz": {
-          "R": -0.401,
-          "ovr": 34,
-          "reliability": 0.227
+          "R": -0.25,
+          "ovr": 40,
+          "reliability": 0.129
         },
         "tackling": {
-          "R": -0.123,
-          "ovr": 45,
-          "reliability": 0.623
+          "R": -0.157,
+          "ovr": 43,
+          "reliability": 0.293
         },
         "play_recognition": {
           "R": 0.0,
@@ -4074,34 +4108,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.263,
-          "ovr": 60,
-          "reliability": 0.39
+          "R": 0.09,
+          "ovr": 53,
+          "reliability": 0.395
         },
         "pursuit": {
-          "R": -0.8,
-          "ovr": 21,
-          "reliability": 0.888
+          "R": -0.834,
+          "ovr": 20,
+          "reliability": 0.787
         },
         "zone_coverage": {
-          "R": -0.015,
-          "ovr": 49,
-          "reliability": 0.616
+          "R": 0.259,
+          "ovr": 60,
+          "reliability": 0.314
         },
         "man_coverage": {
-          "R": -0.082,
-          "ovr": 46,
-          "reliability": 0.551
+          "R": -0.057,
+          "ovr": 47,
+          "reliability": 0.179
         },
         "blitz": {
-          "R": 1.112,
-          "ovr": 86,
-          "reliability": 0.533
+          "R": 1.275,
+          "ovr": 89,
+          "reliability": 0.433
         },
         "tackling": {
-          "R": -2.181,
+          "R": -2.507,
           "ovr": 1,
-          "reliability": 0.739
+          "reliability": 0.415
         },
         "play_recognition": {
           "R": 0.0,
@@ -4146,34 +4180,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 1.35,
+          "R": 1.357,
           "ovr": 90,
-          "reliability": 0.435
+          "reliability": 0.44
         },
         "pursuit": {
-          "R": 1.124,
-          "ovr": 86,
-          "reliability": 0.897
+          "R": 1.195,
+          "ovr": 88,
+          "reliability": 0.798
         },
         "zone_coverage": {
-          "R": -0.238,
-          "ovr": 40,
-          "reliability": 0.602
+          "R": 0.096,
+          "ovr": 53,
+          "reliability": 0.301
         },
         "man_coverage": {
-          "R": -0.32,
-          "ovr": 37,
-          "reliability": 0.592
+          "R": -0.169,
+          "ovr": 43,
+          "reliability": 0.202
         },
         "blitz": {
-          "R": -2.161,
-          "ovr": 2,
-          "reliability": 0.653
+          "R": -2.311,
+          "ovr": 1,
+          "reliability": 0.527
         },
         "tackling": {
-          "R": 0.589,
-          "ovr": 71,
-          "reliability": 0.77
+          "R": 0.668,
+          "ovr": 74,
+          "reliability": 0.457
         },
         "play_recognition": {
           "R": 0.0,
@@ -4218,34 +4252,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.044,
-          "ovr": 51,
-          "reliability": 0.446
+          "R": 0.023,
+          "ovr": 50,
+          "reliability": 0.452
         },
         "pursuit": {
-          "R": 0.257,
-          "ovr": 60,
-          "reliability": 0.311
+          "R": 0.29,
+          "ovr": 61,
+          "reliability": 0.218
         },
         "zone_coverage": {
-          "R": -0.58,
-          "ovr": 28,
-          "reliability": 0.648
+          "R": -0.47,
+          "ovr": 32,
+          "reliability": 0.346
         },
         "man_coverage": {
-          "R": -0.767,
-          "ovr": 22,
-          "reliability": 0.638
+          "R": -0.999,
+          "ovr": 16,
+          "reliability": 0.239
         },
         "blitz": {
-          "R": -0.145,
-          "ovr": 44,
-          "reliability": 0.429
+          "R": -0.047,
+          "ovr": 48,
+          "reliability": 0.299
         },
         "tackling": {
-          "R": -2.141,
-          "ovr": 2,
-          "reliability": 0.789
+          "R": -2.685,
+          "ovr": 0,
+          "reliability": 0.485
         },
         "play_recognition": {
           "R": 0.0,
@@ -4290,34 +4324,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.161,
-          "ovr": 56,
-          "reliability": 0.243
+          "R": 0.116,
+          "ovr": 54,
+          "reliability": 0.249
         },
         "pursuit": {
-          "R": -0.563,
-          "ovr": 28,
-          "reliability": 0.226
+          "R": -0.506,
+          "ovr": 30,
+          "reliability": 0.123
         },
         "zone_coverage": {
-          "R": 0.194,
-          "ovr": 57,
-          "reliability": 0.421
+          "R": 0.448,
+          "ovr": 67,
+          "reliability": 0.192
         },
         "man_coverage": {
-          "R": 0.093,
-          "ovr": 53,
-          "reliability": 0.276
+          "R": 0.05,
+          "ovr": 51,
+          "reliability": 0.072
         },
         "blitz": {
-          "R": 3.549,
+          "R": 3.625,
           "ovr": 99,
-          "reliability": 0.2
+          "reliability": 0.111
         },
         "tackling": {
-          "R": 1.456,
-          "ovr": 92,
-          "reliability": 0.551
+          "R": 1.211,
+          "ovr": 88,
+          "reliability": 0.235
         },
         "play_recognition": {
           "R": 0.0,
@@ -4362,34 +4396,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.331,
-          "ovr": 37,
-          "reliability": 0.342
+          "R": -0.353,
+          "ovr": 36,
+          "reliability": 0.347
         },
         "pursuit": {
-          "R": -0.017,
-          "ovr": 49,
-          "reliability": 0.876
+          "R": -0.03,
+          "ovr": 48,
+          "reliability": 0.773
         },
         "zone_coverage": {
-          "R": -0.088,
-          "ovr": 46,
-          "reliability": 0.593
+          "R": 0.168,
+          "ovr": 56,
+          "reliability": 0.296
         },
         "man_coverage": {
-          "R": -0.136,
+          "R": -0.129,
           "ovr": 44,
-          "reliability": 0.431
+          "reliability": 0.121
         },
         "blitz": {
-          "R": 1.131,
-          "ovr": 86,
-          "reliability": 0.679
+          "R": 1.465,
+          "ovr": 92,
+          "reliability": 0.55
         },
         "tackling": {
-          "R": 0.216,
-          "ovr": 58,
-          "reliability": 0.658
+          "R": 0.175,
+          "ovr": 56,
+          "reliability": 0.326
         },
         "play_recognition": {
           "R": 0.0,
@@ -4434,34 +4468,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 1.523,
+          "R": 1.532,
           "ovr": 93,
-          "reliability": 0.396
+          "reliability": 0.401
         },
         "pursuit": {
-          "R": -0.093,
+          "R": -0.1,
           "ovr": 46,
-          "reliability": 0.306
+          "reliability": 0.21
         },
         "zone_coverage": {
-          "R": -1.19,
-          "ovr": 12,
-          "reliability": 0.702
+          "R": -1.374,
+          "ovr": 8,
+          "reliability": 0.397
         },
         "man_coverage": {
-          "R": -1.196,
-          "ovr": 11,
-          "reliability": 0.551
+          "R": -1.372,
+          "ovr": 8,
+          "reliability": 0.178
         },
         "blitz": {
-          "R": -1.746,
-          "ovr": 4,
-          "reliability": 0.413
+          "R": -1.974,
+          "ovr": 2,
+          "reliability": 0.283
         },
         "tackling": {
-          "R": -0.851,
-          "ovr": 20,
-          "reliability": 0.8
+          "R": -1.109,
+          "ovr": 13,
+          "reliability": 0.501
         },
         "play_recognition": {
           "R": 0.0,
@@ -4506,34 +4540,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 1.679,
+          "R": 1.672,
           "ovr": 94,
-          "reliability": 0.149
+          "reliability": 0.153
         },
         "pursuit": {
-          "R": -0.763,
-          "ovr": 22,
-          "reliability": 0.16
+          "R": -0.592,
+          "ovr": 27,
+          "reliability": 0.074
         },
         "zone_coverage": {
-          "R": 1.421,
+          "R": 1.424,
           "ovr": 91,
-          "reliability": 0.325
+          "reliability": 0.123
         },
         "man_coverage": {
-          "R": 1.008,
-          "ovr": 83,
-          "reliability": 0.201
+          "R": 0.707,
+          "ovr": 75,
+          "reliability": 0.043
         },
         "blitz": {
-          "R": -0.896,
-          "ovr": 18,
-          "reliability": 0.135
+          "R": -0.67,
+          "ovr": 25,
+          "reliability": 0.071
         },
         "tackling": {
-          "R": 0.578,
-          "ovr": 71,
-          "reliability": 0.474
+          "R": 0.41,
+          "ovr": 65,
+          "reliability": 0.184
         },
         "play_recognition": {
           "R": 0.0,
@@ -4578,34 +4612,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.313,
+          "R": 0.327,
           "ovr": 62,
-          "reliability": 0.074
+          "reliability": 0.077
         },
         "pursuit": {
-          "R": -0.124,
+          "R": -0.113,
           "ovr": 45,
-          "reliability": 0.062
+          "reliability": 0.024
         },
         "zone_coverage": {
-          "R": -0.009,
-          "ovr": 49,
-          "reliability": 0.058
+          "R": 0.21,
+          "ovr": 58,
+          "reliability": 0.02
         },
         "man_coverage": {
-          "R": -0.036,
-          "ovr": 48,
-          "reliability": 0.055
+          "R": -0.06,
+          "ovr": 47,
+          "reliability": 0.011
         },
         "blitz": {
-          "R": -0.008,
-          "ovr": 49,
-          "reliability": 0.014
+          "R": 0.16,
+          "ovr": 56,
+          "reliability": 0.007
         },
         "tackling": {
-          "R": -0.761,
-          "ovr": 22,
-          "reliability": 0.231
+          "R": -0.511,
+          "ovr": 30,
+          "reliability": 0.07
         },
         "play_recognition": {
           "R": 0.0,
@@ -4650,34 +4684,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.279,
-          "ovr": 60,
-          "reliability": 0.429
+          "R": 0.335,
+          "ovr": 62,
+          "reliability": 0.435
         },
         "pursuit": {
-          "R": -0.506,
+          "R": -0.529,
           "ovr": 30,
-          "reliability": 0.894
+          "reliability": 0.795
         },
         "zone_coverage": {
-          "R": -1.008,
-          "ovr": 16,
-          "reliability": 0.527
+          "R": -0.767,
+          "ovr": 22,
+          "reliability": 0.258
         },
         "man_coverage": {
-          "R": -1.26,
-          "ovr": 10,
-          "reliability": 0.511
+          "R": -1.315,
+          "ovr": 9,
+          "reliability": 0.169
         },
         "blitz": {
-          "R": -1.77,
-          "ovr": 4,
-          "reliability": 0.706
+          "R": -1.972,
+          "ovr": 2,
+          "reliability": 0.576
         },
         "tackling": {
-          "R": 1.894,
-          "ovr": 96,
-          "reliability": 0.712
+          "R": 2.015,
+          "ovr": 97,
+          "reliability": 0.383
         },
         "play_recognition": {
           "R": 0.0,
@@ -4722,34 +4756,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.758,
+          "R": -0.756,
           "ovr": 22,
-          "reliability": 0.07
+          "reliability": 0.072
         },
         "pursuit": {
-          "R": -0.136,
-          "ovr": 44,
-          "reliability": 0.064
+          "R": -0.121,
+          "ovr": 45,
+          "reliability": 0.024
         },
         "zone_coverage": {
-          "R": 0.3,
-          "ovr": 61,
-          "reliability": 0.063
+          "R": 0.43,
+          "ovr": 66,
+          "reliability": 0.022
         },
         "man_coverage": {
-          "R": 0.302,
-          "ovr": 61,
-          "reliability": 0.06
+          "R": 0.153,
+          "ovr": 56,
+          "reliability": 0.013
         },
         "blitz": {
-          "R": -0.104,
-          "ovr": 45,
-          "reliability": 0.027
+          "R": 0.078,
+          "ovr": 53,
+          "reliability": 0.013
         },
         "tackling": {
-          "R": 0.302,
-          "ovr": 61,
-          "reliability": 0.091
+          "R": 0.117,
+          "ovr": 54,
+          "reliability": 0.024
         },
         "play_recognition": {
           "R": 0.0,
@@ -4794,34 +4828,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 1.185,
-          "ovr": 87,
-          "reliability": 0.293
+          "R": 1.284,
+          "ovr": 89,
+          "reliability": 0.298
         },
         "pursuit": {
-          "R": -0.265,
-          "ovr": 39,
-          "reliability": 0.831
+          "R": -0.109,
+          "ovr": 45,
+          "reliability": 0.727
         },
         "zone_coverage": {
-          "R": 0.877,
-          "ovr": 80,
-          "reliability": 0.33
+          "R": 1.02,
+          "ovr": 84,
+          "reliability": 0.146
         },
         "man_coverage": {
-          "R": 0.913,
-          "ovr": 81,
-          "reliability": 0.317
+          "R": 0.733,
+          "ovr": 76,
+          "reliability": 0.09
         },
         "blitz": {
-          "R": 1.17,
-          "ovr": 87,
-          "reliability": 0.533
+          "R": 1.361,
+          "ovr": 90,
+          "reliability": 0.433
         },
         "tackling": {
-          "R": 0.763,
-          "ovr": 77,
-          "reliability": 0.583
+          "R": 0.644,
+          "ovr": 73,
+          "reliability": 0.26
         },
         "play_recognition": {
           "R": 0.0,
@@ -4866,34 +4900,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 1.582,
+          "R": 1.573,
           "ovr": 93,
-          "reliability": 0.442
+          "reliability": 0.448
         },
         "pursuit": {
-          "R": -0.037,
-          "ovr": 48,
-          "reliability": 0.904
+          "R": -0.057,
+          "ovr": 47,
+          "reliability": 0.808
         },
         "zone_coverage": {
-          "R": -0.72,
-          "ovr": 23,
-          "reliability": 0.63
+          "R": -0.615,
+          "ovr": 27,
+          "reliability": 0.325
         },
         "man_coverage": {
-          "R": -0.915,
-          "ovr": 18,
-          "reliability": 0.615
+          "R": -1.139,
+          "ovr": 13,
+          "reliability": 0.217
         },
         "blitz": {
-          "R": -0.637,
-          "ovr": 26,
-          "reliability": 0.727
+          "R": -0.671,
+          "ovr": 25,
+          "reliability": 0.596
         },
         "tackling": {
-          "R": 0.143,
+          "R": 0.14,
           "ovr": 55,
-          "reliability": 0.786
+          "reliability": 0.48
         },
         "play_recognition": {
           "R": 0.0,
@@ -4938,34 +4972,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 1.143,
-          "ovr": 86,
-          "reliability": 0.446
+          "R": 1.193,
+          "ovr": 87,
+          "reliability": 0.451
         },
         "pursuit": {
-          "R": -1.86,
+          "R": -1.894,
           "ovr": 3,
-          "reliability": 0.905
+          "reliability": 0.809
         },
         "zone_coverage": {
-          "R": 0.761,
-          "ovr": 77,
-          "reliability": 0.656
+          "R": 1.141,
+          "ovr": 86,
+          "reliability": 0.356
         },
         "man_coverage": {
-          "R": 0.639,
+          "R": 0.648,
           "ovr": 73,
-          "reliability": 0.523
+          "reliability": 0.17
         },
         "blitz": {
-          "R": 0.995,
-          "ovr": 83,
-          "reliability": 0.568
+          "R": 1.153,
+          "ovr": 87,
+          "reliability": 0.458
         },
         "tackling": {
-          "R": 0.07,
-          "ovr": 52,
-          "reliability": 0.781
+          "R": 0.049,
+          "ovr": 51,
+          "reliability": 0.473
         },
         "play_recognition": {
           "R": 0.0,
@@ -5010,34 +5044,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.512,
-          "ovr": 69,
-          "reliability": 0.391
+          "R": 0.567,
+          "ovr": 71,
+          "reliability": 0.397
         },
         "pursuit": {
-          "R": -0.452,
+          "R": -0.453,
           "ovr": 32,
-          "reliability": 0.272
+          "reliability": 0.168
         },
         "zone_coverage": {
-          "R": 1.176,
-          "ovr": 87,
-          "reliability": 0.561
+          "R": 1.539,
+          "ovr": 93,
+          "reliability": 0.269
         },
         "man_coverage": {
-          "R": 0.998,
-          "ovr": 83,
-          "reliability": 0.424
+          "R": 0.933,
+          "ovr": 82,
+          "reliability": 0.116
         },
         "blitz": {
-          "R": -0.201,
-          "ovr": 42,
-          "reliability": 0.107
+          "R": -0.02,
+          "ovr": 49,
+          "reliability": 0.055
         },
         "tackling": {
-          "R": 1.442,
+          "R": 1.465,
           "ovr": 92,
-          "reliability": 0.688
+          "reliability": 0.356
         },
         "play_recognition": {
           "R": 0.0,
@@ -5082,34 +5116,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.111,
-          "ovr": 54,
-          "reliability": 0.072
+          "R": 0.167,
+          "ovr": 56,
+          "reliability": 0.075
         },
         "pursuit": {
-          "R": -0.263,
-          "ovr": 39,
-          "reliability": 0.083
+          "R": -0.202,
+          "ovr": 42,
+          "reliability": 0.033
         },
         "zone_coverage": {
-          "R": 0.389,
-          "ovr": 64,
-          "reliability": 0.17
+          "R": 0.511,
+          "ovr": 69,
+          "reliability": 0.055
         },
         "man_coverage": {
-          "R": 0.248,
-          "ovr": 59,
-          "reliability": 0.106
+          "R": 0.129,
+          "ovr": 55,
+          "reliability": 0.02
         },
         "blitz": {
-          "R": 0.092,
-          "ovr": 53,
+          "R": 0.244,
+          "ovr": 59,
           "reliability": 0.0
         },
         "tackling": {
-          "R": 0.683,
-          "ovr": 75,
-          "reliability": 0.2
+          "R": 0.36,
+          "ovr": 63,
+          "reliability": 0.059
         },
         "play_recognition": {
           "R": 0.0,
@@ -5154,34 +5188,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.902,
-          "ovr": 18,
-          "reliability": 0.405
+          "R": -0.969,
+          "ovr": 16,
+          "reliability": 0.41
         },
         "pursuit": {
-          "R": 1.234,
-          "ovr": 88,
-          "reliability": 0.897
+          "R": 1.281,
+          "ovr": 89,
+          "reliability": 0.799
         },
         "zone_coverage": {
-          "R": 0.925,
-          "ovr": 81,
-          "reliability": 0.66
+          "R": 1.333,
+          "ovr": 90,
+          "reliability": 0.36
         },
         "man_coverage": {
-          "R": 0.718,
-          "ovr": 76,
-          "reliability": 0.48
+          "R": 0.68,
+          "ovr": 74,
+          "reliability": 0.147
         },
         "blitz": {
-          "R": 1.636,
-          "ovr": 94,
-          "reliability": 0.551
+          "R": 1.846,
+          "ovr": 96,
+          "reliability": 0.446
         },
         "tackling": {
-          "R": 1.157,
-          "ovr": 87,
-          "reliability": 0.728
+          "R": 1.248,
+          "ovr": 89,
+          "reliability": 0.402
         },
         "play_recognition": {
           "R": 0.0,
@@ -5226,34 +5260,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.294,
-          "ovr": 61,
-          "reliability": 0.094
+          "R": 0.274,
+          "ovr": 60,
+          "reliability": 0.097
         },
         "pursuit": {
-          "R": -0.252,
-          "ovr": 40,
-          "reliability": 0.082
+          "R": -0.195,
+          "ovr": 42,
+          "reliability": 0.032
         },
         "zone_coverage": {
-          "R": 0.309,
-          "ovr": 62,
-          "reliability": 0.104
+          "R": 0.436,
+          "ovr": 66,
+          "reliability": 0.037
         },
         "man_coverage": {
-          "R": 0.145,
-          "ovr": 55,
-          "reliability": 0.053
+          "R": 0.053,
+          "ovr": 52,
+          "reliability": 0.011
         },
         "blitz": {
-          "R": 0.998,
-          "ovr": 83,
-          "reliability": 0.027
+          "R": 1.012,
+          "ovr": 84,
+          "reliability": 0.013
         },
         "tackling": {
-          "R": -1.636,
-          "ovr": 5,
-          "reliability": 0.216
+          "R": -1.033,
+          "ovr": 15,
+          "reliability": 0.065
         },
         "play_recognition": {
           "R": 0.0,
@@ -5298,34 +5332,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.911,
-          "ovr": 81,
-          "reliability": 0.24
+          "R": 0.862,
+          "ovr": 80,
+          "reliability": 0.245
         },
         "pursuit": {
-          "R": -3.479,
+          "R": -3.496,
           "ovr": 0,
-          "reliability": 0.794
+          "reliability": 0.697
         },
         "zone_coverage": {
-          "R": -0.416,
-          "ovr": 34,
-          "reliability": 0.396
+          "R": -0.083,
+          "ovr": 46,
+          "reliability": 0.155
         },
         "man_coverage": {
-          "R": -0.293,
-          "ovr": 38,
-          "reliability": 0.239
+          "R": -0.205,
+          "ovr": 41,
+          "reliability": 0.05
         },
         "blitz": {
-          "R": -1.407,
+          "R": -1.372,
           "ovr": 8,
-          "reliability": 0.364
+          "reliability": 0.331
         },
         "tackling": {
-          "R": -1.013,
-          "ovr": 15,
-          "reliability": 0.574
+          "R": -0.94,
+          "ovr": 17,
+          "reliability": 0.253
         },
         "play_recognition": {
           "R": 0.0,
@@ -5370,34 +5404,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.284,
-          "ovr": 38,
-          "reliability": 0.296
+          "R": -0.412,
+          "ovr": 34,
+          "reliability": 0.301
         },
         "pursuit": {
-          "R": 0.032,
-          "ovr": 51,
-          "reliability": 0.239
+          "R": 0.014,
+          "ovr": 50,
+          "reliability": 0.134
         },
         "zone_coverage": {
-          "R": -0.208,
-          "ovr": 41,
-          "reliability": 0.44
+          "R": 0.075,
+          "ovr": 52,
+          "reliability": 0.203
         },
         "man_coverage": {
-          "R": -0.207,
-          "ovr": 41,
-          "reliability": 0.273
+          "R": -0.182,
+          "ovr": 42,
+          "reliability": 0.071
         },
         "blitz": {
-          "R": -0.067,
-          "ovr": 47,
-          "reliability": 0.193
+          "R": 0.089,
+          "ovr": 53,
+          "reliability": 0.106
         },
         "tackling": {
-          "R": -1.5,
-          "ovr": 7,
-          "reliability": 0.604
+          "R": -1.427,
+          "ovr": 8,
+          "reliability": 0.277
         },
         "play_recognition": {
           "R": 0.0,
@@ -5442,34 +5476,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.59,
-          "ovr": 27,
-          "reliability": 0.288
+          "R": -0.632,
+          "ovr": 26,
+          "reliability": 0.293
         },
         "pursuit": {
-          "R": -0.85,
-          "ovr": 20,
-          "reliability": 0.201
+          "R": -0.714,
+          "ovr": 24,
+          "reliability": 0.103
         },
         "zone_coverage": {
-          "R": 0.582,
-          "ovr": 71,
-          "reliability": 0.292
+          "R": 0.728,
+          "ovr": 76,
+          "reliability": 0.119
         },
         "man_coverage": {
-          "R": 0.299,
-          "ovr": 61,
-          "reliability": 0.15
+          "R": 0.17,
+          "ovr": 56,
+          "reliability": 0.034
         },
         "blitz": {
-          "R": 2.756,
-          "ovr": 99,
-          "reliability": 0.064
+          "R": 2.567,
+          "ovr": 98,
+          "reliability": 0.031
         },
         "tackling": {
-          "R": 1.261,
-          "ovr": 89,
-          "reliability": 0.365
+          "R": 0.833,
+          "ovr": 79,
+          "reliability": 0.126
         },
         "play_recognition": {
           "R": 0.0,
@@ -5514,34 +5548,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.333,
-          "ovr": 37,
-          "reliability": 0.48
+          "R": -0.266,
+          "ovr": 39,
+          "reliability": 0.485
         },
         "pursuit": {
-          "R": 2.091,
+          "R": 2.15,
           "ovr": 97,
-          "reliability": 0.911
+          "reliability": 0.817
         },
         "zone_coverage": {
-          "R": -0.451,
-          "ovr": 32,
-          "reliability": 0.71
+          "R": -0.364,
+          "ovr": 35,
+          "reliability": 0.404
         },
         "man_coverage": {
-          "R": -0.46,
-          "ovr": 32,
-          "reliability": 0.511
+          "R": -0.5,
+          "ovr": 31,
+          "reliability": 0.152
         },
         "blitz": {
-          "R": 0.706,
-          "ovr": 75,
-          "reliability": 0.682
+          "R": 0.859,
+          "ovr": 80,
+          "reliability": 0.553
         },
         "tackling": {
-          "R": -0.411,
-          "ovr": 34,
-          "reliability": 0.828
+          "R": -0.581,
+          "ovr": 28,
+          "reliability": 0.548
         },
         "play_recognition": {
           "R": 0.0,
@@ -5586,34 +5620,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 1.268,
-          "ovr": 89,
-          "reliability": 0.417
+          "R": 1.458,
+          "ovr": 92,
+          "reliability": 0.422
         },
         "pursuit": {
-          "R": -0.521,
+          "R": -0.517,
           "ovr": 30,
-          "reliability": 0.269
+          "reliability": 0.164
         },
         "zone_coverage": {
-          "R": -0.324,
-          "ovr": 37,
-          "reliability": 0.475
+          "R": -0.073,
+          "ovr": 47,
+          "reliability": 0.222
         },
         "man_coverage": {
-          "R": -0.284,
-          "ovr": 38,
-          "reliability": 0.279
+          "R": -0.249,
+          "ovr": 40,
+          "reliability": 0.071
         },
         "blitz": {
-          "R": -0.129,
-          "ovr": 44,
-          "reliability": 0.153
+          "R": 0.037,
+          "ovr": 51,
+          "reliability": 0.082
         },
         "tackling": {
-          "R": -1.045,
-          "ovr": 15,
-          "reliability": 0.69
+          "R": -1.132,
+          "ovr": 13,
+          "reliability": 0.358
         },
         "play_recognition": {
           "R": 0.0,
@@ -5658,34 +5692,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -1.57,
+          "R": -1.514,
           "ovr": 6,
-          "reliability": 0.255
+          "reliability": 0.26
         },
         "pursuit": {
-          "R": -0.978,
-          "ovr": 16,
-          "reliability": 0.832
+          "R": -0.886,
+          "ovr": 19,
+          "reliability": 0.728
         },
         "zone_coverage": {
-          "R": -0.601,
-          "ovr": 27,
-          "reliability": 0.515
+          "R": -0.461,
+          "ovr": 32,
+          "reliability": 0.232
         },
         "man_coverage": {
-          "R": -0.53,
-          "ovr": 30,
-          "reliability": 0.311
+          "R": -0.497,
+          "ovr": 31,
+          "reliability": 0.073
         },
         "blitz": {
-          "R": 0.139,
-          "ovr": 55,
-          "reliability": 0.545
+          "R": 0.29,
+          "ovr": 61,
+          "reliability": 0.442
         },
         "tackling": {
-          "R": -1.604,
-          "ovr": 5,
-          "reliability": 0.56
+          "R": -1.44,
+          "ovr": 7,
+          "reliability": 0.243
         },
         "play_recognition": {
           "R": 0.0,
@@ -5730,34 +5764,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.401,
+          "R": -0.412,
           "ovr": 34,
-          "reliability": 0.019
+          "reliability": 0.02
         },
         "pursuit": {
-          "R": 2.042,
-          "ovr": 97,
-          "reliability": 0.62
+          "R": 1.827,
+          "ovr": 96,
+          "reliability": 0.607
         },
         "zone_coverage": {
-          "R": -0.954,
-          "ovr": 17,
-          "reliability": 0.042
+          "R": -0.422,
+          "ovr": 33,
+          "reliability": 0.011
         },
         "man_coverage": {
-          "R": -0.525,
-          "ovr": 30,
-          "reliability": 0.018
+          "R": -0.357,
+          "ovr": 36,
+          "reliability": 0.003
         },
         "blitz": {
-          "R": 0.783,
-          "ovr": 78,
-          "reliability": 0.314
+          "R": 1.007,
+          "ovr": 83,
+          "reliability": 0.307
         },
         "tackling": {
-          "R": 0.228,
-          "ovr": 58,
-          "reliability": 0.07
+          "R": 0.075,
+          "ovr": 52,
+          "reliability": 0.018
         },
         "play_recognition": {
           "R": 0.0,
@@ -5802,34 +5836,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.86,
-          "ovr": 19,
-          "reliability": 0.09
+          "R": -0.788,
+          "ovr": 21,
+          "reliability": 0.093
         },
         "pursuit": {
-          "R": -0.385,
-          "ovr": 35,
-          "reliability": 0.102
+          "R": -0.287,
+          "ovr": 38,
+          "reliability": 0.042
         },
         "zone_coverage": {
-          "R": 1.066,
-          "ovr": 85,
-          "reliability": 0.119
+          "R": 1.001,
+          "ovr": 83,
+          "reliability": 0.054
         },
         "man_coverage": {
-          "R": 0.787,
-          "ovr": 78,
-          "reliability": 0.08
+          "R": 0.471,
+          "ovr": 67,
+          "reliability": 0.021
         },
         "blitz": {
-          "R": 0.344,
-          "ovr": 63,
-          "reliability": 0.04
+          "R": 0.46,
+          "ovr": 67,
+          "reliability": 0.019
         },
         "tackling": {
-          "R": 0.44,
-          "ovr": 66,
-          "reliability": 0.13
+          "R": 0.2,
+          "ovr": 57,
+          "reliability": 0.036
         },
         "play_recognition": {
           "R": 0.0,
@@ -5874,34 +5908,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.665,
-          "ovr": 74,
-          "reliability": 0.452
+          "R": 0.593,
+          "ovr": 72,
+          "reliability": 0.457
         },
         "pursuit": {
-          "R": 1.086,
-          "ovr": 85,
-          "reliability": 0.903
+          "R": 1.129,
+          "ovr": 86,
+          "reliability": 0.806
         },
         "zone_coverage": {
-          "R": -1.681,
+          "R": -1.647,
           "ovr": 5,
-          "reliability": 0.677
+          "reliability": 0.368
         },
         "man_coverage": {
-          "R": -1.696,
+          "R": -1.747,
           "ovr": 4,
-          "reliability": 0.568
+          "reliability": 0.184
         },
         "blitz": {
-          "R": 0.916,
-          "ovr": 81,
-          "reliability": 0.578
+          "R": 1.119,
+          "ovr": 86,
+          "reliability": 0.466
         },
         "tackling": {
-          "R": 1.148,
-          "ovr": 87,
-          "reliability": 0.828
+          "R": 1.495,
+          "ovr": 92,
+          "reliability": 0.548
         },
         "play_recognition": {
           "R": 0.0,
@@ -5946,34 +5980,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.091,
-          "ovr": 46,
-          "reliability": 0.114
+          "R": -0.07,
+          "ovr": 47,
+          "reliability": 0.118
         },
         "pursuit": {
-          "R": -1.709,
-          "ovr": 4,
-          "reliability": 0.724
+          "R": -1.605,
+          "ovr": 5,
+          "reliability": 0.653
         },
         "zone_coverage": {
-          "R": 0.035,
-          "ovr": 51,
-          "reliability": 0.206
+          "R": 0.257,
+          "ovr": 60,
+          "reliability": 0.079
         },
         "man_coverage": {
-          "R": -0.018,
-          "ovr": 49,
-          "reliability": 0.14
+          "R": -0.047,
+          "ovr": 48,
+          "reliability": 0.032
         },
         "blitz": {
-          "R": -0.048,
-          "ovr": 48,
-          "reliability": 0.314
+          "R": -0.012,
+          "ovr": 49,
+          "reliability": 0.307
         },
         "tackling": {
-          "R": 0.62,
-          "ovr": 73,
-          "reliability": 0.365
+          "R": 0.387,
+          "ovr": 64,
+          "reliability": 0.126
         },
         "play_recognition": {
           "R": 0.0,
@@ -6018,34 +6052,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.285,
+          "R": -0.298,
           "ovr": 38,
-          "reliability": 0.432
+          "reliability": 0.438
         },
         "pursuit": {
-          "R": 0.383,
-          "ovr": 64,
-          "reliability": 0.897
+          "R": 0.397,
+          "ovr": 65,
+          "reliability": 0.799
         },
         "zone_coverage": {
-          "R": -1.827,
-          "ovr": 3,
-          "reliability": 0.647
+          "R": -1.978,
+          "ovr": 2,
+          "reliability": 0.342
         },
         "man_coverage": {
-          "R": -1.871,
-          "ovr": 3,
-          "reliability": 0.534
+          "R": -2.048,
+          "ovr": 2,
+          "reliability": 0.169
         },
         "blitz": {
-          "R": 2.762,
+          "R": 2.884,
           "ovr": 99,
-          "reliability": 0.507
+          "reliability": 0.416
         },
         "tackling": {
-          "R": 0.051,
-          "ovr": 52,
-          "reliability": 0.78
+          "R": 0.026,
+          "ovr": 51,
+          "reliability": 0.471
         },
         "play_recognition": {
           "R": 0.0,
@@ -6090,34 +6124,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -1.226,
-          "ovr": 11,
-          "reliability": 0.08
+          "R": -1.17,
+          "ovr": 12,
+          "reliability": 0.083
         },
         "pursuit": {
-          "R": 2.22,
-          "ovr": 98,
-          "reliability": 0.714
+          "R": 2.043,
+          "ovr": 97,
+          "reliability": 0.648
         },
         "zone_coverage": {
-          "R": 0.597,
-          "ovr": 72,
-          "reliability": 0.219
+          "R": 0.678,
+          "ovr": 74,
+          "reliability": 0.077
         },
         "man_coverage": {
-          "R": 0.445,
-          "ovr": 67,
-          "reliability": 0.15
+          "R": 0.273,
+          "ovr": 60,
+          "reliability": 0.031
         },
         "blitz": {
-          "R": 0.871,
-          "ovr": 80,
-          "reliability": 0.435
+          "R": 1.088,
+          "ovr": 85,
+          "reliability": 0.371
         },
         "tackling": {
-          "R": 1.11,
-          "ovr": 86,
-          "reliability": 0.322
+          "R": 0.695,
+          "ovr": 75,
+          "reliability": 0.107
         },
         "play_recognition": {
           "R": 0.0,
@@ -6162,34 +6196,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.13,
-          "ovr": 44,
-          "reliability": 0.362
+          "R": -0.326,
+          "ovr": 37,
+          "reliability": 0.368
         },
         "pursuit": {
-          "R": -0.136,
+          "R": -0.14,
           "ovr": 44,
-          "reliability": 0.259
+          "reliability": 0.154
         },
         "zone_coverage": {
-          "R": 0.899,
-          "ovr": 81,
-          "reliability": 0.486
+          "R": 1.114,
+          "ovr": 86,
+          "reliability": 0.221
         },
         "man_coverage": {
-          "R": 0.515,
-          "ovr": 69,
-          "reliability": 0.26
+          "R": 0.364,
+          "ovr": 64,
+          "reliability": 0.062
         },
         "blitz": {
-          "R": 2.127,
-          "ovr": 97,
-          "reliability": 0.35
+          "R": 2.541,
+          "ovr": 98,
+          "reliability": 0.224
         },
         "tackling": {
-          "R": 0.406,
-          "ovr": 65,
-          "reliability": 0.592
+          "R": 0.328,
+          "ovr": 62,
+          "reliability": 0.267
         },
         "play_recognition": {
           "R": 0.0,
@@ -6234,34 +6268,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 2.2,
+          "R": 2.234,
           "ovr": 98,
-          "reliability": 0.429
+          "reliability": 0.434
         },
         "pursuit": {
-          "R": 2.339,
+          "R": 2.404,
           "ovr": 98,
-          "reliability": 0.886
+          "reliability": 0.785
         },
         "zone_coverage": {
-          "R": -0.299,
-          "ovr": 38,
-          "reliability": 0.567
+          "R": -0.075,
+          "ovr": 47,
+          "reliability": 0.28
         },
         "man_coverage": {
-          "R": -0.266,
-          "ovr": 39,
-          "reliability": 0.327
+          "R": -0.243,
+          "ovr": 40,
+          "reliability": 0.085
         },
         "blitz": {
-          "R": -0.411,
-          "ovr": 34,
-          "reliability": 0.676
+          "R": -0.373,
+          "ovr": 35,
+          "reliability": 0.547
         },
         "tackling": {
-          "R": 1.071,
-          "ovr": 85,
-          "reliability": 0.792
+          "R": 1.294,
+          "ovr": 89,
+          "reliability": 0.488
         },
         "play_recognition": {
           "R": 0.0,
@@ -6306,34 +6340,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.154,
-          "ovr": 43,
-          "reliability": 0.482
+          "R": -0.197,
+          "ovr": 42,
+          "reliability": 0.488
         },
         "pursuit": {
-          "R": -0.434,
-          "ovr": 33,
-          "reliability": 0.301
+          "R": -0.469,
+          "ovr": 32,
+          "reliability": 0.204
         },
         "zone_coverage": {
-          "R": 1.699,
-          "ovr": 95,
-          "reliability": 0.595
+          "R": 2.121,
+          "ovr": 97,
+          "reliability": 0.302
         },
         "man_coverage": {
-          "R": 1.128,
-          "ovr": 86,
-          "reliability": 0.353
+          "R": 0.924,
+          "ovr": 81,
+          "reliability": 0.093
         },
         "blitz": {
-          "R": 0.787,
-          "ovr": 78,
-          "reliability": 0.437
+          "R": 1.105,
+          "ovr": 86,
+          "reliability": 0.307
         },
         "tackling": {
-          "R": -0.69,
-          "ovr": 24,
-          "reliability": 0.763
+          "R": -0.852,
+          "ovr": 20,
+          "reliability": 0.447
         },
         "play_recognition": {
           "R": 0.0,
@@ -6378,34 +6412,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.326,
-          "ovr": 37,
-          "reliability": 0.27
+          "R": -0.336,
+          "ovr": 36,
+          "reliability": 0.275
         },
         "pursuit": {
-          "R": -0.857,
-          "ovr": 19,
-          "reliability": 0.202
+          "R": -0.721,
+          "ovr": 23,
+          "reliability": 0.103
         },
         "zone_coverage": {
-          "R": 0.461,
-          "ovr": 67,
-          "reliability": 0.321
+          "R": 0.613,
+          "ovr": 72,
+          "reliability": 0.123
         },
         "man_coverage": {
-          "R": 0.212,
-          "ovr": 58,
-          "reliability": 0.149
+          "R": 0.113,
+          "ovr": 54,
+          "reliability": 0.031
         },
         "blitz": {
-          "R": 1.098,
-          "ovr": 86,
-          "reliability": 0.283
+          "R": 1.306,
+          "ovr": 90,
+          "reliability": 0.17
         },
         "tackling": {
-          "R": -0.804,
+          "R": -0.81,
           "ovr": 21,
-          "reliability": 0.63
+          "reliability": 0.299
         },
         "play_recognition": {
           "R": 0.0,
@@ -6450,34 +6484,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -1.431,
-          "ovr": 8,
-          "reliability": 0.301
+          "R": -1.362,
+          "ovr": 9,
+          "reliability": 0.306
         },
         "pursuit": {
-          "R": 0.065,
-          "ovr": 52,
-          "reliability": 0.246
+          "R": 0.047,
+          "ovr": 51,
+          "reliability": 0.141
         },
         "zone_coverage": {
-          "R": -0.519,
-          "ovr": 30,
-          "reliability": 0.472
+          "R": -0.281,
+          "ovr": 39,
+          "reliability": 0.209
         },
         "man_coverage": {
-          "R": -0.599,
-          "ovr": 27,
-          "reliability": 0.398
+          "R": -0.583,
+          "ovr": 28,
+          "reliability": 0.108
         },
         "blitz": {
-          "R": -0.502,
-          "ovr": 30,
-          "reliability": 0.273
+          "R": -0.377,
+          "ovr": 35,
+          "reliability": 0.162
         },
         "tackling": {
-          "R": 0.199,
+          "R": 0.179,
           "ovr": 57,
-          "reliability": 0.716
+          "reliability": 0.388
         },
         "play_recognition": {
           "R": 0.0,
@@ -6522,34 +6556,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.743,
-          "ovr": 76,
-          "reliability": 0.332
+          "R": 0.79,
+          "ovr": 78,
+          "reliability": 0.338
         },
         "pursuit": {
-          "R": 0.108,
-          "ovr": 54,
-          "reliability": 0.243
+          "R": 0.085,
+          "ovr": 53,
+          "reliability": 0.138
         },
         "zone_coverage": {
-          "R": -0.882,
-          "ovr": 19,
-          "reliability": 0.443
+          "R": -0.614,
+          "ovr": 27,
+          "reliability": 0.19
         },
         "man_coverage": {
-          "R": -0.959,
-          "ovr": 17,
-          "reliability": 0.371
+          "R": -0.891,
+          "ovr": 18,
+          "reliability": 0.096
         },
         "blitz": {
-          "R": 0.348,
-          "ovr": 63,
-          "reliability": 0.193
+          "R": 0.493,
+          "ovr": 68,
+          "reliability": 0.106
         },
         "tackling": {
-          "R": 0.725,
-          "ovr": 76,
-          "reliability": 0.677
+          "R": 0.705,
+          "ovr": 75,
+          "reliability": 0.345
         },
         "play_recognition": {
           "R": 0.0,
@@ -6594,34 +6628,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.228,
-          "ovr": 41,
-          "reliability": 0.218
+          "R": -0.182,
+          "ovr": 42,
+          "reliability": 0.223
         },
         "pursuit": {
-          "R": -0.209,
-          "ovr": 41,
-          "reliability": 0.171
+          "R": -0.184,
+          "ovr": 42,
+          "reliability": 0.081
         },
         "zone_coverage": {
-          "R": -0.879,
-          "ovr": 19,
-          "reliability": 0.25
+          "R": -0.454,
+          "ovr": 32,
+          "reliability": 0.089
         },
         "man_coverage": {
-          "R": -0.886,
-          "ovr": 19,
-          "reliability": 0.198
+          "R": -0.68,
+          "ovr": 25,
+          "reliability": 0.042
         },
         "blitz": {
-          "R": -1.025,
-          "ovr": 15,
-          "reliability": 0.153
+          "R": -0.804,
+          "ovr": 21,
+          "reliability": 0.082
         },
         "tackling": {
-          "R": 1.228,
-          "ovr": 88,
-          "reliability": 0.5
+          "R": 0.95,
+          "ovr": 82,
+          "reliability": 0.201
         },
         "play_recognition": {
           "R": 0.0,
@@ -6666,34 +6700,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 1.524,
-          "ovr": 93,
-          "reliability": 0.348
+          "R": 1.385,
+          "ovr": 91,
+          "reliability": 0.353
         },
         "pursuit": {
-          "R": -0.347,
+          "R": -0.356,
           "ovr": 36,
-          "reliability": 0.28
+          "reliability": 0.177
         },
         "zone_coverage": {
-          "R": -0.739,
-          "ovr": 23,
-          "reliability": 0.591
+          "R": -0.609,
+          "ovr": 27,
+          "reliability": 0.297
         },
         "man_coverage": {
-          "R": -0.853,
-          "ovr": 19,
-          "reliability": 0.517
+          "R": -0.937,
+          "ovr": 17,
+          "reliability": 0.163
         },
         "blitz": {
-          "R": -0.389,
-          "ovr": 35,
-          "reliability": 0.262
+          "R": -0.254,
+          "ovr": 40,
+          "reliability": 0.154
         },
         "tackling": {
-          "R": 0.011,
-          "ovr": 50,
-          "reliability": 0.724
+          "R": -0.026,
+          "ovr": 48,
+          "reliability": 0.397
         },
         "play_recognition": {
           "R": 0.0,
@@ -6738,34 +6772,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 1.531,
-          "ovr": 93,
-          "reliability": 0.482
+          "R": 1.487,
+          "ovr": 92,
+          "reliability": 0.487
         },
         "pursuit": {
-          "R": -2.059,
+          "R": -2.115,
           "ovr": 2,
-          "reliability": 0.908
+          "reliability": 0.814
         },
         "zone_coverage": {
-          "R": 0.935,
-          "ovr": 82,
-          "reliability": 0.636
+          "R": 1.273,
+          "ovr": 89,
+          "reliability": 0.346
         },
         "man_coverage": {
-          "R": 0.717,
-          "ovr": 76,
-          "reliability": 0.451
+          "R": 0.655,
+          "ovr": 74,
+          "reliability": 0.14
         },
         "blitz": {
-          "R": -0.777,
-          "ovr": 22,
-          "reliability": 0.539
+          "R": -0.695,
+          "ovr": 24,
+          "reliability": 0.438
         },
         "tackling": {
-          "R": -0.079,
-          "ovr": 46,
-          "reliability": 0.798
+          "R": -0.135,
+          "ovr": 44,
+          "reliability": 0.498
         },
         "play_recognition": {
           "R": 0.0,
@@ -6810,34 +6844,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.054,
-          "ovr": 47,
-          "reliability": 0.377
+          "R": -0.116,
+          "ovr": 45,
+          "reliability": 0.382
         },
         "pursuit": {
-          "R": 1.263,
+          "R": 1.26,
           "ovr": 89,
-          "reliability": 0.873
+          "reliability": 0.769
         },
         "zone_coverage": {
-          "R": 0.405,
-          "ovr": 65,
-          "reliability": 0.584
+          "R": 0.802,
+          "ovr": 78,
+          "reliability": 0.288
         },
         "man_coverage": {
-          "R": 0.297,
+          "R": 0.304,
           "ovr": 61,
-          "reliability": 0.396
+          "reliability": 0.106
         },
         "blitz": {
-          "R": 0.032,
-          "ovr": 51,
-          "reliability": 0.507
+          "R": 0.206,
+          "ovr": 58,
+          "reliability": 0.416
         },
         "tackling": {
-          "R": -1.999,
-          "ovr": 2,
-          "reliability": 0.706
+          "R": -2.184,
+          "ovr": 1,
+          "reliability": 0.376
         },
         "play_recognition": {
           "R": 0.0,
@@ -6882,34 +6916,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -1.615,
+          "R": -1.666,
           "ovr": 5,
-          "reliability": 0.454
+          "reliability": 0.459
         },
         "pursuit": {
-          "R": 0.535,
-          "ovr": 70,
-          "reliability": 0.909
+          "R": 0.592,
+          "ovr": 72,
+          "reliability": 0.815
         },
         "zone_coverage": {
-          "R": 0.585,
-          "ovr": 71,
-          "reliability": 0.64
+          "R": 0.956,
+          "ovr": 82,
+          "reliability": 0.338
         },
         "man_coverage": {
-          "R": 0.642,
-          "ovr": 73,
-          "reliability": 0.664
+          "R": 0.914,
+          "ovr": 81,
+          "reliability": 0.259
         },
         "blitz": {
-          "R": -0.871,
-          "ovr": 19,
-          "reliability": 0.539
+          "R": -0.73,
+          "ovr": 23,
+          "reliability": 0.438
         },
         "tackling": {
-          "R": 1.081,
-          "ovr": 85,
-          "reliability": 0.773
+          "R": 1.261,
+          "ovr": 89,
+          "reliability": 0.461
         },
         "play_recognition": {
           "R": 0.0,
@@ -6954,34 +6988,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -1.458,
+          "R": -1.461,
           "ovr": 7,
-          "reliability": 0.315
+          "reliability": 0.321
         },
         "pursuit": {
-          "R": -0.541,
-          "ovr": 29,
-          "reliability": 0.834
+          "R": -0.585,
+          "ovr": 28,
+          "reliability": 0.73
         },
         "zone_coverage": {
-          "R": 0.904,
-          "ovr": 81,
-          "reliability": 0.346
+          "R": 1.006,
+          "ovr": 83,
+          "reliability": 0.146
         },
         "man_coverage": {
-          "R": 1.072,
-          "ovr": 85,
-          "reliability": 0.37
+          "R": 0.886,
+          "ovr": 80,
+          "reliability": 0.104
         },
         "blitz": {
-          "R": -0.459,
-          "ovr": 32,
-          "reliability": 0.453
+          "R": -0.316,
+          "ovr": 37,
+          "reliability": 0.382
         },
         "tackling": {
-          "R": -0.078,
-          "ovr": 46,
-          "reliability": 0.583
+          "R": -0.112,
+          "ovr": 45,
+          "reliability": 0.26
         },
         "play_recognition": {
           "R": 0.0,
@@ -7026,34 +7060,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.33,
-          "ovr": 37,
-          "reliability": 0.168
+          "R": -0.222,
+          "ovr": 41,
+          "reliability": 0.172
         },
         "pursuit": {
-          "R": -0.151,
+          "R": -0.14,
           "ovr": 44,
-          "reliability": 0.164
+          "reliability": 0.077
         },
         "zone_coverage": {
-          "R": 0.319,
-          "ovr": 62,
-          "reliability": 0.244
+          "R": 0.479,
+          "ovr": 68,
+          "reliability": 0.094
         },
         "man_coverage": {
-          "R": 0.356,
-          "ovr": 63,
-          "reliability": 0.263
+          "R": 0.239,
+          "ovr": 59,
+          "reliability": 0.065
         },
         "blitz": {
-          "R": 0.974,
-          "ovr": 83,
-          "reliability": 0.086
+          "R": 1.027,
+          "ovr": 84,
+          "reliability": 0.043
         },
         "tackling": {
-          "R": -0.591,
-          "ovr": 27,
-          "reliability": 0.459
+          "R": -0.499,
+          "ovr": 31,
+          "reliability": 0.176
         },
         "play_recognition": {
           "R": 0.0,
@@ -7098,34 +7132,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.256,
-          "ovr": 39,
-          "reliability": 0.012
+          "R": -0.253,
+          "ovr": 40,
+          "reliability": 0.013
         },
         "pursuit": {
-          "R": -0.161,
-          "ovr": 43,
-          "reliability": 0.014
+          "R": -0.132,
+          "ovr": 44,
+          "reliability": 0.005
         },
         "zone_coverage": {
-          "R": 0.061,
-          "ovr": 52,
-          "reliability": 0.011
+          "R": 0.271,
+          "ovr": 60,
+          "reliability": 0.005
         },
         "man_coverage": {
-          "R": 0.053,
-          "ovr": 52,
-          "reliability": 0.012
+          "R": -0.006,
+          "ovr": 49,
+          "reliability": 0.003
         },
         "blitz": {
-          "R": 0.092,
-          "ovr": 53,
+          "R": 0.244,
+          "ovr": 59,
           "reliability": 0.0
         },
         "tackling": {
-          "R": 0.228,
-          "ovr": 58,
-          "reliability": 0.07
+          "R": 0.075,
+          "ovr": 52,
+          "reliability": 0.018
         },
         "play_recognition": {
           "R": 0.0,
@@ -7170,34 +7204,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.212,
-          "ovr": 58,
-          "reliability": 0.078
+          "R": 0.179,
+          "ovr": 57,
+          "reliability": 0.081
         },
         "pursuit": {
-          "R": -0.29,
-          "ovr": 38,
-          "reliability": 0.088
+          "R": -0.22,
+          "ovr": 41,
+          "reliability": 0.035
         },
         "zone_coverage": {
-          "R": -0.433,
-          "ovr": 33,
-          "reliability": 0.156
+          "R": -0.092,
+          "ovr": 46,
+          "reliability": 0.048
         },
         "man_coverage": {
-          "R": -0.591,
-          "ovr": 27,
-          "reliability": 0.17
+          "R": -0.438,
+          "ovr": 33,
+          "reliability": 0.032
         },
         "blitz": {
-          "R": 0.245,
-          "ovr": 59,
-          "reliability": 0.052
+          "R": 0.376,
+          "ovr": 64,
+          "reliability": 0.025
         },
         "tackling": {
-          "R": 0.526,
-          "ovr": 69,
-          "reliability": 0.344
+          "R": 0.314,
+          "ovr": 62,
+          "reliability": 0.116
         },
         "play_recognition": {
           "R": 0.0,
@@ -7242,34 +7276,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.3,
-          "ovr": 61,
-          "reliability": 0.27
+          "R": 0.226,
+          "ovr": 58,
+          "reliability": 0.275
         },
         "pursuit": {
-          "R": 0.306,
+          "R": 0.287,
           "ovr": 61,
-          "reliability": 0.803
+          "reliability": 0.704
         },
         "zone_coverage": {
-          "R": 0.791,
-          "ovr": 78,
-          "reliability": 0.287
+          "R": 0.868,
+          "ovr": 80,
+          "reliability": 0.106
         },
         "man_coverage": {
-          "R": 0.965,
-          "ovr": 82,
-          "reliability": 0.308
+          "R": 0.772,
+          "ovr": 77,
+          "reliability": 0.073
         },
         "blitz": {
-          "R": -1.277,
-          "ovr": 10,
-          "reliability": 0.507
+          "R": -1.09,
+          "ovr": 14,
+          "reliability": 0.416
         },
         "tackling": {
-          "R": 0.219,
-          "ovr": 58,
-          "reliability": 0.5
+          "R": 0.134,
+          "ovr": 55,
+          "reliability": 0.201
         },
         "play_recognition": {
           "R": 0.0,
@@ -7314,34 +7348,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.091,
-          "ovr": 53,
-          "reliability": 0.484
+          "R": 0.137,
+          "ovr": 55,
+          "reliability": 0.489
         },
         "pursuit": {
-          "R": -0.325,
-          "ovr": 37,
-          "reliability": 0.91
+          "R": -0.256,
+          "ovr": 40,
+          "reliability": 0.816
         },
         "zone_coverage": {
-          "R": -0.294,
-          "ovr": 38,
-          "reliability": 0.61
+          "R": -0.086,
+          "ovr": 46,
+          "reliability": 0.312
         },
         "man_coverage": {
-          "R": -0.44,
-          "ovr": 33,
-          "reliability": 0.634
+          "R": -0.533,
+          "ovr": 29,
+          "reliability": 0.235
         },
         "blitz": {
-          "R": -1.1,
-          "ovr": 13,
-          "reliability": 0.653
+          "R": -1.069,
+          "ovr": 14,
+          "reliability": 0.527
         },
         "tackling": {
-          "R": 0.817,
-          "ovr": 79,
-          "reliability": 0.804
+          "R": 1.003,
+          "ovr": 83,
+          "reliability": 0.507
         },
         "play_recognition": {
           "R": 0.0,
@@ -7386,34 +7420,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.327,
-          "ovr": 37,
-          "reliability": 0.2
+          "R": -0.354,
+          "ovr": 36,
+          "reliability": 0.204
         },
         "pursuit": {
-          "R": -0.873,
-          "ovr": 19,
-          "reliability": 0.747
+          "R": -0.717,
+          "ovr": 23,
+          "reliability": 0.666
         },
         "zone_coverage": {
-          "R": 0.915,
-          "ovr": 81,
-          "reliability": 0.143
+          "R": 0.866,
+          "ovr": 80,
+          "reliability": 0.054
         },
         "man_coverage": {
-          "R": 1.153,
-          "ovr": 87,
-          "reliability": 0.156
+          "R": 0.75,
+          "ovr": 77,
+          "reliability": 0.037
         },
         "blitz": {
-          "R": 0.348,
-          "ovr": 63,
-          "reliability": 0.327
+          "R": 0.439,
+          "ovr": 66,
+          "reliability": 0.313
         },
         "tackling": {
-          "R": 1.027,
-          "ovr": 84,
-          "reliability": 0.298
+          "R": 0.624,
+          "ovr": 73,
+          "reliability": 0.096
         },
         "play_recognition": {
           "R": 0.0,
@@ -7458,34 +7492,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.724,
-          "ovr": 23,
-          "reliability": 0.405
+          "R": -0.554,
+          "ovr": 29,
+          "reliability": 0.411
         },
         "pursuit": {
-          "R": -0.718,
+          "R": -0.738,
           "ovr": 23,
-          "reliability": 0.283
+          "reliability": 0.181
         },
         "zone_coverage": {
-          "R": -0.531,
-          "ovr": 29,
-          "reliability": 0.534
+          "R": -0.287,
+          "ovr": 38,
+          "reliability": 0.25
         },
         "man_coverage": {
-          "R": -0.717,
+          "R": -0.734,
           "ovr": 23,
-          "reliability": 0.559
+          "reliability": 0.184
         },
         "blitz": {
-          "R": -0.378,
-          "ovr": 35,
-          "reliability": 0.293
+          "R": -0.257,
+          "ovr": 39,
+          "reliability": 0.177
         },
         "tackling": {
-          "R": -1.919,
-          "ovr": 3,
-          "reliability": 0.71
+          "R": -2.112,
+          "ovr": 2,
+          "reliability": 0.381
         },
         "play_recognition": {
           "R": 0.0,
@@ -7530,34 +7564,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.369,
-          "ovr": 64,
-          "reliability": 0.094
+          "R": 0.434,
+          "ovr": 66,
+          "reliability": 0.097
         },
         "pursuit": {
-          "R": 0.328,
-          "ovr": 62,
-          "reliability": 0.081
+          "R": 0.17,
+          "ovr": 56,
+          "reliability": 0.032
         },
         "zone_coverage": {
-          "R": 0.1,
-          "ovr": 53,
-          "reliability": 0.081
+          "R": 0.317,
+          "ovr": 62,
+          "reliability": 0.029
         },
         "man_coverage": {
-          "R": 0.101,
-          "ovr": 53,
-          "reliability": 0.102
+          "R": 0.032,
+          "ovr": 51,
+          "reliability": 0.022
         },
         "blitz": {
-          "R": 0.092,
-          "ovr": 53,
+          "R": 0.244,
+          "ovr": 59,
           "reliability": 0.0
         },
         "tackling": {
-          "R": -1.018,
-          "ovr": 15,
-          "reliability": 0.31
+          "R": -0.716,
+          "ovr": 23,
+          "reliability": 0.102
         },
         "play_recognition": {
           "R": 0.0,
@@ -7602,34 +7636,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.231,
-          "ovr": 40,
-          "reliability": 0.371
+          "R": -0.224,
+          "ovr": 41,
+          "reliability": 0.377
         },
         "pursuit": {
-          "R": 1.652,
+          "R": 1.673,
           "ovr": 94,
-          "reliability": 0.876
+          "reliability": 0.773
         },
         "zone_coverage": {
-          "R": 1.086,
-          "ovr": 85,
-          "reliability": 0.492
+          "R": 1.295,
+          "ovr": 89,
+          "reliability": 0.227
         },
         "man_coverage": {
-          "R": 1.392,
-          "ovr": 91,
-          "reliability": 0.555
+          "R": 1.544,
+          "ovr": 93,
+          "reliability": 0.187
         },
         "blitz": {
-          "R": -1.057,
-          "ovr": 14,
-          "reliability": 0.578
+          "R": -0.953,
+          "ovr": 17,
+          "reliability": 0.466
         },
         "tackling": {
-          "R": 0.535,
-          "ovr": 70,
-          "reliability": 0.655
+          "R": 0.492,
+          "ovr": 68,
+          "reliability": 0.323
         },
         "play_recognition": {
           "R": 0.0,
@@ -7674,34 +7708,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.939,
+          "R": -0.964,
           "ovr": 17,
-          "reliability": 0.255
+          "reliability": 0.26
         },
         "pursuit": {
-          "R": -0.387,
-          "ovr": 35,
-          "reliability": 0.224
+          "R": -0.352,
+          "ovr": 36,
+          "reliability": 0.121
         },
         "zone_coverage": {
-          "R": 0.881,
-          "ovr": 80,
-          "reliability": 0.355
+          "R": 0.978,
+          "ovr": 83,
+          "reliability": 0.151
         },
         "man_coverage": {
-          "R": 1.159,
-          "ovr": 87,
-          "reliability": 0.414
+          "R": 1.016,
+          "ovr": 84,
+          "reliability": 0.122
         },
         "blitz": {
-          "R": 3.135,
+          "R": 3.079,
           "ovr": 99,
-          "reliability": 0.144
+          "reliability": 0.076
         },
         "tackling": {
-          "R": -0.064,
-          "ovr": 47,
-          "reliability": 0.529
+          "R": -0.096,
+          "ovr": 46,
+          "reliability": 0.22
         },
         "play_recognition": {
           "R": 0.0,
@@ -7746,34 +7780,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.402,
-          "ovr": 34,
-          "reliability": 0.447
+          "R": -0.389,
+          "ovr": 35,
+          "reliability": 0.453
         },
         "pursuit": {
-          "R": -0.563,
+          "R": -0.585,
           "ovr": 28,
-          "reliability": 0.907
+          "reliability": 0.812
         },
         "zone_coverage": {
-          "R": 2.174,
-          "ovr": 98,
-          "reliability": 0.59
+          "R": 2.594,
+          "ovr": 99,
+          "reliability": 0.301
         },
         "man_coverage": {
-          "R": 2.738,
+          "R": 3.455,
           "ovr": 99,
-          "reliability": 0.649
+          "reliability": 0.253
         },
         "blitz": {
-          "R": -0.786,
-          "ovr": 21,
-          "reliability": 0.635
+          "R": -0.723,
+          "ovr": 23,
+          "reliability": 0.512
         },
         "tackling": {
-          "R": -0.475,
-          "ovr": 31,
-          "reliability": 0.762
+          "R": -0.596,
+          "ovr": 27,
+          "reliability": 0.446
         },
         "play_recognition": {
           "R": 0.0,
@@ -7818,34 +7852,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -1.375,
+          "R": -1.416,
           "ovr": 8,
-          "reliability": 0.174
+          "reliability": 0.178
         },
         "pursuit": {
-          "R": 0.373,
-          "ovr": 64,
-          "reliability": 0.155
+          "R": 0.245,
+          "ovr": 59,
+          "reliability": 0.071
         },
         "zone_coverage": {
-          "R": -0.1,
-          "ovr": 46,
-          "reliability": 0.247
+          "R": 0.145,
+          "ovr": 55,
+          "reliability": 0.087
         },
         "man_coverage": {
-          "R": -0.143,
-          "ovr": 44,
-          "reliability": 0.229
+          "R": -0.121,
+          "ovr": 45,
+          "reliability": 0.05
         },
         "blitz": {
-          "R": -0.759,
-          "ovr": 22,
-          "reliability": 0.117
+          "R": -0.531,
+          "ovr": 29,
+          "reliability": 0.06
         },
         "tackling": {
-          "R": -1.294,
-          "ovr": 10,
-          "reliability": 0.5
+          "R": -1.089,
+          "ovr": 14,
+          "reliability": 0.201
         },
         "play_recognition": {
           "R": 0.0,
@@ -7890,34 +7924,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 1.29,
-          "ovr": 89,
-          "reliability": 0.178
+          "R": 1.315,
+          "ovr": 90,
+          "reliability": 0.183
         },
         "pursuit": {
-          "R": -0.41,
-          "ovr": 34,
-          "reliability": 0.192
+          "R": -0.35,
+          "ovr": 36,
+          "reliability": 0.096
         },
         "zone_coverage": {
-          "R": -0.104,
-          "ovr": 45,
-          "reliability": 0.3
+          "R": 0.19,
+          "ovr": 57,
+          "reliability": 0.134
         },
         "man_coverage": {
-          "R": -0.182,
-          "ovr": 42,
-          "reliability": 0.28
+          "R": -0.146,
+          "ovr": 44,
+          "reliability": 0.08
         },
         "blitz": {
-          "R": 4.999,
+          "R": 4.6,
           "ovr": 99,
-          "reliability": 0.086
+          "reliability": 0.043
         },
         "tackling": {
-          "R": -0.763,
-          "ovr": 22,
-          "reliability": 0.437
+          "R": -0.617,
+          "ovr": 27,
+          "reliability": 0.163
         },
         "play_recognition": {
           "R": 0.0,
@@ -7962,34 +7996,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.692,
-          "ovr": 75,
-          "reliability": 0.257
+          "R": 0.718,
+          "ovr": 76,
+          "reliability": 0.263
         },
         "pursuit": {
-          "R": -0.323,
-          "ovr": 37,
-          "reliability": 0.793
-        },
-        "zone_coverage": {
-          "R": -0.207,
-          "ovr": 41,
-          "reliability": 0.251
-        },
-        "man_coverage": {
-          "R": -0.296,
-          "ovr": 38,
-          "reliability": 0.234
-        },
-        "blitz": {
           "R": -0.345,
           "ovr": 36,
-          "reliability": 0.407
+          "reliability": 0.696
+        },
+        "zone_coverage": {
+          "R": 0.105,
+          "ovr": 54,
+          "reliability": 0.099
+        },
+        "man_coverage": {
+          "R": -0.247,
+          "ovr": 40,
+          "reliability": 0.057
+        },
+        "blitz": {
+          "R": -0.175,
+          "ovr": 43,
+          "reliability": 0.355
         },
         "tackling": {
-          "R": -1.178,
-          "ovr": 12,
-          "reliability": 0.512
+          "R": -1.009,
+          "ovr": 15,
+          "reliability": 0.209
         },
         "play_recognition": {
           "R": 0.0,
@@ -8034,34 +8068,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.475,
-          "ovr": 31,
-          "reliability": 0.442
+          "R": -0.434,
+          "ovr": 33,
+          "reliability": 0.447
         },
         "pursuit": {
           "R": 0.948,
           "ovr": 82,
-          "reliability": 0.911
+          "reliability": 0.818
         },
         "zone_coverage": {
-          "R": -0.741,
-          "ovr": 23,
-          "reliability": 0.677
+          "R": -0.491,
+          "ovr": 31,
+          "reliability": 0.371
         },
         "man_coverage": {
-          "R": -0.897,
+          "R": -0.904,
           "ovr": 18,
-          "reliability": 0.656
+          "reliability": 0.248
         },
         "blitz": {
-          "R": -0.376,
+          "R": -0.379,
           "ovr": 35,
-          "reliability": 0.693
+          "reliability": 0.563
         },
         "tackling": {
-          "R": -1.212,
-          "ovr": 11,
-          "reliability": 0.773
+          "R": -1.492,
+          "ovr": 7,
+          "reliability": 0.461
         },
         "play_recognition": {
           "R": 0.0,
@@ -8106,34 +8140,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.98,
-          "ovr": 83,
-          "reliability": 0.321
+          "R": 0.952,
+          "ovr": 82,
+          "reliability": 0.326
         },
         "pursuit": {
-          "R": 3.032,
+          "R": 3.087,
           "ovr": 99,
-          "reliability": 0.879
+          "reliability": 0.777
         },
         "zone_coverage": {
-          "R": -1.184,
-          "ovr": 12,
-          "reliability": 0.572
+          "R": -1.094,
+          "ovr": 14,
+          "reliability": 0.284
         },
         "man_coverage": {
-          "R": -1.464,
-          "ovr": 7,
-          "reliability": 0.548
+          "R": -1.715,
+          "ovr": 4,
+          "reliability": 0.183
         },
         "blitz": {
-          "R": -0.314,
-          "ovr": 37,
-          "reliability": 0.65
+          "R": -0.272,
+          "ovr": 39,
+          "reliability": 0.524
         },
         "tackling": {
-          "R": 0.393,
-          "ovr": 65,
-          "reliability": 0.773
+          "R": 0.435,
+          "ovr": 66,
+          "reliability": 0.461
         },
         "play_recognition": {
           "R": 0.0,
@@ -8178,34 +8212,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.755,
-          "ovr": 77,
-          "reliability": 0.353
+          "R": 0.669,
+          "ovr": 74,
+          "reliability": 0.359
         },
         "pursuit": {
-          "R": -0.292,
+          "R": -0.302,
           "ovr": 38,
-          "reliability": 0.283
+          "reliability": 0.181
         },
         "zone_coverage": {
-          "R": -0.055,
-          "ovr": 47,
-          "reliability": 0.623
+          "R": 0.28,
+          "ovr": 60,
+          "reliability": 0.319
         },
         "man_coverage": {
-          "R": -0.1,
-          "ovr": 46,
-          "reliability": 0.518
+          "R": -0.026,
+          "ovr": 48,
+          "reliability": 0.16
         },
         "blitz": {
-          "R": -0.003,
-          "ovr": 49,
-          "reliability": 0.315
+          "R": 0.141,
+          "ovr": 55,
+          "reliability": 0.195
         },
         "tackling": {
-          "R": -1.009,
-          "ovr": 15,
-          "reliability": 0.73
+          "R": -1.164,
+          "ovr": 12,
+          "reliability": 0.404
         },
         "play_recognition": {
           "R": 0.0,
@@ -8250,34 +8284,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 1.295,
-          "ovr": 89,
-          "reliability": 0.392
+          "R": 1.328,
+          "ovr": 90,
+          "reliability": 0.397
         },
         "pursuit": {
-          "R": 0.586,
-          "ovr": 71,
-          "reliability": 0.896
+          "R": 0.63,
+          "ovr": 73,
+          "reliability": 0.798
         },
         "zone_coverage": {
-          "R": 0.543,
-          "ovr": 70,
-          "reliability": 0.655
+          "R": 0.942,
+          "ovr": 82,
+          "reliability": 0.352
         },
         "man_coverage": {
-          "R": 0.475,
-          "ovr": 68,
-          "reliability": 0.553
+          "R": 0.551,
+          "ovr": 70,
+          "reliability": 0.183
         },
         "blitz": {
-          "R": -0.178,
-          "ovr": 43,
-          "reliability": 0.533
+          "R": -0.034,
+          "ovr": 48,
+          "reliability": 0.433
         },
         "tackling": {
-          "R": -0.026,
-          "ovr": 48,
-          "reliability": 0.775
+          "R": -0.068,
+          "ovr": 47,
+          "reliability": 0.464
         },
         "play_recognition": {
           "R": 0.0,
@@ -8322,34 +8356,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.709,
-          "ovr": 75,
-          "reliability": 0.209
+          "R": 0.756,
+          "ovr": 77,
+          "reliability": 0.214
         },
         "pursuit": {
-          "R": -0.453,
-          "ovr": 32,
-          "reliability": 0.797
+          "R": -0.388,
+          "ovr": 35,
+          "reliability": 0.699
         },
         "zone_coverage": {
-          "R": -2.038,
-          "ovr": 2,
-          "reliability": 0.378
+          "R": -1.554,
+          "ovr": 6,
+          "reliability": 0.155
         },
         "man_coverage": {
-          "R": -1.87,
-          "ovr": 3,
-          "reliability": 0.283
+          "R": -1.492,
+          "ovr": 7,
+          "reliability": 0.068
         },
         "blitz": {
-          "R": 0.283,
-          "ovr": 61,
-          "reliability": 0.407
+          "R": 0.416,
+          "ovr": 65,
+          "reliability": 0.355
         },
         "tackling": {
-          "R": 0.17,
-          "ovr": 56,
-          "reliability": 0.56
+          "R": 0.106,
+          "ovr": 54,
+          "reliability": 0.243
         },
         "play_recognition": {
           "R": 0.0,
@@ -8394,34 +8428,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -1.621,
-          "ovr": 5,
-          "reliability": 0.155
+          "R": -1.562,
+          "ovr": 6,
+          "reliability": 0.159
         },
         "pursuit": {
-          "R": 0.369,
-          "ovr": 64,
-          "reliability": 0.174
+          "R": 0.256,
+          "ovr": 60,
+          "reliability": 0.083
         },
         "zone_coverage": {
-          "R": -0.169,
-          "ovr": 43,
-          "reliability": 0.357
+          "R": 0.093,
+          "ovr": 53,
+          "reliability": 0.145
         },
         "man_coverage": {
-          "R": -0.196,
+          "R": -0.183,
           "ovr": 42,
-          "reliability": 0.232
+          "reliability": 0.054
         },
         "blitz": {
-          "R": -0.535,
-          "ovr": 29,
-          "reliability": 0.086
+          "R": -0.313,
+          "ovr": 37,
+          "reliability": 0.043
         },
         "tackling": {
-          "R": 0.219,
-          "ovr": 58,
-          "reliability": 0.5
+          "R": 0.134,
+          "ovr": 55,
+          "reliability": 0.201
         },
         "play_recognition": {
           "R": 0.0,
@@ -8466,34 +8500,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -1.44,
-          "ovr": 7,
-          "reliability": 0.421
+          "R": -1.6,
+          "ovr": 5,
+          "reliability": 0.427
         },
         "pursuit": {
-          "R": 0.975,
+          "R": 0.978,
           "ovr": 83,
-          "reliability": 0.903
+          "reliability": 0.806
         },
         "zone_coverage": {
-          "R": -0.055,
-          "ovr": 47,
-          "reliability": 0.699
+          "R": 0.128,
+          "ovr": 55,
+          "reliability": 0.392
         },
         "man_coverage": {
-          "R": -0.139,
-          "ovr": 44,
-          "reliability": 0.559
+          "R": -0.196,
+          "ovr": 42,
+          "reliability": 0.18
         },
         "blitz": {
-          "R": 0.578,
-          "ovr": 71,
-          "reliability": 0.624
+          "R": 0.759,
+          "ovr": 77,
+          "reliability": 0.502
         },
         "tackling": {
-          "R": -0.834,
-          "ovr": 20,
-          "reliability": 0.74
+          "R": -0.985,
+          "ovr": 16,
+          "reliability": 0.417
         },
         "play_recognition": {
           "R": 0.0,
@@ -8538,34 +8572,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.137,
-          "ovr": 55,
-          "reliability": 0.058
+          "R": 0.165,
+          "ovr": 56,
+          "reliability": 0.06
         },
         "pursuit": {
-          "R": -1.918,
-          "ovr": 3,
-          "reliability": 0.649
+          "R": -1.989,
+          "ovr": 2,
+          "reliability": 0.618
         },
         "zone_coverage": {
-          "R": -0.873,
-          "ovr": 19,
-          "reliability": 0.071
+          "R": -0.368,
+          "ovr": 35,
+          "reliability": 0.021
         },
         "man_coverage": {
-          "R": -0.62,
-          "ovr": 26,
-          "reliability": 0.04
+          "R": -0.422,
+          "ovr": 33,
+          "reliability": 0.007
         },
         "blitz": {
-          "R": -0.864,
-          "ovr": 19,
+          "R": -0.779,
+          "ovr": 22,
           "reliability": 0.3
         },
         "tackling": {
-          "R": 0.44,
-          "ovr": 66,
-          "reliability": 0.13
+          "R": 0.2,
+          "ovr": 57,
+          "reliability": 0.036
         },
         "play_recognition": {
           "R": 0.0,
@@ -8610,34 +8644,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.285,
-          "ovr": 61,
-          "reliability": 0.217
+          "R": 0.202,
+          "ovr": 57,
+          "reliability": 0.222
         },
         "pursuit": {
-          "R": 0.173,
-          "ovr": 56,
-          "reliability": 0.803
+          "R": 0.039,
+          "ovr": 51,
+          "reliability": 0.704
         },
         "zone_coverage": {
-          "R": 0.864,
-          "ovr": 80,
-          "reliability": 0.429
+          "R": 1.056,
+          "ovr": 85,
+          "reliability": 0.18
         },
         "man_coverage": {
-          "R": 0.661,
-          "ovr": 74,
-          "reliability": 0.291
+          "R": 0.52,
+          "ovr": 69,
+          "reliability": 0.068
         },
         "blitz": {
-          "R": -0.57,
-          "ovr": 28,
-          "reliability": 0.364
+          "R": -0.373,
+          "ovr": 35,
+          "reliability": 0.331
         },
         "tackling": {
-          "R": 1.109,
-          "ovr": 86,
-          "reliability": 0.57
+          "R": 0.937,
+          "ovr": 82,
+          "reliability": 0.25
         },
         "play_recognition": {
           "R": 0.0,
@@ -8682,34 +8716,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.791,
-          "ovr": 21,
-          "reliability": 0.205
+          "R": -0.759,
+          "ovr": 22,
+          "reliability": 0.21
         },
         "pursuit": {
-          "R": -0.402,
-          "ovr": 34,
-          "reliability": 0.141
+          "R": -0.315,
+          "ovr": 37,
+          "reliability": 0.063
         },
         "zone_coverage": {
-          "R": -2.47,
-          "ovr": 1,
-          "reliability": 0.218
+          "R": -1.665,
+          "ovr": 5,
+          "reliability": 0.067
         },
         "man_coverage": {
-          "R": -1.756,
-          "ovr": 4,
-          "reliability": 0.134
+          "R": -1.191,
+          "ovr": 12,
+          "reliability": 0.023
         },
         "blitz": {
-          "R": -0.104,
-          "ovr": 45,
-          "reliability": 0.027
+          "R": 0.078,
+          "ovr": 53,
+          "reliability": 0.013
         },
         "tackling": {
-          "R": -0.077,
+          "R": -0.098,
           "ovr": 46,
-          "reliability": 0.355
+          "reliability": 0.121
         },
         "play_recognition": {
           "R": 0.0,
@@ -8754,34 +8788,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 1.017,
-          "ovr": 84,
-          "reliability": 0.291
+          "R": 1.082,
+          "ovr": 85,
+          "reliability": 0.296
         },
         "pursuit": {
-          "R": 0.362,
-          "ovr": 64,
-          "reliability": 0.245
+          "R": 0.318,
+          "ovr": 62,
+          "reliability": 0.14
         },
         "zone_coverage": {
-          "R": -1.11,
-          "ovr": 13,
-          "reliability": 0.522
+          "R": -0.863,
+          "ovr": 19,
+          "reliability": 0.241
         },
         "man_coverage": {
-          "R": -0.983,
-          "ovr": 16,
-          "reliability": 0.374
+          "R": -0.845,
+          "ovr": 20,
+          "reliability": 0.097
         },
         "blitz": {
-          "R": -0.711,
-          "ovr": 24,
-          "reliability": 0.17
+          "R": -0.521,
+          "ovr": 30,
+          "reliability": 0.092
         },
         "tackling": {
-          "R": 0.95,
-          "ovr": 82,
-          "reliability": 0.704
+          "R": 0.977,
+          "ovr": 83,
+          "reliability": 0.374
         },
         "play_recognition": {
           "R": 0.0,
@@ -8826,34 +8860,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.698,
-          "ovr": 75,
-          "reliability": 0.242
+          "R": 0.678,
+          "ovr": 74,
+          "reliability": 0.247
         },
         "pursuit": {
-          "R": -2.543,
+          "R": -2.512,
           "ovr": 1,
-          "reliability": 0.82
+          "reliability": 0.718
         },
         "zone_coverage": {
-          "R": 1.54,
+          "R": 1.564,
           "ovr": 93,
-          "reliability": 0.376
+          "reliability": 0.172
         },
         "man_coverage": {
-          "R": 1.364,
-          "ovr": 90,
-          "reliability": 0.295
+          "R": 1.04,
+          "ovr": 84,
+          "reliability": 0.083
         },
         "blitz": {
-          "R": 0.302,
-          "ovr": 61,
-          "reliability": 0.407
+          "R": 0.273,
+          "ovr": 60,
+          "reliability": 0.355
         },
         "tackling": {
-          "R": 1.511,
-          "ovr": 93,
-          "reliability": 0.437
+          "R": 1.092,
+          "ovr": 85,
+          "reliability": 0.163
         },
         "play_recognition": {
           "R": 0.0,
@@ -8898,34 +8932,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.392,
-          "ovr": 65,
-          "reliability": 0.415
+          "R": 0.451,
+          "ovr": 67,
+          "reliability": 0.421
         },
         "pursuit": {
-          "R": -2.567,
-          "ovr": 1,
-          "reliability": 0.905
+          "R": -2.649,
+          "ovr": 0,
+          "reliability": 0.81
         },
         "zone_coverage": {
-          "R": -0.083,
-          "ovr": 46,
-          "reliability": 0.668
+          "R": 0.08,
+          "ovr": 53,
+          "reliability": 0.365
         },
         "man_coverage": {
-          "R": -0.18,
-          "ovr": 42,
-          "reliability": 0.581
+          "R": -0.265,
+          "ovr": 39,
+          "reliability": 0.201
         },
         "blitz": {
-          "R": -0.536,
-          "ovr": 29,
-          "reliability": 0.67
+          "R": -0.383,
+          "ovr": 35,
+          "reliability": 0.542
         },
         "tackling": {
-          "R": -0.498,
-          "ovr": 31,
-          "reliability": 0.76
+          "R": -0.623,
+          "ovr": 26,
+          "reliability": 0.444
         },
         "play_recognition": {
           "R": 0.0,
@@ -8972,31 +9006,31 @@
         "run_fit": {
           "R": -0.574,
           "ovr": 28,
-          "reliability": 0.022
+          "reliability": 0.023
         },
         "pursuit": {
-          "R": -0.201,
-          "ovr": 42,
-          "reliability": 0.021
+          "R": -0.155,
+          "ovr": 43,
+          "reliability": 0.008
         },
         "zone_coverage": {
-          "R": -0.017,
-          "ovr": 49,
-          "reliability": 0.017
+          "R": 0.216,
+          "ovr": 58,
+          "reliability": 0.007
         },
         "man_coverage": {
-          "R": -0.046,
-          "ovr": 48,
-          "reliability": 0.011
+          "R": -0.066,
+          "ovr": 47,
+          "reliability": 0.003
         },
         "blitz": {
-          "R": 0.092,
-          "ovr": 53,
+          "R": 0.244,
+          "ovr": 59,
           "reliability": 0.0
         },
         "tackling": {
-          "R": -0.016,
-          "ovr": 49,
+          "R": -0.056,
+          "ovr": 47,
           "reliability": 0.0
         },
         "play_recognition": {
@@ -9042,34 +9076,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 1.4,
-          "ovr": 91,
-          "reliability": 0.387
+          "R": 1.453,
+          "ovr": 92,
+          "reliability": 0.392
         },
         "pursuit": {
-          "R": 0.211,
+          "R": 0.224,
           "ovr": 58,
-          "reliability": 0.297
+          "reliability": 0.198
         },
         "zone_coverage": {
-          "R": -2.59,
+          "R": -2.812,
           "ovr": 0,
-          "reliability": 0.645
+          "reliability": 0.342
         },
         "man_coverage": {
-          "R": -2.719,
+          "R": -2.997,
           "ovr": 0,
-          "reliability": 0.556
+          "reliability": 0.185
         },
         "blitz": {
-          "R": 0.149,
-          "ovr": 55,
-          "reliability": 0.367
+          "R": 0.309,
+          "ovr": 62,
+          "reliability": 0.239
         },
         "tackling": {
-          "R": -1.296,
-          "ovr": 10,
-          "reliability": 0.744
+          "R": -1.517,
+          "ovr": 6,
+          "reliability": 0.421
         },
         "play_recognition": {
           "R": 0.0,
@@ -9114,34 +9148,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 1.942,
+          "R": 1.892,
           "ovr": 96,
-          "reliability": 0.428
+          "reliability": 0.434
         },
         "pursuit": {
-          "R": 0.48,
-          "ovr": 68,
-          "reliability": 0.897
+          "R": 0.515,
+          "ovr": 69,
+          "reliability": 0.798
         },
         "zone_coverage": {
-          "R": -0.766,
-          "ovr": 22,
-          "reliability": 0.64
+          "R": -0.71,
+          "ovr": 24,
+          "reliability": 0.337
         },
         "man_coverage": {
-          "R": -0.816,
-          "ovr": 21,
-          "reliability": 0.515
+          "R": -0.896,
+          "ovr": 18,
+          "reliability": 0.16
         },
         "blitz": {
-          "R": 0.365,
-          "ovr": 64,
-          "reliability": 0.583
+          "R": 0.532,
+          "ovr": 70,
+          "reliability": 0.47
         },
         "tackling": {
-          "R": 1.479,
-          "ovr": 92,
-          "reliability": 0.81
+          "R": 1.868,
+          "ovr": 96,
+          "reliability": 0.518
         },
         "play_recognition": {
           "R": 0.0,
@@ -9188,32 +9222,32 @@
         "run_fit": {
           "R": -1.091,
           "ovr": 14,
-          "reliability": 0.447
+          "reliability": 0.453
         },
         "pursuit": {
-          "R": -1.191,
-          "ovr": 12,
-          "reliability": 0.907
+          "R": -1.28,
+          "ovr": 10,
+          "reliability": 0.812
         },
         "zone_coverage": {
-          "R": 2.203,
-          "ovr": 98,
-          "reliability": 0.657
+          "R": 2.897,
+          "ovr": 99,
+          "reliability": 0.359
         },
         "man_coverage": {
-          "R": 2.046,
-          "ovr": 97,
-          "reliability": 0.534
+          "R": 2.169,
+          "ovr": 98,
+          "reliability": 0.177
         },
         "blitz": {
-          "R": -1.103,
-          "ovr": 13,
-          "reliability": 0.578
+          "R": -1.015,
+          "ovr": 15,
+          "reliability": 0.466
         },
         "tackling": {
-          "R": 0.155,
-          "ovr": 56,
-          "reliability": 0.685
+          "R": 0.122,
+          "ovr": 54,
+          "reliability": 0.353
         },
         "play_recognition": {
           "R": 0.0,
@@ -9260,32 +9294,32 @@
         "run_fit": {
           "R": 0.489,
           "ovr": 68,
-          "reliability": 0.058
+          "reliability": 0.06
         },
         "pursuit": {
-          "R": 0.137,
-          "ovr": 55,
-          "reliability": 0.681
+          "R": -0.026,
+          "ovr": 48,
+          "reliability": 0.632
         },
         "zone_coverage": {
-          "R": 0.423,
-          "ovr": 66,
-          "reliability": 0.175
+          "R": 0.529,
+          "ovr": 69,
+          "reliability": 0.056
         },
         "man_coverage": {
-          "R": 0.303,
-          "ovr": 61,
-          "reliability": 0.113
+          "R": 0.177,
+          "ovr": 56,
+          "reliability": 0.021
         },
         "blitz": {
-          "R": 0.573,
-          "ovr": 71,
-          "reliability": 0.364
+          "R": 0.645,
+          "ovr": 73,
+          "reliability": 0.331
         },
         "tackling": {
-          "R": 0.526,
-          "ovr": 69,
-          "reliability": 0.344
+          "R": 0.314,
+          "ovr": 62,
+          "reliability": 0.116
         },
         "play_recognition": {
           "R": 0.0,
@@ -9330,34 +9364,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -0.136,
-          "ovr": 44,
-          "reliability": 0.129
+          "R": -0.052,
+          "ovr": 47,
+          "reliability": 0.132
         },
         "pursuit": {
-          "R": 0.264,
-          "ovr": 60,
-          "reliability": 0.731
+          "R": 0.028,
+          "ovr": 51,
+          "reliability": 0.657
         },
         "zone_coverage": {
-          "R": -1.326,
-          "ovr": 9,
-          "reliability": 0.259
+          "R": -0.824,
+          "ovr": 20,
+          "reliability": 0.09
         },
         "man_coverage": {
-          "R": -1.103,
-          "ovr": 13,
-          "reliability": 0.173
+          "R": -0.814,
+          "ovr": 21,
+          "reliability": 0.035
         },
         "blitz": {
-          "R": -0.563,
-          "ovr": 28,
-          "reliability": 0.364
+          "R": -0.365,
+          "ovr": 35,
+          "reliability": 0.331
         },
         "tackling": {
-          "R": 0.791,
-          "ovr": 78,
-          "reliability": 0.403
+          "R": 0.529,
+          "ovr": 69,
+          "reliability": 0.145
         },
         "play_recognition": {
           "R": 0.0,
@@ -9402,34 +9436,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.132,
-          "ovr": 55,
-          "reliability": 0.477
+          "R": 0.066,
+          "ovr": 52,
+          "reliability": 0.482
         },
         "pursuit": {
-          "R": 0.383,
-          "ovr": 64,
-          "reliability": 0.312
+          "R": 0.433,
+          "ovr": 66,
+          "reliability": 0.219
         },
         "zone_coverage": {
-          "R": 0.972,
-          "ovr": 83,
-          "reliability": 0.646
+          "R": 1.437,
+          "ovr": 92,
+          "reliability": 0.347
         },
         "man_coverage": {
-          "R": 0.971,
-          "ovr": 83,
-          "reliability": 0.58
+          "R": 1.152,
+          "ovr": 87,
+          "reliability": 0.204
         },
         "blitz": {
-          "R": 0.637,
-          "ovr": 73,
-          "reliability": 0.353
+          "R": 0.861,
+          "ovr": 80,
+          "reliability": 0.227
         },
         "tackling": {
-          "R": 1.469,
-          "ovr": 92,
-          "reliability": 0.81
+          "R": 1.852,
+          "ovr": 96,
+          "reliability": 0.516
         },
         "play_recognition": {
           "R": 0.0,
@@ -9474,34 +9508,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": -2.223,
+          "R": -2.194,
           "ovr": 1,
-          "reliability": 0.471
+          "reliability": 0.476
         },
         "pursuit": {
-          "R": -0.615,
-          "ovr": 27,
-          "reliability": 0.311
+          "R": -0.683,
+          "ovr": 24,
+          "reliability": 0.217
         },
         "zone_coverage": {
-          "R": 0.256,
-          "ovr": 60,
-          "reliability": 0.605
+          "R": 0.514,
+          "ovr": 69,
+          "reliability": 0.321
         },
         "man_coverage": {
-          "R": 0.173,
+          "R": 0.166,
           "ovr": 56,
-          "reliability": 0.538
+          "reliability": 0.187
         },
         "blitz": {
-          "R": -0.84,
-          "ovr": 20,
-          "reliability": 0.415
+          "R": -0.884,
+          "ovr": 19,
+          "reliability": 0.285
         },
         "tackling": {
-          "R": -2.535,
-          "ovr": 1,
-          "reliability": 0.722
+          "R": -2.831,
+          "ovr": 0,
+          "reliability": 0.395
         },
         "play_recognition": {
           "R": 0.0,
@@ -9546,34 +9580,34 @@
       },
       "ratings": {
         "run_fit": {
-          "R": 0.252,
-          "ovr": 59,
-          "reliability": 0.286
+          "R": 0.146,
+          "ovr": 55,
+          "reliability": 0.291
         },
         "pursuit": {
-          "R": 0.656,
+          "R": 0.672,
           "ovr": 74,
-          "reliability": 0.814
+          "reliability": 0.712
         },
         "zone_coverage": {
-          "R": -0.11,
-          "ovr": 45,
-          "reliability": 0.361
+          "R": 0.135,
+          "ovr": 55,
+          "reliability": 0.143
         },
         "man_coverage": {
           "R": -0.169,
           "ovr": 43,
-          "reliability": 0.3
+          "reliability": 0.072
         },
         "blitz": {
-          "R": -0.373,
-          "ovr": 35,
-          "reliability": 0.417
+          "R": -0.117,
+          "ovr": 45,
+          "reliability": 0.36
         },
         "tackling": {
-          "R": -1.101,
-          "ovr": 13,
-          "reliability": 0.604
+          "R": -1.058,
+          "ovr": 14,
+          "reliability": 0.277
         },
         "play_recognition": {
           "R": 0.0,
