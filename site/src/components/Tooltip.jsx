@@ -1,0 +1,44 @@
+import { forwardRef } from "react";
+import { prettySample } from "../lib/charts.js";
+
+/** Hover card for a bar. Positioned imperatively by the parent through the forwarded ref. */
+const Tooltip = forwardRef(function Tooltip({ chart: c, player: p, index: i }, ref) {
+  const show = Boolean(c && p);
+  let body = null;
+  if (show) {
+    const v = c.get(p);
+    const z = c.z ? c.z(p) : null;
+    const rows = [
+      [c.label, c.fmt(v)],
+      ["Rank", `${c.rank.get(i)} of ${c.sorted.length}`],
+    ];
+    if (z != null) rows.push(["z-score", `${z >= 0 ? "+" : ""}${z.toFixed(2)}`]);
+    rows.push(["Games started", p.gs]);
+    if (c.group === "skill") Object.entries(p.s || {}).forEach(([k, val]) => rows.push([prettySample(k), val]));
+
+    body = (
+      <>
+        <div className="t-name">{p.n}</div>
+        <div className="t-sub">
+          {p.t}, {p.p}
+        </div>
+        <dl>
+          {rows.map(([k, val]) => (
+            <div key={k} style={{ display: "contents" }}>
+              <dt>{k}</dt>
+              <dd>{val}</dd>
+            </div>
+          ))}
+        </dl>
+        {c.est && c.est(p) && <div className="t-note">No recorded 40-yard dash; position average used.</div>}
+      </>
+    );
+  }
+  return (
+    <div ref={ref} className={`tip${show ? " show" : ""}`} role="tooltip">
+      {body}
+    </div>
+  );
+});
+
+export default Tooltip;
